@@ -4,12 +4,17 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/[?page={p}]"
  },
- "search": "/tim-kiem?keyword={q}[&page={p}]",
+ "search": "/[page/{p}/]?s={q}&post_type=manga",
  "ch_list": "#chapterGrid a",
+ "ch_reverse": true,
  "item": "ul.ranking-list > li.ranking-item",
  "link": "a@href",
  "title": "[class*=title]",
  "cover": "img@img",
+ "s_item": ".category-grid-card-wrap",
+ "s_link": "a.category-grid-card@href",
+ "s_title": "h3.category-grid-title",
+ "s_cover": "img@img",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",

@@ -25,6 +25,13 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D02. Trạng thái 26/11/2026 18:00 — v0.1.0 ĐÃ PHÁT HÀNH; 0.1.1 đang làm (Claude điều phối, Antigravity app `/swarm`)
+- **Release v0.1.0:** https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.0 (11/11 tệp, commit `edef0ae5`, local = remote). Trước đó commit `504a9cf0` (YomiHub AVSub `useRepo`, `build_all.ps1` có `--dns`, `tools/test/dnspre.mjs`).
+- **Chủ dự án (26/11):** chỉ dùng **Antigravity app** (không dùng Antigravity IDE); YomiHub chạy được cả nguồn Aniyomi/Nekoyomi → kiểm luôn trên YomiHub; nguồn chạy ở app khác mà lỗi trên YomiHub → ghi lỗi, gửi file báo lỗi + mở issue ở `YomiHub-Project/YomiHub-Project` (đã mở **#2**).
+- **Phát hiện:** 29 nguồn `sources-yomihub/` (bản riêng YomiHub thay bản vBook-chuyển-đổi trong `repo/index.json`) chưa từng nằm trong `run-tests` → `_work/v011/yhtest.mjs` (15/29) + `mgtest.mjs` (92/94). Zip `mangayomi-yomihub` chưa chứa `repo/yomihub/` (app đọc qua link raw nên vẫn chạy).
+- **0.1.1 (chưa commit, trong `sources/` + `data/status.json`):** Antigravity sửa 18 nguồn (Phim: xoilac, vfilm, haychill, rophim; Truyện: lofter, sudugu, truyencvio, navyteamcomic, lnhakovnhako, sweetastes, alicesw, 75zwcom, ixdzs8, quanben, truyenzhihutonghop, mattreadingtranslations, nettruyenz, ungtycomics), tự kiểm 18/18; Claude kiểm lại bằng job `c255_v18` (`_work/v011/verify18.json`). Chi tiết `_work/agents/NOTES_antigravity_0.1.1.md`. Việc còn lại 0.1.1: xem `TECHNICAL_UPDATE_NOTES.md` mục 0.1.0 → "Việc cần làm ở bản sau (0.1.1)".
+- `tools/win/publish.ps1`: đặt `$env:PUB_NO_COMMIT='1'` khi có tác nhân khác đang sửa dở (tránh `git add -A` cuốn theo).
+
 ## D01. Trạng thái 0.1.0 (26/11/2026) — Claude điều phối + Google Antigravity `/swarm`
 - **Kho đổi tên:** `YomiHub-Project/YomiHub-Extension-Repo` (link cũ `Kiritokmn---Extension-Repo` GitHub tự chuyển hướng). Thư mục máy vẫn là `D:\A.I Project\A.I Project - Extension Repo\Kiritokmn - Extension Repo`. Tệp Output: `YomiHub-Extension-<ver>-*.zip`.
 - **Mới:** tự chuyển tên miền dự phòng trong `runtime/engine.js` (test `test/domain-fallback.test.mjs`); tab "Shorts (Video ngắn)" cho 11 nguồn Short; logo kết hợp (`data/brand/repo-icon*.png`); APK dùng `android/libs/rhino-1.7.15-slim.jar` (−14%), `APK_REV 3`, `BRIDGE_REV 6`.

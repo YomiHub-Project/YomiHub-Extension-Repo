@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Ưng Tỷ Comics",
     "author": "QuocBao (Kiritokmn repack)",
-    "version": 6,
-    "source": "https://ungtycomicseo.com/",
-    "regexp": "https://ungtycomics[^/]+.com/[^/]+.html$",
+    "version": 7,
+    "source": "https://ungtycomics.net/",
+    "regexp": "https://ungtycomics[^/]+\\.(com|net)/",
     "description": "Đọc truyện trên trang Ưng Tỷ Comics — gốc: QuocBao (BaoBao666888/ext-vbook-w)",
     "locale": "vi_VN",
     "language": "javascript",
@@ -18,5 +18,18 @@
     "search": "search.js",
     "toc": "toc.js",
     "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://ungtycomics.net",
+      "values": [
+        "https://ungtycomics.net",
+        "https://ungtycomicseo.com"
+      ],
+      "mode": "select",
+      "format": "single"
+    }
   }
 }

@@ -81,7 +81,7 @@
   "sourceId": 112576342,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kiri75zwcom",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "8book",
@@ -117,7 +117,7 @@
   "sourceId": 486621557,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kirialicesw",
-  "version": "1.4.3011"
+  "version": "1.4.3012"
  },
  {
   "id": "allin1",
@@ -529,7 +529,7 @@
  },
  {
   "id": "guphim",
-  "name": "GuPhim (Ngừng hoạt động)",
+  "name": "GuPhim",
   "lang": "vi",
   "baseUrl": "https://guphimz.com",
   "type": "video",
@@ -577,15 +577,15 @@
  },
  {
   "id": "haychill",
-  "name": "HayChill (Ngừng hoạt động)",
+  "name": "HayChill",
   "lang": "vi",
-  "baseUrl": "https://phimhaychill.org",
+  "baseUrl": "https://phimhaychillb.top",
   "type": "video",
   "nsfw": false,
   "sourceId": 272962811,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihaychill",
-  "version": "14.3007"
+  "version": "14.3008"
  },
  {
   "id": "hentaivietsubcom",
@@ -729,7 +729,7 @@
   "sourceId": 2084809375,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kiriixdzs8",
-  "version": "1.4.3007"
+  "version": "1.4.3008"
  },
  {
   "id": "jellycomics",
@@ -849,7 +849,7 @@
   "sourceId": 979692254,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.vi.kirilnhakovnhako",
-  "version": "1.4.3007"
+  "version": "1.4.3008"
  },
  {
   "id": "lnkuro",
@@ -867,13 +867,13 @@
   "id": "lofter",
   "name": "LOFTER",
   "lang": "zh-CN",
-  "baseUrl": "https://www.suduguu.com",
+  "baseUrl": "https://www.sudugu520.com",
   "type": "novel",
   "nsfw": false,
   "sourceId": 1886699119,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kirilofter",
-  "version": "1.4.3008"
+  "version": "1.4.3009"
  },
  {
   "id": "lohi",
@@ -981,7 +981,7 @@
   "sourceId": 1246262109,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.en.kirimattreadingtranslations",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "medoctruyen",
@@ -1173,7 +1173,7 @@
   "sourceId": 167984159,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kirinavyteamcomic",
-  "version": "1.4.3008"
+  "version": "1.4.3009"
  },
  {
   "id": "navyteamnovel",
@@ -1225,15 +1225,15 @@
  },
  {
   "id": "nettruyenz",
-  "name": "NetTruyenZ (Ngừng hoạt động)",
+  "name": "NetTruyenZ",
   "lang": "vi",
-  "baseUrl": "https://nettruyenz.com",
+  "baseUrl": "https://nettruyen.here",
   "type": "comic",
   "nsfw": false,
   "sourceId": 735450128,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kirinettruyenz",
-  "version": "1.4.3007"
+  "version": "1.4.3008"
  },
  {
   "id": "nextphim",
@@ -1455,13 +1455,13 @@
   "id": "quanben",
   "name": "quanben",
   "lang": "zh-CN",
-  "baseUrl": "https://quanben.io",
+  "baseUrl": "https://quanben5.com",
   "type": "novel",
   "nsfw": false,
   "sourceId": 1366092419,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kiriquanben",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "quanwenyuedu",
@@ -1501,15 +1501,15 @@
  },
  {
   "id": "rophim",
-  "name": "Rổ Phim (Ngừng hoạt động)",
+  "name": "Rổ Phim",
   "lang": "vi",
-  "baseUrl": "https://www.rophim.soy",
+  "baseUrl": "https://rophim789.com",
   "type": "video",
   "nsfw": false,
   "sourceId": 583423809,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirirophim",
-  "version": "14.3007"
+  "version": "14.3008"
  },
  {
   "id": "sayhentai",
@@ -1659,25 +1659,25 @@
   "id": "sudugu",
   "name": "sudugu",
   "lang": "zh-CN",
-  "baseUrl": "https://www.suduguu.com",
+  "baseUrl": "https://www.sudugu520.com",
   "type": "novel",
   "nsfw": false,
   "sourceId": 831485400,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kirisudugu",
-  "version": "1.4.3008"
+  "version": "1.4.3009"
  },
  {
   "id": "sweetastes",
   "name": "sweetastes",
   "lang": "zh-CN",
-  "baseUrl": "https://baby0world.com",
+  "baseUrl": "https://wduiwg.com",
   "type": "novel",
   "nsfw": false,
   "sourceId": 154347677,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.zh.kirisweetastes",
-  "version": "1.4.3007"
+  "version": "1.4.3008"
  },
  {
   "id": "syosetu",
@@ -1821,7 +1821,7 @@
   "sourceId": 1872280776,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.vi.kiritruyencvio",
-  "version": "1.4.3008"
+  "version": "1.4.3009"
  },
  {
   "id": "truyendichai",
@@ -1977,7 +1977,7 @@
   "sourceId": 277291705,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.vi.kiritruyenzhihutonghop",
-  "version": "1.4.3008"
+  "version": "1.4.3009"
  },
  {
   "id": "tutienpro",
@@ -2017,15 +2017,15 @@
  },
  {
   "id": "ungtycomics",
-  "name": "Ưng Tỷ Comics (Ngừng hoạt động)",
+  "name": "Ưng Tỷ Comics",
   "lang": "vi",
-  "baseUrl": "https://ungtycomicseo.com/",
+  "baseUrl": "https://ungtycomics.net/",
   "type": "comic",
   "nsfw": false,
   "sourceId": 377587904,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kiriungtycomics",
-  "version": "1.4.3006"
+  "version": "1.4.3007"
  },
  {
   "id": "uukanshu",
@@ -2061,7 +2061,7 @@
   "sourceId": 1856540070,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirivfilm",
-  "version": "14.3008"
+  "version": "14.3009"
  },
  {
   "id": "viblo",
@@ -2295,13 +2295,13 @@
   "id": "xoilac",
   "name": "Xôi Lạc",
   "lang": "vi",
-  "baseUrl": "https://xoilacvbf.tv",
+  "baseUrl": "https://xoilacvcl.tv",
   "type": "video",
   "nsfw": false,
   "sourceId": 767844963,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirixoilac",
-  "version": "14.3007"
+  "version": "14.3008"
  },
  {
   "id": "xsw",

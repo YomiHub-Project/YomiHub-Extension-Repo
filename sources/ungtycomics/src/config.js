@@ -1,4 +1,5 @@
-let BASE_URL = "https://ungtycomicseo.com";
-if (typeof host !== "undefined") {
-    BASE_URL = host;
+var BASE_URL = "https://ungtycomics.net";
+try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
+if (typeof host !== "undefined" && host && /^https?:\/\//i.test(host)) {
+    BASE_URL = String(host).replace(/\/+$/, "");
 }

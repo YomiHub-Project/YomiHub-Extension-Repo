@@ -2,11 +2,11 @@
   "metadata": {
     "name": "NetTruyenZ",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://nettruyenz.com",
+    "version": 8,
+    "source": "https://nettruyen.here",
     "description": "NetTruyenZ — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "nettruyenz\\.com",
+    "regexp": "nettruyen\\.here|nettruyenz\\.(com|io)",
     "type": "comic",
     "nsfw": false
   },
@@ -21,11 +21,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://nettruyenz.com",
+      "default": "https://nettruyen.here",
       "values": [
+        "https://nettruyen.here",
+        "https://nettruyenz.io",
         "https://nettruyenz.com"
       ],
-      "mode": "input",
+      "mode": "select",
       "format": "text"
     }
   }

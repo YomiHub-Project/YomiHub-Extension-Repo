@@ -1,36 +1,17 @@
 load("config.js");
 
-function absoluteUrl(url) {
-    if (!url) return "";
-    if (url.indexOf("http") === 0) return url;
-    if (url.indexOf("//") === 0) return "https:" + url;
-    return BASE_URL + (url.charAt(0) === "/" ? "" : "/") + url;
-}
-
-function pushGenre(genres, seen, title, href) {
-    title = (title || "").trim();
-    href = (href || "").trim();
-    if (!title || !href || seen[href]) return;
-
-    seen[href] = true;
-    genres.push({
-        title: title,
-        input: absoluteUrl(href),
-        script: "gen.js"
-    });
-}
-
 function execute() {
-    let response = httpGet(BASE_URL);
-    if (!response || !response.ok) return null;
-
-    let doc = response.html();
+    let json = fetchJson("/api/v1/categories");
     let genres = [];
-    let seen = {};
-
-    doc.select(".nav-fenlei .fenlei-item a[href*='/lists/']").forEach(function (e) {
-        pushGenre(genres, seen, e.text(), e.attr("href"));
-    });
-
+    let list = (json && json.data) ? json.data : [];
+    for (let i = 0; i < list.length; i++) {
+        let c = list[i];
+        if (!c || !c.id || !c.name) continue;
+        genres.push({
+            title: String(c.name).trim(),
+            input: "/api/v1/books?category_id=" + c.id + "&sort_by=last_chapter_at&sort_order=desc",
+            script: "gen.js"
+        });
+    }
     return Response.success(genres);
 }

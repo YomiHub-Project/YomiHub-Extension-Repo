@@ -2,7 +2,6 @@ var BASE_URL = "https://navyteams.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]",
   "Truyện tranh": "/danh-sach-truyen/truyen-tranh[?page={p}]",
   "Oneshot": "/the-loai/oneshot[?page={p}]",
   "BL": "/the-loai/bl[?page={p}]",

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Rổ Phim",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://www.rophim.soy",
+    "version": 8,
+    "source": "https://rophim789.com",
     "description": "Rổ Phim — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "rophim\\.soy",
+    "regexp": "rophim",
     "type": "video",
     "nsfw": false
   },
@@ -22,8 +22,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://www.rophim.soy",
+      "default": "https://rophim789.com",
       "values": [
+        "https://rophim789.com",
         "https://www.rophim.soy",
         "https://www.rophimhd.com",
         "https://rophim9.online"
@@ -33,7 +34,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://www.rophim.soy) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://rophim789.com) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

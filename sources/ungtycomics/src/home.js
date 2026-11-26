@@ -1,27 +1,24 @@
 function execute() {
-        return Response.success(
-[
+    return Response.success([
         {
             "input": "/truyen-tranh",
             "title": "Truyện Mới",
             "script": "gen.js"
         },
         {
-            "input": "/full-tron-bo.html",
-            "title": "Truyện Full",
+            "input": "/truyen-hot",
+            "title": "Truyện Hot",
             "script": "gen.js"
         },
         {
-            "input": "/dam-my.html",
+            "input": "/tim-truyen/yaoi-bl",
             "title": "Đam Mỹ",
             "script": "gen.js"
         },
         {
-            "input": "/manhwa.html",
+            "input": "/tim-truyen/manhwa",
             "title": "Manhwa",
             "script": "gen.js"
-        },
-]
-    
-    );
+        }
+    ]);
 }

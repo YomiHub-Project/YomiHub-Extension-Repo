@@ -128,6 +128,11 @@ function execute(url) {
   if (plainLen < 20 && !hasImg) {
     throw new Error('Hako: chương trống hoặc yêu cầu đăng nhập/JavaScript để xem.');
   }
+  if (plainLen < 50 && hasImg) {
+    var chapTitle = (doc.select('.title-top h2, .title-top h4').text() || '').replace(/\s+/g, ' ').trim();
+    var imgCount = (htm.match(/<img\b/gi) || []).length;
+    htm = '<p><strong>' + (chapTitle || 'Chương minh họa') + '</strong></p><p><em>Chương minh họa gồm ' + imgCount + ' hình ảnh (không có văn bản trên trang gốc).</em></p>' + htm;
+  }
 
   return Response.success(htm);
 }

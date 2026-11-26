@@ -2,11 +2,11 @@
   "metadata": {
     "name": "quanben",
     "author": "Kiritokmn",
-    "version": 9,
-    "source": "https://quanben.io",
+    "version": 10,
+    "source": "https://quanben5.com",
     "description": "quanben — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "quanben\\.io",
+    "regexp": "quanben5\\.com|quanben\\.io",
     "type": "novel",
     "nsfw": false
   },
@@ -21,8 +21,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://quanben.io",
+      "default": "https://quanben5.com",
       "values": [
+        "https://quanben5.com",
         "https://quanben.io"
       ],
       "mode": "input",

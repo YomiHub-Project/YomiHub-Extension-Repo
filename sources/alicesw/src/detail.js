@@ -1,95 +1,54 @@
-load('config.js');
-
-function absoluteUrl(url) {
-    if (!url) return "";
-    if (url.indexOf("http") === 0) return url;
-    if (url.indexOf("//") === 0) return "https:" + url;
-    return BASE_URL + (url.charAt(0) === "/" ? "" : "/") + url;
-}
+load("config.js");
 
 function execute(url) {
-    let response = httpGet(url);
-    if (response.ok) {
-        let doc = response.html();
-        var genres = [];
-        let infoItems = doc.select(".box_info .novel_info p");
-        if (infoItems.size() > 1) {
-            infoItems.get(1).select("a").forEach(function (e) {
-                let title = e.text().trim();
-                let href = e.attr("href");
-                if (!title || !href) return;
-                genres.push({
-                    title: title,
-                    input: absoluteUrl(href),
-                    script: "gen.js"
-                });
-            });
-        }
+    let m = String(url || "").match(/\/(?:books|novel)\/(\d+)/);
+    if (!m) return null;
 
-        let name = doc.select(".box_info .novel_title").text().trim();
-        if (!name) {
-            name = doc.select(".box_info h1").text().trim();
-        }
-        if (!name) {
-            name = doc.select(".box_intro .pic img").attr("alt").trim();
-        }
+    let byNo = fetchJson("/api/v1/books/by-no/" + m[1]);
+    let bookId = byNo && byNo.data && byNo.data.id;
+    if (!bookId) return null;
 
-        let cover = "";
+    let res = fetchJson("/api/v1/books/" + bookId);
+    let b = res && res.data;
+    if (!b || !b.title) return null;
 
-        let author = "";
-        if (infoItems.size() > 0) {
-            author = infoItems.get(0).select("a").text().trim();
-        }
-        if (!author) {
-            author = doc.select(".box_info p:nth-child(2) > a:nth-child(1)").text().trim();
-        }
-
-        let description = "";
-        let descEl = doc.select(".jianjie p").first();
-        if (descEl) {
-            descEl.select("img").remove();
-            description = descEl.html().trim();
-        }
-        if (!description) {
-            let introEl = doc.select(".intro").first();
-            if (introEl) {
-                introEl.select("img").remove();
-                description = introEl.html().trim();
-            }
-        }
-
-        let detailLines = [];
-        infoItems.forEach(function (item) {
-            let text = item.text().trim();
-            if (!text) return;
-            if (text.indexOf("\u72b6\u6001") !== -1) {
-                text = "\u72b6\u6001: \u8fde\u8f7d\u4e2d";
-            }
-            detailLines.push(text);
-        });
-        if (!detailLines.some(function (line) {
-            return String(line || "").indexOf("\u72b6\u6001") !== -1;
-        })) {
-            detailLines.push("\u72b6\u6001: \u8fde\u8f7d\u4e2d");
-        }
-
-        return Response.success({
-            name: name,
-            cover: cover,
-            author: author,
-            description: description,
-            detail: detailLines.join("<br>"),
-            genres: genres,
-            ongoing: true,
-            suggests: [
-                {
-                    title: "\u0110\u1ec1 c\u1eed",
-                    input: doc.select(".ui-ranking ul").html(),
-                    script: "suggest.js"
-                }
-            ],
-            host: BASE_URL
+    let genres = [];
+    if (b.category && b.category.id && b.category.name) {
+        genres.push({
+            title: b.category.name,
+            input: "/api/v1/books?category_id=" + b.category.id + "&sort_by=last_chapter_at&sort_order=desc",
+            script: "gen.js"
         });
     }
-    return null;
+    if (b.tags && b.tags.length) {
+        for (let i = 0; i < b.tags.length; i++) {
+            let t = b.tags[i];
+            if (!t || !t.name) continue;
+            genres.push({
+                title: t.name,
+                input: "/api/v1/books?tag=" + encodeURIComponent(t.name) + "&sort_by=last_chapter_at&sort_order=desc",
+                script: "gen.js"
+            });
+        }
+    }
+
+    let author = (b.author && b.author.pen_name) ? String(b.author.pen_name).trim() : "";
+    let ongoing = b.status !== "completed";
+    let detailLines = [];
+    if (author) detailLines.push("作者: " + author);
+    if (b.category && b.category.name) detailLines.push("分类: " + b.category.name);
+    if (b.word_count) detailLines.push("字数: " + (Math.round(b.word_count / 1000) / 10) + "万字");
+    if (b.chapter_count) detailLines.push("章节: " + b.chapter_count + "章");
+    detailLines.push("状态: " + (ongoing ? "连载中" : "已完结"));
+
+    return Response.success({
+        name: String(b.title).trim(),
+        cover: b.cover_url ? absoluteUrl(b.cover_url) : "",
+        author: author,
+        description: b.synopsis ? String(b.synopsis).replace(/\r?\n/g, "<br>").trim() : "",
+        detail: detailLines.join("<br>"),
+        genres: genres,
+        ongoing: ongoing,
+        host: BASE_URL
+    });
 }

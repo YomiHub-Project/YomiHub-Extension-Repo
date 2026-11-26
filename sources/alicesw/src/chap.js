@@ -1,20 +1,26 @@
-load('config.js');
+load("config.js");
 
 function execute(url) {
-    let response = httpGet(url);
+    let m = String(url || "").match(/\/read\/(\d+)/);
+    if (m) {
+        let res = fetchJson("/api/v1/chapters/" + m[1]);
+        if (res && res.data) {
+            if (res.data.content) {
+                return Response.success(String(res.data.content).replace(/&nbsp;/g, ""));
+            }
+            if (res.data.can_read === false) {
+                return Response.error("Chương này yêu cầu mở khoá hoặc đăng nhập trên alicesw.com.");
+            }
+        }
+    }
+
+    let response = httpGet(absoluteUrl(url));
     if (response && response.ok) {
         let doc = response.html();
         if (doc) {
-            let content = doc.select("div.read-content");
+            let content = doc.select("[class*=ChapterContent_content], div.read-content").first();
             if (content && content.html()) {
-                // Xóa quảng cáo nếu có
-                content.select("#user_ad").remove();
-                content.select(".user_img_ad").remove();
-                content.select(".user_text_ad").remove();
-
-                let htm = content.html();
-                htm = htm.replace(/\&nbsp;/g, "");
-                return Response.success(htm);
+                return Response.success(content.html().replace(/&nbsp;/g, ""));
             }
         }
     }

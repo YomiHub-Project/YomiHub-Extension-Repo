@@ -1,43 +1,39 @@
 load('config.js');
 function execute(url) {
-    //let BASE_URL = "https://ungtycomicsnay.com";
-    let page;
+    let page = "1";
     let data = [];
-    while(true) {
-        if (!page) page = "1";
-        const match = url.match(/\/[^\/]+\.html/);
-        url = BASE_URL + match[0] + "?page=" + page;
-        let response = fetch(url);
-        if (response.ok) {
-            let doc = response.html();
-            let els = doc.select('[class="pagination customer-pagination"] li');
-            let nextPage = null;
-            let bool = false;
-            for (let i=0; i<els.size(); i++) {
-                let el = els.get(i);
-                let ss = el.text().trim()
-                if (ss && bool) {
-                    nextPage = ss;
-                    break;
-                }
-                if (ss == page) bool = true;
+    let seen = {};
+    let path = String(url || "").replace(/^https?:\/\/[^\/]+/, "").split("?")[0];
+    if (!path.startsWith("/")) path = "/" + path;
+    for (let guard = 0; guard < 50; guard++) {
+        let target = BASE_URL + path + "?page=" + page;
+        let response = fetch(target);
+        if (!response.ok) return Response.error("Lỗi: " + response.status);
+        let doc = response.html();
+        let els = doc.select('[class="pagination customer-pagination"] li');
+        let nextPage = null;
+        let bool = false;
+        for (let i = 0; i < els.size(); i++) {
+            let ss = els.get(i).text().trim();
+            if (ss && bool && /^\d+$/.test(ss)) {
+                nextPage = ss;
+                break;
             }
-            doc.select('[class="row cnt-list-chapter"] .item-right .episode-title a').forEach(e => {
+            if (ss == page) bool = true;
+        }
+        doc.select('.cnt-list-chapter .item-right .episode-title a, .cnt-list-chapter a.chapter-list-btn').forEach(e => {
+            let href = e.attr("href");
+            if (href && !seen[href]) {
+                seen[href] = true;
                 data.unshift({
                     name: e.text().trim(),
-                    url: e.attr("href"),
+                    url: href,
                     host: BASE_URL
                 });
-            });
-            if (nextPage === null) {
-                break;
-            } else {
-                page = nextPage;
             }
-        } else {
-            return Response.error("Lỗi: " + response.status)
-        }
+        });
+        if (!nextPage || nextPage === page) break;
+        page = nextPage;
     }
-    if (data) return Response.success(data);
-    return null;
+    return Response.success(data);
 }

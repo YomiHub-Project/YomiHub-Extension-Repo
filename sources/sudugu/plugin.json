@@ -2,11 +2,11 @@
   "metadata": {
     "name": "sudugu",
     "author": "Kiritokmn",
-    "version": 8,
-    "source": "https://www.suduguu.com",
+    "version": 9,
+    "source": "https://www.sudugu520.com",
     "description": "sudugu — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "suduguu\\.com",
+    "regexp": "sudugu520\\.com|suduguu\\.com|sudugu\\.org",
     "type": "novel",
     "nsfw": false
   },
@@ -21,10 +21,11 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://www.suduguu.com",
+      "default": "https://www.sudugu520.com",
       "values": [
-        "https://www.suduguu.com",
-        "https://www.sudugu.org"
+        "https://www.sudugu520.com",
+        "https://www.sudugu.org",
+        "https://www.suduguu.com"
       ],
       "mode": "select",
       "format": "single"

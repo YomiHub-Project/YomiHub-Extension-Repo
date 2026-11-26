@@ -2,11 +2,11 @@
   "metadata": {
     "name": "sweetastes",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://baby0world.com",
+    "version": 8,
+    "source": "https://wduiwg.com",
     "description": "sweetastes — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "baby0world\\.com",
+    "regexp": "wduiwg\\.com|baby0world\\.com|bjtriz\\.com",
     "type": "novel",
     "nsfw": false
   },
@@ -21,8 +21,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://baby0world.com",
+      "default": "https://wduiwg.com",
       "values": [
+        "https://wduiwg.com",
         "https://baby0world.com",
         "https://www.bjtriz.com"
       ],

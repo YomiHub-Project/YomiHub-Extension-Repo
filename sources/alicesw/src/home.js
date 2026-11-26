@@ -1,11 +1,9 @@
 function execute() {
     return Response.success([
-        { title: "最新小说", input: "/all/order/update_time+desc.html", script: "source.js" },
-        { title: "原创专区", input: "/original.html", script: "source.js" },
-        { title: "本日排行", input: "/other/rank_hits/order/hits_day.html", script: "source.js" },
-        { title: "本周排行", input: "/other/rank_hits/order/hits_week.html", script: "source.js" },
-        { title: "本月排行", input: "/other/rank_hits/order/hits_month.html", script: "source.js" },
-        { title: "总排行", input: "/other/rank_hits/order/hits.html", script: "source.js" },
-
+        { title: "最新连载", input: "/api/v1/books?sort_by=last_chapter_at&sort_order=desc", script: "gen.js" },
+        { title: "热门小说", input: "/api/v1/books?sort_by=views_count&sort_order=desc", script: "gen.js" },
+        { title: "高收藏榜", input: "/api/v1/books?sort_by=favorites_count&sort_order=desc", script: "gen.js" },
+        { title: "已完结", input: "/api/v1/books?status=completed&sort_by=last_chapter_at&sort_order=desc", script: "gen.js" },
+        { title: "最新入库", input: "/api/v1/books?sort_by=created_at&sort_order=desc", script: "gen.js" }
     ]);
 }

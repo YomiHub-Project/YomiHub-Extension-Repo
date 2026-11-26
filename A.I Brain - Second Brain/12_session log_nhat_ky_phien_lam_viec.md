@@ -135,3 +135,10 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - 14:17 giao Antigravity sửa Manga/Novel (đợt 1, xong 15:20: 58 nguồn, 52 PASS); 15:03 chủ dự án đặt quy tắc mọi lệnh gửi Antigravity phải dùng `/swarm`; 15:32 đợt 2 (4 nguồn Phim + nháp tài liệu, LuPhim đạt).
 - Claude: đổi URL/tên kho, engine tự chuyển tên miền, tab Shorts, logo, Anime47 báo lỗi đăng nhập, R8 thử (quá chậm) → Rhino rút gọn, dựng 196 APK + Aidoku (đám mây), kiểm Note9 (Aniyomi, Nekoyomi, AVSub theo yêu cầu 16:03), tài liệu, phát hành v0.1.0.
 - Đo: đầu phiên 96/196 → cuối 94/196 (xem TECHNICAL_UPDATE_NOTES 0.1.0 vì sao).
+
+## 26/11/2026 16:48–18:00 — phát hành v0.1.0 + giao 0.1.1 (Claude Opus 5.5 + Google Antigravity app `/swarm`)
+- Nhận bàn giao (Second Brain 11-D01, NOTES_0.1.0_progress): 0.1.0 đã push nhưng chưa Release. Xin quyền: Antigravity, Antigravity IDE, File Explorer, VS Code, Android Studio, GitHub Desktop, PowerShell, clipboard, quyền xoá thư mục dự án.
+- 16:58 giao Antigravity app `/swarm` bản 0.1.1 (`_work/agents/brief_antigravity_0.1.1.md`; cuộc trò chuyện mới không có lệnh `/swarm` → dùng lại cuộc "Extension Repo 0.1.0"). Clipboard bị app khôi phục giữa các lệnh → ghi clipboard và dán ngay trong cùng một lượt.
+- YomiHub trên Note9: AVSub lỗi (bản YomiHub riêng hỏng do trang đổi giao diện) → `useRepo`, kiểm lại trên máy OK; viết yhtest/mgtest; gửi file báo lỗi; mở issue #2 YomiHub-Project (qua Chrome của chủ dự án — không trích token GCM).
+- Kiểm Note9: YomiHub, LNReader (Bàn Long OK; Boylove Bất Tử nội dung chương chỉ có bình luận), vBook 1.1.57 (bắt cập nhật app), LeechText (crash, phía app). Trả lại cài đặt Note9.
+- 17:45 Release v0.1.0 11/11 tệp (`publish.ps1` với `PUB_NO_COMMIT`). Antigravity DONE 17:23: 18 nguồn sửa cho 0.1.1.

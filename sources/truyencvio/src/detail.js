@@ -1,21 +1,39 @@
 load('config.js');
 
+function findTcvManga(slug, embed) {
+    var ep = embed ? "_embed=1&" : "";
+    var res = fetch(BASE_URL + "/wp-json/wp/v2/manga?" + ep + "slug=" + encodeURIComponent(slug));
+    if (res && res.ok) {
+        var list = res.json();
+        if (list && list.length) {
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].slug === slug) return list[i];
+            }
+            return list[0];
+        }
+    }
+    var words = slug.split("-").filter(function (w) { return w.length > 0; });
+    var queries = [];
+    if (words.length >= 3) queries.push(words.slice(0, 3).join("+"));
+    if (words.length >= 2) queries.push(words.slice(0, 2).join("+"));
+    if (words.length >= 1) queries.push(words[0]);
+    for (var qi = 0; qi < queries.length; qi++) {
+        var sr = fetch(BASE_URL + "/wp-json/wp/v2/manga?" + ep + "per_page=20&search=" + queries[qi]);
+        if (!sr || !sr.ok) continue;
+        var sList = sr.json();
+        if (!sList || !sList.length) continue;
+        for (var j = 0; j < sList.length; j++) {
+            if (sList[j].slug === slug) return sList[j];
+        }
+    }
+    return null;
+}
+
 function execute(url) {
     var slug = String(url || "").replace(/\/+$/, "").split("/").pop();
     if (!slug) return null;
-    var q = slug.replace(/-/g, "+");
-    var res = fetch(BASE_URL + "/wp-json/wp/v2/manga?_embed=1&search=" + q);
-    if (!res || !res.ok) return null;
-    var list = res.json();
-    if (!list || !list.length) return null;
-    var item = null;
-    for (var i = 0; i < list.length; i++) {
-        if (list[i].slug === slug) {
-            item = list[i];
-            break;
-        }
-    }
-    if (!item) item = list[0];
+    var item = findTcvManga(slug, true);
+    if (!item) return null;
 
     var name = (item.title && item.title.rendered) || slug;
     var desc = (item.content && item.content.rendered) || "";
