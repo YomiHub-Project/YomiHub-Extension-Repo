@@ -25,10 +25,14 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
-## D03. Trạng thái 04/12/2026 — 0.1.1 (Claude điều phối, Antigravity app `/swarm` 3 đợt)
-- **Đang làm (cập nhật cuối phiên ở dưới):** dựng chính thức `build_all.ps1` (196 APK, run-tests, aidoku-sim, yhtest, mgtest, category-check, Output, README), Aidoku 152 gói `BRIDGE_REV 7` dựng trên máy đám mây → đã đưa về `repo/aidoku`.
-- Thay đổi lớn: kho APK tổng hợp chỉ còn Anime + Manga (Novel ở `repo/novel/`); HTTP/2 cho Cloudflare 403 trong bộ kiểm; lỗi `ĐĂNG NHẬP` trong `lib_common`; `hosts/mangayomi.tail.js` Referer ảnh CDN; YomiHub meta 0.6.8 (`useRepo` haychill/xoilac/motphim/damconuong).
-- Tiến độ chi tiết: `_work/NOTES_0.1.1_progress.md`; Antigravity: `_work/agents/NOTES_antigravity_0.1.1_part2.md`, `_part3.md`.
+## D03. Trạng thái 05/12/2026 — v0.1.1 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity app `/swarm` 3 đợt sửa + 1 đợt kiểm thử)
+- **Release v0.1.1:** https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.1 (11 tệp: 7 zip + 4 chỉ mục). Commit dựng `36a7ea86`; commit tài liệu + `tests/test app/0.1.1/` ngay sau đó.
+- **Kết quả:** run-tests 122/196 (Phim 24/44, Truyện tranh 29/37, Tiểu thuyết 69/115; 0.1.0: 94); Aidoku-sim 99/152; YomiHub viết tay 16/29; Mangayomi 121/122; category-check OK. 196 APK 108,9 MB; Aidoku 152 gói 21,8 MB.
+- **Thay đổi lớn:** kho APK tổng hợp chỉ còn Anime + Manga (Novel ở `repo/novel/`); HTTP/2 cho Cloudflare 403; lỗi `ĐĂNG NHẬP`/Turnstile rõ ràng; Referer ảnh CDN trên Mangayomi/YomiHub; YomiHub meta 0.6.8; `tools/test/{category-check,yhtest,mgtest}.mjs` nằm trong `build_all.ps1`.
+- **Thiết bị:** Note9 — Aniyomi (NguonC, AVSub), Nekoyomi, YomiHub, vBook 1.1.57 đạt; LeechText văng (app); RoPhim đứng 00:00 do DNS nhà mạng chặn `a.kvp726.com` (DoH của Aniyomi không áp dụng cho mpv → khuyên DNS riêng tư Android). Máy ảo (Antigravity): Mangayomi, LNReader, Aniyomi đạt. Ảnh/video: `tests/test app/0.1.1/{note9,emulator}/`.
+- **Đã dọn:** `_work/shots/v003`–`v011` (đã có bản trên GitHub), gói Output 0.1.0. Điện thoại đã trả cài đặt (Laban Key, tự xoay, tắt màn hình 10 phút).
+- **Việc bản sau (0.1.2):** xem `TECHNICAL_UPDATE_NOTES.md` mục 0.1.1 → "Việc cần làm ở bản sau (0.1.2)" (InitManga v2 dùng chung, GBK host-sim, CDN RoPhim, nguồn Turnstile/đăng nhập, LeechText/IReader, ảnh trình phát YomiHub đen, Boylove Bất Tử).
+- Tiến độ chi tiết: `_work/NOTES_0.1.1_progress.md`; Antigravity: `_work/agents/NOTES_antigravity_0.1.1_part2.md`, `_part3.md`, `_test.md`, `report_auto_0.1.1.md`.
 
 ## D02. Trạng thái 26/11/2026 18:00 — v0.1.0 ĐÃ PHÁT HÀNH; 0.1.1 đang làm (Claude điều phối, Antigravity app `/swarm`)
 - **Release v0.1.0:** https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.0 (11/11 tệp, commit `edef0ae5`, local = remote). Trước đó commit `504a9cf0` (YomiHub AVSub `useRepo`, `build_all.ps1` có `--dns`, `tools/test/dnspre.mjs`).

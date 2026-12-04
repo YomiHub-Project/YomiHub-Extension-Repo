@@ -85,3 +85,4 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Gỡ lỗi nguồn trên máy đám mây: `run-tests --only <id> --record _work/v011/rec` trên Windows → tar → `device_stage_files` → `run-tests --replay` trên máy đám mây (đám mây không vào được trang nguồn). `one.mjs` không in gì khi chạy qua runner — dùng run-tests/record thay thế.
 - Kiểm song song `--conc 8` làm NguonC (streamc) dao động; chạy riêng thì PASS → luôn chạy lại riêng các nguồn lệch trước khi kết luận.
 - Log PowerShell `*>` là UTF-16; dùng `2>&1 | Out-File -Encoding utf8` cho log cần đọc từ máy ảo Linux.
+- **Bắt buộc mỗi bản (chủ dự án 04/12/2026):** kiểm kỹ Anime47 và AVSub – AnimeVietsub (xem quy tắc 29 trong 07): tự động `--stream` + kiểm sâu trình phát + thiết bị thật.

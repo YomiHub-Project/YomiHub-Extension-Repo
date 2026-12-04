@@ -92,3 +92,7 @@
 - **Bản YomiHub viết tay (`sources-yomihub/`) hay chết theo tên miền cũ:** khi bản kho đã sửa chạy được, dùng `useRepo` trong `meta.json` (cùng id, tăng `version` meta) thay vì sửa bản viết tay.
 - **Trang đổi tên miền liên tục:** trong 8 ngày (26/11 → 04/12) 8 nguồn đạt bị hỏng lại (nettruyen.here → nettruyenar.com, rophim789 → rophim.info…). Đo lại toàn bộ đầu mỗi phiên, đừng tin số của phiên trước.
 - **Giới hạn khách theo IP:** moyue.app chỉ cho khách 5 chương/ngày → kiểm nhiều lần trong ngày sẽ FAIL giả.
+
+- **(0.1.1) Video đứng 00:00 trên điện thoại nhưng máy tính phát được:** kiểm DNS trước (`adb shell ping -c1 <host CDN>` → *unknown host* = DNS nhà mạng chặn). DoH trong cài đặt Aniyomi chỉ áp dụng cho trình tải của tiện ích, **không** áp dụng cho mpv → khuyên người dùng bật DNS riêng tư Android; máy ảo dùng DNS máy tính nên không tái hiện được.
+- **(0.1.1) YomiHub đặt FLAG_SECURE cho trình phát** → ảnh/video chụp ra màu đen; xác nhận phát bằng logcat `mediacodec`, không kết luận lỗi từ ảnh.
+- **(0.1.1) `adb shell input text` với Laban Key** bị tự sửa chữ → tạm `ime set` bàn phím Samsung, nhớ trả lại `com.vng.inputmethod.labankey/.LatinIME` sau kiểm thử.

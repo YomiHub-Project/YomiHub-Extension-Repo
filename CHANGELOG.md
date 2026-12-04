@@ -1,3 +1,29 @@
+# YomiHub Extension Repo — v0.1.1 (04/12/2026)
+
+> Cập nhật thẳng từ 0.1.0: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật". Nếu bạn dùng **kho tổng hợp** `repo/index.min.json` cho Nekoyomi, hãy thêm kho **`repo/novel/index.min.json`** để tiếp tục thấy tiện ích Tiểu thuyết (kho tổng hợp nay chỉ còn Anime + Manga).
+
+## Tính năng mới
+- **Phân loại chặt Anime / Manga / Novel trên mọi app:** bộ kiểm mới `tools/test/category-check.mjs` đối chiếu toàn bộ chỉ mục (Aniyomi/Nekoyomi 3 kho + kho tổng hợp, Mangayomi/YomiHub tổng hợp + tách mục, LNReader/IReader, vBook/LeechText, Aidoku) với loại của từng nguồn và chạy trong `build_all.ps1`. Phát hiện và sửa lỗi 115 tiện ích Tiểu thuyết hiện nhầm trong mục **Truyện tranh** khi dùng kho tổng hợp.
+- **HTTP/2 cho luồng Cloudflare chặn HTTP/1.1:** NguonC phát lại được (tồn đọng #82); bộ kiểm tự động thử lại HTTP/2 (GET và POST) giống OkHttp trong APK.
+- **Báo lỗi rõ ràng:** trang chỉ dành cho thành viên → "ĐĂNG NHẬP: … mở WebView, đăng nhập rồi tải lại" (Dâm Cô Nương, Tu Tiên Pro…); chương bảo vệ bằng Cloudflare Turnstile → hướng dẫn mở WebView (HentaiCube, một số server MotPhim).
+- **Ảnh trên Mangayomi/YomiHub:** ảnh bìa/ảnh chương trên CDN dùng `Referer` của trang gốc (TruyenGG, MimiHentai…); MangaDex dùng User-Agent ứng dụng (máy chủ ảnh chặn UA trình duyệt).
+- **Kiểm thử YomiHub vào dây chuyền chính:** `tools/test/yhtest.mjs` (29 nguồn viết tay YomiHub) và `tools/test/mgtest.mjs` (bản Mangayomi/YomiHub của mọi nguồn đạt) chạy trong `build_all.ps1`; gói `mangayomi-yomihub.zip` nay kèm `repo/yomihub/`.
+- **Logo:** cập nhật 9 logo theo tên miền mới (RoPhim, MotPhim, WebtoonScan, LuotTruyen, XSW, NetTruyenZ, NovelPhoenix, Dâm Cô Nương, LOFTER — tách khỏi logo trùng với Sudugu).
+
+## Sửa lỗi nguồn
+- **Phim & Video:** RoPhim (→ `www.rophim.info`), MotPhim (→ `motchill.one`, phát qua streamc như NguonC, nhiều server), NguonC (HTTP/2), Xôi Lạc, Vfilm, HayChill, NextPhim (luồng KKPhim HLS trực tiếp); AnimeVN.net đánh dấu Ngừng hoạt động (trang báo "website has been stopped").
+- **Truyện tranh:** Dâm Cô Nương (→ `damconuong.cafe`, viết lại theo giao diện mới — đọc bằng trình duyệt đã đăng nhập của chủ dự án), HentaiCube (chương qua WebView/trình duyệt vBook), TruyenGG (tìm kiếm POST + ảnh dự phòng), LuotTruyen (→ `luottruyen.net`), JulyComic (API), VinaHentai (→ `.one`), WebtoonScan (→ `.org`), NetTruyenZ (→ `nettruyenar.com`), Truyện Tranh Đam Mỹ (→ `meomeoteam.site`), BL Bất Tử (InitManga v2), NavyTeam, Ưng Tỷ.
+- **Tiểu thuyết:** LOFTER, Sudugu, Truyện CV, Hako, Sweetastes, Alicesw, 75zw, ixdzs8, Quanben, Truyện Zhihu Tổng Hợp, Matt Reading, LNKuro, Mê Truyện Chữ, XTruyen, NovelPhoenix (→ `.com`), Po18sm, Moyue, XSW (→ `twkan.cc`), Ciyuanji, Qimao, Douban (đọc thử).
+- **YomiHub:** HayChill, Xôi Lạc, MotPhim, Dâm Cô Nương dùng bản kho đã sửa (bản viết tay trỏ tên miền cũ) — `meta.json` 0.6.8.
+
+## Kiểm thử
+- Mạng thật: **122/196** nguồn đạt trọn chuỗi (0.1.0: 94/196; đầu phiên 04/12: 100/196) — Phim 24/44, Truyện tranh 29/37, Tiểu thuyết 69/115. 74 nguồn còn lỗi đều do Cloudflare/Turnstile, bắt đăng nhập, trang chết hoặc nhà mạng chặn (đã chạy lại từng nguồn, không có lỗi dao động mạng).
+- Aidoku (mô phỏng) 99/152; YomiHub viết tay 16/29; bản Mangayomi/YomiHub 121/122; unit test domain-fallback 7/7, domain-switch, filter-extension 9/9; category-check OK.
+- Galaxy Note9 (Android 10): Aniyomi — NguonC (bộ lọc 10 ô, phát, Resume), AVSub (phát, chuyển tập, Resume) ✅; Nekoyomi — tab Truyện tranh chỉ có truyện tranh, tab Tiểu thuyết chỉ có tiểu thuyết, TruyenGG + XTruyen đọc được ✅; YomiHub — cập nhật AVSub 0.6.8, phát được (ảnh trình phát ra đen do app chặn chụp màn hình); vBook 1.1.57 — thêm kho, cài và đọc XTruyen ✅; LeechText văng (lỗi phía app). RoPhim trên Note9 đứng 00:00 vì DNS nhà mạng không phân giải CDN `a.kvp726.com` → bật **DNS riêng tư** (vd. `1dot1dot1dot1.cloudflare-dns.com`) trong Cài đặt Android.
+- Máy ảo Android (Google Antigravity): Mangayomi — 3 kho tách mục, TruyenGG (10 ô lọc, đọc), RoPhim phát, XTruyen đọc ✅; LNReader — XTruyen, NovelPhoenix đọc ✅; Aniyomi — RoPhim, MotPhim (Server 1), NextPhim phát ✅; Xôi Lạc mở trình phát (trận chưa bắt đầu).
+
+---
+
 # YomiHub Extension Repo — v0.1.0 (26/11/2026)
 
 > Kho đã đổi tên: **`YomiHub-Project/Kiritokmn---Extension-Repo` → `YomiHub-Project/YomiHub-Extension-Repo`** (GitHub tự chuyển hướng link cũ; nên thêm lại kho bằng link mới trong README). Tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật", không phải gỡ cài lại.

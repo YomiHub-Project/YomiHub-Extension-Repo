@@ -142,3 +142,10 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - YomiHub trên Note9: AVSub lỗi (bản YomiHub riêng hỏng do trang đổi giao diện) → `useRepo`, kiểm lại trên máy OK; viết yhtest/mgtest; gửi file báo lỗi; mở issue #2 YomiHub-Project (qua Chrome của chủ dự án — không trích token GCM).
 - Kiểm Note9: YomiHub, LNReader (Bàn Long OK; Boylove Bất Tử nội dung chương chỉ có bình luận), vBook 1.1.57 (bắt cập nhật app), LeechText (crash, phía app). Trả lại cài đặt Note9.
 - 17:45 Release v0.1.0 11/11 tệp (`publish.ps1` với `PUB_NO_COMMIT`). Antigravity DONE 17:23: 18 nguồn sửa cho 0.1.1.
+
+## 04–05/12/2026 — bản 0.1.1 (Claude Opus 5.5 điều phối + Google Antigravity app `/swarm`)
+- 21:28 chủ dự án chốt: giữ 9 app, được cập nhật vBook, Dâm Cô Nương/SayHentai (21:55 thêm HentaiCube) đã đăng nhập trong Cốc Cốc → đọc bằng Claude in Chrome. Bài học mới: luôn kiểm kỹ Anime47 + AVSub (quy tắc 29).
+- Antigravity: đợt 2 (50 nguồn, 21:37–22:30), đợt 3 (Phim/Mangayomi/logo, 22:37–22:49), đợt kiểm thử (23:41–00:35 hết tín dụng; 06:16 hồi quota, xong 06:33): `@auto` chạy lại 74 nguồn lỗi + kiểm link README; `@emu` máy ảo Mangayomi/LNReader/Aniyomi.
+- Claude: D1–D10 (phân loại kho tổng hợp, HTTP/2, lỗi đăng nhập, Dâm Cô Nương/SayHentai/HentaiCube qua Cốc Cốc — không giải xáo trộn ảnh/Turnstile, RoPhim/MotPhim, YomiHub 0.6.8, Referer ảnh), dựng `build_all.ps1` 21,9 phút + Aidoku trên đám mây, push `36a7ea86`, kiểm Note9 (Aniyomi, Nekoyomi, YomiHub, vBook 1.1.57 bằng `adb install -r`).
+- Sự cố: Laban Key tự sửa chữ khi `input text` → tạm đổi sang bàn phím Samsung rồi trả lại; chạm nhầm nút gỡ tiện ích AVSub (bấm Hủy); RoPhim trên Note9 bị DNS nhà mạng chặn CDN; quyền computer use hết hạn nhiều lần.
+- Đo: đầu phiên 100/196 → cuối 122/196. Release v0.1.1; ảnh/video vào `tests/test app/0.1.1/`; dọn `_work/shots` cũ.

@@ -28,5 +28,6 @@ Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** b
 - Không báo "đạt" khi chưa qua `run-tests.mjs` hoặc chưa có ảnh/video thật trên app.
 - Phát hành công khai (push, GitHub Release) phải được chủ dự án xác nhận rõ trong chat.
 - Trạng thái mới nhất: xem `11_…` mục D.
+- **Luôn kiểm tra kỹ Anime47 và AVSub – AnimeVietsub mỗi bản** (quy tắc 29 trong 07).
 
 Lần tạo: 13/11/2026 (bản 0.0.4). Sắp xếp lại theo bộ 00–12: 18/11/2026 (sau bản 0.0.7).
