@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Mimimoe",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://mimihentai.moe",
     "description": "Mimimoe — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "mimihentai\\.moe",
+    "regexp": "(mimihentai|mimimoe)\\.moe",
     "type": "comic",
     "nsfw": true
   },

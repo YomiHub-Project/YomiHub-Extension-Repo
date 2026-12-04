@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Viblo",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://viblo.asia",
-    "description": "Viblo — Kiritokmn Extension Repo",
+    "description": "Viblo — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "viblo\\.asia",
     "type": "novel",

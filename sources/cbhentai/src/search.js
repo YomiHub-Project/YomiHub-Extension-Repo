@@ -23,7 +23,7 @@ function execute(keyword, page) {
         seen[link] = true;
 
         var imgEl = selFirst(card, ".tab-thumb img, img");
-        var cover = imgEl ? stripSizeSuffix(imgEl.attr("src") || "") : "";
+        var cover = pickImg(imgEl);
 
         items.push({ name: name, link: link, host: HOST, cover: cover });
     }

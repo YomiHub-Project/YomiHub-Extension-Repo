@@ -2,9 +2,9 @@
   "metadata": {
     "name": "PornHub",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.pornhub.com",
-    "description": "PornHub — Kiritokmn Extension Repo",
+    "description": "PornHub — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "pornhub\\.com",
     "type": "video",

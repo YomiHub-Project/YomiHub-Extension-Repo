@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Tu Tiên (.pro)",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://tutien.pro",
-    "description": "Tu Tiên (.pro) — Kiritokmn Extension Repo",
+    "description": "Tu Tiên (.pro) — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "tutien\\.pro\\/truyen\\/[^\\/]+\\/?$",
     "type": "novel",

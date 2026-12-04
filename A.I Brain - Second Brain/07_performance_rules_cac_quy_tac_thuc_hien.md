@@ -40,3 +40,6 @@ Bổ sung cho `AGENTS.md`; khi hai nơi khác nhau thì làm theo quy tắc ch�
 
 ## Điều phối Google Antigravity (chủ dự án đặt 26/11/2026)
 25. **Mọi lệnh gửi tới Google Antigravity đều phải bắt đầu bằng `/swarm`** (kể cả lời giao việc, trả lời câu hỏi, nhắc hạn chót, yêu cầu báo cáo). Không gửi tin nhắn thường không có `/swarm`.
+26. **(Nhắc lại 04/12/2026, chủ dự án) Mọi yêu cầu giao cho Google Antigravity đều bắt đầu bằng lệnh `/swarm`** — giao việc, bổ sung, đợt mới, nhắc hạn: gõ `/swarm` → chọn gợi ý "swarm" → End → Ctrl+V → Enter.
+27. **(0.1.1)** Không giải xáo trộn ảnh (canvas/ReaderScramble), Turnstile hay "chapter guard" của trang; trang chỉ cho thành viên → báo lỗi `ĐĂNG NHẬP`/`CLOUDFLARE` rõ ràng để người dùng tự đăng nhập/xác minh trong WebView của app.
+28. **(0.1.1)** Khi đọc trang đã đăng nhập của chủ dự án bằng Claude in Chrome: không trích cookie/token/mật khẩu, không lưu HTML trang thành viên vào kho; chỉ lấy cấu trúc (selector, đường dẫn).

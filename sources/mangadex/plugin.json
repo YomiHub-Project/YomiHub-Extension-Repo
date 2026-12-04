@@ -2,9 +2,9 @@
   "metadata": {
     "name": "MangaDex",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://mangadex.org",
-    "description": "MangaDex — Kiritokmn Extension Repo",
+    "description": "MangaDex — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "mangadex\\.org",
     "type": "comic",

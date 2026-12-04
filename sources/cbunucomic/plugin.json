@@ -2,9 +2,9 @@
   "metadata": {
     "name": "CBunu Comic",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://cucbongunu.com",
-    "description": "CBunu Comic — Kiritokmn Extension Repo",
+    "description": "CBunu Comic — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "cucbongunu\\.com",
     "type": "comic",

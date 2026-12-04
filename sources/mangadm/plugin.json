@@ -2,9 +2,9 @@
   "metadata": {
     "name": "MangaDM",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://mangadm.me",
-    "description": "MangaDM — Kiritokmn Extension Repo",
+    "description": "MangaDM — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "mangadm\\.me",
     "type": "novel",

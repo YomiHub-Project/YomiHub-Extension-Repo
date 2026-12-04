@@ -2,9 +2,9 @@
   "metadata": {
     "name": "ManhwaBuddy",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://manhwabuddy.com",
-    "description": "ManhwaBuddy — Kiritokmn Extension Repo",
+    "description": "ManhwaBuddy — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "manhwabuddy\\.com",
     "type": "comic",

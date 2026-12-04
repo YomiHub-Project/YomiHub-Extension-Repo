@@ -213,6 +213,10 @@ const md = `# Kiritokmn - Extension Repo
 
 ### Tính năng nổi bật / Key Features
 
+- **Phân loại chặt Anime / Manga / Novel (0.1.1)**: bộ kiểm \`tools/test/category-check.mjs\` đối chiếu mọi chỉ mục của 9 ứng dụng với loại của từng nguồn; kho APK tổng hợp không còn chứa APK Novel (trước đây Novel hiện nhầm ở mục Manga của Aniyomi/Nekoyomi).
+- **HTTP/2 cho luồng bị Cloudflare chặn HTTP/1.1 (0.1.1)**: NguonC (\`streamc.xyz\`) phát lại được; bộ kiểm tự động thử lại HTTP/2 giống OkHttp trong APK.
+- **Báo lỗi rõ ràng (0.1.1)**: trang yêu cầu đăng nhập (\`ĐĂNG NHẬP\`) hoặc Cloudflare Turnstile được báo đúng tên lỗi và cách xử lý (mở WebView, đăng nhập/xác minh).
+- **Ảnh bìa & ảnh chương ổn định hơn trên Mangayomi/YomiHub (0.1.1)**: \`Referer\` của ảnh CDN dùng trang gốc; MangaDex dùng User-Agent ứng dụng.
 - **Filter Extension 10 mục thống nhất (0.0.9)**: Bộ lọc tìm kiếm & duyệt đầy đủ 10 tiêu chí (*Sắp Xếp, Tình Trạng, Danh Mục, Phân Loại Nội Dung, Quốc Gia Phát Hành, Năm Phát Hành, Tìm Theo, Đánh Giá, Bản Dịch, Thể Loại*) hoạt động đồng bộ trên Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader và Aidoku.
 - **Tách riêng 3 kho Anime / Manga / Novel (0.0.9)**: Cung cấp 3 kho APK độc lập (\`repo/anime/index.min.json\`, \`repo/manga/index.min.json\`, \`repo/novel/index.min.json\`) kèm 3 chỉ mục tách mục cho Mangayomi/YomiHub (\`repo/mangayomi/{anime,manga,novel}.json\`).
 - **Phát video trực tiếp trong app — không qua WebView (0.0.9)**: Tự động bóc iframe đa tầng (tối đa 3 lớp), giải mã luồng \`m3u8\`/\`mp4\` kèm \`Referer\`/\`Origin\`/\`User-Agent\` để phát thẳng trong trình phát nội bộ.
@@ -231,7 +235,7 @@ const md = `# Kiritokmn - Extension Repo
 | **Aniyomi** | Chỉ Anime & Video (${counts.movie} APK) | \`${RAW}/anime/index.min.json\` |
 | **Nekoyomi** | Chỉ Truyện tranh (${counts.comic} APK) | \`${RAW}/manga/index.min.json\` |
 | **Nekoyomi (Novel)** | Chỉ Tiểu thuyết (${counts.novel} APK \`NovelSource\`) | \`${RAW}/novel/index.min.json\` |
-| **Aniyomi / Nekoyomi (Tổng hợp)** | Toàn bộ ${src.length} APK (Anime + Manga + Novel) | \`${RAW}/index.min.json\` |
+| **Aniyomi / Nekoyomi (Tổng hợp)** | Anime + Manga (${counts.movie + counts.comic} APK; từ 0.1.1 không kèm Novel để Novel không lọt vào mục Manga) | \`${RAW}/index.min.json\` |
 | **Mangayomi / YomiHub (Tổng hợp)** | Tất cả Anime, Manga & Novel | \`${RAW}/index.json\` |
 | **Mangayomi / YomiHub (Tách mục)** | Chỉ Anime / Manga / Novel | \`${RAW}/mangayomi/anime.json\` · \`.../manga.json\` · \`.../novel.json\` |
 | **LNReader / IReader** | Tiểu thuyết (${counts.novel} nguồn) | \`${RAW}/plugins.min.json\` |
@@ -251,7 +255,7 @@ Mở trang này trên điện thoại và chạm vào liên kết tương ứng 
 - **Nekoyomi (Novel — ${counts.novel} nguồn)**:  
   [\`tachiyomi://add-repo?url=${RAW}/novel/index.min.json\`](tachiyomi://add-repo?url=${RAW}/novel/index.min.json)
 - **Mangayomi / YomiHub**:  
-  [\`mangayomi://add-repo?repo_name=Kiritokmn&manga_url=${RAW}/index.json&anime_url=${RAW}/index.json&novel_url=${RAW}/index.json\`](mangayomi://add-repo?repo_name=Kiritokmn&manga_url=${RAW}/index.json&anime_url=${RAW}/index.json&novel_url=${RAW}/index.json)
+  [\`mangayomi://add-repo?repo_name=YomiHub-Extensions&manga_url=${RAW}/mangayomi/manga.json&anime_url=${RAW}/mangayomi/anime.json&novel_url=${RAW}/mangayomi/novel.json\`](mangayomi://add-repo?repo_name=YomiHub-Extensions&manga_url=${RAW}/mangayomi/manga.json&anime_url=${RAW}/mangayomi/anime.json&novel_url=${RAW}/mangayomi/novel.json) (mỗi mục chỉ nhận đúng loại của nó)
 - **LNReader / IReader**:  
   [\`lnreader://repo/add?url=${RAW}/plugins.min.json\`](lnreader://repo/add?url=${RAW}/plugins.min.json)
 - **Aidoku (iOS / iPadOS)**:  

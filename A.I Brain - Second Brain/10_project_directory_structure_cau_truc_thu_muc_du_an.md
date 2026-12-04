@@ -44,3 +44,8 @@
 - `yh\` (= `D:\yh`): máy dựng YomiHub; các thư mục `aa00x*` trong đó thuộc Extension Repo/vBook cũ — không đụng khi làm YomiHub.
 - `GitHub\`: mã tham khảo các dự án GitHub (theo `Project GitHub.xlsx`).
 - `Claude outputs\`: ảnh/tệp bàn giao cũ của Claude.
+
+## Bổ sung 0.1.1 (04/12/2026)
+- `tools/test/yhtest.mjs`, `tools/test/mgtest.mjs`, `tools/test/category-check.mjs` (mới, chuyển từ `_work/v011/`).
+- `_work/v011/`: tiến độ `../NOTES_0.1.1_progress.md`, đo `baseline_0112.json`, `full_*.json`, `domprobe.mjs`, `dbg.mjs`, `bump.mjs` (so với `edef0ae5`), `ph.ps1` (Note9, ảnh/video vào `_work/shots/v011/`), `x/` (gói đồng bộ `sync_N.tgz` giữa máy đám mây ↔ Windows).
+- `_work/agents/`: brief + NOTES Antigravity 0.1.1 (`brief_antigravity_0.1.1{,_part2,_part3}.md`, `NOTES_antigravity_0.1.1{,_part2,_part3}.md`).

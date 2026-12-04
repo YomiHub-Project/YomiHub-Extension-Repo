@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Novelpia Global",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://global.novelpia.com",
-    "description": "Novelpia Global — Kiritokmn Extension Repo",
+    "description": "Novelpia Global — YomiHub Extension Repo",
     "locale": "en",
     "regexp": "global\\.novelpia\\.com",
     "type": "novel",

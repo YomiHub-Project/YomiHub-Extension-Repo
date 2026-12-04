@@ -2,9 +2,9 @@
   "metadata": {
     "name": "xFree",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.xfree.com",
-    "description": "xFree — Kiritokmn Extension Repo",
+    "description": "xFree — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "xfree\\.com",
     "type": "video",

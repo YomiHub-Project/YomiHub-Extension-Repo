@@ -7,7 +7,17 @@ class DefaultExtension extends MProvider {
   __origin(u) { const m = /^https?:\/\/[^/?#]+/i.exec(String(u || '')); return m ? m[0] : ''; }
   __base() { const g = k => { let d = ''; try { d = this.prefs.get(k); } catch (e) { } d = typeof d === 'string' ? d.trim() : ''; return /^https?:\/\//i.test(d) ? d : ''; }; return (g('DOMAIN_CUSTOM') || g('DOMAIN') || __VB.META.source).replace(/\/+$/, ''); }
   // Image CDNs (truyenvua, hinhtruyen…) answer 403 unless Referer is the site itself: use the page's own origin.
-  __imgHeaders(pageUrl) { return { Referer: (this.__origin(pageUrl) || this.__base()) + '/', 'User-Agent': __VB.UA, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' }; }
+  // 0.1.1: getHeaders() is also called with the image/cover URL itself (CDN host) -> a CDN origin is not a valid Referer
+  // (truyengg i.hinhgg.com 403/503, mimimoe cdn.mimihentai.com): use the site (base / the source's own domains) instead.
+  // uploads.mangadex.org refuses browser User-Agents ("Bot challenge not passed") but serves app clients.
+  __imgHeaders(pageUrl) {
+    const acc = 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8';
+    if (/^https?:\/\/uploads\.mangadex\.org\//i.test(String(pageUrl || ''))) return { Referer: 'https://mangadex.org/', 'User-Agent': 'YomiHub-Extension-Repo/0.1.1', Accept: acc };
+    const o = this.__origin(pageUrl), b = this.__base();
+    let site = !o || o === b;
+    if (!site) { try { const vals = (((__VB.META.config || {}).DOMAIN || {}).values || []).map(v => this.__origin(v).replace(/^https?:\/\/(www\.)?/, '')); site = vals.indexOf(o.replace(/^https?:\/\/(www\.)?/, '')) >= 0 || o.replace(/^https?:\/\/(www\.)?/, '') === b.replace(/^https?:\/\/(www\.)?/, ''); } catch (e) { } }
+    return { Referer: (site ? (o || b) : b) + '/', 'User-Agent': __VB.UA, Accept: acc };
+  }
   __eng() {
     if (this.__e) return this.__e;
     const self = this;

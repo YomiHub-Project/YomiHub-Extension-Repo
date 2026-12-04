@@ -1,0 +1,304 @@
+[
+ {
+  "id": 920260001,
+  "asset": "hako.js",
+  "name": "Hako (Light Novel)",
+  "popular": 42,
+  "detail": "Mushoku Tensei - Isekai Ittara Honki Das",
+  "eps": 292,
+  "content": 3069,
+  "ok": true,
+  "ms": 1230
+ },
+ {
+  "id": 920260012,
+  "asset": "sonako.js",
+  "name": "Sonako (Light Novel)",
+  "err": "Fandom đang chặn (Cloudflare) – mở WebView của tiện ích để xác minh rồi thử lại",
+  "ok": false,
+  "ms": 273
+ },
+ {
+  "id": 920260009,
+  "asset": "animevn.js",
+  "name": "AnimeVN",
+  "popular": 0,
+  "ok": false,
+  "ms": 516
+ },
+ {
+  "id": 920260010,
+  "asset": "avsub.js",
+  "name": "AVSub – AnimeVietsub",
+  "popular": 20,
+  "detail": "Đảo Hải Tặc",
+  "eps": 2210,
+  "videos": 1,
+  "v0": "https://s2.phim1280.tv/20240310/QPdCAUah/index.m3u8",
+  "ok": true,
+  "ms": 490
+ },
+ {
+  "id": 920260002,
+  "asset": "rophim.js",
+  "name": "RoPhim",
+  "popular": 24,
+  "detail": "Đồng Điệu Yêu Thương",
+  "eps": 8,
+  "videos": 1,
+  "v0": "https://v7.kkphimplayer7.com/20260707/ezbOvYxd/index.m3u8",
+  "ok": true,
+  "ms": 367
+ },
+ {
+  "id": 920260003,
+  "asset": "hotphim.js",
+  "name": "HotPhim",
+  "popular": 6,
+  "detail": "Kungfu Nữ Túc (Đội Bóng Nữ Kung Fu)",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://v7.kkphimplayer7.com/20260712/VyM0LcAY/index.m3u8",
+  "ok": true,
+  "ms": 3398
+ },
+ {
+  "id": 920260004,
+  "asset": "anime47.js",
+  "name": "Anime47",
+  "popular": 24,
+  "err": "Anime47 cần đăng nhập: bấm nút Webview (biểu tượng quả địa cầu) ở trang phim, đăng nhập Anime47 rồi quay lại và tải lại; hoặc nhập tài khoản trong cài đặt tiện ",
+  "ok": false,
+  "ms": 735
+ },
+ {
+  "id": 920260005,
+  "asset": "vtvgo.js",
+  "name": "VTVgo – Truyền hình",
+  "popular": 126,
+  "detail": "VTV1",
+  "eps": 1,
+  "videos": 3,
+  "v0": "https://vtvgolive-vtv02.vtvdigital.vn/VdhMU5RB93wTLJPQvXxbtQ/1796458105/hls/vtv/live/vtv1/",
+  "ok": true,
+  "ms": 442
+ },
+ {
+  "id": 920260006,
+  "asset": "youtube.js",
+  "name": "YouTube (NewPipe · Pure Tuber)",
+  "popular": 20,
+  "detail": "Bài Hát Khiến Bạn Ngẩn Ngơ Vì Tiếc Nuối ",
+  "eps": 1,
+  "videos": 7,
+  "v0": "https://rr8---sn-8qj-i2ir.googlevideo.com/videoplayback?expire=1796422107&ei=e-USa6vHB9i2m",
+  "ok": true,
+  "ms": 2132
+ },
+ {
+  "id": 920260007,
+  "asset": "pornhub.js",
+  "name": "Pornhub (18+)",
+  "err": "fetch failed",
+  "ok": false,
+  "ms": 10682
+ },
+ {
+  "id": 920260008,
+  "asset": "fikfap.js",
+  "name": "FikFap (18+)",
+  "popular": 24,
+  "detail": "They fuck my pussy slowly and deeply unt",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://vz-5d293dac-178.b-cdn.net/bcdn_token=8wluisSxtTl1wTLCJwy8AYxHDJwyOX4NWp9tfaRrq1U&t",
+  "ok": true,
+  "ms": 1710
+ },
+ {
+  "id": 920260011,
+  "asset": "hihisex.js",
+  "name": "HihiSex (18+)",
+  "popular": 17,
+  "detail": "Lỡ cho bạn thân làm tình vì ế lâu năm..",
+  "eps": 1,
+  "videos": 4,
+  "v0": "https://fqcdn.top/videos/216c9d6931921139a42fa2170acee357/index.m3u8",
+  "ok": true,
+  "ms": 429
+ },
+ {
+  "id": 920260013,
+  "asset": "tikporn.js",
+  "name": "Tik.Porn (18+)",
+  "err": "Tik.Porn: HTTP 403 (trang bị chặn? bật DoH hoặc VPN)",
+  "ok": false,
+  "ms": 219
+ },
+ {
+  "id": 920260014,
+  "asset": "kwiky.js",
+  "name": "Kwiky (18+)",
+  "err": "Kwiky: phản hồi lạ – {\"message\":\"Unauthorized\"}",
+  "ok": false,
+  "ms": 2003
+ },
+ {
+  "id": 920260015,
+  "asset": "xfree.js",
+  "name": "xFree (18+)",
+  "err": "xFree: HTTP 403 – không đọc được trang (bị chặn? bật DoH hoặc VPN)",
+  "ok": false,
+  "ms": 228
+ },
+ {
+  "id": 920260016,
+  "asset": "fapreel.js",
+  "name": "FapReel (18+)",
+  "popular": 19,
+  "detail": "POV Master – POV, Hardcore",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://fapreel.com/ig/1852.mp4?v=1789713970",
+  "ok": true,
+  "ms": 1798
+ },
+ {
+  "id": 920260017,
+  "asset": "sexviettop.js",
+  "name": "SexVietTop (18+)",
+  "popular": 28,
+  "detail": "Sex Viet Nam mới nhất gái xinh HV Hàng K",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://domain115.com/viet-nam/hv-hang-khong-041226/output.m3u8?cdn=tt",
+  "ok": true,
+  "ms": 742
+ },
+ {
+  "id": 920260018,
+  "asset": "haychill.js",
+  "name": "HayChill",
+  "popular": 65,
+  "detail": "Thiên Cơ Chi Nghiệp U Hiệp Hỏa",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://s2.phim1280.tv/20240125/DIWbTpPd/index.m3u8",
+  "ok": true,
+  "ms": 1663
+ },
+ {
+  "id": 920260019,
+  "asset": "xemphimgi.js",
+  "name": "XemPhimGi",
+  "popular": 200,
+  "detail": "Trúng Số Độc Đắc Vẫn Phải Đi Làm",
+  "eps": 10,
+  "videos": 1,
+  "v0": "https://v7.kkphimplayer7.com/20260910/PFfoGuvp/index.m3u8",
+  "ok": true,
+  "ms": 2145
+ },
+ {
+  "id": 920260020,
+  "asset": "nextphim.js",
+  "name": "NextPhim",
+  "popular": 24,
+  "detail": "Chuyện Tình Thế Chiến",
+  "eps": 1,
+  "videos": 2,
+  "v0": "https://s2.phim1280.tv/20240115/nXEnjdtk/index.m3u8",
+  "ok": true,
+  "ms": 2976
+ },
+ {
+  "id": 920260021,
+  "asset": "vfilm.js",
+  "name": "Vfilm",
+  "popular": 24,
+  "detail": "Anh hùng núi Tản",
+  "eps": 1,
+  "videos": 1,
+  "v0": "yhweb:http://vfilm.vn/phim-le/anh-hung-nui-tan-p.html",
+  "ok": true,
+  "ms": 2163
+ },
+ {
+  "id": 920260022,
+  "asset": "cbhentai.js",
+  "name": "CBHentai (18+)",
+  "err": "CBHentai: không tải được trang (HTTP 403). Trang dùng Cloudflare: mở WebView của tiện ích, xác minh rồi thử lại.",
+  "ok": false,
+  "ms": 450
+ },
+ {
+  "id": 920260023,
+  "asset": "damconuong.js",
+  "name": "Dâm Cô Nương (18+)",
+  "popular": 30,
+  "detail": "Dịch vụ vệ sinh!",
+  "eps": 92,
+  "err": "chap: ĐĂNG NHẬP: Dâm Cô Nương chỉ hiện ảnh chương cho thành viên. Mở nguồn bằng WebView trong ứng dụng, đăng nhập tài khoản của bạn rồi tải lại.",
+  "ok": false,
+  "ms": 1361
+ },
+ {
+  "id": 920260024,
+  "asset": "sayhentai.js",
+  "name": "SayHentai (18+)",
+  "err": "SayHentai: không tải được trang (HTTP 403). Nếu là Cloudflare, mở WebView của tiện ích để xác minh.",
+  "ok": false,
+  "ms": 283
+ },
+ {
+  "id": 920260025,
+  "asset": "xoilac.js",
+  "name": "Xôi Lạc TV",
+  "popular": 77,
+  "detail": "Phát sóng trực tiếp Balkan Botevgrad vs ",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://live1.quickscoreboardz.com/live/channel41/playlist.m3u8?wsSecret=843986f5699ee9738",
+  "ok": true,
+  "ms": 1840
+ },
+ {
+  "id": 920260026,
+  "asset": "phimmoi.js",
+  "name": "Phimmoi",
+  "err": "Phimmoi: không tải được https://phimmoii.run/categories/phim-bo/ (fetch failed)",
+  "ok": false,
+  "ms": 34208
+ },
+ {
+  "id": 920260027,
+  "asset": "motphim.js",
+  "name": "MotPhim",
+  "popular": 24,
+  "detail": "Ngọn Lửa Vương Triều",
+  "eps": 6,
+  "videos": 0,
+  "ok": false,
+  "ms": 3871
+ },
+ {
+  "id": 920260028,
+  "asset": "hihiphim.js",
+  "name": "HiHiPhim",
+  "popular": 32,
+  "detail": "Dữ Quân Vô Gian",
+  "eps": 20,
+  "videos": 3,
+  "v0": "https://s5.phim1280.tv/20241124/tY06kY4W/index.m3u8",
+  "ok": true,
+  "ms": 4098
+ },
+ {
+  "id": 920260029,
+  "asset": "phimmoihd.js",
+  "name": "PhimMoiHD",
+  "err": "fetch failed",
+  "ok": false,
+  "ms": 10548
+ }
+]

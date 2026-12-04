@@ -72,17 +72,19 @@ function loadDoc(pageUrl) {
         blockedMessage = "Site chặn truy cập (HTTP " + res.status + "): " + pageUrl;
     }
 
-    var browser = Engine.newBrowser();
-    try {
-        var browserDoc = browser.launch(pageUrl, BROWSER_TIMEOUT);
-        if (browserDoc && !isCloudflareBlockedDoc(browserDoc)) return browserDoc;
-        if (browserDoc && isCloudflareBlockedDoc(browserDoc)) {
-            blockedMessage = "Site chặn truy cập bởi Cloudflare: " + pageUrl;
+    if (typeof Engine !== "undefined" && Engine && typeof Engine.newBrowser === "function") {
+        var browser = Engine.newBrowser();
+        try {
+            var browserDoc = browser.launch(pageUrl, BROWSER_TIMEOUT);
+            if (browserDoc && !isCloudflareBlockedDoc(browserDoc)) return browserDoc;
+            if (browserDoc && isCloudflareBlockedDoc(browserDoc)) {
+                blockedMessage = "Site chặn truy cập bởi Cloudflare: " + pageUrl;
+            }
+        } catch (e) {
+            if (!blockedMessage) blockedMessage = "Không tải được trang: " + pageUrl;
+        } finally {
+            try { browser.close(); } catch (e2) {}
         }
-    } catch (e) {
-        if (!blockedMessage) blockedMessage = "Không tải được trang: " + pageUrl;
-    } finally {
-        try { browser.close(); } catch (e2) {}
     }
 
     return setLoadError(blockedMessage || "Không tải được trang: " + pageUrl);
@@ -102,38 +104,79 @@ function extractCover(el) {
 
 var _cachedNonce = "";
 
+function decodeB64Es5(s) {
+    if (!s) return "";
+    if (typeof atob === "function") {
+        try { return atob(s); } catch (e) {}
+    }
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+    var out = "", buf = 0, bits = 0;
+    for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        if (c === "=") break;
+        var idx = chars.indexOf(c);
+        if (idx < 0) continue;
+        buf = (buf << 6) | idx;
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out += String.fromCharCode((buf >> bits) & 255);
+        }
+    }
+    return out;
+}
+
 function getNonce() {
     if (_cachedNonce) return _cachedNonce;
     var doc = loadDoc(BASE_URL + "/truyen-han-quoc/");
     if (!doc) return "";
     var el = selFirst(doc, "input[name=kr_nonce]");
-    _cachedNonce = el ? el.attr("value") : "";
-    return _cachedNonce;
+    if (el) {
+        _cachedNonce = el.attr("value") || "";
+        if (_cachedNonce) return _cachedNonce;
+    }
+    var scripts = doc.select("script");
+    for (var i = 0; i < scripts.size(); i++) {
+        var sc = scripts.get(i);
+        var src = sc.attr("src") || "";
+        var txt = "";
+        if (src.indexOf("data:text/javascript;base64,") === 0) {
+            txt = decodeB64Es5(src.slice("data:text/javascript;base64,".length));
+        } else {
+            txt = sc.html() || "";
+        }
+        if (txt.indexOf("kr_fetch_novels") !== -1) {
+            var m = /NONCE\s*=\s*["']([^"']+)["']/.exec(txt);
+            if (m && m[1]) {
+                _cachedNonce = m[1];
+                return _cachedNonce;
+            }
+        }
+    }
+    return "";
 }
 
-function searchAjax(keyword, page) {
+function fetchNovelsAjax(params) {
     LAST_LOAD_ERROR = "";
     var nonce = getNonce();
-    if (!nonce) return null;
-    var q = java.net.URLEncoder.encode(keyword, "UTF-8");
-    var p = page || 1;
-    var body = "action=kr_search_truyen&q=" + q + "&kr_nonce=" + nonce + "&page=" + p;
-    var res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": FETCH_HEADERS["User-Agent"],
-            "Referer": BASE_URL + "/truyen-han-quoc/"
-        },
-        body: body
-    });
-    if (!res || !res.ok) {
-        // Nonce expired — refresh and retry once
-        _cachedNonce = "";
-        nonce = getNonce();
-        if (!nonce) return null;
-        body = "action=kr_search_truyen&q=" + q + "&kr_nonce=" + nonce + "&page=" + p;
-        res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", {
+    if (!nonce) {
+        setLoadError("Không lấy được nonce tải danh sách truyện");
+        return null;
+    }
+    var buildBody = function (n) {
+        var parts = [
+            "action=kr_fetch_novels",
+            "nonce=" + encodeURIComponent(n),
+            "page=" + encodeURIComponent(String(params.page || 1)),
+            "per_page=" + encodeURIComponent(String(params.per_page || 12)),
+            "sort=" + encodeURIComponent(String(params.sort || "updated")),
+            "status=" + encodeURIComponent(String(params.status || "all"))
+        ];
+        if (params.q) parts.push("q=" + encodeURIComponent(String(params.q)));
+        return parts.join("&");
+    };
+    var postOpts = function (body) {
+        return {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded",
@@ -141,16 +184,27 @@ function searchAjax(keyword, page) {
                 "Referer": BASE_URL + "/truyen-han-quoc/"
             },
             body: body
-        });
+        };
+    };
+    var res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", postOpts(buildBody(nonce)));
+    if (!res || !res.ok) {
+        _cachedNonce = "";
+        nonce = getNonce();
+        if (!nonce) return null;
+        res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", postOpts(buildBody(nonce)));
         if (!res || !res.ok) {
-            setLoadError("Không tải được tìm kiếm: " + BASE_URL + "/wp-admin/admin-ajax.php");
+            setLoadError("Không tải được danh sách truyện: " + BASE_URL + "/wp-admin/admin-ajax.php");
             return null;
         }
     }
-    try { return res.json(); } catch(e) {
-        setLoadError("Dữ liệu tìm kiếm không hợp lệ");
+    try { return res.json(); } catch (e) {
+        setLoadError("Dữ liệu phản hồi không hợp lệ");
         return null;
     }
+}
+
+function searchAjax(keyword, page) {
+    return fetchNovelsAjax({ q: keyword, page: page || 1, per_page: 12 });
 }
 
 function parseCards(doc) {

@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Web Truyện Chữ",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://webtruyenchu.com",
-    "description": "Web Truyện Chữ — Kiritokmn Extension Repo",
+    "description": "Web Truyện Chữ — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "webtruyenchu\\.com",
     "type": "novel",

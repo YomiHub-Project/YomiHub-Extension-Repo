@@ -1,4 +1,8 @@
-load('config.js');
-load('lib_common.js');
-load('lib_generic.js');
-function execute() { var t = []; for (var k in G.tabs) t.push({ title: k, input: k, script: "browse.js" }); return Response.success(t); }
+load("config.js");
+function execute() {
+  return Response.success([
+    { title: "Mới cập nhật", input: "/stories?type=comic", script: "browse.js" },
+    { title: "Truyện mới", input: "/stories/new?type=comic", script: "browse.js" },
+    { title: "Hoàn thành", input: "/stories/completed?type=comic", script: "browse.js" }
+  ]);
+}

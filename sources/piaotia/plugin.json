@@ -2,9 +2,9 @@
   "metadata": {
     "name": "飘天文学",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.piaotia.com",
-    "description": "飘天文学 — Kiritokmn Extension Repo",
+    "description": "飘天文学 — YomiHub Extension Repo",
     "locale": "zh-CN",
     "regexp": "piaotia\\.com",
     "type": "novel",

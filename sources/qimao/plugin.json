@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Qimao (七猫文化)",
     "author": "Nhocconsr (Kiritokmn repack)",
-    "version": 7,
-    "source": "https://www.qimao.com",
-    "regexp": "(www.)?(qimao.com/shuku/\\d+/?)|(api-bc.wtzw.com/.*)",
+    "version": 8,
+    "source": "https://www.wtzw.com",
+    "regexp": "(www\\.)?(qimao\\.com/shuku/\\d+/?|wtzw\\.com/(?:book|chapter)/.*)|(api-bc\\.wtzw\\.com/.*)",
     "description": "Qimao — gốc: Nhocconsr (lethituyen/vbooks-extension)",
     "locale": "zh-CN",
     "language": "javascript",

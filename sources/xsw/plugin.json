@@ -2,11 +2,11 @@
   "metadata": {
     "name": "xsw",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://m.xsw.tw",
+    "version": 8,
+    "source": "https://www.twkan.cc",
     "description": "xsw — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "m\\.xsw\\.tw",
+    "regexp": "twkan\\.cc|xsw\\.tw",
     "type": "novel",
     "nsfw": false
   },
@@ -21,12 +21,15 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://m.xsw.tw",
+      "default": "https://www.twkan.cc",
       "values": [
+        "https://www.twkan.cc",
+        "https://twkan.cc",
+        "https://www.xsw.tw",
         "https://m.xsw.tw"
       ],
-      "mode": "input",
-      "format": "text"
+      "mode": "select",
+      "format": "single"
     }
   }
 }

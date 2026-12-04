@@ -2,9 +2,9 @@
   "metadata": {
     "name": "E Hentai",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://e-hentai.org",
-    "description": "E Hentai — Kiritokmn Extension Repo",
+    "description": "E Hentai — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "e-hentai\\.org",
     "type": "comic",

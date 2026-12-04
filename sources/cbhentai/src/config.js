@@ -38,13 +38,37 @@ function selFirst(el, css) {
 
 function resolveUrl(url) {
     if (!url) return BASE_URL;
+    if (url.indexOf("//") === 0) return "https:" + url;
     if (url.indexOf("http") === 0) return url;
     return BASE_URL + (url.charAt(0) === "/" ? url : "/" + url);
 }
+
 // Lấy ảnh chất lượng đầy đủ bằng cách bỏ hậu tố kích thước -NxN
 function stripSizeSuffix(src) {
     if (!src) return "";
     return src.replace(SIZE_SUFFIX_RE, "$1");
+}
+
+function pickImgRaw(imgEl) {
+    if (!imgEl) return "";
+    var attrs = ["data-src", "data-lazy-src", "data-original", "data-cfsrc", "src"];
+    for (var i = 0; i < attrs.length; i++) {
+        var v = (imgEl.attr(attrs[i]) || "").trim();
+        if (v && v.indexOf("data:image") !== 0 && !/blank\.(gif|png)|placeholder|loading\.|1x1\./i.test(v)) {
+            return resolveUrl(v);
+        }
+    }
+    var srcset = (imgEl.attr("data-srcset") || imgEl.attr("srcset") || "").trim();
+    if (srcset) {
+        var entries = srcset.split(",");
+        var last = entries[entries.length - 1].replace(/^\s+/, "").split(/\s+/)[0];
+        if (last && last.indexOf("data:image") !== 0) return resolveUrl(last);
+    }
+    return "";
+}
+
+function pickImg(imgEl) {
+    return stripSizeSuffix(pickImgRaw(imgEl));
 }
 
 // Parse danh sách truyện từ trang list/genre
@@ -52,24 +76,24 @@ function stripSizeSuffix(src) {
 function parseListItems(doc) {
     var result = [];
     var seen = {};
-    var cards = doc.select("div.page-item-detail");
+    var cards = doc.select("div.page-item-detail, .c-tabs-item__content");
     for (var i = 0; i < cards.size(); i++) {
         var card = cards.get(i);
-        var titleA = selFirst(card, ".post-title h3 a, h3.h5 a");
+        var titleA = selFirst(card, ".post-title h3 a, h3.h5 a, .post-title a");
         if (!titleA) continue;
         var name = titleA.text().trim();
         var link = titleA.attr("href") || "";
         if (!link || seen[link]) continue;
         seen[link] = true;
 
-        var imgEl = selFirst(card, ".item-thumb img");
-        var cover = imgEl ? stripSizeSuffix(imgEl.attr("src") || "") : "";
+        var imgEl = selFirst(card, ".item-thumb img, .tab-thumb img, img");
+        var cover = pickImg(imgEl);
 
         // Chương mới nhất hiển thị dưới mỗi truyện
-        var chapA = selFirst(card, ".list-chapter .chapter-item .chapter a");
+        var chapA = selFirst(card, ".list-chapter .chapter-item .chapter a, .latest-chap .chapter a");
         var description = chapA ? chapA.text().replace(/\s+/g, " ").trim() : "";
 
-        result.push({ name: name, link: link, host: HOST, cover: cover, description: description });
+        result.push({ name: name, link: resolveUrl(link), host: HOST, cover: cover, description: description });
     }
     return result;
 }

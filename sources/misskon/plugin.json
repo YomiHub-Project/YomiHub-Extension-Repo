@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Misskon",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://misskon.com",
-    "description": "Misskon — Kiritokmn Extension Repo",
+    "description": "Misskon — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "misskon\\.com",
     "type": "comic",

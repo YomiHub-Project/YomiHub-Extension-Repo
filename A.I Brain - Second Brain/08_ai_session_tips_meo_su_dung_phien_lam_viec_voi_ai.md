@@ -23,3 +23,8 @@
 - Phát hành: trả lời bằng câu xác nhận rõ (vd. "Đồng ý push và tạo Release v0.0.8") — câu chung chung có thể bị chặn.
 - Muốn thấy quá trình: yêu cầu làm trực tiếp trong chat, mỗi bước một câu; mở `TECHNICAL_UPDATE_NOTES.md`/`_work/NOTES_*.md` trong VS Code.
 - Cuối đợt: yêu cầu "cập nhật kiến thức" → Claude cập nhật ghi chú kỹ thuật + Second Brain (+ push nếu được xác nhận).
+
+## Bổ sung 0.1.1 (04/12/2026)
+- Quyền clipboard của computer use có thể hết hạn giữa phiên (ghi clipboard báo "not granted") → `computer_resolve_access` + `computer_request_access` lại riêng cho Antigravity với `clipboardWrite`.
+- Antigravity có thể đã mở sẵn hội thoại cùng tên bản ("Extension Repo 0.1.1") và đang chờ xác nhận → đọc bản tóm tắt của nó trước, trả lời các câu hỏi của nó ngay trong brief.
+- Người dùng nhắn giữa chừng (vd. thêm HentaiCube) → nhận việc, báo Antigravity bỏ nguồn đó bằng mục "BỔ SUNG" trong brief + tin `/swarm`; nếu Antigravity đã kịp sửa thì gộp (giữ phần tốt của cả hai).

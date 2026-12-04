@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Mọt Truyện",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://mottruyen.app",
-    "description": "Mọt Truyện — Kiritokmn Extension Repo",
+    "description": "Mọt Truyện — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "mottruyen\\.app",
     "type": "novel",

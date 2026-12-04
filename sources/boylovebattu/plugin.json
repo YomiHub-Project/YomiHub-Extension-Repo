@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Boylove Bất Tử",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://boylovebattu.com",
-    "description": "Boylove Bất Tử — Kiritokmn Extension Repo",
+    "description": "Boylove Bất Tử — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "boylovebattu\\.com",
     "type": "novel",

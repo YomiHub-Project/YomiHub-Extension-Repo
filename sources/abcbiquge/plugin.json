@@ -2,9 +2,9 @@
   "metadata": {
     "name": "笔趣阁-abcbiquge",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://m.bqg6.xyz",
-    "description": "笔趣阁-abcbiquge — Kiritokmn Extension Repo",
+    "description": "笔趣阁-abcbiquge — YomiHub Extension Repo",
     "locale": "zh-CN",
     "regexp": "m\\.bqg6\\.xyz",
     "type": "novel",

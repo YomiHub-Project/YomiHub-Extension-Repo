@@ -1,52 +1,54 @@
 {
- "_note": "Kiểm tra bằng trình duyệt thật (Chromium) trên máy chủ dự án, mạng VN, 04/11/2026 21:40",
- "auto": [
-  "101kks",
-  "69shurepoduongden",
-  "69shuba",
-  "czbooksrepoduongden",
-  "luvevaland",
-  "mattreadingtranslations",
-  "novelfullnet",
-  "uukanshu",
-  "ciyuanji",
-  "tikporn",
-  "xfree"
- ],
- "interactive": [
-  "101minc",
-  "hhtqhayvip",
-  "sonako",
-  "cbhentai",
-  "sayhentai",
-  "myreadingmanga",
-  "truyenh",
-  "novelnext",
-  "webtruyendich"
- ],
- "ipblock": [
-  "hamelnsyosetuorg"
- ],
- "notcf": {
-  "quanben": "máy chủ trả trang mặc định CentOS (403) – trang hỏng",
-  "wodeshucheng5": "nginx 403 – chặn IP/khu vực",
-  "doctruyentranhbl": "bắt đăng nhập Google để xem ảnh chương"
- },
- "notes": {
-  "69shuba": "Tìm kiếm của trang cần chạy JavaScript (chỉ app vBook hỗ trợ). Duyệt/đọc hoạt động ở mọi app.",
-  "69shurepoduongden": "Như 69shuba."
- },
- "verified_2026_11_04": [
-  "101kks",
-  "czbooksrepoduongden",
-  "uukanshu",
-  "luvevaland",
-  "mattreadingtranslations",
-  "ciyuanji",
-  "tikporn",
-  "xfree",
-  "novelfullnet",
-  "69shuba",
-  "69shurepoduongden"
- ]
+  "_note": "Kiểm tra bằng trình duyệt thật (Chromium) trên máy chủ dự án, mạng VN, 04/11/2026 21:40 | 0.1.1 (04/12/2026): bỏ ciyuanji/mattreadingtranslations khỏi auto (chạy thẳng), luvevaland/mimimoe/novelphoenix → interactive (đề xuất Antigravity đợt 2 + đo 04/12).",
+  "auto": [
+    "101kks",
+    "69shurepoduongden",
+    "69shuba",
+    "czbooksrepoduongden",
+    "novelfullnet",
+    "uukanshu",
+    "tikporn",
+    "xfree"
+  ],
+  "interactive": [
+    "101minc",
+    "hhtqhayvip",
+    "sonako",
+    "cbhentai",
+    "sayhentai",
+    "myreadingmanga",
+    "truyenh",
+    "novelnext",
+    "webtruyendich",
+    "mimimoe",
+    "luvevaland",
+    "novelphoenix"
+  ],
+  "ipblock": [
+    "hamelnsyosetuorg"
+  ],
+  "notcf": {
+    "wodeshucheng5": "nginx 403 – chặn IP/khu vực",
+    "doctruyentranhbl": "bắt đăng nhập Google để xem ảnh chương"
+  },
+  "notes": {
+    "69shuba": "Tìm kiếm của trang cần chạy JavaScript (chỉ app vBook hỗ trợ). Duyệt/đọc hoạt động ở mọi app.",
+    "69shurepoduongden": "Như 69shuba.",
+    "damconuong": "0.1.1: không phải Cloudflare — trang truyện và ảnh chương chỉ hiện cho thành viên: đăng nhập trong WebView của app.",
+    "cbhentai": "0.1.1: ảnh chương nạp qua API có Cloudflare Turnstile (\"chapter guard\"): mở chương trong WebView rồi tải lại; vBook dùng trình duyệt ẩn.",
+    "sayhentai": "0.1.1: cấu trúc trang đã kiểm bằng trình duyệt thật (04/12/2026) — chỉ cần qua Cloudflare bằng WebView."
+  },
+  "verified_2026_11_04": [
+    "101kks",
+    "czbooksrepoduongden",
+    "uukanshu",
+    "luvevaland",
+    "mattreadingtranslations",
+    "ciyuanji",
+    "tikporn",
+    "xfree",
+    "novelfullnet",
+    "69shuba",
+    "69shurepoduongden"
+  ]
 }

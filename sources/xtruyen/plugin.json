@@ -2,11 +2,11 @@
   "metadata": {
     "name": "XTruyen",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://xtruyen.vn",
     "description": "XTruyen — Kiritokmn Extension Repo",
     "locale": "vi",
-    "regexp": "xtruyen\\.net|xtruyen\\.vn",
+    "regexp": "xtruyen\\.net|xtruyen\\.vn|xtruyen\\.org",
     "type": "novel",
     "nsfw": false
   },
@@ -25,6 +25,7 @@
       "default": "https://xtruyen.vn",
       "values": [
         "https://xtruyen.vn",
+        "https://xtruyen.org",
         "https://www.xtruyen.net"
       ],
       "mode": "input",

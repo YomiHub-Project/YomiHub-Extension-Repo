@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Tinh Linh",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://tinhlinh.com",
-    "description": "Tinh Linh — Kiritokmn Extension Repo",
+    "description": "Tinh Linh — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "tinhlinh\\.com",
     "type": "novel",

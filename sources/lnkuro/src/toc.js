@@ -20,6 +20,12 @@ function execute(url) {
         chapters.push({ name: name, url: href, host: HOST });
     }
 
+    var filtered = [];
+    for (var j = 0; j < chapters.length; j++) {
+        if (!/^minh\s*h[oọ]a$/i.test(chapters[j].name)) filtered.push(chapters[j]);
+    }
+    if (filtered.length > 0) chapters = filtered;
+
     if (chapters.length === 0) return Response.error("Không tìm thấy chương");
     return Response.success(chapters);
 }

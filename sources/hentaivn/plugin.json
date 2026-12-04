@@ -2,7 +2,7 @@
   "metadata": {
     "name": "HentaiVN",
     "author": "vBook (Kiritokmn repack)",
-    "version": 34,
+    "version": 35,
     "source": "https://hentaivnreal.com",
     "regexp": "(www\\.)?hen(tai)?(vn|ayame|hvn|vnreal)\\.[a-z]+/\\d*[^/]+",
     "description": "Đọc truyện trên trang HentaiVN — gốc: vBook (vbook-extensions)",

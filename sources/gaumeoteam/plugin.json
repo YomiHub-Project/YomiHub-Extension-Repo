@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Gấu Mèo Team",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://gaumeoteam.com",
-    "description": "Gấu Mèo Team — Kiritokmn Extension Repo",
+    "description": "Gấu Mèo Team — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "gaumeoteam\\.com",
     "type": "novel",

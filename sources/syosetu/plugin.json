@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Syosetu",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://ncode.syosetu.com",
-    "description": "Syosetu — Kiritokmn Extension Repo",
+    "description": "Syosetu — YomiHub Extension Repo",
     "locale": "ja",
     "regexp": "ncode\\.syosetu\\.com|syosetu\\.com",
     "type": "novel",

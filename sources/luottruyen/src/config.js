@@ -1,5 +1,11 @@
-var BASE_URL = "https://luottruyen21.com";
-var HOST = "https://luottruyen7.com";
+var BASE_URL = "https://luottruyen.net";
+try {
+    if (typeof DOMAIN !== "undefined" && DOMAIN) {
+        var d = String(DOMAIN).replace(/\/+$/, "");
+        if (/^https?:\/\//i.test(d)) BASE_URL = d;
+    }
+} catch (e) {}
+var HOST = BASE_URL;
 
 var FETCH_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
@@ -9,7 +15,9 @@ var FETCH_HEADERS = {
 };
 var FETCH_OPTIONS = { headers: FETCH_HEADERS };
 
-// ─── Helper functions ──────────────────────────────────────────────
+function isNetSite() {
+    return /luottruyen\.net/i.test(BASE_URL);
+}
 
 function selFirst(el, css) {
     var items = el.select(css);
@@ -18,6 +26,7 @@ function selFirst(el, css) {
 
 function resolveUrl(url) {
     if (!url) return BASE_URL;
+    if (url.indexOf("//") === 0) return "https:" + url;
     if (url.indexOf("http") === 0) return url;
     return BASE_URL + (url.charAt(0) === "/" ? url : "/" + url);
 }
@@ -31,71 +40,55 @@ function fetchRetry(url) {
     return res;
 }
 
-// ─── Parse story cards from listing pages ──────────────────────────
-// Structure: div.items > div.row > div.item > figure
-//   .image > a > img  (cover)
-//   figcaption > h3 > a  (title + link)
-//   figcaption > ul > li.chapter > a  (latest chapter)
 function parseItems(doc) {
     var items = [];
-    var cards = doc.select("div.items div.item");
-    for (var i = 0; i < cards.size(); i++) {
-        var card = cards.get(i);
-
-        // Title & link
-        var titleA = selFirst(card, "figcaption h3 a");
-        if (!titleA) continue;
-        var name = titleA.text().trim();
-        var href = titleA.attr("href") || "";
-        if (!name || !href) continue;
-        var link = resolveUrl(href);
-
-        // Cover image
-        var img = selFirst(card, "div.image a img");
-        var cover = "";
-        if (img) {
-            cover = img.attr("data-original") || img.attr("data-src") || img.attr("src") || "";
-            if (cover && cover.indexOf("http") !== 0) {
-                cover = resolveUrl(cover);
-            }
+    if (isNetSite()) {
+        var cards = doc.select(".main-wrapper div.item");
+        for (var i = 0; i < cards.size(); i++) {
+            var card = cards.get(i);
+            var titleA = selFirst(card, ".info h3 a, h3 a");
+            if (!titleA) continue;
+            var name = titleA.text().trim();
+            var href = titleA.attr("href") || "";
+            if (!name || !href) continue;
+            var img = selFirst(card, ".cover img, img");
+            var cover = img ? (img.attr("data-src") || img.attr("data-original") || img.attr("src") || "") : "";
+            var descEl = selFirst(card, ".info p.line:last-child");
+            items.push({
+                name: name,
+                cover: cover ? resolveUrl(cover) : "",
+                link: resolveUrl(href),
+                description: descEl ? descEl.text().replace(/\s+/g, " ").trim() : "",
+                host: HOST
+            });
         }
-
-        // Status (Full badge or default "Đang Ra")
-        var status = "Đang Ra";
-        var fullLabel = selFirst(card, "span.label-full, span.full, i.icon-full");
-        if (fullLabel) {
-            status = "Full";
-        }
-
-        // Latest chapter
-        var chapA = selFirst(card, "figcaption ul li.chapter a");
-        var chapText = chapA ? chapA.text().trim() : "";
-
-        // Time
-        var timeEl = selFirst(card, "figcaption ul li.chapter i.time");
-        var timeText = timeEl ? timeEl.text().trim() : "";
-
-        // Build description: Tình trạng • Chapter • Thời gian
-        var desc = status;
-        if (chapText) desc += " • " + chapText;
-        if (timeText) desc += " • " + timeText;
-
+        return items;
+    }
+    var cards2 = doc.select("div.items div.item");
+    for (var j = 0; j < cards2.size(); j++) {
+        var c2 = cards2.get(j);
+        var t2 = selFirst(c2, "figcaption h3 a");
+        if (!t2) continue;
+        var n2 = t2.text().trim();
+        var h2 = t2.attr("href") || "";
+        if (!n2 || !h2) continue;
+        var im2 = selFirst(c2, "div.image a img");
+        var cv2 = im2 ? (im2.attr("data-original") || im2.attr("data-src") || im2.attr("src") || "") : "";
+        var chapA = selFirst(c2, "figcaption ul li.chapter a");
         items.push({
-            name: name,
-            cover: cover,
-            link: link,
-            description: desc,
+            name: n2,
+            cover: cv2 ? resolveUrl(cv2) : "",
+            link: resolveUrl(h2),
+            description: chapA ? chapA.text().trim() : "",
             host: HOST
         });
     }
     return items;
 }
 
-// ─── Pagination: find next page link ───────────────────────────────
 function getNextPage(doc, currentPage) {
     var nextPage = String(currentPage + 1);
-    // Look for pagination links containing page=N
-    var pageLinks = doc.select("ul.pagination a[href]");
+    var pageLinks = doc.select(".pagination a[href], ul.pagination a[href]");
     for (var j = 0; j < pageLinks.size(); j++) {
         var ph = pageLinks.get(j).attr("href") || "";
         if (ph.indexOf("page=" + nextPage) >= 0) return nextPage;

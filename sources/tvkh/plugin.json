@@ -2,9 +2,9 @@
   "metadata": {
     "name": "TVKH",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://bananacoo.com",
-    "description": "TVKH — Kiritokmn Extension Repo",
+    "description": "TVKH — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "bananacoo\\.com",
     "type": "comic",

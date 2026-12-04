@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Deqixs",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.deqixs.org",
-    "description": "Deqixs — Kiritokmn Extension Repo",
+    "description": "Deqixs — YomiHub Extension Repo",
     "locale": "zh-CN",
     "regexp": "deqixs\\.org",
     "type": "novel",

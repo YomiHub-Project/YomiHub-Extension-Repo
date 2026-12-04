@@ -1,4 +1,4 @@
-var BASE_URL = "https://rophim789.com";
+var BASE_URL = "https://www.rophim.info";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
@@ -6,21 +6,24 @@ try {
     BASE_URL = String(DOMAIN).replace(/\/+$/, "");
   }
 } catch (e) {}
+// 0.1.1 (04/12/2026): rophim789.com chuyển hướng sang www.rophim.info (giao diện mới rp-card / rp-ep-item);
+// trang xem tập chứa sẵn luồng .m3u8 (ArtPlayer) → X.track bóc luồng, phát trực tiếp bằng trình phát của app.
 var G = {
  "tabs": {
   "Phim bộ": "/phim-bo/[page/{p}/]",
   "Phim lẻ": "/phim-le/[page/{p}/]",
   "Hoạt hình": "/hoat-hinh/[page/{p}/]",
-  "Mới cập nhật": "/[page/{p}/]"
+  "Short drama": "/short-drama/[page/{p}/]"
  },
- "search": "/?s={q}[&paged={p}]",
- "item": ".sw-item, a.movie-item",
- "title": ":self@data-title || :self@title || h4 || h3 || img@alt || a@title",
- "link": "a@href || :self@href",
- "cover": ":self@data-thumb || img@src",
+ "search": "/tim-kiem/?q={q}[&page={p}]",
+ "item": "article.rp-card",
+ "title": "h4 || a.rp-thumb@title || img@alt",
+ "link": "a.rp-thumb@href || a@href",
+ "cover": "img@img",
+ "pageSize": 20,
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@src",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
- "ch_list": "a[href*=-tap-], a[href*=tap-]",
- "single": "Xem phim"
+ "ch_list": "a.rp-ep-item",
+ "ch_fallback_single": "Xem phim"
 };

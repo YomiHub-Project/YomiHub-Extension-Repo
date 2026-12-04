@@ -2,9 +2,9 @@
   "metadata": {
     "name": "MonkeyD",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://monkeydd.com",
-    "description": "MonkeyD — Kiritokmn Extension Repo",
+    "description": "MonkeyD — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "monkeydd\\.com",
     "type": "novel",

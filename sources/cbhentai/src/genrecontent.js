@@ -5,6 +5,7 @@ function execute(url, page) {
     var fetchUrl = BASE_URL + "/theloai/" + url + "/page/" + p + "/";
 
     var res = fetch(fetchUrl, FETCH_OPTIONS);
+    checkCloudflare(res);
     if (!res || !res.ok) return Response.success([], null);
     var doc = res.html();
     if (!doc) return Response.success([], null);

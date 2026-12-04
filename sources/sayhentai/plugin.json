@@ -2,7 +2,7 @@
   "metadata": {
     "name": "SayHentai -18+",
     "author": "Meo (Kiritokmn repack)",
-    "version": 8,
+    "version": 9,
     "source": "https://sayhentai.cx",
     "regexp": "sayhentai\\w*\\.(?:sh|cx|com|art)\\/truyen-[^\\/]+(?:\\.html)?\\/?$",
     "description": "SayHentai - truyen hentai, manhwa 18+ tieng Viet — gốc: Meo (hienpro00123/vbook_MeoU)",

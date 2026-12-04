@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Thế Giới Truyện",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://thegioitruyen.vn",
-    "description": "Thế Giới Truyện — Kiritokmn Extension Repo",
+    "description": "Thế Giới Truyện — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "thegioitruyen\\.vn",
     "type": "comic",

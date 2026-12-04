@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Giới Truyện",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://gioitruyen.com",
-    "description": "Giới Truyện (JSON API) — Kiritokmn Extension Repo",
+    "description": "Giới Truyện (JSON API) — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "gioitruyen\\.com",
     "type": "novel",

@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Kwiky",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://kwiky.com",
-    "description": "Kwiky — Kiritokmn Extension Repo",
+    "description": "Kwiky — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "kwiky\\.com",
     "type": "video",

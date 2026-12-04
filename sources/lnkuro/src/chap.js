@@ -95,6 +95,7 @@ function extractChapterHtml(doc) {
 }
 
 function loadChapterDocWithBrowser(chapUrl) {
+    if (typeof Engine === "undefined" || !Engine || typeof Engine.newBrowser !== "function") return null;
     var browser = Engine.newBrowser();
     try {
         return browser.launch(chapUrl, CHAPTER_BROWSER_TIMEOUT);

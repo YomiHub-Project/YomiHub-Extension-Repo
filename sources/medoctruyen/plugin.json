@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Mê Đọc Truyện",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://medoctruyen.vn",
-    "description": "Mê Đọc Truyện — Kiritokmn Extension Repo",
+    "description": "Mê Đọc Truyện — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "medoctruyen\\.vn",
     "type": "novel",

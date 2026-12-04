@@ -2,9 +2,9 @@
   "metadata": {
     "name": "FikFap",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://fikfap.com",
-    "description": "FikFap — Kiritokmn Extension Repo",
+    "description": "FikFap — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "fikfap\\.com",
     "type": "video",

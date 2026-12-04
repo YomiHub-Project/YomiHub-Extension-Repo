@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Weeb Central",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://weebcentral.com",
-    "description": "Weeb Central — Kiritokmn Extension Repo",
+    "description": "Weeb Central — YomiHub Extension Repo",
     "locale": "en",
     "regexp": "weebcentral\\.com",
     "type": "comic",

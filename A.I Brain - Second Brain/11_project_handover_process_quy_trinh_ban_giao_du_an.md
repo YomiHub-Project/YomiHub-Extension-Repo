@@ -25,6 +25,11 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D03. Trạng thái 04/12/2026 — 0.1.1 (Claude điều phối, Antigravity app `/swarm` 3 đợt)
+- **Đang làm (cập nhật cuối phiên ở dưới):** dựng chính thức `build_all.ps1` (196 APK, run-tests, aidoku-sim, yhtest, mgtest, category-check, Output, README), Aidoku 152 gói `BRIDGE_REV 7` dựng trên máy đám mây → đã đưa về `repo/aidoku`.
+- Thay đổi lớn: kho APK tổng hợp chỉ còn Anime + Manga (Novel ở `repo/novel/`); HTTP/2 cho Cloudflare 403 trong bộ kiểm; lỗi `ĐĂNG NHẬP` trong `lib_common`; `hosts/mangayomi.tail.js` Referer ảnh CDN; YomiHub meta 0.6.8 (`useRepo` haychill/xoilac/motphim/damconuong).
+- Tiến độ chi tiết: `_work/NOTES_0.1.1_progress.md`; Antigravity: `_work/agents/NOTES_antigravity_0.1.1_part2.md`, `_part3.md`.
+
 ## D02. Trạng thái 26/11/2026 18:00 — v0.1.0 ĐÃ PHÁT HÀNH; 0.1.1 đang làm (Claude điều phối, Antigravity app `/swarm`)
 - **Release v0.1.0:** https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.0 (11/11 tệp, commit `edef0ae5`, local = remote). Trước đó commit `504a9cf0` (YomiHub AVSub `useRepo`, `build_all.ps1` có `--dns`, `tools/test/dnspre.mjs`).
 - **Chủ dự án (26/11):** chỉ dùng **Antigravity app** (không dùng Antigravity IDE); YomiHub chạy được cả nguồn Aniyomi/Nekoyomi → kiểm luôn trên YomiHub; nguồn chạy ở app khác mà lỗi trên YomiHub → ghi lỗi, gửi file báo lỗi + mở issue ở `YomiHub-Project/YomiHub-Project` (đã mở **#2**).

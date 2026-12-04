@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Hang Truyện Chữ",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://hangtruyenchu.com",
-    "description": "Hang Truyện Chữ — Kiritokmn Extension Repo",
+    "description": "Hang Truyện Chữ — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "hangtruyenchu\\.com",
     "type": "novel",

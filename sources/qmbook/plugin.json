@@ -2,9 +2,9 @@
   "metadata": {
     "name": "qmbook",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://m.bqg349.xyz",
-    "description": "qmbook — Kiritokmn Extension Repo",
+    "description": "qmbook — YomiHub Extension Repo",
     "locale": "zh-CN",
     "regexp": "m\\.(bqg349|bqg631|bqg998)\\.(xyz|cc)",
     "type": "novel",

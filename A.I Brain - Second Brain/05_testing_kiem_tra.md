@@ -79,3 +79,9 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
     - `05_lnreader_rec.mp4` (1.8 MB) + ảnh `05a..05e`: LNReader duyệt Bàn Long, đọc chữ tiếng Việt *Ô Long Sơn tu hành bút ký* (1094 chương).
     - `06_vbook_leechtext_rec.mp4` (2.6 MB) + ảnh `06a..06c`: vBook v1.1.57 mở mượt mà hiển thị 25 nguồn thư viện; LeechText 2.0.0 crash do lỗi ComposeEnvironment của app.
   - Kết quả kiểm thử: **100/196 PASS** mạng thật (tăng +6 PASS so với 0.0.8); Aidoku-sim: **81/152 PASS** (tăng +7); Unit tests: 12/12 domain-switch và 9/9 filter-extension PASS 100%. Đã khôi phục cài đặt gốc Note9 theo `phone_settings_before.txt`.
+
+## Bổ sung 0.1.1 (04/12/2026)
+- `build_all.ps1` thêm bước 3c `tools/test/yhtest.mjs` (29 nguồn YomiHub viết tay → `data/yomihub-test-results.json`) + `tools/test/mgtest.mjs` (bản Mangayomi/YomiHub của mọi nguồn PASS → `data/mangayomi-test-results.json`) và bước 3d `tools/test/category-check.mjs` (→ `data/category-check.json`).
+- Gỡ lỗi nguồn trên máy đám mây: `run-tests --only <id> --record _work/v011/rec` trên Windows → tar → `device_stage_files` → `run-tests --replay` trên máy đám mây (đám mây không vào được trang nguồn). `one.mjs` không in gì khi chạy qua runner — dùng run-tests/record thay thế.
+- Kiểm song song `--conc 8` làm NguonC (streamc) dao động; chạy riêng thì PASS → luôn chạy lại riêng các nguồn lệch trước khi kết luận.
+- Log PowerShell `*>` là UTF-16; dùng `2>&1 | Out-File -Encoding utf8` cho log cần đọc từ máy ảo Linux.

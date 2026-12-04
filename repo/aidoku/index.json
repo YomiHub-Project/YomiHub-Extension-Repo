@@ -4,9 +4,9 @@
   {
    "id": "en.kiritokmn.cosplaytele",
    "name": "Cosplaytele",
-   "version": 610,
-   "iconURL": "icons/en.kiritokmn.cosplaytele-v610.png",
-   "downloadURL": "sources/en.kiritokmn.cosplaytele-v610.aix",
+   "version": 711,
+   "iconURL": "icons/en.kiritokmn.cosplaytele-v711.png",
+   "downloadURL": "sources/en.kiritokmn.cosplaytele-v711.aix",
    "languages": [
     "en"
    ],
@@ -20,9 +20,9 @@
   {
    "id": "en.kiritokmn.fanmtl",
    "name": "Fan MTL",
-   "version": 607,
-   "iconURL": "icons/en.kiritokmn.fanmtl-v607.png",
-   "downloadURL": "sources/en.kiritokmn.fanmtl-v607.aix",
+   "version": 708,
+   "iconURL": "icons/en.kiritokmn.fanmtl-v708.png",
+   "downloadURL": "sources/en.kiritokmn.fanmtl-v708.aix",
    "languages": [
     "en"
    ],
@@ -36,9 +36,9 @@
   {
    "id": "en.kiritokmn.mattreadingtranslations",
    "name": "Matt Reading Translations",
-   "version": 609,
-   "iconURL": "icons/en.kiritokmn.mattreadingtranslations-v609.png",
-   "downloadURL": "sources/en.kiritokmn.mattreadingtranslations-v609.aix",
+   "version": 710,
+   "iconURL": "icons/en.kiritokmn.mattreadingtranslations-v710.png",
+   "downloadURL": "sources/en.kiritokmn.mattreadingtranslations-v710.aix",
    "languages": [
     "en"
    ],
@@ -52,9 +52,9 @@
   {
    "id": "en.kiritokmn.novelfullnet",
    "name": "NovelFull.Net",
-   "version": 608,
-   "iconURL": "icons/en.kiritokmn.novelfullnet-v608.png",
-   "downloadURL": "sources/en.kiritokmn.novelfullnet-v608.aix",
+   "version": 709,
+   "iconURL": "icons/en.kiritokmn.novelfullnet-v709.png",
+   "downloadURL": "sources/en.kiritokmn.novelfullnet-v709.aix",
    "languages": [
     "en"
    ],
@@ -68,9 +68,9 @@
   {
    "id": "en.kiritokmn.novelnext",
    "name": "Novel Next",
-   "version": 607,
-   "iconURL": "icons/en.kiritokmn.novelnext-v607.png",
-   "downloadURL": "sources/en.kiritokmn.novelnext-v607.aix",
+   "version": 708,
+   "iconURL": "icons/en.kiritokmn.novelnext-v708.png",
+   "downloadURL": "sources/en.kiritokmn.novelnext-v708.aix",
    "languages": [
     "en"
    ],
@@ -84,14 +84,14 @@
   {
    "id": "en.kiritokmn.novelphoenix",
    "name": "NovelPhoenix",
-   "version": 609,
-   "iconURL": "icons/en.kiritokmn.novelphoenix-v609.png",
-   "downloadURL": "sources/en.kiritokmn.novelphoenix-v609.aix",
+   "version": 710,
+   "iconURL": "icons/en.kiritokmn.novelphoenix-v710.png",
+   "downloadURL": "sources/en.kiritokmn.novelphoenix-v710.aix",
    "languages": [
     "en"
    ],
    "contentRating": 0,
-   "baseURL": "https://novelphoenix.net",
+   "baseURL": "https://novelphoenix.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -100,9 +100,9 @@
   {
    "id": "en.kiritokmn.novelpiaglobal",
    "name": "Novelpia Global",
-   "version": 608,
-   "iconURL": "icons/en.kiritokmn.novelpiaglobal-v608.png",
-   "downloadURL": "sources/en.kiritokmn.novelpiaglobal-v608.aix",
+   "version": 709,
+   "iconURL": "icons/en.kiritokmn.novelpiaglobal-v709.png",
+   "downloadURL": "sources/en.kiritokmn.novelpiaglobal-v709.aix",
    "languages": [
     "en"
    ],
@@ -115,15 +115,15 @@
   },
   {
    "id": "en.kiritokmn.webtoonscan",
-   "name": "WebtoonScan (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/en.kiritokmn.webtoonscan-v607.png",
-   "downloadURL": "sources/en.kiritokmn.webtoonscan-v607.aix",
+   "name": "WebtoonScan",
+   "version": 708,
+   "iconURL": "icons/en.kiritokmn.webtoonscan-v708.png",
+   "downloadURL": "sources/en.kiritokmn.webtoonscan-v708.aix",
    "languages": [
     "en"
    ],
    "contentRating": 0,
-   "baseURL": "https://webtoonscan.com",
+   "baseURL": "https://webtoonscan.org",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -132,9 +132,9 @@
   {
    "id": "en.kiritokmn.weebcentral",
    "name": "Weeb Central",
-   "version": 607,
-   "iconURL": "icons/en.kiritokmn.weebcentral-v607.png",
-   "downloadURL": "sources/en.kiritokmn.weebcentral-v607.aix",
+   "version": 708,
+   "iconURL": "icons/en.kiritokmn.weebcentral-v708.png",
+   "downloadURL": "sources/en.kiritokmn.weebcentral-v708.aix",
    "languages": [
     "en"
    ],
@@ -148,9 +148,9 @@
   {
    "id": "ja.kiritokmn.hamelnsyosetuorg",
    "name": "Hameln (Syosetu.org)",
-   "version": 607,
-   "iconURL": "icons/ja.kiritokmn.hamelnsyosetuorg-v607.png",
-   "downloadURL": "sources/ja.kiritokmn.hamelnsyosetuorg-v607.aix",
+   "version": 708,
+   "iconURL": "icons/ja.kiritokmn.hamelnsyosetuorg-v708.png",
+   "downloadURL": "sources/ja.kiritokmn.hamelnsyosetuorg-v708.aix",
    "languages": [
     "ja"
    ],
@@ -164,9 +164,9 @@
   {
    "id": "ja.kiritokmn.kakuyomu",
    "name": "Kakuyomu",
-   "version": 607,
-   "iconURL": "icons/ja.kiritokmn.kakuyomu-v607.png",
-   "downloadURL": "sources/ja.kiritokmn.kakuyomu-v607.aix",
+   "version": 708,
+   "iconURL": "icons/ja.kiritokmn.kakuyomu-v708.png",
+   "downloadURL": "sources/ja.kiritokmn.kakuyomu-v708.aix",
    "languages": [
     "ja"
    ],
@@ -180,9 +180,9 @@
   {
    "id": "ja.kiritokmn.syosetu",
    "name": "Syosetu",
-   "version": 609,
-   "iconURL": "icons/ja.kiritokmn.syosetu-v609.png",
-   "downloadURL": "sources/ja.kiritokmn.syosetu-v609.aix",
+   "version": 710,
+   "iconURL": "icons/ja.kiritokmn.syosetu-v710.png",
+   "downloadURL": "sources/ja.kiritokmn.syosetu-v710.aix",
    "languages": [
     "ja"
    ],
@@ -196,9 +196,9 @@
   {
    "id": "ja.kiritokmn.syosetur18",
    "name": "Syosetu R18",
-   "version": 607,
-   "iconURL": "icons/ja.kiritokmn.syosetur18-v607.png",
-   "downloadURL": "sources/ja.kiritokmn.syosetur18-v607.aix",
+   "version": 708,
+   "iconURL": "icons/ja.kiritokmn.syosetur18-v708.png",
+   "downloadURL": "sources/ja.kiritokmn.syosetur18-v708.aix",
    "languages": [
     "ja"
    ],
@@ -212,9 +212,9 @@
   {
    "id": "multi.kiritokmn.ehentai",
    "name": "E Hentai",
-   "version": 608,
-   "iconURL": "icons/multi.kiritokmn.ehentai-v608.png",
-   "downloadURL": "sources/multi.kiritokmn.ehentai-v608.aix",
+   "version": 709,
+   "iconURL": "icons/multi.kiritokmn.ehentai-v709.png",
+   "downloadURL": "sources/multi.kiritokmn.ehentai-v709.aix",
    "languages": [
     "multi"
    ],
@@ -228,9 +228,9 @@
   {
    "id": "multi.kiritokmn.mangadex",
    "name": "MangaDex",
-   "version": 607,
-   "iconURL": "icons/multi.kiritokmn.mangadex-v607.png",
-   "downloadURL": "sources/multi.kiritokmn.mangadex-v607.aix",
+   "version": 708,
+   "iconURL": "icons/multi.kiritokmn.mangadex-v708.png",
+   "downloadURL": "sources/multi.kiritokmn.mangadex-v708.aix",
    "languages": [
     "multi"
    ],
@@ -244,9 +244,9 @@
   {
    "id": "multi.kiritokmn.myreadingmanga",
    "name": "My Reading Manga",
-   "version": 607,
-   "iconURL": "icons/multi.kiritokmn.myreadingmanga-v607.png",
-   "downloadURL": "sources/multi.kiritokmn.myreadingmanga-v607.aix",
+   "version": 708,
+   "iconURL": "icons/multi.kiritokmn.myreadingmanga-v708.png",
+   "downloadURL": "sources/multi.kiritokmn.myreadingmanga-v708.aix",
    "languages": [
     "multi"
    ],
@@ -260,9 +260,9 @@
   {
    "id": "vi.kiritokmn.allin1",
    "name": "allin1",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.allin1-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.allin1-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.allin1-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.allin1-v708.aix",
    "languages": [
     "vi"
    ],
@@ -276,9 +276,9 @@
   {
    "id": "vi.kiritokmn.apptruyenchu",
    "name": "App Truyện Chữ",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.apptruyenchu-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.apptruyenchu-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.apptruyenchu-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.apptruyenchu-v710.aix",
    "languages": [
     "vi"
    ],
@@ -292,9 +292,9 @@
   {
    "id": "vi.kiritokmn.banlong",
    "name": "Bàn Long",
-   "version": 613,
-   "iconURL": "icons/vi.kiritokmn.banlong-v613.png",
-   "downloadURL": "sources/vi.kiritokmn.banlong-v613.aix",
+   "version": 714,
+   "iconURL": "icons/vi.kiritokmn.banlong-v714.png",
+   "downloadURL": "sources/vi.kiritokmn.banlong-v714.aix",
    "languages": [
     "vi"
    ],
@@ -308,9 +308,9 @@
   {
    "id": "vi.kiritokmn.blbattu",
    "name": "BL Bất Tử",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.blbattu-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.blbattu-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.blbattu-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.blbattu-v710.aix",
    "languages": [
     "vi"
    ],
@@ -323,10 +323,10 @@
   },
   {
    "id": "vi.kiritokmn.boylovebattu",
-   "name": "Boylove Bất Tử",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.boylovebattu-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.boylovebattu-v607.aix",
+   "name": "Boylove Bất Tử (Ngừng hoạt động)",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.boylovebattu-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.boylovebattu-v708.aix",
    "languages": [
     "vi"
    ],
@@ -340,9 +340,9 @@
   {
    "id": "vi.kiritokmn.cbhentai",
    "name": "HentaiCube -18+ (iOS)",
-   "version": 621,
-   "iconURL": "icons/vi.kiritokmn.cbhentai-v621.png",
-   "downloadURL": "sources/vi.kiritokmn.cbhentai-v621.aix",
+   "version": 722,
+   "iconURL": "icons/vi.kiritokmn.cbhentai-v722.png",
+   "downloadURL": "sources/vi.kiritokmn.cbhentai-v722.aix",
    "languages": [
     "vi"
    ],
@@ -356,9 +356,9 @@
   {
    "id": "vi.kiritokmn.cbunucomic",
    "name": "CBunu Comic",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.cbunucomic-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.cbunucomic-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.cbunucomic-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.cbunucomic-v708.aix",
    "languages": [
     "vi"
    ],
@@ -372,14 +372,14 @@
   {
    "id": "vi.kiritokmn.damconuong",
    "name": "Dâm Cô Nương",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.damconuong-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.damconuong-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.damconuong-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.damconuong-v708.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 2,
-   "baseURL": "https://damconuong.help",
+   "baseURL": "https://damconuong.cafe",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -388,9 +388,9 @@
   {
    "id": "vi.kiritokmn.destinteam",
    "name": "Destin Team",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.destinteam-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.destinteam-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.destinteam-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.destinteam-v710.aix",
    "languages": [
     "vi"
    ],
@@ -404,9 +404,9 @@
   {
    "id": "vi.kiritokmn.doctruyentranhbl",
    "name": "Đọc Truyện Tranh BL",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.doctruyentranhbl-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.doctruyentranhbl-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.doctruyentranhbl-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.doctruyentranhbl-v708.aix",
    "languages": [
     "vi"
    ],
@@ -420,9 +420,9 @@
   {
    "id": "vi.kiritokmn.dualeotruyen",
    "name": "Dưa Leo truyện (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.dualeotruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.dualeotruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.dualeotruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.dualeotruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -436,9 +436,9 @@
   {
    "id": "vi.kiritokmn.gaumeoteam",
    "name": "Gấu Mèo Team",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.gaumeoteam-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.gaumeoteam-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.gaumeoteam-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.gaumeoteam-v708.aix",
    "languages": [
     "vi"
    ],
@@ -452,9 +452,9 @@
   {
    "id": "vi.kiritokmn.gioitruyen",
    "name": "Giới Truyện",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.gioitruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.gioitruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.gioitruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.gioitruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -468,9 +468,9 @@
   {
    "id": "vi.kiritokmn.goctruyentranh",
    "name": "Góc Truyện Tranh",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.goctruyentranh-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.goctruyentranh-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.goctruyentranh-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.goctruyentranh-v709.aix",
    "languages": [
     "vi"
    ],
@@ -484,9 +484,9 @@
   {
    "id": "vi.kiritokmn.hacamchicac",
    "name": "Hắc Ám Chi Các",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.hacamchicac-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.hacamchicac-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.hacamchicac-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.hacamchicac-v709.aix",
    "languages": [
     "vi"
    ],
@@ -500,9 +500,9 @@
   {
    "id": "vi.kiritokmn.hangtruyenchu",
    "name": "Hang Truyện Chữ",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.hangtruyenchu-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.hangtruyenchu-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.hangtruyenchu-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.hangtruyenchu-v710.aix",
    "languages": [
     "vi"
    ],
@@ -516,9 +516,9 @@
   {
    "id": "vi.kiritokmn.hentaivn",
    "name": "HentaiVN",
-   "version": 634,
-   "iconURL": "icons/vi.kiritokmn.hentaivn-v634.png",
-   "downloadURL": "sources/vi.kiritokmn.hentaivn-v634.aix",
+   "version": 735,
+   "iconURL": "icons/vi.kiritokmn.hentaivn-v735.png",
+   "downloadURL": "sources/vi.kiritokmn.hentaivn-v735.aix",
    "languages": [
     "vi"
    ],
@@ -532,9 +532,9 @@
   {
    "id": "vi.kiritokmn.jellycomics",
    "name": "Jelly Comics",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.jellycomics-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.jellycomics-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.jellycomics-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.jellycomics-v708.aix",
    "languages": [
     "vi"
    ],
@@ -547,10 +547,10 @@
   },
   {
    "id": "vi.kiritokmn.julycomic",
-   "name": "JulyComic (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.julycomic-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.julycomic-v607.aix",
+   "name": "JulyComic",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.julycomic-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.julycomic-v708.aix",
    "languages": [
     "vi"
    ],
@@ -564,9 +564,9 @@
   {
    "id": "vi.kiritokmn.khotruyenchu",
    "name": "Kho Truyện Chữ (Ngừng hoạt động)",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.khotruyenchu-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.khotruyenchu-v606.aix",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.khotruyenchu-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.khotruyenchu-v707.aix",
    "languages": [
     "vi"
    ],
@@ -580,9 +580,9 @@
   {
    "id": "vi.kiritokmn.lacatruyen",
    "name": "La Cà Truyện (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.lacatruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.lacatruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.lacatruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.lacatruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -596,9 +596,9 @@
   {
    "id": "vi.kiritokmn.lnhakovnhako",
    "name": "Hako Novel",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.lnhakovnhako-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.lnhakovnhako-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.lnhakovnhako-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.lnhakovnhako-v708.aix",
    "languages": [
     "vi"
    ],
@@ -612,9 +612,9 @@
   {
    "id": "vi.kiritokmn.lnkuro",
    "name": "LN Kuro",
-   "version": 621,
-   "iconURL": "icons/vi.kiritokmn.lnkuro-v621.png",
-   "downloadURL": "sources/vi.kiritokmn.lnkuro-v621.aix",
+   "version": 722,
+   "iconURL": "icons/vi.kiritokmn.lnkuro-v722.png",
+   "downloadURL": "sources/vi.kiritokmn.lnkuro-v722.aix",
    "languages": [
     "vi"
    ],
@@ -628,9 +628,9 @@
   {
    "id": "vi.kiritokmn.lohi",
    "name": "LoHi",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.lohi-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.lohi-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.lohi-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.lohi-v708.aix",
    "languages": [
     "vi"
    ],
@@ -644,9 +644,9 @@
   {
    "id": "vi.kiritokmn.loppytoon",
    "name": "LoppyToon (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.loppytoon-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.loppytoon-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.loppytoon-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.loppytoon-v708.aix",
    "languages": [
     "vi"
    ],
@@ -660,14 +660,14 @@
   {
    "id": "vi.kiritokmn.luottruyen",
    "name": "LuotTruyen",
-   "version": 613,
-   "iconURL": "icons/vi.kiritokmn.luottruyen-v613.png",
-   "downloadURL": "sources/vi.kiritokmn.luottruyen-v613.aix",
+   "version": 714,
+   "iconURL": "icons/vi.kiritokmn.luottruyen-v714.png",
+   "downloadURL": "sources/vi.kiritokmn.luottruyen-v714.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 0,
-   "baseURL": "https://luottruyen21.com",
+   "baseURL": "https://luottruyen.net",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -676,9 +676,9 @@
   {
    "id": "vi.kiritokmn.luvevaland",
    "name": "Luvevaland",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.luvevaland-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.luvevaland-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.luvevaland-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.luvevaland-v710.aix",
    "languages": [
     "vi"
    ],
@@ -692,9 +692,9 @@
   {
    "id": "vi.kiritokmn.mangadm",
    "name": "MangaDM",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.mangadm-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.mangadm-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.mangadm-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.mangadm-v709.aix",
    "languages": [
     "vi"
    ],
@@ -708,9 +708,9 @@
   {
    "id": "vi.kiritokmn.manhwabuddy",
    "name": "ManhwaBuddy",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.manhwabuddy-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.manhwabuddy-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.manhwabuddy-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.manhwabuddy-v708.aix",
    "languages": [
     "vi"
    ],
@@ -724,9 +724,9 @@
   {
    "id": "vi.kiritokmn.medoctruyen",
    "name": "Mê Đọc Truyện",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.medoctruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.medoctruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.medoctruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.medoctruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -740,9 +740,9 @@
   {
    "id": "vi.kiritokmn.metruyenchu",
    "name": "MeTruyenChu",
-   "version": 622,
-   "iconURL": "icons/vi.kiritokmn.metruyenchu-v622.png",
-   "downloadURL": "sources/vi.kiritokmn.metruyenchu-v622.aix",
+   "version": 723,
+   "iconURL": "icons/vi.kiritokmn.metruyenchu-v723.png",
+   "downloadURL": "sources/vi.kiritokmn.metruyenchu-v723.aix",
    "languages": [
     "vi"
    ],
@@ -756,9 +756,9 @@
   {
    "id": "vi.kiritokmn.metruyencv",
    "name": "Mê Truyện CV (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.metruyencv-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.metruyencv-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.metruyencv-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.metruyencv-v708.aix",
    "languages": [
     "vi"
    ],
@@ -772,9 +772,9 @@
   {
    "id": "vi.kiritokmn.mimimoe",
    "name": "Mimimoe",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.mimimoe-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.mimimoe-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.mimimoe-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.mimimoe-v709.aix",
    "languages": [
     "vi"
    ],
@@ -788,9 +788,9 @@
   {
    "id": "vi.kiritokmn.minotruyen",
    "name": "Mino Truyện",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.minotruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.minotruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.minotruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.minotruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -804,9 +804,9 @@
   {
    "id": "vi.kiritokmn.mintteanovel",
    "name": "Minttea Novel",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.mintteanovel-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.mintteanovel-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.mintteanovel-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.mintteanovel-v709.aix",
    "languages": [
     "vi"
    ],
@@ -820,9 +820,9 @@
   {
    "id": "vi.kiritokmn.misskon",
    "name": "Misskon",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.misskon-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.misskon-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.misskon-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.misskon-v708.aix",
    "languages": [
     "vi"
    ],
@@ -836,9 +836,9 @@
   {
    "id": "vi.kiritokmn.moetruyen",
    "name": "MoeTruyen",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.moetruyen-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.moetruyen-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.moetruyen-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.moetruyen-v709.aix",
    "languages": [
     "vi"
    ],
@@ -852,9 +852,9 @@
   {
    "id": "vi.kiritokmn.monkeyd",
    "name": "MonkeyD",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.monkeyd-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.monkeyd-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.monkeyd-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.monkeyd-v708.aix",
    "languages": [
     "vi"
    ],
@@ -868,9 +868,9 @@
   {
    "id": "vi.kiritokmn.mottruyen",
    "name": "Mọt Truyện",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.mottruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.mottruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.mottruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.mottruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -884,9 +884,9 @@
   {
    "id": "vi.kiritokmn.moyuemacduyet",
    "name": "Moyue · Mặc Duyệt",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.moyuemacduyet-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.moyuemacduyet-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.moyuemacduyet-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.moyuemacduyet-v709.aix",
    "languages": [
     "vi"
    ],
@@ -900,9 +900,9 @@
   {
    "id": "vi.kiritokmn.mtc",
    "name": "Mê Truyện CV (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.mtc-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.mtc-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.mtc-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.mtc-v708.aix",
    "languages": [
     "vi"
    ],
@@ -916,9 +916,9 @@
   {
    "id": "vi.kiritokmn.navyteamcomic",
    "name": "Navy Team Comic",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.navyteamcomic-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.navyteamcomic-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.navyteamcomic-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.navyteamcomic-v709.aix",
    "languages": [
     "vi"
    ],
@@ -932,9 +932,9 @@
   {
    "id": "vi.kiritokmn.navyteamnovel",
    "name": "Navy Team Novel",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.navyteamnovel-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.navyteamnovel-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.navyteamnovel-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.navyteamnovel-v709.aix",
    "languages": [
     "vi"
    ],
@@ -948,9 +948,9 @@
   {
    "id": "vi.kiritokmn.nettruyen",
    "name": "NetTruyen",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.nettruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.nettruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.nettruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.nettruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -964,9 +964,9 @@
   {
    "id": "vi.kiritokmn.nettruyen18",
    "name": "NetTruyen18",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.nettruyen18-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.nettruyen18-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.nettruyen18-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.nettruyen18-v708.aix",
    "languages": [
     "vi"
    ],
@@ -980,9 +980,9 @@
   {
    "id": "vi.kiritokmn.nettruyenviet",
    "name": "NetTruyenViet",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.nettruyenviet-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.nettruyenviet-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.nettruyenviet-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.nettruyenviet-v710.aix",
    "languages": [
     "vi"
    ],
@@ -995,15 +995,15 @@
   },
   {
    "id": "vi.kiritokmn.nettruyenz",
-   "name": "NetTruyenZ (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.nettruyenz-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.nettruyenz-v607.aix",
+   "name": "NetTruyenZ",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.nettruyenz-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.nettruyenz-v709.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 0,
-   "baseURL": "https://nettruyenz.com",
+   "baseURL": "https://nettruyenar.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -1012,9 +1012,9 @@
   {
    "id": "vi.kiritokmn.quykiep",
    "name": "LightNovel VN",
-   "version": 610,
-   "iconURL": "icons/vi.kiritokmn.quykiep-v610.png",
-   "downloadURL": "sources/vi.kiritokmn.quykiep-v610.aix",
+   "version": 711,
+   "iconURL": "icons/vi.kiritokmn.quykiep-v711.png",
+   "downloadURL": "sources/vi.kiritokmn.quykiep-v711.aix",
    "languages": [
     "vi"
    ],
@@ -1028,9 +1028,9 @@
   {
    "id": "vi.kiritokmn.roadsteam",
    "name": "Roads Team",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.roadsteam-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.roadsteam-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.roadsteam-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.roadsteam-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1044,9 +1044,9 @@
   {
    "id": "vi.kiritokmn.sayhentai",
    "name": "SayHentai -18+",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.sayhentai-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.sayhentai-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.sayhentai-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.sayhentai-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1060,9 +1060,9 @@
   {
    "id": "vi.kiritokmn.shinigamilnteam",
    "name": "Shinigami LN Team",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.shinigamilnteam-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.shinigamilnteam-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.shinigamilnteam-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.shinigamilnteam-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1076,9 +1076,9 @@
   {
    "id": "vi.kiritokmn.sitruyencv",
    "name": "Si Truyện CV (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.sitruyencv-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.sitruyencv-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.sitruyencv-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.sitruyencv-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1092,9 +1092,9 @@
   {
    "id": "vi.kiritokmn.sonako",
    "name": "Sonako",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.sonako-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.sonako-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.sonako-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.sonako-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1108,9 +1108,9 @@
   {
    "id": "vi.kiritokmn.stvappvi",
    "name": "STV App Vi",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.stvappvi-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.stvappvi-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.stvappvi-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.stvappvi-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1124,9 +1124,9 @@
   {
    "id": "vi.kiritokmn.thegioitruyen",
    "name": "Thế Giới Truyện",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.thegioitruyen-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.thegioitruyen-v609.aix",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.thegioitruyen-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.thegioitruyen-v710.aix",
    "languages": [
     "vi"
    ],
@@ -1140,9 +1140,9 @@
   {
    "id": "vi.kiritokmn.tiemtruyenchu",
    "name": "Tiệm Truyện Chữ (Demo)",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.tiemtruyenchu-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.tiemtruyenchu-v606.aix",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.tiemtruyenchu-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.tiemtruyenchu-v707.aix",
    "languages": [
     "vi"
    ],
@@ -1156,9 +1156,9 @@
   {
    "id": "vi.kiritokmn.tinhlinh",
    "name": "Tinh Linh",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.tinhlinh-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.tinhlinh-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.tinhlinh-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.tinhlinh-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1172,9 +1172,9 @@
   {
    "id": "vi.kiritokmn.truyenc",
    "name": "TruyenC",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.truyenc-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenc-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.truyenc-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenc-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1188,9 +1188,9 @@
   {
    "id": "vi.kiritokmn.truyenchu",
    "name": "TruyenChu",
-   "version": 614,
-   "iconURL": "icons/vi.kiritokmn.truyenchu-v614.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenchu-v614.aix",
+   "version": 715,
+   "iconURL": "icons/vi.kiritokmn.truyenchu-v715.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenchu-v715.aix",
    "languages": [
     "vi"
    ],
@@ -1204,9 +1204,9 @@
   {
    "id": "vi.kiritokmn.truyencv",
    "name": "Mê Truyện CV (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyencv-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyencv-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyencv-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyencv-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1220,9 +1220,9 @@
   {
    "id": "vi.kiritokmn.truyencvio",
    "name": "TruyenCV.io",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.truyencvio-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.truyencvio-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.truyencvio-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.truyencvio-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1236,9 +1236,9 @@
   {
    "id": "vi.kiritokmn.truyendichai",
    "name": "TruyenDich.AI",
-   "version": 610,
-   "iconURL": "icons/vi.kiritokmn.truyendichai-v610.png",
-   "downloadURL": "sources/vi.kiritokmn.truyendichai-v610.aix",
+   "version": 711,
+   "iconURL": "icons/vi.kiritokmn.truyendichai-v711.png",
+   "downloadURL": "sources/vi.kiritokmn.truyendichai-v711.aix",
    "languages": [
     "vi"
    ],
@@ -1252,9 +1252,9 @@
   {
    "id": "vi.kiritokmn.truyendichain",
    "name": "Truyện Dịch AI",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.truyendichain-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.truyendichain-v606.aix",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.truyendichain-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.truyendichain-v707.aix",
    "languages": [
     "vi"
    ],
@@ -1268,9 +1268,9 @@
   {
    "id": "vi.kiritokmn.truyenfull",
    "name": "Truyện Full",
-   "version": 619,
-   "iconURL": "icons/vi.kiritokmn.truyenfull-v619.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenfull-v619.aix",
+   "version": 720,
+   "iconURL": "icons/vi.kiritokmn.truyenfull-v720.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenfull-v720.aix",
    "languages": [
     "vi"
    ],
@@ -1284,9 +1284,9 @@
   {
    "id": "vi.kiritokmn.truyenfulln",
    "name": "Truyện Full",
-   "version": 619,
-   "iconURL": "icons/vi.kiritokmn.truyenfulln-v619.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenfulln-v619.aix",
+   "version": 720,
+   "iconURL": "icons/vi.kiritokmn.truyenfulln-v720.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenfulln-v720.aix",
    "languages": [
     "vi"
    ],
@@ -1300,9 +1300,9 @@
   {
    "id": "vi.kiritokmn.truyengg",
    "name": "TruyenGG",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyengg-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyengg-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyengg-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyengg-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1316,9 +1316,9 @@
   {
    "id": "vi.kiritokmn.truyenh",
    "name": "Truyen H",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyenh-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenh-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyenh-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenh-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1332,9 +1332,9 @@
   {
    "id": "vi.kiritokmn.truyenmoi",
    "name": "Truyện Mới (Ngừng hoạt động)",
-   "version": 612,
-   "iconURL": "icons/vi.kiritokmn.truyenmoi-v612.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenmoi-v612.aix",
+   "version": 713,
+   "iconURL": "icons/vi.kiritokmn.truyenmoi-v713.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenmoi-v713.aix",
    "languages": [
     "vi"
    ],
@@ -1348,9 +1348,9 @@
   {
    "id": "vi.kiritokmn.truyenmoikk",
    "name": "Truyện Mới KK (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyenmoikk-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenmoikk-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyenmoikk-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenmoikk-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1364,9 +1364,9 @@
   {
    "id": "vi.kiritokmn.truyennet",
    "name": "Truyện Net",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.truyennet-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.truyennet-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.truyennet-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.truyennet-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1380,9 +1380,9 @@
   {
    "id": "vi.kiritokmn.truyenqq",
    "name": "Truyện QQ",
-   "version": 630,
-   "iconURL": "icons/vi.kiritokmn.truyenqq-v630.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenqq-v630.aix",
+   "version": 731,
+   "iconURL": "icons/vi.kiritokmn.truyenqq-v731.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenqq-v731.aix",
    "languages": [
     "vi"
    ],
@@ -1396,9 +1396,9 @@
   {
    "id": "vi.kiritokmn.truyenqqc",
    "name": "TruyenQQ",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyenqqc-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenqqc-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyenqqc-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenqqc-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1412,14 +1412,14 @@
   {
    "id": "vi.kiritokmn.truyentranhdammyy",
    "name": "Truyentranhdammyy",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.truyentranhdammyy-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.truyentranhdammyy-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.truyentranhdammyy-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.truyentranhdammyy-v708.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 0,
-   "baseURL": "https://truyentranhdammyy.site",
+   "baseURL": "https://meomeoteam.site",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -1428,9 +1428,9 @@
   {
    "id": "vi.kiritokmn.truyenzhihutonghop",
    "name": "Truyện Zhihu Tổng Hợp",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.truyenzhihutonghop-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.truyenzhihutonghop-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.truyenzhihutonghop-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.truyenzhihutonghop-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1444,9 +1444,9 @@
   {
    "id": "vi.kiritokmn.tutienpro",
    "name": "Tu Tiên (.pro)",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.tutienpro-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.tutienpro-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.tutienpro-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.tutienpro-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1460,9 +1460,9 @@
   {
    "id": "vi.kiritokmn.tvkh",
    "name": "TVKH",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.tvkh-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.tvkh-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.tvkh-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.tvkh-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1475,15 +1475,15 @@
   },
   {
    "id": "vi.kiritokmn.ungtycomics",
-   "name": "Ưng Tỷ Comics (Ngừng hoạt động)",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.ungtycomics-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.ungtycomics-v606.aix",
+   "name": "Ưng Tỷ Comics",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.ungtycomics-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.ungtycomics-v707.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 0,
-   "baseURL": "https://ungtycomicseo.com/",
+   "baseURL": "https://ungtycomics.net/",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -1492,9 +1492,9 @@
   {
    "id": "vi.kiritokmn.valvrareteam",
    "name": "Valvrareteam",
-   "version": 615,
-   "iconURL": "icons/vi.kiritokmn.valvrareteam-v615.png",
-   "downloadURL": "sources/vi.kiritokmn.valvrareteam-v615.aix",
+   "version": 716,
+   "iconURL": "icons/vi.kiritokmn.valvrareteam-v716.png",
+   "downloadURL": "sources/vi.kiritokmn.valvrareteam-v716.aix",
    "languages": [
     "vi"
    ],
@@ -1508,9 +1508,9 @@
   {
    "id": "vi.kiritokmn.viblo",
    "name": "Viblo",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.viblo-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.viblo-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.viblo-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.viblo-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1524,9 +1524,9 @@
   {
    "id": "vi.kiritokmn.vietnamthuquan",
    "name": "Việt Nam Thư Quán",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.vietnamthuquan-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.vietnamthuquan-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.vietnamthuquan-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.vietnamthuquan-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1539,15 +1539,15 @@
   },
   {
    "id": "vi.kiritokmn.vinahentai",
-   "name": "VinaHentai (Ngừng hoạt động)",
-   "version": 609,
-   "iconURL": "icons/vi.kiritokmn.vinahentai-v609.png",
-   "downloadURL": "sources/vi.kiritokmn.vinahentai-v609.aix",
+   "name": "VinaHentai",
+   "version": 710,
+   "iconURL": "icons/vi.kiritokmn.vinahentai-v710.png",
+   "downloadURL": "sources/vi.kiritokmn.vinahentai-v710.aix",
    "languages": [
     "vi"
    ],
    "contentRating": 2,
-   "baseURL": "https://vinahentai.bio",
+   "baseURL": "https://vinahentai.one",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Comic"
@@ -1556,9 +1556,9 @@
   {
    "id": "vi.kiritokmn.vipbachngocsach",
    "name": "【VIP】Bạch Ngọc Sách (Ngừng hoạt động)",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.vipbachngocsach-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.vipbachngocsach-v606.aix",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.vipbachngocsach-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.vipbachngocsach-v707.aix",
    "languages": [
     "vi"
    ],
@@ -1572,9 +1572,9 @@
   {
    "id": "vi.kiritokmn.vivutruyencom",
    "name": "Vivu Truyện",
-   "version": 606,
-   "iconURL": "icons/vi.kiritokmn.vivutruyencom-v606.png",
-   "downloadURL": "sources/vi.kiritokmn.vivutruyencom-v606.aix",
+   "version": 707,
+   "iconURL": "icons/vi.kiritokmn.vivutruyencom-v707.png",
+   "downloadURL": "sources/vi.kiritokmn.vivutruyencom-v707.aix",
    "languages": [
     "vi"
    ],
@@ -1588,9 +1588,9 @@
   {
    "id": "vi.kiritokmn.wattpad",
    "name": "Wattpad - Tiếng Việt",
-   "version": 626,
-   "iconURL": "icons/vi.kiritokmn.wattpad-v626.png",
-   "downloadURL": "sources/vi.kiritokmn.wattpad-v626.aix",
+   "version": 727,
+   "iconURL": "icons/vi.kiritokmn.wattpad-v727.png",
+   "downloadURL": "sources/vi.kiritokmn.wattpad-v727.aix",
    "languages": [
     "vi"
    ],
@@ -1604,9 +1604,9 @@
   {
    "id": "vi.kiritokmn.webtruyenchu",
    "name": "Web Truyện Chữ",
-   "version": 608,
-   "iconURL": "icons/vi.kiritokmn.webtruyenchu-v608.png",
-   "downloadURL": "sources/vi.kiritokmn.webtruyenchu-v608.aix",
+   "version": 709,
+   "iconURL": "icons/vi.kiritokmn.webtruyenchu-v709.png",
+   "downloadURL": "sources/vi.kiritokmn.webtruyenchu-v709.aix",
    "languages": [
     "vi"
    ],
@@ -1620,9 +1620,9 @@
   {
    "id": "vi.kiritokmn.webtruyendich",
    "name": "Web Truyện Dịch",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.webtruyendich-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.webtruyendich-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.webtruyendich-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.webtruyendich-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1636,9 +1636,9 @@
   {
    "id": "vi.kiritokmn.wikidich",
    "name": "Wiki Dịch",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.wikidich-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.wikidich-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.wikidich-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.wikidich-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1652,9 +1652,9 @@
   {
    "id": "vi.kiritokmn.xtruyen",
    "name": "XTruyen",
-   "version": 607,
-   "iconURL": "icons/vi.kiritokmn.xtruyen-v607.png",
-   "downloadURL": "sources/vi.kiritokmn.xtruyen-v607.aix",
+   "version": 708,
+   "iconURL": "icons/vi.kiritokmn.xtruyen-v708.png",
+   "downloadURL": "sources/vi.kiritokmn.xtruyen-v708.aix",
    "languages": [
     "vi"
    ],
@@ -1668,9 +1668,9 @@
   {
    "id": "zh.kiritokmn.07br",
    "name": "07br",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.07br-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.07br-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.07br-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.07br-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1684,9 +1684,9 @@
   {
    "id": "zh.kiritokmn.101kks",
    "name": "101kks",
-   "version": 609,
-   "iconURL": "icons/zh.kiritokmn.101kks-v609.png",
-   "downloadURL": "sources/zh.kiritokmn.101kks-v609.aix",
+   "version": 710,
+   "iconURL": "icons/zh.kiritokmn.101kks-v710.png",
+   "downloadURL": "sources/zh.kiritokmn.101kks-v710.aix",
    "languages": [
     "zh"
    ],
@@ -1700,9 +1700,9 @@
   {
    "id": "zh.kiritokmn.101minc",
    "name": "101Minc",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.101minc-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.101minc-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.101minc-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.101minc-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1716,9 +1716,9 @@
   {
    "id": "zh.kiritokmn.52shukubyquocbao",
    "name": "52shuku",
-   "version": 617,
-   "iconURL": "icons/zh.kiritokmn.52shukubyquocbao-v617.png",
-   "downloadURL": "sources/zh.kiritokmn.52shukubyquocbao-v617.aix",
+   "version": 718,
+   "iconURL": "icons/zh.kiritokmn.52shukubyquocbao-v718.png",
+   "downloadURL": "sources/zh.kiritokmn.52shukubyquocbao-v718.aix",
    "languages": [
     "zh"
    ],
@@ -1732,9 +1732,9 @@
   {
    "id": "zh.kiritokmn.69shuba",
    "name": "69shuba",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.69shuba-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.69shuba-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.69shuba-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.69shuba-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1748,9 +1748,9 @@
   {
    "id": "zh.kiritokmn.69shurepoduongden",
    "name": "69shuba",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.69shurepoduongden-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.69shurepoduongden-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.69shurepoduongden-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.69shurepoduongden-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1764,9 +1764,9 @@
   {
    "id": "zh.kiritokmn.75zwcom",
    "name": "75zwcom",
-   "version": 609,
-   "iconURL": "icons/zh.kiritokmn.75zwcom-v609.png",
-   "downloadURL": "sources/zh.kiritokmn.75zwcom-v609.aix",
+   "version": 710,
+   "iconURL": "icons/zh.kiritokmn.75zwcom-v710.png",
+   "downloadURL": "sources/zh.kiritokmn.75zwcom-v710.aix",
    "languages": [
     "zh"
    ],
@@ -1780,9 +1780,9 @@
   {
    "id": "zh.kiritokmn.8book",
    "name": "8book",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.8book-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.8book-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.8book-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.8book-v709.aix",
    "languages": [
     "zh"
    ],
@@ -1796,9 +1796,9 @@
   {
    "id": "zh.kiritokmn.abcbiquge",
    "name": "笔趣阁-abcbiquge",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.abcbiquge-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.abcbiquge-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.abcbiquge-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.abcbiquge-v709.aix",
    "languages": [
     "zh"
    ],
@@ -1812,9 +1812,9 @@
   {
    "id": "zh.kiritokmn.alicesw",
    "name": "AliceSW",
-   "version": 611,
-   "iconURL": "icons/zh.kiritokmn.alicesw-v611.png",
-   "downloadURL": "sources/zh.kiritokmn.alicesw-v611.aix",
+   "version": 712,
+   "iconURL": "icons/zh.kiritokmn.alicesw-v712.png",
+   "downloadURL": "sources/zh.kiritokmn.alicesw-v712.aix",
    "languages": [
     "zh"
    ],
@@ -1827,15 +1827,15 @@
   },
   {
    "id": "zh.kiritokmn.ciyuanji",
-   "name": "ciyuanji (Ngừng hoạt động)",
-   "version": 610,
-   "iconURL": "icons/zh.kiritokmn.ciyuanji-v610.png",
-   "downloadURL": "sources/zh.kiritokmn.ciyuanji-v610.aix",
+   "name": "ciyuanji",
+   "version": 711,
+   "iconURL": "icons/zh.kiritokmn.ciyuanji-v711.png",
+   "downloadURL": "sources/zh.kiritokmn.ciyuanji-v711.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://m.ciyuanji.com",
+   "baseURL": "https://www.ciyuanji.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -1844,9 +1844,9 @@
   {
    "id": "zh.kiritokmn.czbooksrepoduongden",
    "name": "czbooks - repo Đường đen",
-   "version": 612,
-   "iconURL": "icons/zh.kiritokmn.czbooksrepoduongden-v612.png",
-   "downloadURL": "sources/zh.kiritokmn.czbooksrepoduongden-v612.aix",
+   "version": 713,
+   "iconURL": "icons/zh.kiritokmn.czbooksrepoduongden-v713.png",
+   "downloadURL": "sources/zh.kiritokmn.czbooksrepoduongden-v713.aix",
    "languages": [
     "zh"
    ],
@@ -1860,9 +1860,9 @@
   {
    "id": "zh.kiritokmn.deqixs",
    "name": "Deqixs",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.deqixs-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.deqixs-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.deqixs-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.deqixs-v709.aix",
    "languages": [
     "zh"
    ],
@@ -1876,9 +1876,9 @@
   {
    "id": "zh.kiritokmn.douban",
    "name": "douban",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.douban-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.douban-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.douban-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.douban-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1892,9 +1892,9 @@
   {
    "id": "zh.kiritokmn.duahau",
    "name": "Dưa Hấu (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.duahau-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.duahau-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.duahau-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.duahau-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1908,9 +1908,9 @@
   {
    "id": "zh.kiritokmn.faloo",
    "name": "bFaloo (飞卢小说)",
-   "version": 610,
-   "iconURL": "icons/zh.kiritokmn.faloo-v610.png",
-   "downloadURL": "sources/zh.kiritokmn.faloo-v610.aix",
+   "version": 711,
+   "iconURL": "icons/zh.kiritokmn.faloo-v711.png",
+   "downloadURL": "sources/zh.kiritokmn.faloo-v711.aix",
    "languages": [
     "zh"
    ],
@@ -1924,9 +1924,9 @@
   {
    "id": "zh.kiritokmn.gongzicp",
    "name": "gongzicp",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.gongzicp-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.gongzicp-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.gongzicp-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.gongzicp-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1940,9 +1940,9 @@
   {
    "id": "zh.kiritokmn.html5qqcom",
    "name": "html5.qq.com",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.html5qqcom-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.html5qqcom-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.html5qqcom-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.html5qqcom-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1956,9 +1956,9 @@
   {
    "id": "zh.kiritokmn.idejian",
    "name": "idejian",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.idejian-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.idejian-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.idejian-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.idejian-v708.aix",
    "languages": [
     "zh"
    ],
@@ -1972,9 +1972,9 @@
   {
    "id": "zh.kiritokmn.ijjjxsxzw",
    "name": "ijjjxsxzw",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.ijjjxsxzw-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.ijjjxsxzw-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.ijjjxsxzw-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.ijjjxsxzw-v709.aix",
    "languages": [
     "zh"
    ],
@@ -1988,9 +1988,9 @@
   {
    "id": "zh.kiritokmn.ixdzs8",
    "name": "ixdzs8",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.ixdzs8-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.ixdzs8-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.ixdzs8-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.ixdzs8-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2004,9 +2004,9 @@
   {
    "id": "zh.kiritokmn.jjwxcrepoduongden",
    "name": "Jjwxc-repo duongden💰✅",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.jjwxcrepoduongden-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.jjwxcrepoduongden-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.jjwxcrepoduongden-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.jjwxcrepoduongden-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2020,9 +2020,9 @@
   {
    "id": "zh.kiritokmn.jjwxctangiang",
    "name": "JJWXC · Tấn Giang",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.jjwxctangiang-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.jjwxctangiang-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.jjwxctangiang-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.jjwxctangiang-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2036,9 +2036,9 @@
   {
    "id": "zh.kiritokmn.langgee",
    "name": "Langgee (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.langgee-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.langgee-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.langgee-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.langgee-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2052,14 +2052,14 @@
   {
    "id": "zh.kiritokmn.lofter",
    "name": "LOFTER",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.lofter-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.lofter-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.lofter-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.lofter-v709.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://www.suduguu.com",
+   "baseURL": "https://www.sudugu520.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2068,9 +2068,9 @@
   {
    "id": "zh.kiritokmn.piaotia",
    "name": "飘天文学",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.piaotia-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.piaotia-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.piaotia-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.piaotia-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2084,9 +2084,9 @@
   {
    "id": "zh.kiritokmn.piaotianapp",
    "name": "piaotian-app",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.piaotianapp-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.piaotianapp-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.piaotianapp-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.piaotianapp-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2100,9 +2100,9 @@
   {
    "id": "zh.kiritokmn.po18",
    "name": "po18",
-   "version": 606,
-   "iconURL": "icons/zh.kiritokmn.po18-v606.png",
-   "downloadURL": "sources/zh.kiritokmn.po18-v606.aix",
+   "version": 707,
+   "iconURL": "icons/zh.kiritokmn.po18-v707.png",
+   "downloadURL": "sources/zh.kiritokmn.po18-v707.aix",
    "languages": [
     "zh"
    ],
@@ -2116,9 +2116,9 @@
   {
    "id": "zh.kiritokmn.po18sm",
    "name": "po18sm",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.po18sm-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.po18sm-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.po18sm-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.po18sm-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2131,15 +2131,15 @@
   },
   {
    "id": "zh.kiritokmn.qimao",
-   "name": "Qimao (七猫文化) (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.qimao-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.qimao-v607.aix",
+   "name": "Qimao (七猫文化)",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.qimao-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.qimao-v708.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://www.qimao.com",
+   "baseURL": "https://www.wtzw.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2148,9 +2148,9 @@
   {
    "id": "zh.kiritokmn.qmbook",
    "name": "qmbook",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.qmbook-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.qmbook-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.qmbook-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.qmbook-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2164,14 +2164,14 @@
   {
    "id": "zh.kiritokmn.quanben",
    "name": "quanben",
-   "version": 609,
-   "iconURL": "icons/zh.kiritokmn.quanben-v609.png",
-   "downloadURL": "sources/zh.kiritokmn.quanben-v609.aix",
+   "version": 710,
+   "iconURL": "icons/zh.kiritokmn.quanben-v710.png",
+   "downloadURL": "sources/zh.kiritokmn.quanben-v710.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://quanben.io",
+   "baseURL": "https://quanben5.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2180,9 +2180,9 @@
   {
    "id": "zh.kiritokmn.quanwenyuedu",
    "name": "quanwenyuedu (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.quanwenyuedu-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.quanwenyuedu-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.quanwenyuedu-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.quanwenyuedu-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2196,9 +2196,9 @@
   {
    "id": "zh.kiritokmn.shubenshu",
    "name": "书本书 Shubenshu",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.shubenshu-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.shubenshu-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.shubenshu-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.shubenshu-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2212,9 +2212,9 @@
   {
    "id": "zh.kiritokmn.snapd",
    "name": "Snapd",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.snapd-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.snapd-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.snapd-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.snapd-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2228,9 +2228,9 @@
   {
    "id": "zh.kiritokmn.sobqg",
    "name": "搜笔趣阁",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.sobqg-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.sobqg-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.sobqg-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.sobqg-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2244,9 +2244,9 @@
   {
    "id": "zh.kiritokmn.sohu",
    "name": "sohu",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.sohu-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.sohu-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.sohu-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.sohu-v709.aix",
    "languages": [
     "zh"
    ],
@@ -2260,9 +2260,9 @@
   {
    "id": "zh.kiritokmn.soixamfanqie",
    "name": "Sói Xám (Fanqie) (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.soixamfanqie-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.soixamfanqie-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.soixamfanqie-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.soixamfanqie-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2276,14 +2276,14 @@
   {
    "id": "zh.kiritokmn.sudugu",
    "name": "sudugu",
-   "version": 608,
-   "iconURL": "icons/zh.kiritokmn.sudugu-v608.png",
-   "downloadURL": "sources/zh.kiritokmn.sudugu-v608.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.sudugu-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.sudugu-v709.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://www.suduguu.com",
+   "baseURL": "https://www.sudugu520.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2292,14 +2292,14 @@
   {
    "id": "zh.kiritokmn.sweetastes",
    "name": "sweetastes",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.sweetastes-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.sweetastes-v607.aix",
+   "version": 709,
+   "iconURL": "icons/zh.kiritokmn.sweetastes-v709.png",
+   "downloadURL": "sources/zh.kiritokmn.sweetastes-v709.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://baby0world.com",
+   "baseURL": "https://wduiwg.com",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2308,9 +2308,9 @@
   {
    "id": "zh.kiritokmn.taonovel",
    "name": "TaoNovel",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.taonovel-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.taonovel-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.taonovel-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.taonovel-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2324,9 +2324,9 @@
   {
    "id": "zh.kiritokmn.uukanshu",
    "name": "uukanshu",
-   "version": 609,
-   "iconURL": "icons/zh.kiritokmn.uukanshu-v609.png",
-   "downloadURL": "sources/zh.kiritokmn.uukanshu-v609.aix",
+   "version": 710,
+   "iconURL": "icons/zh.kiritokmn.uukanshu-v710.png",
+   "downloadURL": "sources/zh.kiritokmn.uukanshu-v710.aix",
    "languages": [
     "zh"
    ],
@@ -2340,9 +2340,9 @@
   {
    "id": "zh.kiritokmn.weibo",
    "name": "Weibo",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.weibo-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.weibo-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.weibo-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.weibo-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2356,9 +2356,9 @@
   {
    "id": "zh.kiritokmn.wodeshucheng5",
    "name": "wodeshucheng5",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.wodeshucheng5-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.wodeshucheng5-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.wodeshucheng5-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.wodeshucheng5-v708.aix",
    "languages": [
     "zh"
    ],
@@ -2372,9 +2372,9 @@
   {
    "id": "zh.kiritokmn.xbanxiarepoduongden",
    "name": "Xbanxia - repo Đường đen",
-   "version": 609,
-   "iconURL": "icons/zh.kiritokmn.xbanxiarepoduongden-v609.png",
-   "downloadURL": "sources/zh.kiritokmn.xbanxiarepoduongden-v609.aix",
+   "version": 710,
+   "iconURL": "icons/zh.kiritokmn.xbanxiarepoduongden-v710.png",
+   "downloadURL": "sources/zh.kiritokmn.xbanxiarepoduongden-v710.aix",
    "languages": [
     "zh"
    ],
@@ -2388,9 +2388,9 @@
   {
    "id": "zh.kiritokmn.xianqihaotiamiapp",
    "name": "言情小说阁 (APP)",
-   "version": 606,
-   "iconURL": "icons/zh.kiritokmn.xianqihaotiamiapp-v606.png",
-   "downloadURL": "sources/zh.kiritokmn.xianqihaotiamiapp-v606.aix",
+   "version": 707,
+   "iconURL": "icons/zh.kiritokmn.xianqihaotiamiapp-v707.png",
+   "downloadURL": "sources/zh.kiritokmn.xianqihaotiamiapp-v707.aix",
    "languages": [
     "zh"
    ],
@@ -2403,15 +2403,15 @@
   },
   {
    "id": "zh.kiritokmn.xsw",
-   "name": "xsw (Ngừng hoạt động)",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.xsw-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.xsw-v607.aix",
+   "name": "xsw",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.xsw-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.xsw-v708.aix",
    "languages": [
     "zh"
    ],
    "contentRating": 0,
-   "baseURL": "https://m.xsw.tw",
+   "baseURL": "https://www.twkan.cc",
    "minAppVersion": "0.8.3",
    "altNames": [
     "Novel"
@@ -2420,9 +2420,9 @@
   {
    "id": "zh.kiritokmn.ypshuobinhluansach",
    "name": "YPShuo - Bình luận sách",
-   "version": 607,
-   "iconURL": "icons/zh.kiritokmn.ypshuobinhluansach-v607.png",
-   "downloadURL": "sources/zh.kiritokmn.ypshuobinhluansach-v607.aix",
+   "version": 708,
+   "iconURL": "icons/zh.kiritokmn.ypshuobinhluansach-v708.png",
+   "downloadURL": "sources/zh.kiritokmn.ypshuobinhluansach-v708.aix",
    "languages": [
     "zh"
    ],

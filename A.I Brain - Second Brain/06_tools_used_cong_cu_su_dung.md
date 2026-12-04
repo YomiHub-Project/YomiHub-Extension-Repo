@@ -39,3 +39,10 @@
 - Aidoku dựng trên máy đám mây: `git clone --depth 1 --filter=blob:none --sparse -b 1.97.0 rust-lang/rust` + `sparse-checkout set library`, symlink vào `rustlib/src/rust/library`; đưa mã từ Windows lên bằng `tar -czf _work/v010/src.tgz sources lib runtime hosts data tools aidoku package.json` → `device_stage_files`; trả `repo/aidoku` về bằng tgz + `tar -xzf` trên Windows. Cargo 217–244 s.
 - Lệnh `git status`/`grep -r` trên ổ gắn của máy ảo Linux rất chậm (hết giờ 60 s) → chạy git qua runner Windows.
 - Đồng hồ: lấy giờ thật bằng `TZ=Asia/Ho_Chi_Minh date +%H:%M` khi ghi tiến độ (đừng ước lượng).
+
+## Bổ sung 0.1.1 (04/12/2026)
+- **Claude in Chrome** nối được với trình duyệt **Cốc Cốc** của chủ dự án (thiết bị "Browser 1") → đọc trang đã đăng nhập sẵn (Dâm Cô Nương, SayHentai, HentaiCube). Computer use cấp Cốc Cốc ở mức `full`, nhưng thao tác web vẫn làm qua Claude in Chrome.
+- Luồng đồng bộ mã: sửa ở máy đám mây (`/home/claude/repo`, `git init` làm mốc) → `sync.sh N` gói các tệp đổi (bỏ đầu ra dựng, `flavors.json`) thành `/mnt/user-data/outputs/sync_N.tgz` → `device_commit_files` tới `_work/v011/x/` → `tar -xzf` bằng `device_bash`. `device_commit_files` không ghi đè tệp mà phiên chưa đọc → luôn gửi qua gói tgz.
+- Máy đám mây dựng Aidoku: Rust 1.97 có sẵn; `git clone --depth 1 --filter=blob:none --sparse -b 1.97.0 rust-lang/rust` + `sparse-checkout set library`, symlink vào `$(rustc --print sysroot)/lib/rustlib/src/rust/library`; `AIDOKU_BUILD_STD=1 node tools/build/aidoku-build.mjs --jobs 8` (cargo 231 s, 152 gói 21,8 MB) → tgz 24 MB (giới hạn đọc 25 MB/tệp của `device_commit_files`).
+- `npm run build` trên Windows 0.1.1 mất ~4–10 phút (Antigravity chạy song song); máy đám mây ~1,5 phút → dựng thử/kiểm category trên đám mây trước.
+- vBook không có trên Google Play (Note9 báo "Không tìm thấy mục nào"); không cài APK từ kho bên thứ ba.

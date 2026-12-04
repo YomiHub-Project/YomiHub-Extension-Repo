@@ -32,6 +32,7 @@ function parseChapHtml(html, slug, seen, chapters) {
 }
 
 function execute(url) {
+    var startMs = Date.now();
     var storyUrl = resolveUrl(url);
     // TOC có chapter links + paging trong static HTML → HTTP trực tiếp
     var res = fetchRetry(storyUrl);
@@ -79,9 +80,10 @@ function execute(url) {
         }
     }
 
-    // Fetch các trang chương còn lại qua AJAX API (tối đa 50 trang — ~2500 chương)
+    // Fetch các trang chương còn lại qua AJAX API (giới hạn thời gian để không quá timeout)
     if (bookId && totalPages > 1) {
-        for (var p = 2; p <= totalPages && p <= 50; p++) {
+        for (var p = 2; p <= totalPages && p <= 20; p++) {
+            if (Date.now() - startMs > 38000) break;
             var pageRes = fetchRetry(BASE_URL + "/get/listchap/" + bookId + "?page=" + p);
             if (!pageRes || !pageRes.ok) break;
             var json;

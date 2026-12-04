@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Roads Team",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://roadsteami.net",
-    "description": "Roads Team — Kiritokmn Extension Repo",
+    "description": "Roads Team — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "roadsteami\\.net",
     "type": "comic",

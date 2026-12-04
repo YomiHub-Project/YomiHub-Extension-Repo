@@ -27,7 +27,7 @@ if (opt('--dns')) {
 const dir = path.join(ROOT, '.build');
 // ---- 0.0.5: --stream = also download the first KB of the first stream / first HLS segment (extra step `stream`, reported only, not part of `pass`)
 const STREAM = args.includes('--stream'); let probeStream = null, h2f = null;
-if (STREAM) { const sp = await import('./streamprobe.mjs'); probeStream = sp.probeStream; h2f = sp.h2fetch; }
+{ const sp = await import('./streamprobe.mjs'); h2f = sp.h2fetch; if (STREAM) probeStream = sp.probeStream; } // 0.1.1: h2f always loaded (HTTP/2 retry of Cloudflare 403 in the Node host)
 // ---- 0.0.4: record / replay of HTTP traffic (wraps the global fetch used by the Node host)
 const REC = opt('--record'), REP = opt('--replay'); const misses = [];
 if (REC || REP) {
@@ -46,6 +46,9 @@ if (REC || REP) {
   };
   globalThis.fetch = wrap(globalThis.fetch); if (h2f) h2f = wrap(h2f, 'H2GET');
 }
+// 0.1.1: the Node host (hosts/node-runtime.js) retries a Cloudflare 403 over HTTP/2, like OkHttp does natively in the APKs
+// (streamc.xyz embeds of NguonC / MotChill answer 403 to HTTP/1.1 and 200 to HTTP/2 with the same headers).
+globalThis.__kmnH2 = h2f;
 // ---- 0.0.4: list entries that are really site menu / category links ("Manhwa", "Thể loại", /the-loai/...) must not count as a pass
 const MENU_NAME = /^(trang chủ|home|thể loại|the loai|danh sách( truyện)?|manhwa|manhua|manga|comic|novel|truyện (mới|hot|full|tranh|chữ)|top|bxh|bảng xếp hạng|đăng nhập|đăng ký|login|register|tìm kiếm|search|liên hệ|giới thiệu|lịch sử|theo dõi|xem thêm|more|categories|genres?|lịch sử( đọc)?|truyện đã lưu|tìm kiếm nâng cao|album( cộng đồng)?|thư viện|bookmark|history|library|首页|分类|排行榜|书架|登录|注册)$/i;
 const MENU_LINK = /\/(the-loai|theloai|category|categories|genre|genres|tag|tags|danh-sach|tim-kiem|search|tac-gia|author|login|dang-nhap|register|lien-he|contact|lib|library|albums?|history|lich-su|follows?|theo-doi|bookmarks?)(\/|\?|\.html|$)/i;

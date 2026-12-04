@@ -2,9 +2,9 @@
   "metadata": {
     "name": "LuotTruyen",
     "author": "Gold2k2k2k (Kiritokmn repack)",
-    "version": 13,
-    "source": "https://luottruyen21.com",
-    "regexp": "luottruyen21\\.com|luottruyen7\\.com",
+    "version": 14,
+    "source": "https://luottruyen.net",
+    "regexp": "luottruyen\\.net|luottruyen22\\.com|luottruyen21\\.com|luottruyen7\\.com",
     "description": "Lượt Truyện - Đọc truyện tranh online — gốc: Gold2k2k2k (Gold2k2k2k/HTri-Vbook-Ext)",
     "locale": "vi_VN",
     "type": "comic",
@@ -26,8 +26,10 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "mode": "input",
       "format": "text",
-      "default": "https://luottruyen21.com",
+      "default": "https://luottruyen.net",
       "values": [
+        "https://luottruyen.net",
+        "https://luottruyen22.com",
         "https://luottruyen21.com",
         "https://luottruyen7.com"
       ]

@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Novel Next",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://novelnext.me",
-    "description": "Novel Next — Kiritokmn Extension Repo",
+    "description": "Novel Next — YomiHub Extension Repo",
     "locale": "en",
     "regexp": "novelnext\\.me",
     "type": "novel",

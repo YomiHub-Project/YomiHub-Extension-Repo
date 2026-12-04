@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Hắc Ám Chi Các",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://haccbl.xyz",
-    "description": "Hắc Ám Chi Các — Kiritokmn Extension Repo",
+    "description": "Hắc Ám Chi Các — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "haccbl\\.xyz",
     "type": "comic",

@@ -134,7 +134,10 @@ const baseMeta = {
   signingKeyFingerprint: String(fingerprint || '').toLowerCase().replace(/[^0-9a-f]/g, ''),
 };
 
-fs.writeFileSync(path.join(OUT, 'index.min.json'), JSON.stringify(index));
+// 0.1.1: the combined root index carries Anime + Manga only. Novel APKs are versioned like manga extensions (lib 1.4),
+// so Aniyomi/Mihon/Nekoyomi listed them in the MANGA section of a combined repo (yêu cầu phân loại: Novel chỉ ở mục Novel).
+// Novel APKs stay in repo/novel/index.min.json (Nekoyomi Novel); their files are still hardlinked in repo/apk/.
+fs.writeFileSync(path.join(OUT, 'index.min.json'), JSON.stringify(index.filter(e => !/\.novelextension\./.test(e.pkg))));
 fs.writeFileSync(path.join(OUT, 'repo.json'), JSON.stringify({ meta: baseMeta }, null, 1));
 
 const labels = { anime: 'Anime', manga: 'Manga', novel: 'Novel' };

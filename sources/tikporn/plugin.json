@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Tik.Porn",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://tik.porn",
-    "description": "Tik.Porn — Kiritokmn Extension Repo",
+    "description": "Tik.Porn — YomiHub Extension Repo",
     "locale": "global",
     "regexp": "tik\\.porn",
     "type": "video",

@@ -1,6 +1,6 @@
 {
- "version": "0.6.7",
- "note": "Tiện ích YomiHub (định dạng Mangayomi JS, gồm _common.js). Chuyển từ bản tích hợp sẵn trong YomiHub 0.5.3. Cùng id với bản tích hợp cũ để bản đã cài nhận cập nhật từ repo.",
+ "version": "0.6.8",
+ "note": "Tiện ích YomiHub (định dạng Mangayomi JS, gồm _common.js). Chuyển từ bản tích hợp sẵn trong YomiHub 0.5.3. Cùng id với bản tích hợp cũ để bản đã cài nhận cập nhật từ repo. | 0.1.1 (04/12/2026): haychill/xoilac/motphim/damconuong dùng bản kho đã sửa (useRepo) — bản viết tay trỏ tên miền cũ (yhtest 14/29).",
  "sources": [
   {
    "id": 920260001,
@@ -228,14 +228,15 @@
    "id": 920260018,
    "name": "HayChill",
    "asset": "haychill.js",
-   "baseUrl": "https://phimhaychill.org",
+   "baseUrl": "https://phimhaychillb.top",
    "itemType": 1,
    "appVersion": "0.2.7",
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://haychill.tv/favicon.ico",
    "notes": "Kho phim bom tấn, phim bộ, phim lẻ Vietsub cập nhật nhanh.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "haychill"
   },
   {
    "id": 920260019,
@@ -293,14 +294,15 @@
    "id": 920260023,
    "name": "Dâm Cô Nương (18+)",
    "asset": "damconuong.js",
-   "baseUrl": "https://damconuong.pet",
+   "baseUrl": "https://damconuong.cafe",
    "itemType": 0,
    "appVersion": "0.2.8",
    "nsfw": true,
    "lang": "vi",
    "iconUrl": "https://damconuong.pet/favicon.ico",
    "notes": "Truyện tranh 18+ sắc hiệp, manhwa 18+ Vietsub. Địa chỉ phụ: damconuong.name.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "damconuong"
   },
   {
    "id": 920260024,
@@ -319,14 +321,15 @@
    "id": 920260025,
    "name": "Xôi Lạc TV",
    "asset": "xoilac.js",
-   "baseUrl": "https://xoilacxxi.cc",
+   "baseUrl": "https://xoilacvcl.tv",
    "itemType": 1,
    "appVersion": "0.2.8",
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://xoilacxxi.cc/favicon.ico",
    "notes": "Xem trực tiếp bóng đá, thể thao, phát lại video HD. Địa chỉ phụ: xoilacvb.cc, xoilac32.org.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "xoilac"
   },
   {
    "id": 920260026,
@@ -345,14 +348,15 @@
    "id": 920260027,
    "name": "MotPhim",
    "asset": "motphim.js",
-   "baseUrl": "https://motphimc.my",
+   "baseUrl": "https://motchill.one",
    "itemType": 1,
    "appVersion": "0.3.8",
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://motphimc.my/favicon.ico",
    "notes": "Kho phim MotPhim / MotChill Vietsub. Tên miền dự phòng: motphim.website, motchill10.io.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "motphim"
   },
   {
    "id": 920260028,

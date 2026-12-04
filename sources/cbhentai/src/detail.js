@@ -3,23 +3,16 @@ load("config.js");
 function execute(url) {
     var storyUrl = resolveUrl(url);
     var res = fetch(storyUrl, FETCH_OPTIONS);
+    checkCloudflare(res);
     if (!res || !res.ok) return Response.error("Mở browser lên mà verify Cloudflare đi bạn ơi");
     var doc = res.html();
     if (!doc) return Response.error("Không đọc được nội dung trang");
 
-    // Cover - dùng srcset để lấy ảnh gốc (entry cuối cùng)
+    // Cover - dùng srcset/lazy fallback để lấy ảnh gốc
     var cover = "";
     var imgEl = selFirst(doc, ".summary-image img, .summary_image img");
     if (imgEl) {
-        var srcset = imgEl.attr("srcset") || "";
-        if (srcset) {
-            // srcset: "url1 175w, url2 193w, url3.webp 351w" → lấy entry cuối
-            var entries = srcset.split(",");
-            var lastEntry = entries[entries.length - 1].replace(/^\s+/, "").split(/\s+/)[0];
-            cover = lastEntry || stripSizeSuffix(imgEl.attr("src") || "");
-        } else {
-            cover = stripSizeSuffix(imgEl.attr("src") || "");
-        }
+        cover = pickImg(imgEl);
     }
 
     // Tiêu đề - dùng .ownText() không được trên vBook, dùng cách xóa badge span

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Truyentranhdammyy",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://truyentranhdammyy.site",
+    "version": 8,
+    "source": "https://meomeoteam.site",
     "description": "Truyentranhdammyy — Kiritokmn Extension Repo",
     "locale": "vi",
-    "regexp": "truyentranhdammyy\\.site",
+    "regexp": "meomeoteam\\.site|truyentranhdammyy\\.site",
     "type": "comic",
     "nsfw": false
   },
@@ -22,8 +22,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://truyentranhdammyy.site",
+      "default": "https://meomeoteam.site",
       "values": [
+        "https://meomeoteam.site",
         "https://truyentranhdammyy.site"
       ],
       "mode": "input",

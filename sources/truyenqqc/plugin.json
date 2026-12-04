@@ -2,9 +2,9 @@
   "metadata": {
     "name": "TruyenQQ",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://truyenqq.com.vn",
-    "description": "TruyenQQ — Kiritokmn Extension Repo",
+    "description": "TruyenQQ — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "truyenqq\\.com\\.vn",
     "type": "comic",

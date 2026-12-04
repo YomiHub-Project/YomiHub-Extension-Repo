@@ -2,11 +2,11 @@
   "metadata": {
     "name": "VinaHentai",
     "author": "Kiritokmn",
-    "version": 9,
-    "source": "https://vinahentai.bio",
+    "version": 10,
+    "source": "https://vinahentai.one",
     "description": "VinaHentai — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "vinahentai\\.bio",
+    "regexp": "vinahentai\\.(one|bio|bond)",
     "type": "comic",
     "nsfw": true
   },
@@ -21,8 +21,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://vinahentai.bio",
+      "default": "https://vinahentai.one",
       "values": [
+        "https://vinahentai.one",
         "https://vinahentai.bio",
         "https://vinahentai.bond"
       ],

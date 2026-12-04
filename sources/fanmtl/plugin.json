@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Fan MTL",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://www.fanmtl.com",
-    "description": "Fan MTL — Kiritokmn Extension Repo",
+    "description": "Fan MTL — YomiHub Extension Repo",
     "locale": "en",
     "regexp": "fanmtl\\.com",
     "type": "novel",

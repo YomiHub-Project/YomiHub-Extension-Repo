@@ -22,16 +22,21 @@ const walk = (d, rel = '') => fs.readdirSync(d).flatMap(f => {
   const p = path.join(d, f), r = rel ? rel + '/' + f : f;
   return fs.statSync(p).isDirectory() ? walk(p, r) : [r];
 });
+// 0.1.1: `dir` may be a list (the Mangayomi/YomiHub zip also carries repo/yomihub/, the hand-written YomiHub sources)
 const pack = (dir, name, filter = () => true) => {
-  const d = path.join(ROOT, 'repo', dir);
-  if (!fs.existsSync(d)) return;
-  const files = walk(d).filter(filter).map(f => ({ name: dir + '/' + f, data: fs.readFileSync(path.join(d, f)) }));
+  const files = [];
+  for (const one of [].concat(dir)) {
+    const d = path.join(ROOT, 'repo', one);
+    if (!fs.existsSync(d)) continue;
+    files.push(...walk(d).filter(filter).map(f => ({ name: one + '/' + f, data: fs.readFileSync(path.join(d, f)) })));
+  }
+  if (!files.length) return;
   fs.writeFileSync(path.join(OUT, name), makeZip(files));
   console.log(name, files.length);
 };
 
 pack('vbook', `YomiHub-Extension-${V}-vbook-leechtext.zip`);
-pack('mangayomi', `YomiHub-Extension-${V}-mangayomi-yomihub.zip`);
+pack(['mangayomi', 'yomihub'], `YomiHub-Extension-${V}-mangayomi-yomihub.zip`);
 pack('lnreader', `YomiHub-Extension-${V}-lnreader-ireader.zip`);
 
 // individual extension APKs (already compressed -> the zip just bundles them)

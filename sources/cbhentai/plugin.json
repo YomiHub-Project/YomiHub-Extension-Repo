@@ -2,9 +2,9 @@
   "metadata": {
     "name": "HentaiCube -18+ (iOS)",
     "author": "hieu05 (Kiritokmn repack)",
-    "version": 21,
+    "version": 22,
     "source": "https://hentaicube.xyz",
-    "regexp": "(hentaicube\\.xyz|2tencb\\.pro)\\/read\\/[^\\/]+\\/?$",
+    "regexp": "(hentaicube\\.xyz|2tencb\\.pro|hentaicb\\.help)\\/read\\/[^\\/]+\\/?$",
     "description": "HentaiCube - Truyện Hentai Online 18+ (forked from Meo) — gốc: hieu05 (yae-miko-313/ext-vbook)",
     "locale": "vi_VN",
     "tag": "NSFW",
@@ -28,7 +28,8 @@
       "default": "https://hentaicube.xyz",
       "values": [
         "https://hentaicube.xyz",
-        "https://2tencb.pro"
+        "https://2tencb.pro",
+        "https://hentaicb.help"
       ],
       "mode": "select",
       "format": "text"

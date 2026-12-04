@@ -1,135 +1,69 @@
 load("config.js");
 
 function execute(url) {
-    var res = fetchRetry(url);
+    var res = fetchRetry(resolveUrl(url));
     if (!res || !res.ok) return Response.error("Không tải được trang truyện");
     var doc = res.html();
     if (!doc) return Response.error("Không parse được HTML");
 
-    // ─── Title ────────────────────────────────────────────────────────────
-    var titleEl = selFirst(doc, "h1.title-detail");
-    var name = titleEl ? titleEl.text().trim() : "";
-
-    // ─── Cover ────────────────────────────────────────────────────────────
-    var coverEl = selFirst(doc, "div.col-image div.avatar img");
-    var cover = "";
-    if (coverEl) {
-        cover = coverEl.attr("src") || "";
-        if (cover && cover.indexOf("http") !== 0) cover = resolveUrl(cover);
-    }
-
-    // ─── Author ───────────────────────────────────────────────────────────
-    var author = "";
-    var authorLi = selFirst(doc, "li.author");
-    if (authorLi) {
-        var authorVal = selFirst(authorLi, "p.col-xs-10");
-        if (authorVal) author = authorVal.text().trim();
-    }
-
-    // ─── Status ───────────────────────────────────────────────────────────
-    var ongoing = true;
-    var statusText = "";
-    var statusLi = selFirst(doc, "li.status");
-    if (statusLi) {
-        var statusVal = selFirst(statusLi, "p.col-xs-10");
-        if (statusVal) {
-            statusText = statusVal.text().trim();
-            if (statusText.indexOf("Hoàn thành") >= 0 || statusText.indexOf("Full") >= 0) {
-                ongoing = false;
-            }
+    if (isNetSite()) {
+        var nameEl = selFirst(doc, "h1[itemprop=name], h1");
+        var name = nameEl ? nameEl.text().trim() : "";
+        var covEl = selFirst(doc, ".book-info .poster img, img[itemprop=image]");
+        var cover = covEl ? resolveUrl(covEl.attr("src") || "") : "";
+        var author = "";
+        var authorEl = selFirst(doc, ".book-meta .line:contains(Tác giả) .result");
+        if (authorEl) author = authorEl.text().trim();
+        var statusEl = selFirst(doc, ".book-meta .line:contains(Trạng thái) .result");
+        var statusText = statusEl ? statusEl.text().trim() : "";
+        var ongoing = !/(hoàn thành|full)/i.test(statusText);
+        var descEl = selFirst(doc, "[itemprop=description]");
+        var description = descEl ? descEl.text().trim() : "";
+        var genres = [];
+        var gLinks = doc.select(".book-info a[href*='/the-loai/']");
+        for (var i = 0; i < gLinks.size(); i++) {
+            var ga = gLinks.get(i);
+            var gt = ga.text().trim();
+            var gh = ga.attr("href") || "";
+            if (gt && gh) genres.push({ title: gt, input: resolveUrl(gh), script: "gen.js" });
         }
-    }
-
-    // ─── Views ────────────────────────────────────────────────────────────
-    var views = "";
-    var viewEl = selFirst(doc, "div.col-image div.avatar span.view");
-    if (viewEl) views = viewEl.text().trim().replace(/\s+/g, " ");
-
-    // ─── Rating ───────────────────────────────────────────────────────────
-    var ratingAvg = "";
-    var ratingCount = "";
-    var ratingAvgEl = selFirst(doc, "span.rating-average");
-    if (ratingAvgEl) ratingAvg = ratingAvgEl.text().trim();
-    var ratingCountEl = selFirst(doc, "span.rating-count");
-    if (ratingCountEl) ratingCount = ratingCountEl.text().trim();
-
-    // ─── Followers ────────────────────────────────────────────────────────
-    var followers = "";
-    var followEl = selFirst(doc, "div.follow b");
-    if (followEl) followers = followEl.text().trim();
-
-    // ─── Description (chỉ giới thiệu truyện) ─────────────────────────────
-    var description = "";
-    var descEl = selFirst(doc, "div.detail-content p#summary");
-    if (descEl) description = descEl.text().trim();
-    if (!description || description === "Updating") {
-        description = "";
-    }
-
-    // ─── Detail (thông tin) ───────────────────────────────────────────────
-    var detailParts = [];
-    if (statusText) detailParts.push("Tình trạng: " + statusText);
-    if (author && author !== "Đang cập nhật") detailParts.push("Tác giả: " + author);
-    if (views) detailParts.push("👁 Lượt xem: " + views);
-    if (followers) detailParts.push("🔖 Theo dõi: " + followers);
-    if (ratingAvg) {
-        var ratingStr = "⭐ Đánh giá: " + ratingAvg + "/5";
-        if (ratingCount) ratingStr += " (" + ratingCount + ")";
-        detailParts.push(ratingStr);
-    }
-    var detail = detailParts.join("<br>");
-
-    // ─── Genres ───────────────────────────────────────────────────────────
-    var genres = [];
-    var genreLinks = doc.select("a.tr-theloai");
-    for (var i = 0; i < genreLinks.size(); i++) {
-        var gLink = genreLinks.get(i);
-        var gName = gLink.text().trim();
-        var gHref = gLink.attr("href") || "";
-        if (!gName) continue;
-        genres.push({
-            title: gName,
-            input: resolveUrl(gHref),
-            script: "gen.js"
+        return Response.success({
+            name: name,
+            cover: cover,
+            host: HOST,
+            author: author,
+            description: description,
+            detail: statusText ? ("Tình trạng: " + statusText) : "",
+            ongoing: ongoing,
+            genres: genres
         });
     }
 
-    // ─── Suggests ─────────────────────────────────────────────────────────
-    var suggests = [];
-    if (author && author !== "Đang cập nhật") {
-        suggests.push({
-            title: "Cùng tác giả: " + author,
-            input: BASE_URL + "/tim-truyen?keyword=" + encodeURIComponent(author),
-            script: "gen.js"
-        });
+    var titleEl = selFirst(doc, "h1.title-detail");
+    var n2 = titleEl ? titleEl.text().trim() : "";
+    var coverEl = selFirst(doc, "div.col-image div.avatar img");
+    var cv2 = coverEl ? resolveUrl(coverEl.attr("src") || "") : "";
+    var auth2 = "";
+    var authorLi = selFirst(doc, "li.author p.col-xs-10");
+    if (authorLi) auth2 = authorLi.text().trim();
+    var st2 = "";
+    var statusLi = selFirst(doc, "li.status p.col-xs-10");
+    if (statusLi) st2 = statusLi.text().trim();
+    var desc2 = selFirst(doc, "div.detail-content p#summary");
+    var genres2 = [];
+    var gl2 = doc.select("a.tr-theloai");
+    for (var j = 0; j < gl2.size(); j++) {
+        var g2 = gl2.get(j);
+        if (g2.text().trim()) genres2.push({ title: g2.text().trim(), input: resolveUrl(g2.attr("href") || ""), script: "gen.js" });
     }
-
-    // ─── Comments ─────────────────────────────────────────────────────────
-    var comments = [];
-    if (url) {
-        // Find comment count (adapting user's snippet)
-        var commentCountEl = selFirst(doc, "#comment-count");
-        // Fallback to luottruyen's typical tab count or list count if #comments-count isn't found
-        if (!commentCountEl) commentCountEl = selFirst(doc, ".jcountcmt");
-
-        var commentCount = commentCountEl ? commentCountEl.text().trim() : "0";
-        comments.push({
-            title: "Bình luận (" + commentCount + ")",
-            input: url,
-            script: "comment.js"
-        });
-    }
-
     return Response.success({
-        name: name,
-        cover: cover,
+        name: n2,
+        cover: cv2,
         host: HOST,
-        author: author,
-        description: description,
-        detail: detail,
-        ongoing: ongoing,
-        genres: genres,
-        suggests: suggests,
-        comments: comments
+        author: auth2,
+        description: desc2 ? desc2.text().trim() : "",
+        detail: st2 ? ("Tình trạng: " + st2) : "",
+        ongoing: !/(hoàn thành|full)/i.test(st2),
+        genres: genres2
     });
 }

@@ -21,6 +21,7 @@ function execute(url) {
             "User-Agent": FETCH_HEADERS["User-Agent"]
         }
     });
+    checkCloudflare(ajaxRes);
     if (!ajaxRes || !ajaxRes.ok) return Response.error("Không tải được danh sách chương");
     var ajaxDoc = ajaxRes.html();
     if (!ajaxDoc) return Response.error("Không đọc được danh sách chương");

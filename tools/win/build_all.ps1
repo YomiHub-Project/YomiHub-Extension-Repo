@@ -25,6 +25,12 @@ Copy-Item (Join-Path $Root 'test-results.json') (Join-Path $Root 'data\test-resu
 L 'step 3b: Aidoku packages + live test of the Aidoku adapter (same JS that runs in JavaScriptCore)'
 if (Get-Command cargo -ErrorAction SilentlyContinue) { & node tools\build\aidoku-build.mjs *>> $Log; L "aidoku build exit $LASTEXITCODE" } else { L '  cargo not installed: keeping the committed repo/aidoku packages' }
 & node --import ./tools/test/dnspre.mjs tools\test\aidoku-sim.mjs --all --conc 6 --json data\aidoku-test-results.json *>> $Log
+L 'step 3c: YomiHub hand-written sources (repo/yomihub) + Mangayomi/YomiHub build of every passing source (0.1.1)'
+& node --import ./tools/test/dnspre.mjs tools\test\yhtest.mjs *>> $Log
+& node --import ./tools/test/dnspre.mjs tools\test\mgtest.mjs *>> $Log
+L 'step 3d: category check (Anime/Manga/Novel only in their own section on every app)'
+& node tools\test\category-check.mjs *>> $Log
+L "category check exit $LASTEXITCODE"
 L 'step 4: output bundle + README'
 & node tools\build\make-output.mjs *>> $Log
 & node tools\docs\gen-readme.mjs *>> $Log

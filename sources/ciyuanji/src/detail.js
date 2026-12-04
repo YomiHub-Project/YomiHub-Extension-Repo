@@ -1,4 +1,21 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-function execute(url) { return X.detail(url); }
+function execute(url) {
+  var pp = cyNextData(C.fix(url));
+  var b = pp.book || {};
+  var genres = [];
+  if (b.firstClassifyName) genres.push({ title: String(b.firstClassifyName).trim() });
+  if (b.secondClassifyName) genres.push({ title: String(b.secondClassifyName).trim() });
+  var status = b.endState === "1" ? "Đã hoàn thành" : "Đang ra";
+  return Response.success({
+    name: String(b.bookName || "").trim(),
+    cover: String(b.imgUrl || b.blurryImgUrl || "").trim(),
+    author: String(b.authorName || "").trim(),
+    description: String(b.notes || "").trim(),
+    detail: "Trạng thái: " + status,
+    ongoing: b.endState !== "1",
+    genres: genres,
+    host: BASE_URL
+  });
+}

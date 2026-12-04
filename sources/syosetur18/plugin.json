@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Syosetu R18",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://novel18.syosetu.com",
-    "description": "Syosetu R18 — Kiritokmn Extension Repo",
+    "description": "Syosetu R18 — YomiHub Extension Repo",
     "locale": "ja",
     "regexp": "novel18\\.syosetu\\.com",
     "type": "novel",

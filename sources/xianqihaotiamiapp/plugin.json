@@ -2,10 +2,10 @@
   "metadata": {
     "name": "言情小说阁 (APP)",
     "author": "Nhocconsr (Kiritokmn repack)",
-    "version": 6,
+    "version": 7,
     "source": "http://www.xianqihaotianmi.org",
     "regexp": "(www\\.)?xianqihaotianmi\\.org/book/\\d+",
-    "description": "言情小说阁 — Kiritokmn Extension Repo",
+    "description": "言情小说阁 — YomiHub Extension Repo",
     "locale": "zh-CN",
     "language": "javascript",
     "type": "novel",

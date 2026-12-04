@@ -2,11 +2,11 @@
   "metadata": {
     "name": "NovelPhoenix",
     "author": "Kiritokmn",
-    "version": 9,
-    "source": "https://novelphoenix.net",
+    "version": 10,
+    "source": "https://novelphoenix.com",
     "description": "NovelPhoenix — Kiritokmn Extension Repo",
     "locale": "en",
-    "regexp": "novelphoenix\\.net",
+    "regexp": "novelphoenix\\.(?:com|net)",
     "type": "novel",
     "nsfw": false
   },
@@ -22,12 +22,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://novelphoenix.net",
+      "default": "https://novelphoenix.com",
       "values": [
+        "https://novelphoenix.com",
         "https://novelphoenix.net"
       ],
-      "mode": "input",
-      "format": "text"
+      "mode": "select",
+      "format": "single"
     }
   }
 }

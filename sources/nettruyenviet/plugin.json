@@ -2,9 +2,9 @@
   "metadata": {
     "name": "NetTruyenViet",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://nettruyenviet10.com",
-    "description": "NetTruyenViet — Kiritokmn Extension Repo",
+    "description": "NetTruyenViet — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "nettruyenviet10\\.com",
     "type": "comic",

@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Kakuyomu",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://kakuyomu.jp",
-    "description": "Kakuyomu — Kiritokmn Extension Repo",
+    "description": "Kakuyomu — YomiHub Extension Repo",
     "locale": "ja",
     "regexp": "kakuyomu\\.jp",
     "type": "novel",

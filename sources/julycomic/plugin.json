@@ -2,11 +2,11 @@
   "metadata": {
     "name": "JulyComic",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://julycomics.site",
     "description": "JulyComic — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "julycomics\\.site",
+    "regexp": "julycomics\\.(site|com)",
     "type": "comic",
     "nsfw": false
   },
@@ -15,7 +15,8 @@
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",
-    "chap": "chap.js"
+    "chap": "chap.js",
+    "genre": "genre.js"
   },
   "config": {
     "DOMAIN": {
@@ -23,7 +24,8 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://julycomics.site",
       "values": [
-        "https://julycomics.site"
+        "https://julycomics.site",
+        "https://julycomics.com"
       ],
       "mode": "input",
       "format": "text"

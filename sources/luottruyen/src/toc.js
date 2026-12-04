@@ -1,121 +1,55 @@
 load("config.js");
 
 function execute(url) {
-    // Extract StoryID from URL: e.g. /truyen-tranh/ten-truyen-12345 -> "12345"
+    if (isNetSite()) {
+        var res = fetchRetry(resolveUrl(url));
+        if (!res || !res.ok) return Response.error("Không tải được mục lục");
+        var doc = res.html();
+        if (!doc) return Response.error("Không parse được HTML");
+        var els = doc.select(".reading-list .item a[href]");
+        var list = [];
+        var seen = {};
+        for (var i = 0; i < els.size(); i++) {
+            var a = els.get(i);
+            var href = a.attr("href") || "";
+            var name = a.text().trim();
+            if (!href || !name || seen[href]) continue;
+            seen[href] = true;
+            list.push({ name: name, url: resolveUrl(href), host: HOST });
+        }
+        list.reverse();
+        return Response.success(list);
+    }
+
     var storyId = url.replace(/\/$/, "").split("-").pop();
-
-    // Use POST API like Tachiyomi (much faster than browser)
-    var apiUrl = BASE_URL + "/Story/ListChapterByStoryID";
-
-    var res = fetch(apiUrl, {
+    var res2 = fetch(BASE_URL + "/Story/ListChapterByStoryID", {
         method: "POST",
         headers: {
             "User-Agent": FETCH_HEADERS["User-Agent"],
             "Referer": url,
             "X-Requested-With": "XMLHttpRequest",
-            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            "Accept": "text/html, */*; q=0.01"
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
         },
         body: "StoryID=" + storyId
     });
-
-    if (!res || !res.ok) {
-        // Fallback: try fetching the detail page and parsing chapter list from HTML
-        return fallbackToc(url);
+    var doc2 = res2 && res2.ok ? res2.html() : null;
+    if (!doc2) {
+        var rfb = fetchRetry(resolveUrl(url));
+        doc2 = rfb && rfb.ok ? rfb.html() : null;
     }
-
-    var doc = res.html();
-    if (!doc) return fallbackToc(url);
-
-    var chapters = parseChapterList(doc);
-
-    if (chapters.length === 0) {
-        // Fallback if POST API returns empty
-        return fallbackToc(url);
+    if (!doc2) return Response.error("Không tải được mục lục");
+    var rows = doc2.select("li.row, #nt_listchapter li, .list-chapter li");
+    var chs = [];
+    for (var j = 0; j < rows.size(); j++) {
+        var row = rows.get(j);
+        if ((row.attr("class") || "").indexOf("heading") >= 0) continue;
+        var link = selFirst(row, "div.chapter a, .chapter a, a");
+        if (!link) continue;
+        var chName = link.text().trim();
+        var chHref = link.attr("href") || "";
+        if (!chName || !chHref) continue;
+        chs.push({ name: chName, url: resolveUrl(chHref), host: HOST });
     }
-
-    // Reverse so oldest chapter is first (Vbook expects ascending order)
-    chapters.reverse();
-    return Response.success(chapters);
-}
-
-// Parse chapter list from HTML fragment (used by both POST API and fallback)
-function parseChapterList(doc) {
-    var chapters = [];
-
-    // Selectors matching Tachiyomi: li.row:not(.heading)
-    var el = doc.select("li.row");
-
-    for (var i = 0; i < el.size(); i++) {
-        var e = el.get(i);
-
-        // Skip heading row
-        var cls = e.attr("class") || "";
-        if (cls.indexOf("heading") >= 0) continue;
-
-        // Find chapter link: div.chapter a or just a
-        var chapterLink = selFirst(e, "div.chapter a");
-        if (!chapterLink) chapterLink = selFirst(e, "a");
-        if (!chapterLink) continue;
-
-        var chName = chapterLink.text().trim();
-        if (!chName) continue;
-
-        var chapterUrl = chapterLink.attr("href") || "";
-        chapterUrl = resolveUrl(chapterUrl);
-
-        chapters.push({
-            name: chName,
-            url: chapterUrl,
-            host: HOST
-        });
-    }
-
-    return chapters;
-}
-
-// Fallback: fetch the full detail page and parse chapter list from embedded HTML
-function fallbackToc(url) {
-    var res = fetchRetry(url);
-    if (!res || !res.ok) return Response.error("Không tải được mục lục");
-
-    var doc = res.html();
-    if (!doc) return Response.error("Không parse được HTML");
-
-    var chapters = [];
-
-    // Try multiple selectors for embedded chapter list
-    var el = doc.select("#nt_listchapter li.row");
-    if (!el || el.size() === 0) {
-        el = doc.select(".list-chapter li.row");
-    }
-    if (!el || el.size() === 0) {
-        el = doc.select("#nt_listchapter li");
-    }
-
-    for (var i = 0; i < el.size(); i++) {
-        var e = el.get(i);
-
-        var cls = e.attr("class") || "";
-        if (cls.indexOf("heading") >= 0) continue;
-
-        var chapterLink = selFirst(e, ".chapter a");
-        if (!chapterLink) chapterLink = selFirst(e, "a");
-        if (!chapterLink) continue;
-
-        var chName = chapterLink.text().trim();
-        if (!chName) continue;
-
-        var chapterUrl = chapterLink.attr("href") || "";
-        chapterUrl = resolveUrl(chapterUrl);
-
-        chapters.push({
-            name: chName,
-            url: chapterUrl,
-            host: HOST
-        });
-    }
-
-    chapters.reverse();
-    return Response.success(chapters);
+    chs.reverse();
+    return Response.success(chs);
 }

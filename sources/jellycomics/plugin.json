@@ -2,9 +2,9 @@
   "metadata": {
     "name": "Jelly Comics",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://jellycomics.online",
-    "description": "Jelly Comics — Kiritokmn Extension Repo",
+    "description": "Jelly Comics — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "jellycomics\\.online",
     "type": "comic",

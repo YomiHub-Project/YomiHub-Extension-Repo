@@ -2,7 +2,7 @@
   "metadata": {
     "name": "douban",
     "author": "Kiritokmn",
-    "version": 7,
+    "version": 8,
     "source": "https://read.douban.com",
     "description": "douban — YomiHub Extension Repo",
     "locale": "zh-CN",

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "ciyuanji",
     "author": "Kiritokmn",
-    "version": 10,
-    "source": "https://m.ciyuanji.com",
+    "version": 11,
+    "source": "https://www.ciyuanji.com",
     "description": "ciyuanji — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "m\\.ciyuanji\\.com",
+    "regexp": "(www\\.|m\\.)?ciyuanji\\.com",
     "type": "novel",
     "nsfw": false
   },
@@ -21,10 +21,10 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://m.ciyuanji.com",
+      "default": "https://www.ciyuanji.com",
       "values": [
-        "https://m.ciyuanji.com",
-        "https://www.ciyuanji.com"
+        "https://www.ciyuanji.com",
+        "https://m.ciyuanji.com"
       ],
       "mode": "select",
       "format": "single"

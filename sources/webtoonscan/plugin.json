@@ -2,11 +2,11 @@
   "metadata": {
     "name": "WebtoonScan",
     "author": "Kiritokmn",
-    "version": 7,
-    "source": "https://webtoonscan.com",
+    "version": 8,
+    "source": "https://webtoonscan.org",
     "description": "WebtoonScan — YomiHub Extension Repo",
     "locale": "en",
-    "regexp": "webtoonscan\\.com",
+    "regexp": "webtoonscan\\.(org|com|xyz)",
     "type": "comic",
     "nsfw": false
   },
@@ -21,9 +21,11 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://webtoonscan.com",
+      "default": "https://webtoonscan.org",
       "values": [
-        "https://webtoonscan.com"
+        "https://webtoonscan.org",
+        "https://webtoonscan.com",
+        "https://webtoonscan.xyz"
       ],
       "mode": "input",
       "format": "text"

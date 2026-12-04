@@ -1,32 +1,21 @@
 load("config.js");
 
 function execute(input, page) {
-    var p = parseInt(page) || 1;
-    var url = "";
+    var p = parseInt(page, 10) || 1;
+    var sort = (input === "views_all" || input === "alphabet" || input === "views_day" || input === "views_week" || input === "views_month") ? input : "updated";
+    var data = fetchNovelsAjax({ page: p, per_page: 12, sort: sort });
+    if (!data) return Response.error(getLoadError("Không tải được danh sách truyện"));
+    if (!data.success || !data.data || !data.data.html) return Response.success([]);
 
-    if (input === "newupdate") {
-        url = BASE_URL + "/truyen-han-quoc/" + (p > 1 ? "?krp=" + p : "");
-    } else if (input === "convert") {
-        url = BASE_URL + "/truyen-convert/" + (p > 1 ? "?krp=" + p : "");
-    } else if (input === "newest") {
-        url = BASE_URL + "/truyen-moi-nhat/" + (p > 1 ? "?krp=" + p : "");
-    } else {
-        url = BASE_URL + "/truyen-han-quoc/" + (p > 1 ? "?krp=" + p : "");
-    }
-
-    var doc = loadDoc(url);
-    if (!doc) return Response.error(getLoadError("Không tải được danh sách truyện: " + url));
+    var doc = Html.parse("<div>" + data.data.html + "</div>", BASE_URL);
     var items = parseCards(doc);
-
     if (items.length === 0) return Response.success([]);
 
-    // Check next page
-    var hasNext = false;
-    var nextLinks = doc.select("a[href*='krp=" + (p + 1) + "']");
-    if (nextLinks.size() > 0) hasNext = true;
+    var pagerHtml = data.data.pagination || "";
+    var hasNext = pagerHtml.indexOf("data-page=\"" + (p + 1) + "\"") !== -1
+        || pagerHtml.indexOf("data-page='" + (p + 1) + "'") !== -1
+        || pagerHtml.indexOf("next page-numbers") !== -1;
 
-    if (hasNext) {
-        return Response.success(items, p + 1);
-    }
+    if (hasNext) return Response.success(items, String(p + 1));
     return Response.success(items);
 }

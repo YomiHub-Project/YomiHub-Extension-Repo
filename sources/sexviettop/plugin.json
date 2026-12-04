@@ -2,9 +2,9 @@
   "metadata": {
     "name": "SexVietTop",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://sexviettuyenchon.com",
-    "description": "SexVietTop — Kiritokmn Extension Repo",
+    "description": "SexVietTop — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "(sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(com|net)",
     "type": "video",
