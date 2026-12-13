@@ -39,7 +39,7 @@ function execute(key, page) {
       } else if (it.aid) {
         items.push({
           name: it.title || 'Video',
-          link: BASE_URL + '/vi/play/' + it.aid,
+          link: BASE_URL + '/vi/video/' + it.aid,
           cover: it.cover || '',
           description: (it.duration ? it.duration + ' · ' : '') + (it.view || ''),
           host: BASE_URL

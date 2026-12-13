@@ -33,7 +33,7 @@ var G = {
     "Phim sex Việt Nam": "/phim-sex-viet-nam/[trang/{p}/]",
     "Mới nhất": "/[trang/{p}/]"
   },
-  "search": "/?s={q}[&page={p}]",
+  "search": "/search/{q}/[trang/{p}/]",
   "item": "li.item-movie, .item-movie",
   "link": "a@href",
   "title": "a@title || .title a || h3 || h2",

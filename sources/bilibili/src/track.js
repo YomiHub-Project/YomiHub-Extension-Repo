@@ -5,7 +5,9 @@ function execute(data) {
   var epId = String(data || '').trim();
   if (!epId) return Response.error('Mã tập phim không hợp lệ');
 
-  var j = BILI.get('/intl/gateway/web/playurl', { ep_id: epId, device: 'wap' });
+  var isAid = epId.indexOf('aid:') === 0;
+  var params = isAid ? { aid: epId.slice(4), device: 'wap' } : { ep_id: epId, device: 'wap' };
+  var j = BILI.get('/intl/gateway/web/playurl', params);
   if (j && (j.code === 10004005 || j.code === 10004004 || j.code === 10023006)) {
     return Response.error('Tập phim này yêu cầu tài khoản VIP trên Bilibili');
   }

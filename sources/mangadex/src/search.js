@@ -4,6 +4,7 @@ function execute(key, page, filters) {
   var limit = 24, offset = (p - 1) * limit;
   var params = ["limit=" + limit, "offset=" + offset, "includes[]=cover_art"];
   var q = String(key || "").trim();
+  var isText = false;
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(q)) {
     params.push("includedTags[]=" + q);
   } else if (q.indexOf("/title/") >= 0 || /^https?:\/\//i.test(q)) {
@@ -11,6 +12,7 @@ function execute(key, page, filters) {
     if (id) params.push("ids[]=" + id);
   } else if (q) {
     params.push("title=" + encodeURIComponent(q));
+    isText = true;
   }
   var f = filters || {};
   var sortMap = {
@@ -21,7 +23,7 @@ function execute(key, page, filters) {
     az: "order[title]=asc"
   };
   if (f.sort && sortMap[f.sort]) params.push(sortMap[f.sort]);
-  else params.push("order[followedCount]=desc");
+  else params.push(isText ? "order[relevance]=desc" : "order[followedCount]=desc");
 
   if (f.status === "ongoing" || f.status === "completed" || f.status === "hiatus") {
     params.push("status[]=" + f.status);
@@ -41,8 +43,12 @@ function execute(key, page, filters) {
       if (/^[0-9a-f-]{36}$/i.test(f.genres[i])) params.push("includedTags[]=" + f.genres[i]);
     }
   }
-  var j = mdFetch("/manga?" + params.join("&"));
+  var j = mdFetch("/manga?" + params.join("&") + (isText ? "&hasAvailableChapters=true" : ""));
   var list = (j && j.data) ? j.data.map(mdToItem) : [];
+  if (isText && !list.length) {
+    j = mdFetch("/manga?" + params.join("&"));
+    list = (j && j.data) ? j.data.map(mdToItem) : [];
+  }
   var hasMore = j && typeof j.total === "number" ? (offset + list.length < j.total) : (list.length >= limit);
   return Response.success(list, hasMore ? String(p + 1) : "");
 }

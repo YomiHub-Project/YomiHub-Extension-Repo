@@ -9,5 +9,10 @@ function execute(key, page) {
     return NP.parseCards(NP.getHtml(u0), p);
   }
   var url = BASE_URL + "/" + (p > 1 ? "page/" + p + "/" : "") + "?s=" + encodeURIComponent(q);
-  return NP.parseCards(NP.getHtml(url), p);
+  var all = NP.parseCards(NP.getHtml(url), p);
+  if (all && all.code === 0 && all.data && all.data.length) {
+    var movies = all.data.filter(function (it) { return it && it.link && it.link.indexOf("/phim/") !== -1; });
+    if (movies.length) return Response.success(movies, all.next);
+  }
+  return all;
 }

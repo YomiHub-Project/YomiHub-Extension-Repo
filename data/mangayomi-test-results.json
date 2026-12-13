@@ -1,33 +1,33 @@
 [
  {
-  "id": "allin1",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 60,
-  "eps": 27,
-  "content": 116,
-  "ok": true,
-  "ms": 607
- },
- {
   "id": "07br",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 123,
+  "popular": 122,
   "eps": 1849,
   "content": 6088,
   "ok": true,
-  "ms": 1291
+  "ms": 770
  },
  {
   "id": "52shukubyquocbao",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 25,
-  "eps": 122,
+  "eps": 292,
   "content": 3442,
   "ok": true,
-  "ms": 1300
+  "ms": 1059
+ },
+ {
+  "id": "allin1",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 59,
+  "eps": 53,
+  "content": 116,
+  "ok": true,
+  "ms": 534
  },
  {
   "id": "avsubanimevietsub",
@@ -38,7 +38,37 @@
   "videos": 1,
   "v0": "https://s2.phim1280.tv/20240310/QPdCAUah/index.m3u8",
   "ok": true,
-  "ms": 602
+  "ms": 574
+ },
+ {
+  "id": "apptruyenchu",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 932,
+  "content": 11780,
+  "ok": true,
+  "ms": 1270
+ },
+ {
+  "id": "8book",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 42,
+  "eps": 182,
+  "content": 3612,
+  "ok": true,
+  "ms": 2417
+ },
+ {
+  "id": "alicesw",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 79,
+  "content": 1658,
+  "ok": true,
+  "ms": 2537
  },
  {
   "id": "bilibili",
@@ -49,67 +79,68 @@
   "videos": 8,
   "v0": "https://upos-bstar1-mirrorakam.akamaized.net/iupxcodeboss/he/3f/n240827er30yixjoc24a83nrzsz83fhe-1-2",
   "ok": true,
-  "ms": 925
- },
- {
-  "id": "abcbiquge",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 6,
-  "eps": 20,
-  "content": 526,
-  "ok": true,
-  "ms": 2156
- },
- {
-  "id": "blbattu",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 24,
-  "eps": 14,
-  "pages": 1,
-  "ok": true,
-  "ms": 914
- },
- {
-  "id": "alicesw",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 51,
-  "content": 2767,
-  "ok": true,
-  "ms": 2613
+  "ms": 931
  },
  {
   "id": "cbunucomic",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 40,
-  "eps": 10,
-  "pages": 36,
+  "eps": 47,
+  "pages": 86,
   "ok": true,
-  "ms": 794
+  "ms": 849
  },
  {
   "id": "banlong",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 50,
-  "eps": 31,
+  "eps": 217,
   "content": 24431,
   "ok": true,
-  "ms": 2211
+  "ms": 2959
  },
  {
-  "id": "cosplaytele",
+  "id": "abcbiquge",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 6,
+  "eps": 100,
+  "content": 413,
+  "ok": true,
+  "ms": 4923
+ },
+ {
+  "id": "blbattu",
   "type": "comic",
   "inYomiHubIndex": true,
-  "popular": 12,
-  "eps": 1,
-  "pages": 88,
+  "popular": 24,
+  "eps": 3,
+  "pages": 11,
   "ok": true,
-  "ms": 1439
+  "ms": 2773
+ },
+ {
+  "id": "damconuong",
+  "type": "comic",
+  "inYomiHubIndex": false,
+  "popular": 30,
+  "eps": 1,
+  "pages": 71,
+  "ok": true,
+  "ms": 1727
+ },
+ {
+  "id": "dailymotion",
+  "type": "video",
+  "inYomiHubIndex": true,
+  "popular": 30,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://cdndirector.dailymotion.com/cdn/manifest/video/xc47712.m3u8?sec=MBAtR0-WOb-NIqzrOkbIDIVy4TkA",
+  "ok": true,
+  "ms": 2168
  },
  {
   "id": "deqixs",
@@ -119,28 +150,17 @@
   "eps": 999,
   "content": 593,
   "ok": true,
-  "ms": 1395
+  "ms": 1454
  },
  {
   "id": "destinteam",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 28,
-  "eps": 5,
-  "pages": 5,
+  "eps": 3,
+  "pages": 6,
   "ok": true,
-  "ms": 1604
- },
- {
-  "id": "dailymotion",
-  "type": "video",
-  "inYomiHubIndex": true,
-  "popular": 30,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://cdndirector.dailymotion.com/cdn/manifest/video/xc1sbku.m3u8?sec=eSwqHFzrqzHNzYW08JKb3z8DboIR",
-  "ok": true,
-  "ms": 2200
+  "ms": 1811
  },
  {
   "id": "ehentai",
@@ -150,162 +170,18 @@
   "eps": 2,
   "pages": 1,
   "ok": true,
-  "ms": 1182
+  "ms": 1404
  },
  {
-  "id": "faloo",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 30,
-  "eps": 71,
-  "content": 2282,
-  "ok": true,
-  "ms": 1493
- },
- {
-  "id": "fanmtl",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 86,
-  "eps": 114,
-  "content": 7498,
-  "ok": true,
-  "ms": 1750
- },
- {
-  "id": "fapreel",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 18,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://fapreel.com/ig/1249.mp4?v=1789449738",
-  "ok": true,
-  "ms": 1887
- },
- {
-  "id": "fikfap",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 12,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://vz-5d293dac-178.b-cdn.net/bcdn_token=Q9mKntWRK1jMAzl5gt9-Ej6RPH2U2XhmzhhVGBgOTWc&token_count",
-  "ok": true,
-  "ms": 1049
- },
- {
-  "id": "gaumeoteam",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 12,
-  "eps": 218,
-  "content": 12681,
-  "ok": true,
-  "ms": 1256
- },
- {
-  "id": "75zwcom",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 27,
-  "eps": 66,
-  "content": 2062,
-  "ok": true,
-  "ms": 8426
- },
- {
-  "id": "douban",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 40,
-  "eps": 30,
-  "content": 800,
-  "ok": true,
-  "ms": 4679
- },
- {
-  "id": "goctruyentranh",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 30,
-  "eps": 21,
-  "pages": 1,
-  "ok": true,
-  "ms": 1648
- },
- {
-  "id": "hacamchicac",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 24,
-  "eps": 14,
-  "pages": 8,
-  "ok": true,
-  "ms": 1512
- },
- {
-  "id": "gioitruyen",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 106,
-  "content": 2488,
-  "ok": true,
-  "ms": 2357
- },
- {
-  "id": "hentaivn",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 40,
-  "eps": 6,
-  "pages": 37,
-  "ok": true,
-  "ms": 876
- },
- {
-  "id": "hangtruyenchu",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 24,
-  "eps": 545,
-  "content": 9125,
-  "ok": true,
-  "ms": 2471
- },
- {
-  "id": "haychill",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 65,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://s2.phim1280.tv/20240125/DIWbTpPd/index.m3u8",
-  "ok": true,
-  "ms": 2515
- },
- {
-  "id": "hentaivietsubcom",
+  "id": "blvietsub",
   "type": "video",
   "inYomiHubIndex": true,
-  "popular": 24,
-  "eps": 1,
+  "popular": 16,
+  "eps": 12,
   "videos": 1,
-  "v0": "https://vcast.name/videos/6afece4571e1938a46061a53/master.m3u8",
+  "v0": "https://ssplay.top/SU/x19/257415729264418.m3u8",
   "ok": true,
-  "ms": 2126
- },
- {
-  "id": "hihiphim",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 21,
-  "eps": 20,
-  "videos": 1,
-  "v0": "https://s5.phim1280.tv/20241124/tY06kY4W/index.m3u8",
-  "ok": true,
-  "ms": 2464
+  "ms": 8917
  },
  {
   "id": "ciyuanji",
@@ -315,7 +191,130 @@
   "eps": 141,
   "content": 6026,
   "ok": true,
-  "ms": 10142
+  "ms": 7647
+ },
+ {
+  "id": "faloo",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 30,
+  "eps": 71,
+  "content": 2282,
+  "ok": true,
+  "ms": 1539
+ },
+ {
+  "id": "douban",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 40,
+  "eps": 129,
+  "content": 800,
+  "ok": true,
+  "ms": 5350
+ },
+ {
+  "id": "fikfap",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 12,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://vz-5d293dac-178.b-cdn.net/bcdn_token=7lXbwoOqMzwsbbOweeUo5ZwA1WjrbVOGEZi5Zh9vXoA&token_count",
+  "ok": true,
+  "ms": 1942
+ },
+ {
+  "id": "fapreel",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 19,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://fapreel.com/ig/6856.mp4?v=1793165495",
+  "ok": true,
+  "ms": 2260
+ },
+ {
+  "id": "fanmtl",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 56,
+  "eps": 114,
+  "content": 7498,
+  "ok": true,
+  "ms": 2599
+ },
+ {
+  "id": "hacamchicac",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 24,
+  "eps": 21,
+  "pages": 1,
+  "ok": true,
+  "ms": 1181
+ },
+ {
+  "id": "gaumeoteam",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 12,
+  "eps": 220,
+  "content": 12681,
+  "ok": true,
+  "ms": 1739
+ },
+ {
+  "id": "gioitruyen",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 195,
+  "content": 8350,
+  "ok": true,
+  "ms": 1979
+ },
+ {
+  "id": "goctruyentranh",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 30,
+  "eps": 21,
+  "pages": 233,
+  "ok": true,
+  "ms": 2115
+ },
+ {
+  "id": "hentaivn",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 40,
+  "eps": 1,
+  "pages": 21,
+  "ok": true,
+  "ms": 549
+ },
+ {
+  "id": "hentaivietsubcom",
+  "type": "video",
+  "inYomiHubIndex": true,
+  "popular": 24,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://vcast.name/videos/6b1d7922255e2fd177050ce2/master.m3u8",
+  "ok": true,
+  "ms": 1688
+ },
+ {
+  "id": "hangtruyenchu",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 24,
+  "eps": 545,
+  "content": 9125,
+  "ok": true,
+  "ms": 2337
  },
  {
   "id": "html5qqcom",
@@ -325,48 +324,59 @@
   "eps": 1696,
   "content": 2368,
   "ok": true,
-  "ms": 1495
+  "ms": 1281
  },
  {
   "id": "ijjjxsxzw",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 6,
-  "eps": 32,
-  "content": 522,
+  "popular": 106,
+  "eps": 109,
+  "content": 303,
   "ok": true,
-  "ms": 1497
+  "ms": 1580
  },
  {
-  "id": "hongqua",
+  "id": "hotphim",
   "type": "video",
-  "inYomiHubIndex": true,
-  "popular": 27,
-  "eps": 3,
+  "inYomiHubIndex": false,
+  "popular": 78,
+  "eps": 40,
   "videos": 1,
-  "v0": "https://hongguoduanju.com/video/public/v1_r_HyKMpi7nPH0PJzmF4PO8rpdfM/360p.mp4",
+  "v0": "https://s6.kkphimplayer6.com/20260307/2wXx7096/index.m3u8",
   "ok": true,
-  "ms": 2402
+  "ms": 3178
+ },
+ {
+  "id": "75zwcom",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 16,
+  "eps": 707,
+  "content": 2008,
+  "ok": true,
+  "ms": 20836
+ },
+ {
+  "id": "haychill",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 79,
+  "eps": 26,
+  "videos": 0,
+  "ok": false,
+  "err": "getVideoList: 0 streams",
+  "ms": 5624
  },
  {
   "id": "jjwxcrepoduongden",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 200,
-  "eps": 13,
-  "content": 14865,
+  "eps": 12,
+  "content": 12543,
   "ok": true,
-  "ms": 897
- },
- {
-  "id": "jjwxctangiang",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 200,
-  "eps": 13,
-  "content": 14865,
-  "ok": true,
-  "ms": 952
+  "ms": 568
  },
  {
   "id": "ixdzs8",
@@ -374,9 +384,19 @@
   "inYomiHubIndex": true,
   "popular": 36,
   "eps": 1663,
-  "content": 3456,
+  "content": 3633,
   "ok": true,
-  "ms": 1785
+  "ms": 1270
+ },
+ {
+  "id": "jjwxctangiang",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 200,
+  "eps": 12,
+  "content": 12543,
+  "ok": true,
+  "ms": 831
  },
  {
   "id": "julycomic",
@@ -386,58 +406,68 @@
   "eps": 1,
   "pages": 12,
   "ok": true,
-  "ms": 1331
+  "ms": 1128
  },
  {
   "id": "kakuyomu",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 53,
-  "eps": 7,
-  "content": 15352,
+  "popular": 55,
+  "eps": 15,
+  "content": 8009,
   "ok": true,
-  "ms": 946
- },
- {
-  "id": "hotphim",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 78,
-  "eps": 12,
-  "videos": 1,
-  "v0": "https://s6.kkphimplayer6.com/20260411/KWlO9KIT/index.m3u8",
-  "ok": true,
-  "ms": 3880
- },
- {
-  "id": "lnhakovnhako",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 42,
-  "eps": 88,
-  "content": 571,
-  "ok": true,
-  "ms": 1156
+  "ms": 1253
  },
  {
   "id": "jellycomics",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 24,
-  "eps": 3,
-  "pages": 4,
+  "eps": 173,
+  "pages": 6,
   "ok": true,
-  "ms": 2985
+  "ms": 2508
+ },
+ {
+  "id": "hongqua",
+  "type": "video",
+  "inYomiHubIndex": true,
+  "popular": 27,
+  "eps": 3,
+  "videos": 1,
+  "v0": "https://hongguoduanju.com/video/public/v1_7329wwcOJVvyJZLo-iSUC9V6wNw/360p.mp4",
+  "ok": true,
+  "ms": 6823
+ },
+ {
+  "id": "lnhakovnhako",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 42,
+  "eps": 97,
+  "content": 755,
+  "ok": true,
+  "ms": 1074
  },
  {
   "id": "lnkuro",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 12,
-  "eps": 405,
-  "content": 14548,
+  "popular": 24,
+  "eps": 289,
+  "content": 38858,
   "ok": true,
-  "ms": 1735
+  "ms": 1392
+ },
+ {
+  "id": "lofter",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 23,
+  "eps": 1090,
+  "content": 2054,
+  "ok": true,
+  "ms": 2076
  },
  {
   "id": "mangadex",
@@ -447,17 +477,7 @@
   "eps": 14,
   "pages": 17,
   "ok": true,
-  "ms": 1045
- },
- {
-  "id": "mangadm",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 8,
-  "eps": 310,
-  "content": 96378,
-  "ok": true,
-  "ms": 1039
+  "ms": 1124
  },
  {
   "id": "luottruyen",
@@ -467,27 +487,27 @@
   "eps": 29,
   "pages": 56,
   "ok": true,
-  "ms": 2106
+  "ms": 2316
  },
  {
-  "id": "lofter",
+  "id": "khotruyenchu",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 23,
-  "eps": 1084,
-  "content": 2054,
+  "popular": 45,
+  "eps": 1257,
+  "content": 12568,
   "ok": true,
-  "ms": 3014
+  "ms": 3921
  },
  {
-  "id": "medoctruyen",
+  "id": "mangadm",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 36,
-  "eps": 92,
-  "content": 1064,
+  "popular": 8,
+  "eps": 310,
+  "content": 96413,
   "ok": true,
-  "ms": 1245
+  "ms": 970
  },
  {
   "id": "luphim",
@@ -496,69 +516,99 @@
   "popular": 95,
   "eps": 1,
   "videos": 1,
-  "v0": "https://cdn.tuitito.fun/segment/2f0f904461594461ac9c7553328f8c20/?token1=4dcfdc308e324737b678&token3",
+  "v0": "https://cdn.tuitito.fun/segment/2f0f904461594461ac9c7553328f8c20/?token1=0c2023def2ad46ef8729&token3",
   "ok": true,
-  "ms": 3278
+  "ms": 2755
+ },
+ {
+  "id": "medoctruyen",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 37,
+  "eps": 90,
+  "content": 1064,
+  "ok": true,
+  "ms": 947
  },
  {
   "id": "manhwabuddy",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 24,
-  "eps": 118,
-  "pages": 20,
+  "eps": 14,
+  "pages": 34,
   "ok": true,
-  "ms": 2423
+  "ms": 1967
  },
  {
   "id": "monkeyd",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 45,
-  "eps": 23,
-  "content": 34549,
+  "popular": 24,
+  "eps": 14,
+  "content": 7703,
   "ok": true,
-  "ms": 1171
+  "ms": 1062
  },
  {
   "id": "misskon",
   "type": "comic",
   "inYomiHubIndex": true,
-  "popular": 12,
+  "popular": 20,
   "eps": 1,
-  "pages": 14,
+  "pages": 25,
   "ok": true,
-  "ms": 2155
+  "ms": 2186
+ },
+ {
+  "id": "mottruyen",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 59,
+  "content": 4973,
+  "ok": true,
+  "ms": 1747
  },
  {
   "id": "navyteamcomic",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 30,
-  "eps": 15,
-  "pages": 17,
+  "eps": 17,
+  "pages": 18,
   "ok": true,
-  "ms": 1113
+  "ms": 1186
  },
  {
-  "id": "nettruyen18",
-  "type": "comic",
+  "id": "navyteamnovel",
+  "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 36,
-  "eps": 20,
-  "pages": 11,
+  "popular": 30,
+  "eps": 75,
+  "content": 15562,
   "ok": true,
-  "ms": 673
+  "ms": 1137
  },
  {
   "id": "moyuemacduyet",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 24,
-  "eps": 519,
-  "content": 3383,
+  "eps": 816,
+  "content": 3397,
   "ok": true,
-  "ms": 2592
+  "ms": 3544
+ },
+ {
+  "id": "nettruyen18",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 36,
+  "eps": 11,
+  "pages": 54,
+  "ok": true,
+  "ms": 792
  },
  {
   "id": "nettruyenviet",
@@ -566,50 +616,31 @@
   "inYomiHubIndex": true,
   "popular": 36,
   "eps": 20,
-  "pages": 7,
+  "pages": 40,
   "ok": true,
-  "ms": 690
+  "ms": 828
  },
  {
-  "id": "nettruyenz",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 36,
-  "eps": 20,
-  "pages": 11,
-  "ok": true,
-  "ms": 717
- },
- {
-  "id": "navyteamnovel",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 30,
-  "eps": 15,
-  "content": 30566,
-  "ok": true,
-  "ms": 2384
- },
- {
-  "id": "mottruyen",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 418,
-  "content": 8212,
-  "ok": true,
-  "ms": 3760
+  "id": "motphim",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 24,
+  "eps": 68,
+  "videos": 0,
+  "ok": false,
+  "err": "getVideoList: 0 streams",
+  "ms": 5558
  },
  {
   "id": "nguonc",
   "type": "video",
   "inYomiHubIndex": true,
   "popular": 10,
-  "eps": 9,
+  "eps": 20,
   "videos": 0,
   "ok": false,
   "err": "getVideoList: 0 streams",
-  "ms": 530
+  "ms": 522
  },
  {
   "id": "novelnext",
@@ -619,7 +650,27 @@
   "eps": 211,
   "content": 9331,
   "ok": true,
-  "ms": 1095
+  "ms": 600
+ },
+ {
+  "id": "nettruyenz",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 36,
+  "eps": 10,
+  "pages": 81,
+  "ok": true,
+  "ms": 1590
+ },
+ {
+  "id": "cosplaytele",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 12,
+  "eps": 1,
+  "pages": 70,
+  "ok": true,
+  "ms": 29975
  },
  {
   "id": "novelphoenix",
@@ -627,19 +678,9 @@
   "inYomiHubIndex": true,
   "popular": 20,
   "eps": 100,
-  "content": 8059,
+  "content": 13088,
   "ok": true,
-  "ms": 1576
- },
- {
-  "id": "piaotia",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 1,
-  "eps": 12,
-  "content": 343,
-  "ok": true,
-  "ms": 851
+  "ms": 1681
  },
  {
   "id": "mattreadingtranslations",
@@ -649,7 +690,7 @@
   "eps": 885,
   "content": 11064,
   "ok": true,
-  "ms": 9553
+  "ms": 10465
  },
  {
   "id": "nextphim",
@@ -660,7 +701,27 @@
   "videos": 7,
   "v0": "https://s2.phim1280.tv/20240115/nXEnjdtk/index.m3u8",
   "ok": true,
-  "ms": 4794
+  "ms": 3712
+ },
+ {
+  "id": "piaotia",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 30,
+  "eps": 1134,
+  "content": 8027,
+  "ok": true,
+  "ms": 1506
+ },
+ {
+  "id": "piaotianapp",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 30,
+  "eps": 3765,
+  "content": 24596,
+  "ok": true,
+  "ms": 1912
  },
  {
   "id": "novelpiaglobal",
@@ -668,19 +729,9 @@
   "inYomiHubIndex": true,
   "popular": 200,
   "eps": 100,
-  "content": 15327,
+  "content": 15441,
   "ok": true,
-  "ms": 4449
- },
- {
-  "id": "piaotianapp",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 30,
-  "eps": 7897,
-  "content": 17980,
-  "ok": true,
-  "ms": 2691
+  "ms": 4303
  },
  {
   "id": "qmbook",
@@ -690,18 +741,18 @@
   "eps": 1849,
   "content": 6088,
   "ok": true,
-  "ms": 887
+  "ms": 934
  },
  {
   "id": "phimtv",
   "type": "video",
   "inYomiHubIndex": true,
   "popular": 48,
-  "eps": 7,
-  "videos": 2,
-  "v0": "https://cdn.nanani2.fun/segment/6ec6be65d13d4f9f9df56fcb3d939313/?token1=c65b51cfe31043f6b55c&token3",
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://s2.phim1280.tv/20240112/C9ewXx3S/index.m3u8",
   "ok": true,
-  "ms": 5221
+  "ms": 4467
  },
  {
   "id": "po18sm",
@@ -711,18 +762,29 @@
   "eps": 120,
   "content": 5434,
   "ok": true,
-  "ms": 3165
+  "ms": 2695
+ },
+ {
+  "id": "sexviettop",
+  "type": "video",
+  "inYomiHubIndex": true,
+  "popular": 28,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://bkdomain115.com/viet-nam/SONE-563/output.m3u8?cdn=tt",
+  "ok": true,
+  "ms": 718
  },
  {
   "id": "rophim",
   "type": "video",
   "inYomiHubIndex": true,
   "popular": 24,
-  "eps": 16,
-  "videos": 1,
-  "v0": "https://a.kvp726.com/20261201/VdGWhQlX/index.m3u8",
+  "eps": 1,
+  "videos": 2,
+  "v0": "https://a.kvp1202.com/20261204/oKqAOaXs/index.m3u8",
   "ok": true,
-  "ms": 1220
+  "ms": 1347
  },
  {
   "id": "quanben",
@@ -732,58 +794,27 @@
   "eps": 405,
   "content": 3699,
   "ok": true,
-  "ms": 2390
+  "ms": 2021
  },
  {
   "id": "roadsteam",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 10,
-  "eps": 9,
-  "pages": 35,
+  "eps": 50,
+  "pages": 18,
   "ok": true,
-  "ms": 2111
+  "ms": 2365
  },
  {
-  "id": "sexviettop",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 28,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://bkdomain115.com/viet-nam/SONE-563/output.m3u8?cdn=tt",
-  "ok": true,
-  "ms": 1010
- },
- {
-  "id": "sobqg",
+  "id": "snapd",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 56,
-  "eps": 15,
-  "content": 352,
+  "popular": 122,
+  "eps": 1849,
+  "content": 6088,
   "ok": true,
-  "ms": 896
- },
- {
-  "id": "sohu",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 133,
-  "eps": 1,
-  "content": 270,
-  "ok": true,
-  "ms": 2127
- },
- {
-  "id": "stvappvi",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 60,
-  "eps": 27,
-  "content": 116,
-  "ok": true,
-  "ms": 1935
+  "ms": 544
  },
  {
   "id": "shinigamilnteam",
@@ -793,7 +824,17 @@
   "eps": 6,
   "content": 23655,
   "ok": true,
-  "ms": 3362
+  "ms": 2292
+ },
+ {
+  "id": "sobqg",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 63,
+  "eps": 686,
+  "content": 3454,
+  "ok": true,
+  "ms": 786
  },
  {
   "id": "qimao",
@@ -803,7 +844,47 @@
   "eps": 211,
   "content": 4621,
   "ok": true,
-  "ms": 7631
+  "ms": 5513
+ },
+ {
+  "id": "stvappvi",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 59,
+  "eps": 53,
+  "content": 116,
+  "ok": true,
+  "ms": 466
+ },
+ {
+  "id": "sohu",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 133,
+  "eps": 1,
+  "content": 578,
+  "ok": true,
+  "ms": 1357
+ },
+ {
+  "id": "sitruyencv",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 201,
+  "content": 9936,
+  "ok": true,
+  "ms": 3151
+ },
+ {
+  "id": "shubenshu",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 69,
+  "eps": 58,
+  "content": 5202,
+  "ok": true,
+  "ms": 4106
  },
  {
   "id": "sweetastes",
@@ -813,67 +894,37 @@
   "eps": 6,
   "content": 2574,
   "ok": true,
-  "ms": 2700
- },
- {
-  "id": "shubenshu",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 69,
-  "eps": 58,
-  "content": 3728,
-  "ok": true,
-  "ms": 5932
- },
- {
-  "id": "syosetu",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 50,
-  "eps": 5,
-  "content": 4542,
-  "ok": true,
-  "ms": 3425
- },
- {
-  "id": "syosetur18",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 299,
-  "eps": 4,
-  "content": 12712,
-  "ok": true,
-  "ms": 2397
+  "ms": 1520
  },
  {
   "id": "sudugu",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 23,
-  "eps": 1084,
+  "eps": 1090,
   "content": 2054,
   "ok": true,
-  "ms": 4546
+  "ms": 2219
  },
  {
-  "id": "truyenc",
+  "id": "syosetu",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 24,
-  "eps": 50,
-  "content": 16625,
+  "popular": 50,
+  "eps": 1,
+  "content": 20720,
   "ok": true,
-  "ms": 512
+  "ms": 1778
  },
  {
-  "id": "thegioitruyen",
-  "type": "comic",
+  "id": "syosetur18",
+  "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 67,
-  "eps": 1016,
-  "pages": 3,
+  "popular": 300,
+  "eps": 9,
+  "content": 26027,
   "ok": true,
-  "ms": 2387
+  "ms": 2469
  },
  {
   "id": "tinhlinh",
@@ -883,48 +934,27 @@
   "eps": 972,
   "content": 12857,
   "ok": true,
-  "ms": 2404
+  "ms": 2520
  },
  {
-  "id": "truyenchu",
+  "id": "thegioitruyen",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 68,
+  "eps": 24,
+  "pages": 21,
+  "ok": true,
+  "ms": 4116
+ },
+ {
+  "id": "truyenc",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 10,
-  "eps": 2141,
-  "content": 9689,
+  "popular": 24,
+  "eps": 50,
+  "content": 16625,
   "ok": true,
-  "ms": 2423
- },
- {
-  "id": "tiktok",
-  "type": "video",
-  "inYomiHubIndex": true,
-  "popular": 12,
-  "eps": 1,
-  "videos": 2,
-  "v0": "https://v45.tiktokcdn.com/fb4e1ff194e1e3f32a7193af7934dfa0/6b1437b5/video/tos/no1a/tos-no1a-v-0068-n",
-  "ok": true,
-  "ms": 5753
- },
- {
-  "id": "truyenfull",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 27,
-  "eps": 1110,
-  "content": 3302,
-  "ok": true,
-  "ms": 4912
- },
- {
-  "id": "truyenfulln",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 27,
-  "eps": 1110,
-  "content": 3302,
-  "ok": true,
-  "ms": 2825
+  "ms": 3517
  },
  {
   "id": "truyendichain",
@@ -934,27 +964,58 @@
   "eps": 1924,
   "content": 10425,
   "ok": true,
-  "ms": 6072
+  "ms": 2932
+ },
+ {
+  "id": "tiktok",
+  "type": "video",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 1,
+  "videos": 2,
+  "v0": "https://v3.tiktokcdn.com/416b0726a4167d617f6d1e3a7d144114/6b1fe5e9/video/tos/alisg/tos-alisg-pve-003",
+  "ok": true,
+  "ms": 7022
  },
  {
   "id": "truyencvio",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 26,
-  "eps": 1931,
+  "eps": 1954,
   "content": 14715,
   "ok": true,
-  "ms": 8178
+  "ms": 5999
  },
  {
-  "id": "truyengg",
-  "type": "comic",
+  "id": "truyenfull",
+  "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 92,
-  "eps": 1023,
-  "pages": 10,
+  "popular": 27,
+  "eps": 850,
+  "content": 12824,
   "ok": true,
-  "ms": 2195
+  "ms": 3813
+ },
+ {
+  "id": "truyenmoi",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 21,
+  "eps": 21,
+  "content": 10236,
+  "ok": true,
+  "ms": 770
+ },
+ {
+  "id": "truyenfulln",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 27,
+  "eps": 850,
+  "content": 12824,
+  "ok": true,
+  "ms": 2130
  },
  {
   "id": "truyennet",
@@ -964,27 +1025,27 @@
   "eps": 332,
   "content": 3071,
   "ok": true,
-  "ms": 2233
+  "ms": 2367
  },
  {
-  "id": "truyenqqc",
+  "id": "truyengg",
   "type": "comic",
   "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 5,
-  "pages": 221,
+  "popular": 92,
+  "eps": 584,
+  "pages": 1,
   "ok": true,
-  "ms": 1707
+  "ms": 3515
  },
  {
   "id": "truyenqq",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 42,
-  "eps": 974,
+  "eps": 980,
   "pages": 30,
   "ok": true,
-  "ms": 2540
+  "ms": 2710
  },
  {
   "id": "truyenzhihutonghop",
@@ -994,38 +1055,18 @@
   "eps": 11,
   "content": 12031,
   "ok": true,
-  "ms": 1389
- },
- {
-  "id": "truyendichai",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 2432,
-  "content": 8923,
-  "ok": true,
-  "ms": 11133
- },
- {
-  "id": "ungtycomics",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 36,
-  "eps": 5,
-  "pages": 34,
-  "ok": true,
-  "ms": 1432
+  "ms": 1157
  },
  {
   "id": "twitch",
   "type": "video",
   "inYomiHubIndex": true,
   "popular": 29,
-  "eps": 51,
+  "eps": 26,
   "videos": 6,
-  "v0": "https://aps12.playlist.ttvnw.net/v1/playlist/CqUFvHBdVpjTfQAcInAtiEouVUsmGbCz6fKMsAuEbU5NfLmGOBJs_pf",
+  "v0": "https://aps12.playlist.ttvnw.net/v1/playlist/CrQFRCm1N3fikPVPEQC8WG-TrZLCEmRiujAG_6y4UdH6W_JC66p_WlF",
   "ok": true,
-  "ms": 2169
+  "ms": 1716
  },
  {
   "id": "tvkh",
@@ -1035,38 +1076,57 @@
   "eps": 68,
   "pages": 7,
   "ok": true,
-  "ms": 3003
+  "ms": 2579
+ },
+ {
+  "id": "truyenqqc",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 115,
+  "pages": 81,
+  "ok": true,
+  "ms": 5236
+ },
+ {
+  "id": "valvrareteam",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 172,
+  "content": 28503,
+  "ok": true,
+  "ms": 948
+ },
+ {
+  "id": "ungtycomics",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 36,
+  "eps": 1,
+  "pages": 52,
+  "ok": true,
+  "ms": 1444
+ },
+ {
+  "id": "truyentranhdammyy",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 12,
+  "eps": 20,
+  "pages": 26,
+  "ok": true,
+  "ms": 4689
  },
  {
   "id": "vinahentai",
   "type": "comic",
   "inYomiHubIndex": true,
-  "popular": 47,
+  "popular": 46,
   "eps": 2,
   "pages": 3,
   "ok": true,
-  "ms": 688
- },
- {
-  "id": "vfilm",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 12,
-  "eps": 1,
-  "videos": 1,
-  "v0": "http://vfilm.vn/vod/videos3/Mua_xuan_da_ve_HD.mp4",
-  "ok": true,
-  "ms": 1687
- },
- {
-  "id": "viblo",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 23,
-  "eps": 1,
-  "content": 2814,
-  "ok": true,
-  "ms": 1415
+  "ms": 718
  },
  {
   "id": "vtvgo",
@@ -1075,9 +1135,9 @@
   "popular": 34,
   "eps": 1,
   "videos": 1,
-  "v0": "https://vtvgolive-vtv02.vtvdigital.vn/NErapvG3t_pg6ZUQEn-aiA/1796458292/hls/vtv/live/vtv1/free/maste",
+  "v0": "https://vtvgolive-vtv02.vtvdigital.vn/7a0uiy7vdAk0g-WfXf2nDQ/1797230783/hls/vtv/live/vtv1/free/maste",
   "ok": true,
-  "ms": 575
+  "ms": 636
  },
  {
   "id": "vivutruyencom",
@@ -1087,28 +1147,38 @@
   "eps": 7,
   "content": 9598,
   "ok": true,
-  "ms": 1095
+  "ms": 1261
+ },
+ {
+  "id": "viblo",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 23,
+  "eps": 1,
+  "content": 2814,
+  "ok": true,
+  "ms": 3463
  },
  {
   "id": "webtoonscan",
   "type": "comic",
   "inYomiHubIndex": true,
   "popular": 18,
-  "eps": 3,
-  "pages": 58,
+  "eps": 24,
+  "pages": 13,
   "ok": true,
-  "ms": 1445
+  "ms": 1767
  },
  {
   "id": "watchhentainet",
   "type": "video",
   "inYomiHubIndex": true,
-  "popular": 27,
-  "eps": 2,
+  "popular": 28,
+  "eps": 1,
   "videos": 1,
-  "v0": "https://hstorage.xyz/files/G/gaki-ni-modotte-yarinaoshi/gaki-ni-modotte-yarinaoshi-1.mp4",
+  "v0": "https://userfiles.net/files/J/juurin-oukoku/juurin-oukoku-1.mp4",
   "ok": true,
-  "ms": 2318
+  "ms": 2875
  },
  {
   "id": "webtruyenchu",
@@ -1116,39 +1186,40 @@
   "inYomiHubIndex": true,
   "popular": 32,
   "eps": 56,
-  "content": 5715,
+  "content": 3088,
   "ok": true,
-  "ms": 2059
+  "ms": 1862
+ },
+ {
+  "id": "weebcentral",
+  "type": "comic",
+  "inYomiHubIndex": true,
+  "popular": 43,
+  "eps": 167,
+  "pages": 110,
+  "ok": true,
+  "ms": 1867
  },
  {
   "id": "wikidich",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 44,
-  "eps": 122,
-  "content": 13557,
+  "eps": 234,
+  "content": 13922,
   "ok": true,
-  "ms": 1489
+  "ms": 1949
  },
  {
-  "id": "weebcentral",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 44,
-  "eps": 289,
-  "pages": 117,
+  "id": "vfilm",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 12,
+  "eps": 1,
+  "videos": 1,
+  "v0": "http://vfilm.vn/vod/videos1/Mua_xuan_da_ve_high.mp4",
   "ok": true,
-  "ms": 2432
- },
- {
-  "id": "xbanxiarepoduongden",
-  "type": "novel",
-  "inYomiHubIndex": true,
-  "popular": 6,
-  "eps": 165,
-  "content": 24468,
-  "ok": true,
-  "ms": 1951
+  "ms": 8480
  },
  {
   "id": "xemphimgi",
@@ -1157,61 +1228,29 @@
   "popular": 39,
   "eps": 12,
   "videos": 1,
-  "v0": "https://v7.kkphimplayer7.com/20260829/HLIRl95i/index.m3u8",
+  "v0": "https://v7.kkphimplayer261206.com/20260829/HLIRl95i/index.m3u8",
   "ok": true,
-  "ms": 1508
+  "ms": 2887
  },
  {
-  "id": "valvrareteam",
+  "id": "xbanxiarepoduongden",
   "type": "novel",
   "inYomiHubIndex": true,
-  "popular": 20,
-  "eps": 151,
-  "content": 28503,
+  "popular": 6,
+  "eps": 165,
+  "content": 24459,
   "ok": true,
-  "ms": 8251
- },
- {
-  "id": "xoilac",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 77,
-  "eps": 1,
-  "videos": 1,
-  "v0": "https://live1.quickscoreboardz.com/live/channel41/playlist.m3u8?wsSecret=914fbdfec10317dafb20119cec8",
-  "ok": true,
-  "ms": 1955
+  "ms": 5121
  },
  {
   "id": "xtruyen",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 20,
-  "eps": 18,
-  "content": 2161,
+  "eps": 7417,
+  "content": 2228,
   "ok": true,
-  "ms": 818
- },
- {
-  "id": "youtube",
-  "type": "video",
-  "inYomiHubIndex": false,
-  "popular": 43,
-  "eps": 1,
-  "videos": 4,
-  "v0": "https://rr3---sn-8qj-i2ir.googlevideo.com/videoplayback?expire=1796422300&ei=POYSa_-RDPqNvcAPisTM4AQ",
-  "ok": true,
-  "ms": 1172
- },
- {
-  "id": "truyentranhdammyy",
-  "type": "comic",
-  "inYomiHubIndex": true,
-  "popular": 12,
-  "eps": 25,
-  "pages": 39,
-  "ok": true,
-  "ms": 12985
+  "ms": 899
  },
  {
   "id": "xsw",
@@ -1221,26 +1260,58 @@
   "eps": 500,
   "content": 3106,
   "ok": true,
-  "ms": 3862
+  "ms": 3811
+ },
+ {
+  "id": "youtube",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 40,
+  "eps": 1,
+  "videos": 4,
+  "v0": "https://rr4---sn-8qj-i2iek.googlevideo.com/videoplayback?expire=1797194794&ei=yq8ea5i7Av6U0-kP16fh0A",
+  "ok": true,
+  "ms": 1268
+ },
+ {
+  "id": "truyendichai",
+  "type": "novel",
+  "inYomiHubIndex": true,
+  "popular": 20,
+  "eps": 2460,
+  "content": 8923,
+  "ok": true,
+  "ms": 26152
  },
  {
   "id": "metruyenchu",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 20,
-  "eps": 2000,
+  "eps": 1600,
   "content": 10447,
   "ok": true,
-  "ms": 43429
+  "ms": 47631
  },
  {
   "id": "xianqihaotiamiapp",
   "type": "novel",
   "inYomiHubIndex": true,
   "popular": 30,
-  "eps": 13014,
+  "eps": 13023,
   "content": 4256,
   "ok": true,
-  "ms": 13543
+  "ms": 12886
+ },
+ {
+  "id": "xoilac",
+  "type": "video",
+  "inYomiHubIndex": false,
+  "popular": 32,
+  "eps": 1,
+  "videos": 1,
+  "v0": "https://live3909.quarnexedgedelivery.com/livecdn/channel-2.m3u8?auth_key=3000001797173202-0-0-8254f3",
+  "ok": true,
+  "ms": 13426
  }
 ]

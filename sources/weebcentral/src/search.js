@@ -16,6 +16,15 @@ function execute(key, page, filters) {
     u += "&sort=" + (filters.sort === 'views' || filters.sort === 'popular' ? 'Popularity' : 'Latest+Updates');
     return X.search(u, page);
   }
-  var norm = q.replace(/['’]s\b/gi, '').replace(/['’]/g, ' ').replace(/\s+/g, ' ').trim();
-  return X.search(norm || q, page);
+  var norm = q.replace(/['’]/g, ' ').replace(/\s+/g, ' ').trim();
+  var res = X.search(norm || q, page);
+  if (res && res.code === 0 && res.data && res.data.length) return res;
+  if (C.page(page) === 1) {
+    var words = (norm || q).split(/\s+/);
+    if (words.length > 3) {
+      var r2 = X.search(words.slice(0, 3).join(' '), page);
+      if (r2 && r2.code === 0 && r2.data && r2.data.length) return r2;
+    }
+  }
+  return res;
 }

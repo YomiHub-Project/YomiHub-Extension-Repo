@@ -1157,6 +1157,7 @@ var VBookEngine = (function () {
                         audios: (tr.audios || []).map(function (x) { return ({ file: abs(_this.base + '/', x.data || x.file), label: str(x.label || x.language || 'Audio') }); }),
                         mimeType: mimeType,
                         http2: !!tr.http2,
+                        original: tr.original ? abs(tr.host || this.base + '/', str(tr.original)) : '',
                     });
                 }
             }

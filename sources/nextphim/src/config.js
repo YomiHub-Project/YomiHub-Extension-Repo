@@ -32,7 +32,7 @@ var NP = {
   },
   parseCards: function (html, page) {
     var doc = Html.parse(html, BASE_URL);
-    var cards = doc.select("a.mf-card, article a[href], .post-item a[href]");
+    var cards = doc.select("a.search-card, a.mf-card, article a[href], .post-item a[href]");
     var items = [];
     var seen = {};
     for (var i = 0; i < cards.size(); i++) {
@@ -44,7 +44,7 @@ var NP = {
       if (seen[abs]) continue;
       var img = a.select("img").first();
       if (!img) continue;
-      var t = a.select(".mf-card__title, .entry-title, h2, h3").first();
+      var t = a.select(".search-card__title, .mf-card__title, .entry-title, h2, h3").first();
       var name = ((t ? t.text() : "") || a.attr("title") || img.attr("alt") || "").replace(/\s+/g, " ").trim();
       if (!name) continue;
       seen[abs] = 1;

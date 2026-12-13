@@ -9,7 +9,8 @@ function execute(url) {
     url = url.replace(/\/$/, '');
 
     var response = fetch(BASE_URL + url, { method: 'GET' });
-    if (response.ok) {
+    if (!response || !response.ok) { sleep(800); response = fetch(BASE_URL + url, { method: 'GET' }); }
+    if (response && response.ok) {
         var doc = response.html();
 
         var name = doc.select('h1.entry-title').text();
