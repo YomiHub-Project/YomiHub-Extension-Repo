@@ -71,7 +71,8 @@ function cleanQuery(q) {
     .replace(/[!?:;,.'"“”‘’()\[\]~|\/\\-]+/g, ' ')
     .replace(/\b\d+(?:st|nd|rd|th)\s+season\b/ig, ' ')
     .replace(/\b(?:season|part|cour|phần|phan)\s*\d+\b/ig, ' ')
-    .replace(/\b(?:the\s+movie|movie|ova|oad|ona|tv|special|specials)\b/ig, ' ')
+    .replace(/\b(?:the\s+)?(?:movie|ova|oad|ona|tv|specials?)(?:\s*\d+)?\b/ig, ' ')
+    .replace(/(?:\s|-)hen\b/ig, ' ') // "Soukai no Namida-hen" → AniList khớp "Soukai no Namida
     .replace(/\s+/g, ' ')
     .trim();
 }

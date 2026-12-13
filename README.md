@@ -132,10 +132,10 @@ Trang phát hành chính thức: **https://github.com/YomiHub-Project/YomiHub-Ex
 | [YomiHub-Extension-0.1.2-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-aidoku.zip) | 23.46 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
 | [YomiHub-Extension-0.1.2-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-aniyomi-apks.zip) | 24.51 MB | Gói ZIP 44 APK Anime cho Aniyomi / *44 Anime APKs for Aniyomi* |
 | [YomiHub-Extension-0.1.2-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-lnreader-ireader.zip) | 7.93 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.2-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-mangayomi-yomihub.zip) | 13.69 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
+| [YomiHub-Extension-0.1.2-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-mangayomi-yomihub.zip) | 13.70 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
 | [YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip) | 62.65 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
 | [YomiHub-Extension-0.1.2-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-tachiyomi-apks.zip) | 20.38 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.2-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-vbook-leechtext.zip) | 4.63 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
+| [YomiHub-Extension-0.1.2-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-vbook-leechtext.zip) | 4.64 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
 | [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/index.json) | 134.8 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
 | [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/index.min.json) | 24.9 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
 | [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/plugin.json) | 95.1 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
@@ -168,13 +168,13 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
   - Bổ sung `C.cleanAds(docOrHtml)` trong `lib/lib_common.js` (loại banner, popup, overlay, iframe quảng cáo không kích hoạt anti-adblock), lọc ảnh rác trong `pages()` và iframe quảng cáo trong `track()`, củng cố `C.cleanDevTools` và `C.sniff`.
 - **Chuyển kho chính thức sang tổ chức `YomiHub-Project/YomiHub-Extension-Repo`:**
   - Cập nhật toàn bộ URL `raw.githubusercontent.com`, GitHub Releases, và cấu hình `publish.ps1` / `build-all.mjs` / `aniyomi-index.mjs`.
-- **Kiểm thử mạng thật (2026-12-13):** Đạt **130/196 PASS (66.3%)** (Phim 0/44 · Truyện tranh 30/37 · Tiểu thuyết 74/115); mô phỏng Aidoku đạt **103/152**.
+- **Kiểm thử mạng thật (2026-12-13):** Đạt **127/196 PASS (64.8%)** (Phim 26/44 · Truyện tranh 29/37 · Tiểu thuyết 72/115); mô phỏng Aidoku đạt **102/152**.
 
 ---
 
 ## Danh mục nguồn / Source Catalog
 
-Kiểm thử tự động trên mạng Việt Nam (2026-12-13): **130/196** nguồn chạy trọn chuỗi danh sách → chi tiết → mục lục → nội dung/luồng phát.
+Kiểm thử tự động trên mạng Việt Nam (2026-12-13): **127/196** nguồn chạy trọn chuỗi danh sách → chi tiết → mục lục → nội dung/luồng phát.
 
 Ký hiệu: ✅ hoạt động · ⛔ ngừng hoạt động (vẫn giữ trong kho) · 🛡️ Cloudflare · 🌐 bị chặn ở VN (cần VPN) · 🔐 cần đăng nhập · 🔒 chống lấy dữ liệu · 🧩 cần API/máy chủ riêng · 🟡 chạy một phần · 🔴 không truy cập được. Nguồn lỗi truy cập thường do trang đổi tên miền — vào cài đặt nguồn để đổi **Tên miền**.
 
@@ -255,7 +255,7 @@ Ký hiệu: ✅ hoạt động · ⛔ ngừng hoạt động (vẫn giữ trong 
 | 22 | NetTruyen18 | nettruyen18.com | vi |  | ✅ Hoạt động |
 | 23 | NetTruyenViet | nettruyenviet10.com | vi |  | ✅ Hoạt động |
 | 24 | NetTruyenZ | nettruyenz.com | vi |  | ✅ Hoạt động |
-| 25 | Roads Team | roadsteami.net | vi |  | ✅ Hoạt động |
+| 25 | Roads Team | roadsteami.net | vi |  | 🔴 Không truy cập được (tên miền chết / bị chặn) |
 | 26 | Thế Giới Truyện | thegioitruyen.vn | vi |  | ✅ Hoạt động |
 | 27 | TruyenGG | truyenggvn.com | vi |  | ✅ Hoạt động |
 | 28 | TruyenQQ | truyenqqko.com | vi |  | ✅ Hoạt động |
@@ -304,7 +304,7 @@ Ký hiệu: ✅ hoạt động · ⛔ ngừng hoạt động (vẫn giữ trong 
 | 29 | idejian | www.idejian.com | zh |  | 🔒 www.idejian.com và m.idejian.com trả HTTP 202 anti-bot JS challenge (Tencent Chaos VM / probe.js) |
 | 30 | ijjjxsxzw | m.ijjjxsxzw.com | zh |  | ✅ Hoạt động |
 | 31 | ixdzs8 | ixdzs8.com | zh |  | ✅ Hoạt động |
-| 32 | JJWXC · Tấn Giang | www.jjwxc.net | zh |  | ✅ Hoạt động |
+| 32 | JJWXC · Tấn Giang | www.jjwxc.net | zh |  | 🔴 Không truy cập được (tên miền chết / bị chặn) |
 | 33 | Jjwxc-repo duongden💰✅ | www.jjwxc.net | zh |  | ✅ Hoạt động |
 | 34 | Kakuyomu | kakuyomu.jp | ja |  | ✅ Hoạt động |
 | 35 | Kho Truyện Chữ | khotruyenchu.fun | vi |  | ✅ Hoạt động |
@@ -328,7 +328,7 @@ Ký hiệu: ✅ hoạt động · ⛔ ngừng hoạt động (vẫn giữ trong 
 | 53 | Mọt Truyện | mottruyen.app | vi |  | ✅ Hoạt động |
 | 54 | Navy Team Novel | navyteams.com | vi |  | ✅ Hoạt động |
 | 55 | NetTruyen | nettruyen.com.vn | vi |  | 🌐 nettruyen.com.vn không phân giải (NXDOMAIN) và máy chủ cũ dùng khoá TLS cũ (DH key too small) |
-| 56 | Novel Next | www.novelnext.me | en |  | ✅ Hoạt động |
+| 56 | Novel Next | www.novelnext.me | en |  | 🔒 novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView |
 | 57 | NovelFull.Net | novelfull.net | en |  | 🔒 novelfull.net bị Cloudflare 403 Attention Required — mở trong WebView |
 | 58 | NovelPhoenix | novelphoenix.net | en |  | ✅ Hoạt động |
 | 59 | Novelpia Global | global.novelpia.com | en |  | ✅ Hoạt động |

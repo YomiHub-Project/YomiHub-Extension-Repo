@@ -177,7 +177,7 @@
   "sourceId": 513314104,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub",
-  "version": "14.3012"
+  "version": "14.3013"
  },
  {
   "id": "banlong",
@@ -201,7 +201,7 @@
   "sourceId": 948389851,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiribilibili",
-  "version": "14.3010"
+  "version": "14.3011"
  },
  {
   "id": "blbattu",
@@ -213,7 +213,7 @@
   "sourceId": 1487368103,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kiriblbattu",
-  "version": "1.4.3011"
+  "version": "1.4.3012"
  },
  {
   "id": "blvietsub",
@@ -285,7 +285,7 @@
   "sourceId": 780546796,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.en.kiricosplaytele",
-  "version": "1.4.3012"
+  "version": "1.4.3013"
  },
  {
   "id": "czbooksrepoduongden",
@@ -345,7 +345,7 @@
   "sourceId": 764595440,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kiridestinteam",
-  "version": "1.4.3011"
+  "version": "1.4.3012"
  },
  {
   "id": "doctruyentranhbl",
@@ -465,7 +465,7 @@
   "sourceId": 1189313281,
   "short": true,
   "pkg": "eu.kanade.tachiyomi.animeextension.all.kirifikfap",
-  "version": "14.3011"
+  "version": "14.3012"
  },
  {
   "id": "freereels",
@@ -549,7 +549,7 @@
   "sourceId": 144909108,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kirihacamchicac",
-  "version": "1.4.3010"
+  "version": "1.4.3011"
  },
  {
   "id": "hamelnsyosetuorg",
@@ -945,7 +945,7 @@
   "sourceId": 881304093,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.all.kirimangadex",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "mangadm",
@@ -969,7 +969,7 @@
   "sourceId": 1056832606,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.vi.kirimanhwabuddy",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "mattreadingtranslations",
@@ -1245,7 +1245,7 @@
   "sourceId": 867552912,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirinextphim",
-  "version": "14.3009"
+  "version": "14.3010"
  },
  {
   "id": "nguonc",
@@ -1533,7 +1533,7 @@
   "sourceId": 2025759030,
   "short": true,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirisexviettop",
-  "version": "14.3011"
+  "version": "14.3012"
  },
  {
   "id": "shinigamilnteam",
@@ -2205,7 +2205,7 @@
   "sourceId": 1706827870,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.extension.en.kiriweebcentral",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "weibo",
@@ -2325,7 +2325,7 @@
   "sourceId": 597909819,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.vi.kirixtruyen",
-  "version": "1.4.3009"
+  "version": "1.4.3010"
  },
  {
   "id": "youtube",

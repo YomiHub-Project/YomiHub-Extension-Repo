@@ -106,7 +106,7 @@ function status(r, id) {
 }
 
 const passCount = tr ? tr.results.filter(r => r.pass).length : 0;
-const passByType = t => tr ? tr.results.filter(r => r.pass && r.type === t).length : 0;
+const passByType = t => tr ? tr.results.filter(r => r.pass && (r.type === t || (t === 'movie' && r.type === 'video'))).length : 0; // 0.1.2: run-tests writes type 'video' for movies
 const akPass = Array.isArray(akTests) ? akTests.filter(r => r.ok).length : 0;
 const akTotal = Array.isArray(akTests) ? akTests.length : akCount();
 const testDate = tr && tr.date ? tr.date.slice(0, 10) : '';

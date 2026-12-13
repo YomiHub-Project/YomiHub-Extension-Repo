@@ -4,9 +4,9 @@
   {
    "id": "en.kiritokmn.cosplaytele",
    "name": "Cosplaytele",
-   "version": 812,
-   "iconURL": "icons/en.kiritokmn.cosplaytele-v812.png",
-   "downloadURL": "sources/en.kiritokmn.cosplaytele-v812.aix",
+   "version": 813,
+   "iconURL": "icons/en.kiritokmn.cosplaytele-v813.png",
+   "downloadURL": "sources/en.kiritokmn.cosplaytele-v813.aix",
    "languages": [
     "en"
    ],
@@ -132,9 +132,9 @@
   {
    "id": "en.kiritokmn.weebcentral",
    "name": "Weeb Central",
-   "version": 809,
-   "iconURL": "icons/en.kiritokmn.weebcentral-v809.png",
-   "downloadURL": "sources/en.kiritokmn.weebcentral-v809.aix",
+   "version": 810,
+   "iconURL": "icons/en.kiritokmn.weebcentral-v810.png",
+   "downloadURL": "sources/en.kiritokmn.weebcentral-v810.aix",
    "languages": [
     "en"
    ],
@@ -228,9 +228,9 @@
   {
    "id": "multi.kiritokmn.mangadex",
    "name": "MangaDex",
-   "version": 809,
-   "iconURL": "icons/multi.kiritokmn.mangadex-v809.png",
-   "downloadURL": "sources/multi.kiritokmn.mangadex-v809.aix",
+   "version": 810,
+   "iconURL": "icons/multi.kiritokmn.mangadex-v810.png",
+   "downloadURL": "sources/multi.kiritokmn.mangadex-v810.aix",
    "languages": [
     "multi"
    ],
@@ -308,9 +308,9 @@
   {
    "id": "vi.kiritokmn.blbattu",
    "name": "BL Bất Tử",
-   "version": 811,
-   "iconURL": "icons/vi.kiritokmn.blbattu-v811.png",
-   "downloadURL": "sources/vi.kiritokmn.blbattu-v811.aix",
+   "version": 812,
+   "iconURL": "icons/vi.kiritokmn.blbattu-v812.png",
+   "downloadURL": "sources/vi.kiritokmn.blbattu-v812.aix",
    "languages": [
     "vi"
    ],
@@ -388,9 +388,9 @@
   {
    "id": "vi.kiritokmn.destinteam",
    "name": "Destin Team",
-   "version": 811,
-   "iconURL": "icons/vi.kiritokmn.destinteam-v811.png",
-   "downloadURL": "sources/vi.kiritokmn.destinteam-v811.aix",
+   "version": 812,
+   "iconURL": "icons/vi.kiritokmn.destinteam-v812.png",
+   "downloadURL": "sources/vi.kiritokmn.destinteam-v812.aix",
    "languages": [
     "vi"
    ],
@@ -484,9 +484,9 @@
   {
    "id": "vi.kiritokmn.hacamchicac",
    "name": "Hắc Ám Chi Các",
-   "version": 810,
-   "iconURL": "icons/vi.kiritokmn.hacamchicac-v810.png",
-   "downloadURL": "sources/vi.kiritokmn.hacamchicac-v810.aix",
+   "version": 811,
+   "iconURL": "icons/vi.kiritokmn.hacamchicac-v811.png",
+   "downloadURL": "sources/vi.kiritokmn.hacamchicac-v811.aix",
    "languages": [
     "vi"
    ],
@@ -708,9 +708,9 @@
   {
    "id": "vi.kiritokmn.manhwabuddy",
    "name": "ManhwaBuddy",
-   "version": 809,
-   "iconURL": "icons/vi.kiritokmn.manhwabuddy-v809.png",
-   "downloadURL": "sources/vi.kiritokmn.manhwabuddy-v809.aix",
+   "version": 810,
+   "iconURL": "icons/vi.kiritokmn.manhwabuddy-v810.png",
+   "downloadURL": "sources/vi.kiritokmn.manhwabuddy-v810.aix",
    "languages": [
     "vi"
    ],
@@ -1652,9 +1652,9 @@
   {
    "id": "vi.kiritokmn.xtruyen",
    "name": "XTruyen",
-   "version": 809,
-   "iconURL": "icons/vi.kiritokmn.xtruyen-v809.png",
-   "downloadURL": "sources/vi.kiritokmn.xtruyen-v809.aix",
+   "version": 810,
+   "iconURL": "icons/vi.kiritokmn.xtruyen-v810.png",
+   "downloadURL": "sources/vi.kiritokmn.xtruyen-v810.aix",
    "languages": [
     "vi"
    ],
