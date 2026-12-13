@@ -29,7 +29,7 @@
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.2 — 11/11 tệp; commit `3b506303` (bản dựng cuối) → `2bf0b477` (CHANGELOG); local = remote. Tài liệu (TECHNICAL_UPDATE_NOTES 0.1.2, Second Brain) commit sau phát hành.
 - Số liệu: mạng thật 127/196 (Phim 26/44, Truyện tranh 29/37, Tiểu thuyết 72/115); Aidoku 102/152 (BRIDGE_REV 8); Mangayomi/YomiHub 122/127; YomiHub viết tay 16/29; category-check OK. Ảnh/video Note9: `tests/test app/0.1.2/note9/`.
 - Việc cho 0.1.3: `_work/v013/triage_0.1.3.md` (69 nguồn lỗi, P1 roadsteam, P2 13, P3 55) + mục "Việc cần làm ở bản sau (0.1.3)" trong TECHNICAL_UPDATE_NOTES.
-- Chưa xong: issue báo lỗi app YomiHub (`D:\A.I Project\Claude outputs\YomiHub_bao_loi_tien_ich_2026-12-13.md`, 8 mục) — auto mode chặn nút Create, chờ chủ dự án duyệt/tự tạo. Antigravity hết AI Credits 00:18 (hồi 14/12 01:49).
+- Issue báo lỗi app YomiHub (8 mục): https://github.com/YomiHub-Project/YomiHub-Project/issues/3 (14/12 00:24, chủ dự án duyệt; tạo qua GitHub API bằng runner vì tab Cốc Cốc treo khi gõ). Antigravity hết AI Credits 00:18 (hồi 14/12 01:49).
 - Phiên sau: đọc 00 → 12 như thường; runner xem `_work/run/heartbeat.txt`.
 
 ## D03. Trạng thái 05/12/2026 — v0.1.1 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity app `/swarm` 3 đợt sửa + 1 đợt kiểm thử)

@@ -1081,5 +1081,5 @@ Nhóm nguồn Phim & Video ngắn (Mục I), `lib/lib_common.js`, `lib/lib_gener
 - **Kiểm tìm kiếm cho 115 nguồn Tiểu thuyết** (BỔ SUNG 1 chỉ Phim + Truyện tranh) bằng `search-check.mjs`; đưa `search-check` vào `build_all.ps1`.
 - 7 cặp Truyện tranh còn lỗi `pages`/`chapters` (login/VIP/canvas) và 4 cặp Phim lỗi `stream` (vtvgo, dailymotion ×2, watchhentainet): dò lại nguồn/CDN.
 - Dọn nhãn `data/status.json` lỗi thời (allin1, dailymotion, novelpiaglobal, stvappvi, twitch, damconuong, douban, mangadex đang PASS); `sobqg` tìm kiếm GeeTest `CAPTCHA:`.
-- YomiHub: "Cập nhật tất cả" bỏ sót MotPhim (kẹt 0.3.8) — kiểm cơ chế phiên bản; mở issue từ `YomiHub_bao_loi_tien_ich_2026-12-13.md` (14/12: đã soạn trên GitHub, chờ chủ dự án bấm tạo); nhắc người dùng gỡ tiện ích cũ 0.5.7–0.5.9 (damconuong.help, rophim.at).
+- YomiHub: "Cập nhật tất cả" bỏ sót MotPhim (kẹt 0.3.8) — kiểm cơ chế phiên bản; mở issue từ `YomiHub_bao_loi_tien_ich_2026-12-13.md` (đã mở: YomiHub-Project issue #3, 14/12); nhắc người dùng gỡ tiện ích cũ 0.5.7–0.5.9 (damconuong.help, rophim.at).
 - LeechText văng trên Android 10; IReader bị Play Protect chặn; ảnh trình phát YomiHub đen (FLAG_SECURE) → kiểm bằng log `mediacodec`.
