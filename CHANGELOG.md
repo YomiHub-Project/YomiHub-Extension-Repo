@@ -1,3 +1,27 @@
+# YomiHub Extension Repo — v0.1.2 (13/12/2026)
+
+> Cập nhật thẳng từ 0.1.1: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật" / "Cập nhật tất cả". Trên YomiHub/Mangayomi nên bấm **Cập nhật tất cả** ở cả Truyện tranh và Phim (bản cũ 0.5.7–0.6.8 còn trỏ tên miền chết như `damconuong.help`, `rophim.at`).
+
+## Tính năng mới
+- **Tìm kiếm AVSub – AnimeVietsub theo tên thật:** tìm nhiều tầng (API → bỏ đuôi mùa/"Movie N"/"-hen" → tên tiếng Anh qua AniList → trang `animevietsub.zone`), tìm được tên romaji như "Yasei no Last Boss ga Arawareta! 2nd Season", "Tensei shitara Slime Datta Ken Movie 2" (có hoặc không dấu ":"); thêm miền .zone/.news/.best.
+- **Tìm kiếm TruyenQQ:** khi `/tim-kiem` trả trang rỗng (chưa có phiên) thì dùng ô tìm AJAX của chính trang và thử cụm từ ngắn.
+- **Trình phát Mangayomi/YomiHub:** playlist dạng `data:` (media_kit không mở được) được thay bằng URL HTTPS gốc qua trường `original` (NguonC, Phimmoi…).
+- **Trang tiếng Trung GBK/GB2312/GB18030** đọc đúng trên LNReader và Aidoku (Po18, Piaotian, Faloo, 75zw…).
+- Công cụ kiểm tìm kiếm mới `tools/test/search-check.mjs` (tìm → chi tiết → chương/tập → nội dung/luồng).
+
+## Sửa lỗi nguồn (~50 nguồn, Claude + Google Antigravity `/swarm`)
+- **Phim & Video:** AVSub, NguonC, BLVietsub, HayChill, Hồng Quả, MotPhim, Phimmoi, PhimTV, RoPhim, SexVietTop, Vfilm, Bilibili, FikFap, NextPhim; Anime47 vẫn bắt đăng nhập (báo lỗi rõ).
+- **Truyện tranh:** TruyenQQ, VinaHentai (thêm `vinahentai.love`), Cosplaytele, Dưa Leo Truyện, Góc Truyện Tranh, Hắc Ám Chi Các, Jelly Comics, Misskon, MoeTruyen, My Reading Manga, NetTruyenViet, NetTruyenZ, Roads Team, SayHentai, Thế Giới Truyện, Weeb Central, BL Bất Tử, Destin Team, ManhwaBuddy, MangaDex.
+- **Tiểu thuyết:** XTruyen (bỏ thực thể HTML trong tên/mô tả), App Truyện Chữ, Kho Truyện Chữ, Hako, LNKuro, Mint Tea Novel, Monkey D, Sĩ Truyện CV, Truyện Mới, 52shuku, 69shuba, 75zw, 8book, Faloo, Idejian, Piaotian, Po18, Shubenshu, Weibo…; Boylove Bất Tử → Ngừng hoạt động.
+- YomiHub meta 0.6.9: RoPhim, SexVietTop, Vfilm dùng bản kho.
+
+## Kiểm thử
+- Mạng thật (lần đo cuối): **127/196** — Phim 26/44, Truyện tranh 29/37, Tiểu thuyết 72/115 (0.1.1: 122/196; đầu phiên 13/12: 115/196 do trang đổi miền).
+- Aidoku (mô phỏng) 102/152; YomiHub viết tay 16/29; bản Mangayomi/YomiHub 122/127; category-check OK; Antigravity search-check Phim 44/44 + Truyện tranh 56/56 cặp.
+- Galaxy Note9 (Android 10), ảnh/video trong `tests/test app/0.1.2/`: Aniyomi — AVSub tìm/phát/Resume, NguonC phát ✅; Nekoyomi — tab tách đúng loại, TruyenQQ đọc + tìm ✅; Mangayomi — TruyenQQ tìm ✅; YomiHub 0.7.1 — AVSub tìm/phát ✅, MotPhim phát ✗ (trình phát YomiHub chưa hỗ trợ luồng chỉ nhận HTTP/2 — đã báo lỗi app); LNReader — Bàn Long đọc + tìm ✅; vBook — XTruyen tìm/đọc ✅; LeechText văng (lỗi app).
+
+---
+
 # YomiHub Extension Repo — v0.1.1 (04/12/2026)
 
 > Cập nhật thẳng từ 0.1.0: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật". Nếu bạn dùng **kho tổng hợp** `repo/index.min.json` cho Nekoyomi, hãy thêm kho **`repo/novel/index.min.json`** để tiếp tục thấy tiện ích Tiểu thuyết (kho tổng hợp nay chỉ còn Anime + Manga).
