@@ -2,11 +2,16 @@ load('config.js');
 
 function execute(key, page) {
   if (!page) page = "1";
+  var raw = String(key || "").trim();
+  if (!raw) return Response.success([], "");
+  var q = encodeURIComponent(raw);
 
-  var candidates = [
-    BASE_URL + "/?s=" + key + "&paged=" + page,
-    BASE_URL + "/page/" + page + "/?s=" + key
-  ];
+  var candidates = /^https?:\/\//i.test(raw)
+    ? [raw.replace(/\/+$/, "") + (parseInt(page, 10) > 1 ? "/page/" + page + "/" : "/")]
+    : [
+        BASE_URL + "/?s=" + q + "&paged=" + page,
+        BASE_URL + "/page/" + page + "/?s=" + q
+      ];
 
   for (var i = 0; i < candidates.length; i++) {
     var url = candidates[i];

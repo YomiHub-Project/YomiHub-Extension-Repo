@@ -2,11 +2,11 @@
   "metadata": {
     "name": "NetTruyenZ",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://nettruyenar.com",
     "description": "NetTruyenZ — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "nettruyenar\\.com|nettruyen\\.here|nettruyenz\\.(com|io)",
+    "regexp": "nettruyenar\\.com|nettruyen\\.here|nettruyen\\.si|nettruyenz\\.(com|io)",
     "type": "comic",
     "nsfw": false
   },
@@ -24,6 +24,7 @@
       "default": "https://nettruyenar.com",
       "values": [
         "https://nettruyenar.com",
+        "https://nettruyen.si",
         "https://nettruyen.here",
         "https://nettruyenz.io",
         "https://nettruyenz.com"

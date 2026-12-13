@@ -4,7 +4,7 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/[page/{p}/]"
  },
- "search": "/search/{q}",
+ "search": "/search/{q}[/page/{p}/]",
  "item": "div.tgt-card > a.tgt-card-thumb",
  "title": "img@alt",
  "link": ":self@href",

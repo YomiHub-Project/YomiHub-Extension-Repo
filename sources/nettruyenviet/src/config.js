@@ -7,7 +7,7 @@ var G = {
   "Truyện mới": "/tim-truyen?status=-1&sort=15&page={p}",
   "Hoàn thành": "/tim-truyen?status=2&page={p}"
  },
- "search": "/tim-truyen?keyword={q}",
+ "search": "/tim-truyen?keyword={q}[&page={p}]",
  "item": "div.items div.item",
  "link": "figcaption h3 a@href || a@href",
  "title": "figcaption h3 a || h3",

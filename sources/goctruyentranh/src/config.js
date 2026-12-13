@@ -12,6 +12,6 @@ var G = {
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "ch_list": "div.col-md-6.col-lg-4 a",
- "cover": "img@img",
- "pages": "a.logo img"
+ "ch_reverse": true,
+ "cover": "img@img"
 };

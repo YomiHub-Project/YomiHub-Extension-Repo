@@ -1,7 +1,6 @@
 {
   "_note": "0.0.4 (13/11/2026): trạng thái nguồn do kiểm tra thủ công + domprobe/run-tests trên mạng VN. dead = giữ trong kho nhưng đánh dấu (Ngừng hoạt động) theo yêu cầu chủ dự án; các nhóm khác chỉ ghi chú trong README.",
   "dead": {
-    "dualeotruyen": "tên miền dualeotruyenbet.com chết; mirror dualeotruyen.info sống nhưng mọi chương khoá đăng nhập (.auth-protected)",
     "boylovebattu": "tên miền boylovebattu.com đã hết hạn (Your domain is expired); trang chuyển sang blbattu.com",
     "khotruyenchu": "tên miền chết / không phản hồi",
     "lacatruyen": "tên miền chết",
@@ -34,6 +33,7 @@
     "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN"
   },
   "login": {
+    "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
     "damconuong": "0.1.1: trang truyện/ảnh chương chỉ cho thành viên — đăng nhập trong WebView của app (danh sách/tìm kiếm công khai)",
     "doctruyentranhbl": "chương truyện chỉ mở khi đăng nhập Google (WP Manga Images Protection) — đăng nhập trong WebView",
     "tiemtruyenchu": "trang demo riêng tư (Tiệm Truyện Chữ (Demo) — kychitoge.pages.dev), không đọc công khai",
@@ -74,7 +74,9 @@
     "czbooksrepoduongden": "czbooks.net bị Cloudflare 403 JS challenge — mở trong WebView",
     "hamelnsyosetuorg": "syosetu.org bị Cloudflare 403 & chặn IP ngoài Nhật Bản — cần WebView + VPN Nhật",
     "novelfullnet": "novelfull.net bị Cloudflare 403 Attention Required — mở trong WebView",
-    "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView"
+    "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView",
+    "cbhentai": "hentaicube.xyz / 2tencb.pro bị Cloudflare Turnstile (403) — mở trong WebView",
+    "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "NetTruyenViet",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://nettruyenviet10.com",
     "description": "NetTruyenViet — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "nettruyenviet10\\.com",
+    "regexp": "nettruyenviet(?:10|11)\\.com",
     "type": "comic",
     "nsfw": false
   },
@@ -24,7 +24,8 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://nettruyenviet10.com",
       "values": [
-        "https://nettruyenviet10.com"
+        "https://nettruyenviet10.com",
+        "https://nettruyenviet11.com"
       ],
       "mode": "input",
       "format": "text"

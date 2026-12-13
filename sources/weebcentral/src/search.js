@@ -16,5 +16,6 @@ function execute(key, page, filters) {
     u += "&sort=" + (filters.sort === 'views' || filters.sort === 'popular' ? 'Popularity' : 'Latest+Updates');
     return X.search(u, page);
   }
-  return X.search(key, page);
+  var norm = q.replace(/['’]s\b/gi, '').replace(/['’]/g, ' ').replace(/\s+/g, ' ').trim();
+  return X.search(norm || q, page);
 }

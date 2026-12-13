@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Cosplaytele",
     "author": "hieu05 (Kiritokmn repack)",
-    "version": 11,
+    "version": 12,
     "source": "https://cosplaytele.com",
     "regexp": "cosplaytele\\.com",
     "description": "Cosplay photo galleries — gốc: hieu05 (yae-miko-313/ext-vbook)",
@@ -19,5 +19,17 @@
     "search": "search.js",
     "toc": "toc.js",
     "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://cosplaytele.com",
+      "values": [
+        "https://cosplaytele.com"
+      ],
+      "mode": "input",
+      "format": "text"
+    }
   }
 }

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Dưa Leo truyện",
     "author": "Kiritokmn",
-    "version": 8,
-    "source": "https://dualeotruyenbet.com",
+    "version": 9,
+    "source": "https://dualeotruyen.info",
     "description": "Dưa Leo truyện — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "dualeotruyenbet\\.com",
+    "regexp": "dualeotruyen\\.info|dualeotruyenbet\\.com",
     "type": "comic",
     "nsfw": true
   },
@@ -21,8 +21,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://dualeotruyenbet.com",
+      "default": "https://dualeotruyen.info",
       "values": [
+        "https://dualeotruyen.info",
         "https://dualeotruyenbet.com"
       ],
       "mode": "input",
