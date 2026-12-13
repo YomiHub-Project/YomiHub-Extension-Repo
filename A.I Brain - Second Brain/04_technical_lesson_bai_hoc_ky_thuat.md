@@ -96,3 +96,9 @@
 - **(0.1.1) Video đứng 00:00 trên điện thoại nhưng máy tính phát được:** kiểm DNS trước (`adb shell ping -c1 <host CDN>` → *unknown host* = DNS nhà mạng chặn). DoH trong cài đặt Aniyomi chỉ áp dụng cho trình tải của tiện ích, **không** áp dụng cho mpv → khuyên người dùng bật DNS riêng tư Android; máy ảo dùng DNS máy tính nên không tái hiện được.
 - **(0.1.1) YomiHub đặt FLAG_SECURE cho trình phát** → ảnh/video chụp ra màu đen; xác nhận phát bằng logcat `mediacodec`, không kết luận lỗi từ ảnh.
 - **(0.1.1) `adb shell input text` với Laban Key** bị tự sửa chữ → tạm `ime set` bàn phím Samsung, nhớ trả lại `com.vng.inputmethod.labankey/.LatinIME` sau kiểm thử.
+
+- **(0.1.2) Tìm kiếm theo tên romaji:** API phim Việt (KKPhim/clubc) chỉ khớp tên Việt/Anh → tìm nhiều tầng: nguyên văn → bỏ đuôi mùa/"Movie N"/"-hen"/dấu câu → tên tiếng Anh qua AniList GraphQL → trang tìm kiếm của nguồn. Kiểm cả có/không dấu ":".
+- **(0.1.2) TruyenQQ `/tim-kiem` trả 200 thân rỗng khi chưa có phiên** → dùng endpoint AJAX của ô tìm trên trang (`POST /frontend/search/search`) và thử cụm từ ngắn.
+- **(0.1.2) media_kit/libmpv (Mangayomi/YomiHub) không mở `data:` URI** → engine trả thêm trường `original` (URL HTTPS gốc); `hosts/mangayomi.tail.js` phát `original`.
+- **(0.1.2) Trang GBK trên LNReader/host-sim:** `text()` giải UTF-8 phá byte GBK → đọc Latin-1 rồi để `runtime/vbook.js` dựng lại bằng bảng GBK.
+- **(0.1.2) Nekoyomi coi `KEYCODE_ENTER` từ adb là thoát trang tìm kiếm** → bấm nút kính lúp trên bàn phím ảo.

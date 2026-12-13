@@ -86,3 +86,6 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Kiểm song song `--conc 8` làm NguonC (streamc) dao động; chạy riêng thì PASS → luôn chạy lại riêng các nguồn lệch trước khi kết luận.
 - Log PowerShell `*>` là UTF-16; dùng `2>&1 | Out-File -Encoding utf8` cho log cần đọc từ máy ảo Linux.
 - **Bắt buộc mỗi bản (chủ dự án 04/12/2026):** kiểm kỹ Anime47 và AVSub – AnimeVietsub (xem quy tắc 29 trong 07): tự động `--stream` + kiểm sâu trình phát + thiết bị thật.
+
+- **(0.1.2) Kiểm tìm kiếm bằng từ khoá thật:** `tools/test/search-check.mjs` đọc cặp nguồn/từ khoá từ JSON UTF-8 (tránh PowerShell làm hỏng dấu), chạy tìm → chi tiết → chương/tập → nội dung/luồng. Chủ dự án yêu cầu (13/12) kiểm tìm kiếm trên **mọi app** mỗi bản.
+- **(0.1.2) Aidoku dựng trên đám mây** sau khi build_all xong: giải nén `aidoku_*.tgz` vào `repo/aidoku`, gỡ gói phiên bản cũ không còn trong tgz, chạy lại `aidoku-sim --all`, rồi `make-output` + `gen-readme` trước khi commit.

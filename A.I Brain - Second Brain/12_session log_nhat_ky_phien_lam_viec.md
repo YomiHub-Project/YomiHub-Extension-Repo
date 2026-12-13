@@ -149,3 +149,10 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Claude: D1–D10 (phân loại kho tổng hợp, HTTP/2, lỗi đăng nhập, Dâm Cô Nương/SayHentai/HentaiCube qua Cốc Cốc — không giải xáo trộn ảnh/Turnstile, RoPhim/MotPhim, YomiHub 0.6.8, Referer ảnh), dựng `build_all.ps1` 21,9 phút + Aidoku trên đám mây, push `36a7ea86`, kiểm Note9 (Aniyomi, Nekoyomi, YomiHub, vBook 1.1.57 bằng `adb install -r`).
 - Sự cố: Laban Key tự sửa chữ khi `input text` → tạm đổi sang bàn phím Samsung rồi trả lại; chạm nhầm nút gỡ tiện ích AVSub (bấm Hủy); RoPhim trên Note9 bị DNS nhà mạng chặn CDN; quyền computer use hết hạn nhiều lần.
 - Đo: đầu phiên 100/196 → cuối 122/196. Release v0.1.1; ảnh/video vào `tests/test app/0.1.1/`; dọn `_work/shots` cũ.
+
+## 13–14/12/2026 — bản 0.1.2 (Claude Opus 5.5 điều phối + Google Antigravity app `/swarm`)
+- 20:55 chủ dự án xác nhận 0.1.2 (9 app, Note9, chia đều Antigravity). Đọc 2 log YomiHub (Xiaomi Android 16 + Windows, 04–13/12): AVSub/TruyenQQ tìm kiếm lỗi, `data:` URI không phát, tiện ích cũ trỏ miền chết, lỗi phía app (RangeError, Null check, Shorts ref).
+- Claude: AVSub tìm nhiều tầng (v12→v13, AniList), TruyenQQ POST search (v32), engine trường `original`, GBK Latin-1, `ch_url`, VinaHentai `.love`, bump 146 nguồn, YomiHub meta 0.6.9; `search-check.mjs`; push `6cd4e71e` 22:04; kiểm Note9 (Aniyomi, Nekoyomi, Mangayomi, YomiHub 0.7.1, LNReader, vBook, LeechText) có tìm kiếm trên mọi app.
+- Antigravity: đợt 1 (107→120/185, 4 commit cục bộ), BỔ SUNG 1 (search-check Phim 44/44, Truyện tranh 56/56; 11 nguồn), đợt 3 (00:03: triage 0.1.3 xong; @docs viết phần lớn TECHNICAL notes rồi hết AI Credits 00:18).
+- 14/12 phiên mới (23:52): đọc lại toàn bộ, xin quyền (Antigravity, Cốc Cốc, PowerShell/CMD, Cài đặt, GitHub Desktop, YomiHub, clipboard, toàn màn hình, quyền xoá thư mục dự án); dựng f240 (23:02–23:21), Aidoku 012b, commit `3b506303`, CHANGELOG `2bf0b477`, Release v0.1.2 11/11 (00:13). Nhắc tiến độ mỗi giờ bằng lời nhắc hẹn giờ.
+- Đo: đầu phiên 115/196 → cuối 127/196.

@@ -25,6 +25,13 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D04. Trạng thái 14/12/2026 00:20 — v0.1.2 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity app `/swarm` 3 đợt)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.2 — 11/11 tệp; commit `3b506303` (bản dựng cuối) → `2bf0b477` (CHANGELOG); local = remote. Tài liệu (TECHNICAL_UPDATE_NOTES 0.1.2, Second Brain) commit sau phát hành.
+- Số liệu: mạng thật 127/196 (Phim 26/44, Truyện tranh 29/37, Tiểu thuyết 72/115); Aidoku 102/152 (BRIDGE_REV 8); Mangayomi/YomiHub 122/127; YomiHub viết tay 16/29; category-check OK. Ảnh/video Note9: `tests/test app/0.1.2/note9/`.
+- Việc cho 0.1.3: `_work/v013/triage_0.1.3.md` (69 nguồn lỗi, P1 roadsteam, P2 13, P3 55) + mục "Việc cần làm ở bản sau (0.1.3)" trong TECHNICAL_UPDATE_NOTES.
+- Chưa xong: issue báo lỗi app YomiHub (`D:\A.I Project\Claude outputs\YomiHub_bao_loi_tien_ich_2026-12-13.md`, 8 mục) — auto mode chặn nút Create, chờ chủ dự án duyệt/tự tạo. Antigravity hết AI Credits 00:18 (hồi 14/12 01:49).
+- Phiên sau: đọc 00 → 12 như thường; runner xem `_work/run/heartbeat.txt`.
+
 ## D03. Trạng thái 05/12/2026 — v0.1.1 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity app `/swarm` 3 đợt sửa + 1 đợt kiểm thử)
 - **Release v0.1.1:** https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.1 (11 tệp: 7 zip + 4 chỉ mục). Commit dựng `36a7ea86`; commit tài liệu + `tests/test app/0.1.1/` ngay sau đó.
 - **Kết quả:** run-tests 122/196 (Phim 24/44, Truyện tranh 29/37, Tiểu thuyết 69/115; 0.1.0: 94); Aidoku-sim 99/152; YomiHub viết tay 16/29; Mangayomi 121/122; category-check OK. 196 APK 108,9 MB; Aidoku 152 gói 21,8 MB.
