@@ -2,7 +2,7 @@
   "metadata": {
     "name": "idejian",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.idejian.com",
     "description": "idejian — YomiHub Extension Repo",
     "locale": "zh-CN",
@@ -23,10 +23,11 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://www.idejian.com",
       "values": [
-        "https://www.idejian.com"
+        "https://www.idejian.com",
+        "https://m.idejian.com"
       ],
-      "mode": "input",
-      "format": "text"
+      "mode": "select",
+      "format": "single"
     }
   }
 }

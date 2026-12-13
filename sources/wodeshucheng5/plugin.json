@@ -2,11 +2,11 @@
   "metadata": {
     "name": "wodeshucheng5",
     "author": "Kiritokmn",
-    "version": 8,
+    "version": 9,
     "source": "https://www.wodeshucheng5.com",
     "description": "wodeshucheng5 — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "wodeshucheng5\\.com",
+    "regexp": "wodeshucheng5?\\.(?:com|net)",
     "type": "novel",
     "nsfw": false
   },
@@ -23,10 +23,12 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://www.wodeshucheng5.com",
       "values": [
-        "https://www.wodeshucheng5.com"
+        "https://www.wodeshucheng5.com",
+        "https://www.wodeshucheng.com",
+        "https://www.wodeshucheng.net"
       ],
-      "mode": "input",
-      "format": "text"
+      "mode": "select",
+      "format": "single"
     }
   }
 }

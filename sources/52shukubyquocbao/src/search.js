@@ -1,9 +1,8 @@
 load('config.js');
-function execute(key, page) {
-  var p = parseInt(page || '1', 10) || 1;
-  var u = BASE_URL + '/so/search.php?q=' + encodeURIComponent(key || '') + (p > 1 ? '&page=' + p : '');
+function searchOnce(q, p) {
+  var u = BASE_URL + '/so/search.php?q=' + encodeURIComponent(q || '') + (p > 1 ? '&page=' + p : '');
   var res = fetch(u, { headers: { 'Referer': BASE_URL + '/' } });
-  if (!res || !res.ok) return Response.error('HTTP ' + (res ? res.status : 0) + ' ' + u);
+  if (!res || !res.ok) return { err: 'HTTP ' + (res ? res.status : 0) + ' ' + u, data: [], next: '' };
   var doc = res.html();
   var data = [], seen = {};
   doc.select('.content-wrap article.excerpt, article.excerpt').forEach(function (e) {
@@ -24,5 +23,23 @@ function execute(key, page) {
     });
   }
   var nx = doc.select('a:contains(下一页), .next-page a').first();
-  return Response.success(data, nx && data.length ? String(p + 1) : '');
+  return { data: data, next: nx && data.length ? String(p + 1) : '' };
+}
+function execute(key, page) {
+  var p = parseInt(page || '1', 10) || 1;
+  var q = String(key || '').trim();
+  var r = searchOnce(q, p);
+  if (r.err) return Response.error(r.err);
+  if (!r.data.length && p === 1) {
+    var clean = q.replace(/【[^】]*】/g, '').replace(/_[^_]+$/, '').trim();
+    if (clean && clean !== q) {
+      var r2 = searchOnce(clean, 1);
+      if (!r2.err && r2.data.length) return Response.success(r2.data, r2.next);
+    }
+    if (clean.length > 4) {
+      var r3 = searchOnce(clean.slice(0, 4), 1);
+      if (!r3.err && r3.data.length) return Response.success(r3.data, r3.next);
+    }
+  }
+  return Response.success(r.data, r.next);
 }

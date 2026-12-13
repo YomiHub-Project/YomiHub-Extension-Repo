@@ -2,9 +2,9 @@
   "metadata": {
     "name": "69shuba",
     "author": "ivanzzz (Kiritokmn repack)",
-    "version": 8,
+    "version": 9,
     "source": "https://www.69shuba.com",
-    "regexp": "(https?://)?(www\\.)?69shuba\\.com/(book/\\d+(\\.htm|/)?|txt/\\d+|novels/)",
+    "regexp": "(https?://)?(www\\.)?(?:69shuba\\.(?:com|cx|tw)|69shu\\.xyz)/(book/\\d+(\\.htm|/)?|txt/\\d+|novels/)",
     "description": "69书吧 - 69shuba.com — gốc: ivanzzz (Ivan1hai/ext)",
     "locale": "zh_CN",
     "language": "javascript",
@@ -19,5 +19,20 @@
     "search": "search.js",
     "toc": "toc.js",
     "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://www.69shuba.com",
+      "values": [
+        "https://www.69shuba.com",
+        "https://69shuba.cx",
+        "https://www.69shuba.tw",
+        "https://www.69shu.xyz"
+      ],
+      "mode": "select",
+      "format": "single"
+    }
   }
 }

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Snapd",
     "author": "Kiritokmn",
-    "version": 8,
-    "source": "https://m.bqgsn.cc",
+    "version": 9,
+    "source": "https://www.bqg360.cc",
     "description": "Snapd — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "m\\.bqgsn\\.cc",
+    "regexp": "(?:bqg360\\.cc|bqg941\\.xyz|bqg847\\.cc|bqg693\\.cc|bqg804\\.cc|bqgsn\\.cc|snapd\\.net)",
     "type": "novel",
     "nsfw": false
   },
@@ -21,8 +21,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://m.bqgsn.cc",
+      "default": "https://www.bqg360.cc",
       "values": [
+        "https://www.bqg360.cc",
+        "https://www.bqg941.xyz",
+        "https://www.bqg847.cc",
+        "https://www.bqg693.cc",
+        "https://www.bqg804.cc",
         "https://m.bqgsn.cc",
         "https://m.snapd.net"
       ],

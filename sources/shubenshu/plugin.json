@@ -2,11 +2,11 @@
   "metadata": {
     "name": "书本书 Shubenshu",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://www.shubenshu.com",
     "description": "书本书 Shubenshu — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "shubenshu\\.com",
+    "regexp": "(?:shubenshu|haiboluo)\\.com",
     "type": "novel",
     "nsfw": false
   },
@@ -23,10 +23,11 @@
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://www.shubenshu.com",
       "values": [
-        "https://www.shubenshu.com"
+        "https://www.shubenshu.com",
+        "https://www.haiboluo.com"
       ],
-      "mode": "input",
-      "format": "text"
+      "mode": "select",
+      "format": "single"
     }
   }
 }

@@ -47,10 +47,7 @@
   },
   "protected": {
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
-    "8book": "nội dung chương tải bằng JavaScript (read.js)",
-    "shubenshu": "trang chương chuyển về trang chủ khi không có cookie/Referer hợp lệ",
     "hhpanda": "trình phát (streamfree.vip) mã hoá luồng phát bằng bytecode + nonce, không lấy được link phát",
-    "snapd": "nội dung chương chuyển hướng xác minh chống bot (/userverify)",
     "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView",
     "ypshuobinhluansach": "ypshuo.com là trang đánh giá/review sách (liên kết sang qidian.com), không lưu nội dung chương",
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",

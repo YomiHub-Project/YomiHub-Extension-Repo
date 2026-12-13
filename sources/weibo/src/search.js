@@ -1,4 +1,11 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-function execute(key, page) { return X.search(key, page); }
+function execute(key, page) {
+  var r = C.get(BASE_URL + '/', G.req);
+  var t = (r && r.text() || '');
+  if ((r && /visitor\.passport\.weibo/i.test(r.url || '')) || /Sina Visitor System/i.test(t)) {
+    throw new Error('ĐĂNG NHẬP: trang ' + BASE_URL + ' yêu cầu xác minh khách truy cập / đăng nhập Sina Weibo. Mở nguồn bằng WebView trong ứng dụng.');
+  }
+  return X.search(key, page);
+}
