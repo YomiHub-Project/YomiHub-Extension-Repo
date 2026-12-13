@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Ưng Tỷ Comics",
     "author": "QuocBao (Kiritokmn repack)",
-    "version": 7,
+    "version": 8,
     "source": "https://ungtycomics.net/",
     "regexp": "https://ungtycomics[^/]+\\.(com|net)/",
     "description": "Đọc truyện trên trang Ưng Tỷ Comics — gốc: QuocBao (BaoBao666888/ext-vbook-w)",

@@ -47,6 +47,7 @@ function execute(data) {
 
     // Download the playlist here and hand it to the player as a data: URI, so the player only has to reach the
     // segment host.
+    var playlistUrl = playlist; // 0.1.2: HTTPS playlist kept for Mangayomi/YomiHub (media_kit cannot open data: URIs)
     var playlistResponse = fetch(playlist, {
         headers: {
             "User-Agent": ua,
@@ -64,6 +65,7 @@ function execute(data) {
     return Response.success({
         type: "native",
         data: playlist,
+        original: playlistUrl,
         host: embedOrigin,
         mimeType: "application/x-mpegURL",
         http2: true,

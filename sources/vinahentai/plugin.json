@@ -2,11 +2,11 @@
   "metadata": {
     "name": "VinaHentai",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://vinahentai.one",
     "description": "VinaHentai — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "vinahentai\\.(one|bio|bond)",
+    "regexp": "vinahentai\\.(one|bio|bond|love)",
     "type": "comic",
     "nsfw": true
   },
@@ -24,6 +24,7 @@
       "default": "https://vinahentai.one",
       "values": [
         "https://vinahentai.one",
+        "https://vinahentai.love",
         "https://vinahentai.bio",
         "https://vinahentai.bond"
       ],

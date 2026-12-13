@@ -83,7 +83,12 @@ class DefaultExtension extends MProvider {
     // open ("Resume video position"). The engine keeps episode URLs stable (default domain), so it survives refreshes
     // and domain switches; nothing has to be added to the stream URL.
     const list = await this.__eng().videos(url);
-    return list.map(v => ({ url: v.url, originalUrl: v.url, quality: v.quality, headers: v.headers, subtitles: v.subtitles, audios: v.audios || [] }));
+    // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file
+    // …/files/data:application/x-mpegURL;base64,…") → play the HTTPS playlist the source handed over in `original`;
+    // a data: stream without one is dropped when another server has a normal URL.
+    const playable = list.map(v => ((/^data:/i.test(v.url) && v.original) ? Object.assign({}, v, { url: v.original }) : v));
+    const normal = playable.filter(v => !/^data:/i.test(v.url));
+    return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: v.url, quality: v.quality, headers: v.headers, subtitles: v.subtitles, audios: v.audios || [] }));
   }
   async getHtmlContent(name, url) { const c = await this.__eng().content(url); return c.html; }
   async cleanHtmlContent(html) { return html; }

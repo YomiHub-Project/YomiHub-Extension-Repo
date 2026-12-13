@@ -2,7 +2,7 @@
   "metadata": {
     "name": "AVSub – AnimeVietsub",
     "author": "Kiritokmn",
-    "version": 11,
+    "version": 12,
     "source": "https://animevsub.co.uk",
     "description": "AVSub – AnimeVietsub — YomiHub Extension Repo",
     "locale": "vi",
@@ -32,7 +32,10 @@
         "https://animevietsub.cc",
         "https://animevietsub.vip",
         "https://animevietsub.sale",
-        "https://animevietsub.nl"
+        "https://animevietsub.nl",
+        "https://animevietsub.zone",
+        "https://animevietsub.news",
+        "https://animevietsub.best"
       ],
       "mode": "select",
       "format": "text"

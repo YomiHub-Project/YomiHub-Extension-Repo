@@ -1,5 +1,5 @@
 {
- "version": "0.6.8",
+ "version": "0.6.9",
  "note": "Tiện ích YomiHub (định dạng Mangayomi JS, gồm _common.js). Chuyển từ bản tích hợp sẵn trong YomiHub 0.5.3. Cùng id với bản tích hợp cũ để bản đã cài nhận cập nhật từ repo. | 0.1.1 (04/12/2026): haychill/xoilac/motphim/damconuong dùng bản kho đã sửa (useRepo) — bản viết tay trỏ tên miền cũ (yhtest 14/29).",
  "sources": [
   {
@@ -65,8 +65,9 @@
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://www.rophimhd.com/images/favicon.ico",
-   "notes": "",
-   "shorts": false
+   "notes": " — 0.1.2: dùng mã kho (bản viết tay trỏ tên miền cũ).",
+   "shorts": false,
+   "useRepo": "rophim"
   },
   {
    "id": 920260003,
@@ -221,8 +222,9 @@
    "nsfw": true,
    "lang": "vi",
    "iconUrl": "https://sexviettuyenchon.com/favicon.ico",
-   "notes": "Phim sex Việt Nam, clip ngắn nóng bỏng. Có Short Video. Cần bật DNS hoặc VPN nếu bị nhà mạng chặn.",
-   "shorts": true
+   "notes": "Phim sex Việt Nam, clip ngắn nóng bỏng. Có Short Video. Cần bật DNS hoặc VPN nếu bị nhà mạng chặn. — 0.1.2: dùng mã kho (bản viết tay trỏ tên miền cũ).",
+   "shorts": true,
+   "useRepo": "sexviettop"
   },
   {
    "id": 920260018,
@@ -274,8 +276,9 @@
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://vfilm.tv/favicon.ico",
-   "notes": "Phim HD vietsub, lồng tiếng đa dạng thể loại.",
-   "shorts": false
+   "notes": "Phim HD vietsub, lồng tiếng đa dạng thể loại. — 0.1.2: dùng mã kho (bản viết tay trỏ tên miền cũ).",
+   "shorts": false,
+   "useRepo": "vfilm"
   },
   {
    "id": 920260022,

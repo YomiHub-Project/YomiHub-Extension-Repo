@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+// 0.1.2: like Mangayomi (Dart), decode pages that declare a GBK/GB2312/GB18030 charset as Latin-1 so runtime/vbook.js
+// can rebuild the GBK text (undici's text() is UTF-8 only and destroys the bytes — po18sm, Biquge sites).
+async function __body(r) { const ct = String(r.headers.get('content-type') || ''); if (/charset=\s*"?(gbk|gb2312|gb18030)/i.test(ct)) return Buffer.from(await r.arrayBuffer()).toString('latin1'); return r.text(); }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -21,8 +24,8 @@ export function loadMangayomi(id) {
     console, setTimeout, clearTimeout, URL, TextDecoder, TextEncoder,
     MProvider: class { get source() { return {}; } },
     Client: class {
-      async get(url, headers) { const r = await httpFetch(url, { headers }); return { statusCode: r.status, body: await r.text(), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }
-      async post(url, headers, body) { const r = await httpFetch(url, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) }); return { statusCode: r.status, body: await r.text(), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }
+      async get(url, headers) { const r = await httpFetch(url, { headers }); return { statusCode: r.status, body: await __body(r), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }
+      async post(url, headers, body) { const r = await httpFetch(url, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) }); return { statusCode: r.status, body: await __body(r), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }
     },
     SharedPreferences: class { get(k) { return prefs[k]; } getString(k, d) { return k in prefs ? prefs[k] : d; } setString(k, v) { prefs[k] = v; } },
   };

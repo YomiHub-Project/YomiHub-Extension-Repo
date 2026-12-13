@@ -38,7 +38,15 @@ class VBookLNPlugin {
         const res = await fetchApi(r.url, init);
         const headers = {};
         try { res.headers.forEach((v, k) => { headers[k] = v; }); } catch (e) { }
-        return { status: res.status, url: res.url || r.url, headers, text: await res.text() };
+        // 0.1.2: GBK/GB2312/GB18030 pages → bytes as Latin-1 so runtime/vbook.js rebuilds the GBK text
+        // (React Native's text() decodes as UTF-8 and destroys GBK bytes: po18sm, Biquge sites).
+        let text = null;
+        const ct = String(headers['content-type'] || headers['Content-Type'] || '');
+        if (/charset=\s*"?(gbk|gb2312|gb18030)/i.test(ct) && typeof res.arrayBuffer === 'function') {
+          try { const u8 = new Uint8Array(await res.arrayBuffer()); let t = ''; for (let i = 0; i < u8.length; i += 8192) t += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); text = t; } catch (e) { text = null; }
+        }
+        if (text == null) text = await res.text();
+        return { status: res.status, url: res.url || r.url, headers, text };
       },
       storageGet: k => { const v = storage.get('vb_' + k); return v == null ? null : String(v); },
       storageSet: (k, v) => { if (v == null) storage.delete && storage.delete('vb_' + k); else storage.set('vb_' + k, String(v)); },

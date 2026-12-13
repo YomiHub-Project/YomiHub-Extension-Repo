@@ -7,20 +7,81 @@ function execute(key, page) {
 
     page = page ? (page + '') : '1';
     var url = BASE_URL + '/tim-kiem/trang-' + page + '?q=' + encodeURIComponent(key);
-    var res = fetch(url, {
-        headers: {
-            'Referer': BASE_URL + '/tim-kiem?q=' + encodeURIComponent(key),
-            'User-Agent': UserAgent.android()
+    var data = [];
+    var next = null;
+    try {
+        var res = fetch(url, {
+            headers: {
+                'Referer': BASE_URL + '/tim-kiem?q=' + encodeURIComponent(key),
+                'User-Agent': UserAgent.android()
+            }
+        });
+        if (res && res.ok) {
+            var doc = bypass(url, res.html());
+            if (doc) {
+                data = parseSearchItems(doc);
+                next = parseNextPage(doc, page);
+            }
         }
-    });
-    if (!res || !res.ok) return Response.error('Search failed: ' + (res ? res.status : 'no response'));
+    } catch (e) {}
 
-    var doc = bypass(url, res.html());
-    if (!doc) return Response.success([], null);
+    // 0.1.2: trang /tim-kiem trả 200 nhưng thân RỖNG khi chưa có phiên (log YomiHub 10/12: TimeoutException,
+    // run-tests 13/12: "0 items"). Ô tìm kiếm của chính trang dùng POST /frontend/search/search (không cần phiên)
+    // → dùng làm dự phòng cho trang 1.
+    if (!data.length && page === '1') data = ajaxSearch(key);
+    // Tên romaji dài thường không khớp (truyện lưu theo tên Việt): thử cụm ngắn hơn — từ dài nhất, rồi 2 từ đầu.
+    if (!data.length && page === '1') {
+        var words = key.replace(/[!?:;,.'"()\[\]~-]+/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1; });
+        if (words.length > 1) {
+            var longest = words.slice().sort(function (a, b) { return b.length - a.length; })[0];
+            var tries = [longest, words.slice(0, 2).join(' ')];
+            for (var t = 0; t < tries.length && !data.length; t++) {
+                if (tries[t] && tries[t].length >= 4 && tries[t] !== key) data = ajaxSearch(tries[t]);
+            }
+        }
+    }
+    return Response.success(data, data.length ? next : null);
+}
 
-    var data = parseSearchItems(doc);
-    var next = parseNextPage(doc, page);
-    return Response.success(data, next);
+function ajaxSearch(key) {
+    var data = [];
+    try {
+        var res = fetch(BASE_URL + '/frontend/search/search', {
+            method: 'POST',
+            headers: {
+                'User-Agent': UserAgent.android(),
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'X-Requested-With': 'XMLHttpRequest',
+                'Referer': BASE_URL + '/'
+            },
+            body: 'search=' + encodeURIComponent(key) + '&type=0'
+        });
+        if (!res || !res.ok) return data;
+        var doc = Html.parse(res.text(), BASE_URL + '/');
+        var items = doc.select('li > a[href*="/truyen-tranh/"]');
+        var seen = {};
+        for (var i = 0; i < items.size(); i++) {
+            var a = items.get(i);
+            var link = normalizeUrl(a.attr('href') + '');
+            if (!link || seen[link]) continue;
+            var nameEl = a.select('.search_info .name').first();
+            var name = cleanText(nameEl ? nameEl.text() + '' : a.text() + '');
+            if (!name) continue;
+            var img = a.select('.search_avatar img').first();
+            var other = a.select('.search_info .name_other').first();
+            var ps = a.select('.search_info p');
+            var chapter = ps.size() ? cleanText(ps.get(ps.size() - 1).text() + '') : '';
+            seen[link] = true;
+            data.push({
+                name: name,
+                link: link,
+                description: [other ? cleanText(other.text() + '') : '', chapter].filter(function (x) { return x; }).join(' · '),
+                cover: img ? normalizeUrl(firstAttr(img, ['src', 'data-fb', 'data-src', 'data-ni'])) : '',
+                host: BASE_URL
+            });
+        }
+    } catch (e) {}
+    return data;
 }
 
 function parseSearchItems(doc) {

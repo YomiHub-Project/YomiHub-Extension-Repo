@@ -1,7 +1,7 @@
 {
   "_note": "0.0.4 (13/11/2026): trạng thái nguồn do kiểm tra thủ công + domprobe/run-tests trên mạng VN. dead = giữ trong kho nhưng đánh dấu (Ngừng hoạt động) theo yêu cầu chủ dự án; các nhóm khác chỉ ghi chú trong README.",
   "dead": {
-    "boylovebattu": "tên miền boylovebattu.com đã hết hạn (Your domain is expired); trang chuyển sang blbattu.com",
+    "boylovebattu": "tên miền boylovebattu.com hết hạn (13/12/2026); trang mới blbattu.com là truyện tranh ảnh mã hoá AES-GCM — không giải mã (quy tắc 27), giữ nguồn, đánh dấu ngừng",
     "lacatruyen": "tên miền chết",
     "loppytoon": "tên miền chết",
     "metruyencv": "trang báo \"Tạm biệt!\" (đóng cửa)",
