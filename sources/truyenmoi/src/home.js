@@ -1,8 +1,4 @@
 load('config.js');
-function execute() {
-    return Response.success([
-        { title: 'Truyện Hot', input: BASE_URL + '/danh-sach/truyen-hot', script: 'gen.js' },
-        { title: 'Truyện Full', input: BASE_URL + '/danh-sach/truyen-full', script: 'gen.js' },
-        { title: 'Truyện Mới', input: BASE_URL + '/danh-sach/truyen-moi', script: 'gen.js' }
-    ]);
-}
+load('lib_common.js');
+load('lib_generic.js');
+function execute() { var t = []; for (var k in G.tabs) t.push({ title: k, input: k, script: "browse.js" }); return Response.success(t); }

@@ -2,16 +2,18 @@
   "metadata": {
     "name": "Si Truyện CV",
     "author": "Kiritokmn",
-    "version": 8,
-    "source": "https://sitruyencv.com",
+    "version": 9,
+    "source": "https://sitruyencv.net",
     "description": "Si Truyện CV — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "sitruyencv\\.com",
+    "regexp": "sitruyencv\\.(net|com)",
     "type": "novel",
     "nsfw": false
   },
   "script": {
     "home": "home.js",
+    "gen": "gen.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",
@@ -21,11 +23,12 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://sitruyencv.com",
+      "default": "https://sitruyencv.net",
       "values": [
+        "https://sitruyencv.net",
         "https://sitruyencv.com"
       ],
-      "mode": "input",
+      "mode": "select",
       "format": "text"
     }
   }

@@ -1,34 +1,15 @@
-load("config.js");
+load('config.js');
+load('lib_common.js');
 
 function execute(key, page) {
-    var keyword = ktcTrim(key);
-    if (!keyword) return Response.success([]);
-
-    var apiUrl = API_BASE + "/stories/search?q=" + encodeURIComponent(keyword);
-    var response = fetch(apiUrl);
-    if (!response.ok) return Response.success([]);
-
-    var json = response.json();
-    if (!json || !json.data || !Array.isArray(json.data)) return Response.success([]);
-
-    var list = [];
-    json.data.forEach(function(item) {
-        var name = item.title || item.story || "";
-        var slug = item.slug || "";
-        if (!name || !slug) return;
-
-        var desc = "";
-        if (item.author) desc += "Tac giả: " + item.author;
-        if (item.chapter) desc += (desc ? " | " : "") + "Chương: " + item.chapter;
-
-        list.push({
-            name: name,
-            link: BASE_URL + "/truyen/" + slug,
-            cover: ktcResolveCover(item.cover || item.coverUrl),
-            description: desc,
-            host: BASE_URL
-        });
-    });
-
-    return Response.success(list);
+  var q = String(key || "").trim();
+  if (!q) return Response.success([], null);
+  var p = C.page(page);
+  var url = p <= 1
+    ? (BASE_URL + "/?s=" + encodeURIComponent(q))
+    : (BASE_URL + "/page/" + p + "/?s=" + encodeURIComponent(q));
+  var doc = ktcDoc(url);
+  var items = ktcParseCards(doc);
+  var nextEl = doc.select("a.next.page-numbers, a[href*='/page/" + (p + 1) + "/']").first();
+  return Response.success(items, (nextEl && items.length > 0) ? String(p + 1) : null);
 }

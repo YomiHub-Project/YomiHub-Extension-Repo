@@ -2,10 +2,10 @@
   "metadata": {
     "name": "Kho Truyện Chữ",
     "author": "ivanzzz (Kiritokmn repack)",
-    "version": 7,
-    "source": "https://khotruyenchu.me/",
-    "regexp": "(www\\.)?khotruyenchu\\.me\\/.*",
-    "description": "Đọc truyện trên Kho Truyện Chữ (khotruyenchu.me) — gốc: ivanzzz (Ivan1hai/ext)",
+    "version": 8,
+    "source": "https://khotruyenchu.fun/",
+    "regexp": "(www\\.)?khotruyenchu\\.(fun|vn|me)\\/.*",
+    "description": "Đọc truyện trên Kho Truyện Chữ (khotruyenchu.fun) — gốc: ivanzzz (Ivan1hai/ext)",
     "locale": "vi_VN",
     "language": "javascript",
     "type": "novel",
@@ -14,10 +14,25 @@
   },
   "script": {
     "home": "home.js",
+    "gen": "gen.js",
     "genre": "genre.js",
     "detail": "detail.js",
     "search": "search.js",
     "toc": "toc.js",
     "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://khotruyenchu.fun",
+      "values": [
+        "https://khotruyenchu.fun",
+        "https://khotruyenchu.vn",
+        "https://khotruyenchu.me"
+      ],
+      "mode": "select",
+      "format": "text"
+    }
   }
 }

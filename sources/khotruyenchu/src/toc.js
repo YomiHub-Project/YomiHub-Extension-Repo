@@ -1,45 +1,42 @@
-load("config.js");
+load('config.js');
+load('lib_common.js');
 
 function execute(url) {
-    var slug = ktcStorySlug(url);
-    if (!slug) return Response.success([]);
+  var baseUrl = ktcFix(url).replace(/\/+$/, "");
+  var doc = ktcDoc(baseUrl + "/");
+  var list = [];
+  var seen = {};
 
-    var storyResp = fetch(API_BASE + "/stories/" + encodeURIComponent(slug));
-    if (!storyResp.ok) return Response.success([]);
-
-    var storyJson = storyResp.json();
-    if (!storyJson || !storyJson.data || !storyJson.data.id) return Response.success([]);
-
-    var storyId = storyJson.data.id;
-    var totalChapters = parseInt(storyJson.data.chapterCount, 10) || 0;
-    var list = [];
-    var page = 1;
-    var totalPages = totalChapters > 0 ? Math.ceil(totalChapters / 50) : 1;
-    if (totalPages < 1) totalPages = 1;
-
-    while (page <= totalPages && page <= 100) {
-        var chResp = fetch(API_BASE + "/stories/" + storyId + "/chapters?page=" + page);
-        if (!chResp.ok) break;
-
-        var chJson = chResp.json();
-        if (!chJson || !chJson.data || !Array.isArray(chJson.data)) break;
-
-        var chapters = chJson.data;
-        if (chapters.length === 0) break;
-
-        chapters.forEach(function(ch) {
-            var name = ch.title || ("Ch\u01B0\u01A1ng " + ch.chapterNumber);
-            var link = BASE_URL + "/truyen/" + slug + "/chuong-" + ch.chapterNumber;
-            list.push({
-                name: name,
-                url: link,
-                host: BASE_URL
-            });
-        });
-
-        if (chapters.length < 50) break;
-        page += 1;
+  function collect(d) {
+    var items = d.select("ul.chapter-list li.chapter-item a, .chapter-list a");
+    for (var i = 0; i < items.size(); i++) {
+      var a = items.get(i);
+      var href = ktcFix(a.attr("href"));
+      var name = a.text().replace(/\s+/g, " ").trim();
+      if (!href || !name || seen[href]) continue;
+      seen[href] = true;
+      list.push({ name: name, url: href, host: BASE_URL });
     }
+  }
 
-    return Response.success(list);
+  collect(doc);
+
+  var maxPage = 1;
+  var pLinks = doc.select(".pagination a.page-numbers, nav a[href*='/page/']");
+  for (var i = 0; i < pLinks.size(); i++) {
+    var m = /\/page\/(\d+)\/?/.exec(pLinks.get(i).attr("href") || "");
+    if (m) {
+      var num = parseInt(m[1], 10);
+      if (num > maxPage) maxPage = num;
+    }
+  }
+  if (maxPage > 30) maxPage = 30;
+  for (var p = 2; p <= maxPage; p++) {
+    try {
+      var pDoc = ktcDoc(baseUrl + "/page/" + p + "/");
+      collect(pDoc);
+    } catch (e) { break; }
+  }
+
+  return Response.success(list);
 }

@@ -1,4 +1,4 @@
-var BASE_URL = "https://apptruyenchu.pro";
+var BASE_URL = "https://apptruyenchu.app";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
@@ -21,7 +21,7 @@ var G = {
  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]",
  "ch_action": {
   "name": "fetchChaptersOfBook",
-  "id": "40846d9ab28025db6a72550e98f102a4cdecf4a9a7",
+  "id": "40ef4624cb9c66d373b03c1ea3ce2bc8c6c8f99068",
   "arg": "bookId\\\\?\"\\s*:\\s*\\\\?\"([0-9a-f]{24})",
   "title": "label",
   "slug": "slugId",

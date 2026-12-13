@@ -1,21 +1,18 @@
-load("config.js");
+load('config.js');
+load('lib_common.js');
 
 function execute() {
-    var response = fetch(API_BASE + "/categories");
-    if (!response.ok) return Response.success([]);
-
-    var json = response.json();
-    if (!json || !json.data || !Array.isArray(json.data)) return Response.success([]);
-
-    var list = [];
-    json.data.forEach(function(item) {
-        if (!item.slug || !item.name) return;
-        list.push({
-            title: item.name,
-            input: "/stories?category=" + encodeURIComponent(item.slug) + "&page=1&limit=24",
-            script: "gen.js"
-        });
-    });
-
-    return Response.success(list);
+  var doc = ktcDoc("/");
+  var out = [];
+  var seen = {};
+  var links = doc.select("a[href*='/the-loai/']");
+  for (var i = 0; i < links.size(); i++) {
+    var a = links.get(i);
+    var href = ktcFix(a.attr("href"));
+    var title = (a.text() || "").replace(/\s+/g, " ").trim();
+    if (!href || !title || seen[href]) continue;
+    seen[href] = true;
+    out.push({ title: title, input: href, script: "gen.js" });
+  }
+  return Response.success(out);
 }

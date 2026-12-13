@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Hako Novel",
     "author": "Gold2k2k2k (Kiritokmn repack)",
-    "version": 8,
+    "version": 9,
     "source": "https://docln.sbs",
     "regexp": "(www.)?(ln\\.hako\\.vn|ln\\.hako\\.re|docln\\.net|docln\\.sbs)/[^/]+/[^/]+/?$",
     "description": "Đọc Light Novel trên Hako (docln.sbs / ln.hako.vn) — không cần headless browser",
@@ -27,6 +27,7 @@
       "values": [
         "https://docln.sbs",
         "https://ln.hako.vn",
+        "https://ln.hako.re",
         "https://docln.net"
       ],
       "mode": "select",

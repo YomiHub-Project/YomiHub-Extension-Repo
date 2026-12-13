@@ -2,7 +2,6 @@
   "_note": "0.0.4 (13/11/2026): trạng thái nguồn do kiểm tra thủ công + domprobe/run-tests trên mạng VN. dead = giữ trong kho nhưng đánh dấu (Ngừng hoạt động) theo yêu cầu chủ dự án; các nhóm khác chỉ ghi chú trong README.",
   "dead": {
     "boylovebattu": "tên miền boylovebattu.com đã hết hạn (Your domain is expired); trang chuyển sang blbattu.com",
-    "khotruyenchu": "tên miền chết / không phản hồi",
     "lacatruyen": "tên miền chết",
     "loppytoon": "tên miền chết",
     "metruyencv": "trang báo \"Tạm biệt!\" (đóng cửa)",
@@ -13,10 +12,9 @@
     "phimmoihd": "tên miền chết (ENOTFOUND / 530)",
     "phimnhua": "Cloudflare 530 (máy chủ gốc ngừng)",
     "showbox": "pixnet.cc không phân giải",
-    "sitruyencv": "máy chủ không phản hồi",
     "soixamfanqie": "api.langge.cf không phân giải",
-    "truyenmoi": "tên miền chết",
     "truyenmoikk": "tên miền chết",
+    "truyenchu": "truyenchu.net trả HTTP 503 Service Temporarily Unavailable",
     "vipbachngocsach": "máy chủ ngắt kết nối (ECONNRESET)",
     "duahau": "HTTP 404 toàn trang",
     "langgee": "HTTP 502",
@@ -26,10 +24,9 @@
   "blocked": {
     "mangadex": "mangadex.org và api.mangadex.org bị chặn ở Việt Nam — bật VPN (ví dụ VPN của YomiHub)",
     "wattpad": "wattpad.com bị chặn ở Việt Nam — cần VPN",
-    "nettruyen": "máy chủ dùng khoá TLS cũ (DH key too small), ứng dụng Android từ chối kết nối",
+    "nettruyen": "nettruyen.com.vn không phân giải (NXDOMAIN) và máy chủ cũ dùng khoá TLS cũ (DH key too small)",
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
-    "apptruyenchu": "apptruyenchu.pro bị nhà mạng Việt Nam chặn kết nối TCP/TLS (:443 timeout/ECONNRESET dù dùng DNS 1.1.1.1) — cần VPN",
     "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN"
   },
   "login": {
@@ -48,7 +45,7 @@
   "protected": {
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
     "hhpanda": "trình phát (streamfree.vip) mã hoá luồng phát bằng bytecode + nonce, không lấy được link phát",
-    "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView",
+    "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView (webtruyendich.com hiện ENOTFOUND qua 1.1.1.1/8.8.8.8)",
     "ypshuobinhluansach": "ypshuo.com là trang đánh giá/review sách (liên kết sang qidian.com), không lưu nội dung chương",
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",
     "xfree": "Cloudflare 403 (Just a moment...) ở toàn bộ trang chủ, /api/* và sitemap.xml; không có JSON API công khai",
@@ -73,7 +70,8 @@
     "novelfullnet": "novelfull.net bị Cloudflare 403 Attention Required — mở trong WebView",
     "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView",
     "cbhentai": "hentaicube.xyz / 2tencb.pro bị Cloudflare Turnstile (403) — mở trong WebView",
-    "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView"
+    "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView",
+    "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",

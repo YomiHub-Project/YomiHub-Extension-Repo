@@ -156,55 +156,141 @@ function getNonce() {
     return "";
 }
 
-function fetchNovelsAjax(params) {
+function lnkStripAccents(str) {
+    return String(str || "").toLowerCase()
+        .replace(/[\u00e0\u00e1\u1ea1\u1ea3\u00e3\u00e2\u1ea7\u1ea5\u1ead\u1ea9\u1eab\u0103\u1eb1\u1eaf\u1eb7\u1eb3\u1eb5]/g, "a")
+        .replace(/[\u00e8\u00e9\u1eb9\u1ebb\u1ebd\u00ea\u1ec1\u1ebf\u1ec7\u1ec3\u1ec5]/g, "e")
+        .replace(/[\u00ec\u00ed\u1ecb\u1ec9\u0129]/g, "i")
+        .replace(/[\u00f2\u00f3\u1ecd\u1ecf\u00f5\u00f4\u1ed3\u1ed1\u1ed9\u1ed5\u1ed7\u01a1\u1edd\u1edb\u1ee3\u1edf\u1ee1]/g, "o")
+        .replace(/[\u00f9\u00fa\u1ee5\u1ee7\u0169\u01b0\u1eeb\u1ee9\u1ef1\u1eed\u1eef]/g, "u")
+        .replace(/[\u1ef3\u00fd\u1ef5\u1ef7\u1ef9]/g, "y")
+        .replace(/\u0111/g, "d");
+}
+
+function fetchJsonList(path) {
     LAST_LOAD_ERROR = "";
-    var nonce = getNonce();
-    if (!nonce) {
-        setLoadError("Không lấy được nonce tải danh sách truyện");
-        return null;
-    }
-    var buildBody = function (n) {
-        var parts = [
-            "action=kr_fetch_novels",
-            "nonce=" + encodeURIComponent(n),
-            "page=" + encodeURIComponent(String(params.page || 1)),
-            "per_page=" + encodeURIComponent(String(params.per_page || 12)),
-            "sort=" + encodeURIComponent(String(params.sort || "updated")),
-            "status=" + encodeURIComponent(String(params.status || "all"))
-        ];
-        if (params.q) parts.push("q=" + encodeURIComponent(String(params.q)));
-        return parts.join("&");
-    };
-    var postOpts = function (body) {
-        return {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "User-Agent": FETCH_HEADERS["User-Agent"],
-                "Referer": BASE_URL + "/truyen-han-quoc/"
-            },
-            body: body
-        };
-    };
-    var res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", postOpts(buildBody(nonce)));
+    var res = fetchRetry(BASE_URL + path);
     if (!res || !res.ok) {
-        _cachedNonce = "";
-        nonce = getNonce();
-        if (!nonce) return null;
-        res = fetch(BASE_URL + "/wp-admin/admin-ajax.php", postOpts(buildBody(nonce)));
-        if (!res || !res.ok) {
-            setLoadError("Không tải được danh sách truyện: " + BASE_URL + "/wp-admin/admin-ajax.php");
-            return null;
-        }
+        setLoadError("Không tải được dữ liệu: " + BASE_URL + path);
+        return [];
     }
-    try { return res.json(); } catch (e) {
-        setLoadError("Dữ liệu phản hồi không hợp lệ");
-        return null;
+    try {
+        var data = res.json();
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        setLoadError("Dữ liệu JSON không hợp lệ");
+        return [];
     }
 }
 
+function mapJsonItem(it) {
+    if (!it) return null;
+    var title = String(it.title || it.name || "").trim();
+    var link = String(it.link || "").trim();
+    if (!title || !link) return null;
+    var cover = String(it.real_cover || it.image || "").trim();
+    if (cover && cover.charAt(0) === "/") cover = BASE_URL + cover;
+    return {
+        name: title,
+        link: link,
+        host: HOST,
+        cover: cover,
+        description: it.tac_gia ? String(it.tac_gia) : ""
+    };
+}
+
+function getAllNovelsJson() {
+    var bxh = fetchJsonList("/wp-content/uploads/bxh_truyen.json");
+    var latest = fetchJsonList("/wp-content/uploads/truyen_moi_cap_nhat.json");
+    var merged = [];
+    var seen = {};
+    for (var i = 0; i < latest.length; i++) {
+        var l = latest[i];
+        if (l && l.link && !seen[l.link]) {
+            seen[l.link] = true;
+            merged.push(l);
+        }
+    }
+    for (var j = 0; j < bxh.length; j++) {
+        var b = bxh[j];
+        if (b && b.link && !seen[b.link]) {
+            seen[b.link] = true;
+            merged.push(b);
+        }
+    }
+    return merged;
+}
+
+function paginateItems(arr, page, perPage) {
+    var p = parseInt(page, 10) || 1;
+    var n = perPage || 20;
+    var start = (p - 1) * n;
+    var slice = arr.slice(start, start + n);
+    var out = [];
+    for (var i = 0; i < slice.length; i++) {
+        var mapped = mapJsonItem(slice[i]);
+        if (mapped) out.push(mapped);
+    }
+    var hasNext = start + n < arr.length;
+    return { items: out, next: hasNext ? String(p + 1) : null };
+}
+
+function fetchNovelsList(sort, page) {
+    if (sort === "updated") {
+        var latest = fetchJsonList("/wp-content/uploads/truyen_moi_cap_nhat.json");
+        if (latest.length > 0) return paginateItems(latest, page, 24);
+    }
+    var all = fetchJsonList("/wp-content/uploads/bxh_truyen.json");
+    if (sort === "alphabet") {
+        all = all.slice().sort(function(a, b) {
+            return String(a.title || "").localeCompare(String(b.title || ""));
+        });
+    } else if (sort === "views_all") {
+        all = all.slice().sort(function(a, b) {
+            return (b.views_all || 0) - (a.views_all || 0);
+        });
+    }
+    return paginateItems(all, page, 20);
+}
+
+function searchNovelsJson(keyword, page) {
+    var q = lnkStripAccents(String(keyword || "").trim());
+    if (!q) return { items: [], next: null };
+    var all = getAllNovelsJson();
+    var matched = [];
+    for (var i = 0; i < all.length; i++) {
+        var it = all[i];
+        var t = lnkStripAccents(it.title || it.name || "");
+        if (t.indexOf(q) !== -1) matched.push(it);
+    }
+    return paginateItems(matched, page, 20);
+}
+
+function genreNovelsJson(slug, page) {
+    var s = String(slug || "").toLowerCase().trim();
+    var all = fetchJsonList("/wp-content/uploads/bxh_truyen.json");
+    var matched = [];
+    for (var i = 0; i < all.length; i++) {
+        var it = all[i];
+        var tags = it.tags_info || [];
+        for (var j = 0; j < tags.length; j++) {
+            var link = String((tags[j] && tags[j].link) || "").toLowerCase();
+            var name = lnkStripAccents((tags[j] && tags[j].name) || "").replace(/\s+/g, "-");
+            if (link.indexOf("/" + s + "/") !== -1 || name === s) {
+                matched.push(it);
+                break;
+            }
+        }
+    }
+    return paginateItems(matched, page, 20);
+}
+
 function searchAjax(keyword, page) {
-    return fetchNovelsAjax({ q: keyword, page: page || 1, per_page: 12 });
+    var r = searchNovelsJson(keyword, page);
+    return {
+        success: true,
+        items: r.items.map(function(x) { return { title: x.name, link: x.link, cover: x.cover }; })
+    };
 }
 
 function parseCards(doc) {

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "App Truyện Chữ",
     "author": "Kiritokmn",
-    "version": 10,
-    "source": "https://apptruyenchu.pro",
+    "version": 11,
+    "source": "https://apptruyenchu.app",
     "description": "App Truyện Chữ — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "apptruyenchu\\.pro",
+    "regexp": "apptruyenchu\\.(app|pro)",
     "type": "novel",
     "nsfw": false
   },
@@ -21,11 +21,12 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://apptruyenchu.pro",
+      "default": "https://apptruyenchu.app",
       "values": [
+        "https://apptruyenchu.app",
         "https://apptruyenchu.pro"
       ],
-      "mode": "input",
+      "mode": "select",
       "format": "text"
     }
   }
