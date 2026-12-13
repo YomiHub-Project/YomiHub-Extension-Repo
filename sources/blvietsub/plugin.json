@@ -2,11 +2,11 @@
   "metadata": {
     "name": "BLVietsub",
     "author": "Kiritokmn",
-    "version": 10,
-    "source": "https://www.blvietsub.vip",
+    "version": 11,
+    "source": "https://blvietsub.xyz",
     "description": "BLVietsub — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "blvietsub\\.vip",
+    "regexp": "blvietsub\\.(?:xyz|vip)",
     "type": "video",
     "nsfw": false
   },
@@ -22,8 +22,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://www.blvietsub.vip",
+      "default": "https://blvietsub.xyz",
       "values": [
+        "https://blvietsub.xyz",
         "https://www.blvietsub.vip"
       ],
       "mode": "input",

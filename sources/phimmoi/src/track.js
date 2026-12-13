@@ -2,19 +2,6 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 
-function pmBase64Ascii(str) {
-  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-  var out = '';
-  for (var i = 0; i < str.length; i += 3) {
-    var a = str.charCodeAt(i), b = str.charCodeAt(i + 1), c = str.charCodeAt(i + 2);
-    var n = (a << 16) | ((b || 0) << 8) | (c || 0);
-    out += chars.charAt((n >> 18) & 63) + chars.charAt((n >> 12) & 63)
-      + (i + 1 < str.length ? chars.charAt((n >> 6) & 63) : '=')
-      + (i + 2 < str.length ? chars.charAt(n & 63) : '=');
-  }
-  return out;
-}
-
 function pmStreamcBootstrap(embedUrl) {
   var originMatch = /^(https?:\/\/[^\/]+)/i.exec(embedUrl);
   var embedOrigin = originMatch ? originMatch[1] : embedUrl;
@@ -42,19 +29,6 @@ function pmStreamcBootstrap(embedUrl) {
   try { json = JSON.parse(r.text()); } catch (e) { return null; }
   var playlist = json && json.preissued && json.preissued.playlist;
   if (!playlist) return null;
-
-  var plRes = fetch(playlist, {
-    headers: {
-      'User-Agent': PM_UA,
-      'Referer': embedOrigin + '/'
-    }
-  });
-  if (plRes && plRes.ok) {
-    var m3u8 = plRes.text() || '';
-    if (m3u8.indexOf('#EXTM3U') === 0) {
-      playlist = 'data:application/x-mpegURL;base64,' + pmBase64Ascii(m3u8);
-    }
-  }
 
   return {
     type: 'native',

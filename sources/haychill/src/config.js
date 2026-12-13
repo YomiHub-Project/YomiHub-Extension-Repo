@@ -21,5 +21,5 @@ var G = {
  "d_cover": "meta[property=og:image]@content || img@data-src",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "ch_list": "div.series-listing a.series-item, a[href*=video_index=]",
- "single": "Xem phim"
+ "ch_fallback_single": "Xem phim"
 };

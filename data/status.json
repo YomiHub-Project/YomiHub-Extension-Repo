@@ -27,7 +27,6 @@
   "blocked": {
     "mangadex": "mangadex.org và api.mangadex.org bị chặn ở Việt Nam — bật VPN (ví dụ VPN của YomiHub)",
     "wattpad": "wattpad.com bị chặn ở Việt Nam — cần VPN",
-    "fikfap": "không kết nối được từ mạng Việt Nam — cần VPN",
     "nettruyen": "máy chủ dùng khoá TLS cũ (DH key too small), ứng dụng Android từ chối kết nối",
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
@@ -47,7 +46,6 @@
     "anime47": "từ 11/2026 API animevui.com trả 401 PRIVATE_MODE: phải đăng nhập tài khoản Anime47 mới xem được tập (danh sách/tìm kiếm/chi tiết vẫn chạy)"
   },
   "protected": {
-    "blvietsub": "trình phát dùng Cloudflare Turnstile token verification (Worker Siteverify), mở trong WebView để xem",
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
     "8book": "nội dung chương tải bằng JavaScript (read.js)",
     "shubenshu": "trang chương chuyển về trang chủ khi không có cookie/Referer hợp lệ",
@@ -58,7 +56,7 @@
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",
     "xfree": "Cloudflare 403 (Just a moment...) ở toàn bộ trang chủ, /api/* và sitemap.xml; không có JSON API công khai",
     "hhtqhayvip": "hhtqhay.vip bị Cloudflare 403 ở trang chủ và admin-ajax.php; mirror hhtq.sh dùng trình phát streamfree.vip mã hoá bytecode + nonce như hhpanda",
-    "guphim": "guphim.asia chuyển hướng sang guphim.skin; trình phát streamvsmov.com mã hoá segment /v-stream/ bằng STREAM_SECRET_KEY",
+    "guphim": "guphim.asia chuyển hướng sang guphim.gay; trình phát streamvsmov.com mã hoá segment /v-stream/ bằng STREAM_SECRET_KEY",
     "weibo": "m.weibo.cn chuyển hướng Sina Visitor System (visitor.passport.weibo.cn), API weibo.com/ajax/* trả 403 Forbidden",
     "wodeshucheng5": "mọi tên miền (wodeshucheng5.com, wodeshucheng.com/.net) chuyển hướng GoEdge WAF image CAPTCHA (/WAF/VERIFY/CAPTCHA)",
     "idejian": "www.idejian.com và m.idejian.com trả HTTP 202 anti-bot JS challenge (Tencent Chaos VM / probe.js)",

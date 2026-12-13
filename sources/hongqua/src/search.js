@@ -2,26 +2,42 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 
+function hqSuggest(q, headers) {
+  if (!q) return [];
+  try {
+    var r = fetch(BASE_URL + '/api/search/suggestion/?query=' + encodeURIComponent(q), { headers: headers });
+    if (r && r.status === 200) {
+      var txt = (r.text() || '').trim();
+      if (txt) {
+        var d = JSON.parse(txt);
+        return d.suggestionList || d.searchList || [];
+      }
+    }
+  } catch (e) {}
+  return [];
+}
+
 function execute(key, page) {
   page = page || 1;
-  var url = BASE_URL + '/api/search/result?query=' + encodeURIComponent(key) + (page > 1 ? '&page=' + page : '');
+  var raw = String(key || '').trim();
+  var headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Referer': BASE_URL + '/'
+  };
   try {
-    var r = fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-        'Referer': BASE_URL + '/'
-      }
-    });
-    if (r.status !== 200) return Response.error('HTTP ' + r.status);
-    var d = JSON.parse(r.text());
-    var list = d.searchList || [];
-    var items = [];
+    var cut = raw.split(/[：:·•\-—|,，。!?！？\s]+/)[0].trim();
+    var list = hqSuggest(cut || raw, headers);
+    if (!list.length && raw && cut !== raw) list = hqSuggest(raw, headers);
+    if (!list.length && (cut || raw).length > 4) list = hqSuggest((cut || raw).slice(0, 4), headers);
+
+    var items = [], seen = {};
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
       var vd = item.video_data || {};
-      var title = item.name || vd.series_title;
+      var title = vd.series_title || item.name;
       var sid = vd.series_id || item.keyword;
-      if (title && sid) {
+      if (title && sid && !seen[sid]) {
+        seen[sid] = 1;
         items.push({
           name: title,
           link: BASE_URL + '/detail?series_id=' + sid,
@@ -31,7 +47,30 @@ function execute(key, page) {
         });
       }
     }
-    return Response.success(items, d.hasMore ? String(page + 1) : null);
+
+    // Fallback to filtering homepage catalog if ByteDance suggestion API rate-limits (HTTP 444)
+    if (!items.length) {
+      var doc = C.html(BASE_URL + '/', G.req);
+      var els = doc.select(G.item);
+      var needle = (cut || raw).toLowerCase();
+      for (var j = 0; j < els.size(); j++) {
+        var el = els.get(j);
+        var nm = X.pick(el, G.title);
+        var lk = X.pick(el, G.link);
+        if (!nm || !lk) continue;
+        if (!needle || nm.toLowerCase().indexOf(needle) >= 0) {
+          items.push({
+            name: nm,
+            link: C.fix(lk),
+            cover: C.fix(X.pick(el, G.cover)),
+            description: '',
+            tag: ''
+          });
+        }
+      }
+    }
+
+    return Response.success(items, null);
   } catch (e) {
     return Response.error(String(e));
   }

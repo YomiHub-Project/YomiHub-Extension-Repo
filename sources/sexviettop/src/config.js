@@ -1,4 +1,5 @@
 var BACKUP_DOMAINS = [
+  "https://sexviet247.ink",
   "https://sexviettuyenchon.com",
   "https://sexvietnam69.com",
   "https://phimsexviet113.com",

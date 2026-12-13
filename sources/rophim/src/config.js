@@ -10,10 +10,11 @@ try {
 // trang xem tập chứa sẵn luồng .m3u8 (ArtPlayer) → X.track bóc luồng, phát trực tiếp bằng trình phát của app.
 var G = {
  "tabs": {
-  "Phim bộ": "/phim-bo/[page/{p}/]",
-  "Phim lẻ": "/phim-le/[page/{p}/]",
+  "Kho phim mới": "/kho-phim-moi/[page/{p}/]",
+  "Phim Rổ Phim": "/rophim/[page/{p}/]",
   "Hoạt hình": "/hoat-hinh/[page/{p}/]",
-  "Short drama": "/short-drama/[page/{p}/]"
+  "PhimMoi": "/phimmoi/[page/{p}/]",
+  "MotPhim": "/motphim/[page/{p}/]"
  },
  "search": "/tim-kiem/?q={q}[&page={p}]",
  "item": "article.rp-card",
