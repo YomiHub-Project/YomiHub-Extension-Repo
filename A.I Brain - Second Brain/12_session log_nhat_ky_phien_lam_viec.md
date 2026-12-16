@@ -161,3 +161,5 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - AG1: Truyenfull v21 → v22 sửa lỗi tìm kiếm khi không có trang kế; hai truy vấn thực tế đạt cả chuỗi sau sửa, `run-tests` 1/1. Fixture sinh riêng từ generator hiện có, không chạy build phát hành hay sửa `repo/`, `android/`.
 - Bài học: `search-check.mjs` trong worktree nhận cặp qua argv, không đọc trực tiếp JSON; truyền argv từ Node để giữ UTF-8. `run-tests` xét PASS theo popular/detail/chapters/content nên phải xem riêng kết quả bước search.
 - Tiến độ, truy vấn và kết quả trong `_work/v013/`; AG1 còn dở, các nhiệm vụ tiếp theo chưa thực hiện. Không coi fixture thử nghiệm là build phát hành; không vượt chống bot hoặc giải mã.
+- Truyenfulln có cùng lỗi null nút trang kế: v21 → v22, hai truy vấn và run-tests đạt sau sửa. Bài học: `search-check` chỉ kiểm mục kết quả đầu tiên và không so khớp tên với từ khóa, nên có thể PASS giả khi trang trả danh sách phổ biến cho mọi truy vấn.
+- Syosetu v11 → v12: chuẩn hóa link trang thông tin tìm kiếm thành link trang đọc cùng host; hai truy vấn và run-tests đạt sau sửa. AG1 vẫn chưa xong.
