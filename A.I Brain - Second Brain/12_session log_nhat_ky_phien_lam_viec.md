@@ -177,3 +177,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Icon Hồng Quả được lấy từ CDN PNG do trang chủ công khai khai báo, không redirect; ghép brand, v10→11, fixture biên dịch, chưa xác minh hoạt động nguồn.
 - Icon VTV Go lấy PNG cùng origin, query là tên tệp cache; ghép brand, v11→12, fixture biên dịch, chưa chạy run-tests cho v12. Kết quả mạng 1/1 trước đó là v11 và không xác nhận playback/resume.
 - Ghép logo cùng origin cho Kwiky, FreeReels, HHPanda, mỗi nguồn v9→10; fixture biên dịch, chưa kiểm playback hoặc run-tests, không truy cập các luồng cần xác thực/bảo vệ. GuPhim ENOTFOUND.
+- HHPanda v10→11: thay favicon gấu trúc bóng đá bằng logo HHPANDA.TV thực sự xuất hiện ở header trang chủ; logo ngang nên chữ nhỏ. Chưa kiểm hoạt động nguồn.
