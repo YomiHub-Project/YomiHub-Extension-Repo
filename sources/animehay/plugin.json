@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "name": "AnimeHay",
+    "author": "Kiritokmn",
+    "version": 1,
+    "source": "https://animehay.ac",
+    "description": "AnimeHay — YomiHub Extension Repo",
+    "locale": "vi",
+    "regexp": "animehay\\.(ac|cx|tv|co|link|in|pro|club|fan|top|bio)",
+    "type": "video",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "genre": "genre.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://animehay.ac",
+      "values": [
+        "https://animehay.ac"
+      ],
+      "mode": "input",
+      "format": "text"
+    },
+    "DOMAIN_CUSTOM": {
+      "title": "Tên miền tuỳ chỉnh",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://animehay.ac) khi trang đổi tên miền",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

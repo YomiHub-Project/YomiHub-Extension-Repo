@@ -399,6 +399,23 @@ if (!ONLY) {
     fs.writeFileSync(path.join(OUT, 'mangayomi', 'manga.json'), JSON.stringify(fullMg.filter(e => e.itemType === 0)));
     fs.writeFileSync(path.join(OUT, 'mangayomi', 'anime.json'), JSON.stringify(fullMg.filter(e => e.itemType === 1)));
     fs.writeFileSync(path.join(OUT, 'mangayomi', 'novel.json'), JSON.stringify(fullMg.filter(e => e.itemType === 2)));
+    // 0.1.3: YomiHub bản Samsung TV (Tizen, ứng dụng web) mặc định đọc <gốc kho>/anime_index.json (mode 'direct-es5-or-bridge'),
+    // nhận mảng {id,name,lang,version,baseUrl,isNsfw,pkg,itemType} và chỉ giữ Phim (itemType 1). Trước 0.1.3 tệp này không có → TV báo lỗi kho.
+    // 0.1.3: TV chỉ hiện nguồn còn chạy (bỏ "(Ngừng hoạt động)") và không trùng: cùng tên tệp nguồn (vd rophim.js, sexviettop.js)
+    // ở cả repo/yomihub (viết tay) lẫn repo/mangayomi (chuyển từ vBook) → giữ bản repo/yomihub.
+    const tvBase = e => String(e.pkgPath || e.name).replace(/^.*\//, '').replace(/\.js$/, '');
+    const tvAll = fullMg.filter(e => e.itemType === 1 && !/Ngừng hoạt động/.test(String(e.name)));
+    const tvPick = new Map();
+    for (const e of tvAll) {
+      const k = tvBase(e), cur = tvPick.get(k);
+      if (!cur || (/repo\/yomihub\//.test(String(e.pkgPath)) && !/repo\/yomihub\//.test(String(cur.pkgPath)))) tvPick.set(k, e);
+    }
+    const tv = [...tvPick.values()].map(e => ({ ...e, pkg: e.pkg || ('yomihub.ext.' + tvBase(e)), tv: true }))
+      .sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
+    fs.mkdirSync(path.join(OUT, 'tv'), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'tv', 'anime_index.json'), JSON.stringify(tv));
+    fs.writeFileSync(path.join(ROOT, 'anime_index.json'), JSON.stringify(tv));
+    console.log(`samsung-tv: anime_index.json ${tv.length} sources`);
   }
   fs.writeFileSync(path.join(OUT, 'plugins.min.json'), JSON.stringify(lnIndex));
   fs.writeFileSync(path.join(OUT, 'aniyomi', 'sources.json'), JSON.stringify(aniSources, null, 1));

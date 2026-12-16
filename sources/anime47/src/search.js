@@ -16,7 +16,8 @@ function execute(key, page) {
     var meta = {
       id: it.id || it.legacy_id,
       title: it.title,
-      desc: it.description || '',
+      // 0.1.3: mô tả cắt còn 300 ký tự trong #meta (URL ngắn lại hàng KB → thư viện nhẹ, app nhanh hơn; /anime/info cũng cần đăng nhập)
+      desc: String(it.description || '').replace(/\s+/g, ' ').slice(0, 300),
       cover: it.image || '',
       ep: it.current_episode || it.episodes || '1',
       genres: (it.genres || []).map(function(g) { return typeof g === 'string' ? g : (g.name || ''); })

@@ -10,6 +10,15 @@ function execute(url) {
     });
   }
 
+  // 0.1.3: trang xem mới /xem/<slug>-<animeId>/ep-<số>-<episodeId> → API /anime/watch/episode/<episodeId>
+  var mNew = /\/xem\/[^\/]*-([0-9]+)\/ep-[0-9.]+-([0-9]+)/.exec(url);
+  if (mNew) {
+    try {
+      var dn = requestApiJson('/anime/watch/episode/' + mNew[2]);
+      var su = dn && dn.data && (dn.data.stream_url || dn.data.url || dn.data.link);
+      if (su) return Response.success({ type: 'native', data: su, headers: { Referer: BASE_URL + '/' } });
+    } catch (e) {}
+  }
   // Attempt to fetch stream via API if episode ID is extractable
   var mEp = /\/([0-9]+)-([0-9]+)\.html/.exec(url);
   if (mEp) {

@@ -140,10 +140,22 @@
    "name": "Anime47",
    "author": "Kiritokmn",
    "path": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/vbook/anime47.zip",
-   "version": 11,
+   "version": 12,
    "source": "https://anime47.best",
    "icon": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/anime47.png",
    "description": "Anime47 — YomiHub Extension Repo",
+   "type": "video",
+   "locale": "vi_VN",
+   "nsfw": false
+  },
+  {
+   "name": "AnimeHay",
+   "author": "Kiritokmn",
+   "path": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/vbook/animehay.zip",
+   "version": 1,
+   "source": "https://animehay.ac",
+   "icon": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/animehay.png",
+   "description": "AnimeHay — YomiHub Extension Repo",
    "type": "video",
    "locale": "vi_VN",
    "nsfw": false
@@ -176,7 +188,7 @@
    "name": "AVSub – AnimeVietsub",
    "author": "Kiritokmn",
    "path": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/vbook/avsubanimevietsub.zip",
-   "version": 13,
+   "version": 14,
    "source": "https://animevsub.co.uk",
    "icon": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/avsubanimevietsub.png",
    "description": "AVSub – AnimeVietsub — YomiHub Extension Repo",
@@ -2057,13 +2069,13 @@
    "nsfw": false
   },
   {
-   "name": "Vfilm",
+   "name": "Vfilm (Ngừng hoạt động)",
    "author": "Kiritokmn",
    "path": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/vbook/vfilm.zip",
    "version": 10,
    "source": "http://vfilm.vn",
    "icon": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/vfilm.png",
-   "description": "Vfilm — YomiHub Extension Repo",
+   "description": "⛔ Ngừng hoạt động: 16/12/2026: vfilm.vn (http/https, www) không phản hồi cả từ Windows lẫn trình duyệt Cốc Cốc (HTTP 0 / trang lỗi) — giữ nguồn, đánh dấu ngừng. Vfilm — YomiHub Extension Repo",
    "type": "video",
    "locale": "vi_VN",
    "nsfw": false

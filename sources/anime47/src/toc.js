@@ -32,7 +32,9 @@ function execute(url) {
           var item = list[i];
           chapters.push({
             name: item.name || ('Tập ' + (i + 1)),
-            url: BASE_URL + '/xem-phim-' + slug + '-ep-' + (item.episode_number || (i + 1)) + '/' + id + '-' + (item.episode_number || (i + 1)) + '.html'
+            // 0.1.3: trang xem mới /xem/<slug>-<animeId>/ep-<số>-<episodeId> (quét Cốc Cốc 16/12/2026)
+            url: item.id ? (BASE_URL + '/xem/' + slug + '-' + id + '/ep-' + (item.episode_number || (i + 1)) + '-' + item.id)
+                         : (BASE_URL + '/phim/' + slug + '/m' + id + '.html#ep=' + (item.episode_number || (i + 1)))
           });
         }
         return Response.success(chapters);
@@ -40,11 +42,12 @@ function execute(url) {
     } catch (e) {}
   }
 
-  // Generate episode list based on epCount
+  // 0.1.3: API danh sách tập trả 401 khi chưa đăng nhập (kể cả /anime/<id>/episodes). Mã tập (episodeId) chỉ có
+  // trong API → dựng danh sách theo số tập, mỗi mục trỏ về trang phim (mở được bằng WebView để đăng nhập/xem).
   for (var i = 1; i <= Math.max(1, epCount); i++) {
     chapters.push({
       name: 'Tập ' + i,
-      url: BASE_URL + '/xem-phim-' + slug + '-ep-' + i + '/' + (id || '0') + '-' + i + '.html'
+      url: BASE_URL + '/phim/' + slug + '/m' + (id || '0') + '.html#ep=' + i
     });
   }
 

@@ -141,7 +141,19 @@
   "sourceId": 780775032,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirianime47",
-  "version": "14.3011"
+  "version": "14.3012"
+ },
+ {
+  "id": "animehay",
+  "name": "AnimeHay",
+  "lang": "vi",
+  "baseUrl": "https://animehay.ac",
+  "type": "video",
+  "nsfw": false,
+  "sourceId": 541065870,
+  "short": false,
+  "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirianimehay",
+  "version": "14.3001"
  },
  {
   "id": "animevnnet",
@@ -177,7 +189,7 @@
   "sourceId": 513314104,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub",
-  "version": "14.3013"
+  "version": "14.3014"
  },
  {
   "id": "banlong",
@@ -2053,7 +2065,7 @@
  },
  {
   "id": "vfilm",
-  "name": "Vfilm",
+  "name": "Vfilm (Ngừng hoạt động)",
   "lang": "vi",
   "baseUrl": "http://vfilm.vn",
   "type": "video",

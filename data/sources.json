@@ -2980,5 +2980,20 @@
   "ref": null,
   "id": "piaotia",
   "lang_code": "zh"
+ },
+ {
+  "stt": 45,
+  "type": "movie",
+  "name": "AnimeHay",
+  "urls": [
+   "https://animehay.ac/"
+  ],
+  "lang": "Tiếng Việt",
+  "nsfw": false,
+  "short": false,
+  "host": "animehay.ac",
+  "ref": null,
+  "id": "animehay",
+  "lang_code": "vi"
  }
 ]

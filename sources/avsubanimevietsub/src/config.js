@@ -7,7 +7,10 @@ var BACKUP_DOMAINS = [
   "https://animevietsub.cc",
   "https://animevietsub.vip",
   "https://animevietsub.sale",
-  "https://animevietsub.nl"
+  "https://animevietsub.nl",
+  "https://animevietsub.zone",
+  "https://animevietsub.news",
+  "https://animevietsub.best"
 ];
 var BASE_URL = BACKUP_DOMAINS[0];
 try {

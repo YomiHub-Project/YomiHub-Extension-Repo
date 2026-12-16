@@ -19,7 +19,8 @@
     "duahau": "HTTP 404 toàn trang",
     "langgee": "HTTP 502",
     "quanwenyuedu": "chứng chỉ SSL hết hạn",
-    "animevnnet": "0.1.1 (04/12/2026): animevn.net hiện \"Sorry, the website has been stopped\" (kiểm bằng trình duyệt + domprobe)"
+    "animevnnet": "0.1.1 (04/12/2026): animevn.net hiện \"Sorry, the website has been stopped\" (kiểm bằng trình duyệt + domprobe)",
+    "vfilm": "16/12/2026: vfilm.vn (http/https, www) không phản hồi cả từ Windows lẫn trình duyệt Cốc Cốc (HTTP 0 / trang lỗi) — giữ nguồn, đánh dấu ngừng"
   },
   "blocked": {
     "mangadex": "mangadex.org và api.mangadex.org bị chặn ở Việt Nam — bật VPN (ví dụ VPN của YomiHub)",
@@ -27,7 +28,9 @@
     "nettruyen": "nettruyen.com.vn không phân giải (NXDOMAIN) và máy chủ cũ dùng khoá TLS cũ (DH key too small)",
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
-    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN"
+    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN",
+    "animehay": "0.1.3 (16/12/2026): nguồn mới. Hai giới hạn chồng nhau: (1) nhà mạng VN chặn animehay.ac theo SNI (curl/Node 000; Cốc Cốc qua được nhờ ECH); (2) CDN video kkphimplayer chặn IP ngoài VN (\"Vui lòng sử dụng mạng trong nước\", thấy khi bật WARP toàn máy). → YomiHub: bật VPN/Tor CHO TIỆN ÍCH (trang qua VPN, video phát thẳng IP VN); Aniyomi/Mangayomi: chạy khi nhà mạng không chặn animehay.ac, KHÔNG bật VPN toàn máy. Miền phụ: animehay.tv lỗi, animehay.vip ngừng, các TLD khác không phân giải. Bộ chọn kiểm trên trang thật (Claude in Chrome) + Aniyomi/Note9 qua WARP: danh sách/chi tiết OK.",
+    "rophim": "16/12/2026: rophim.info / rophimhd.com / rophim.soy không vào được (nhà mạng VN chặn, HTTP 0); rophim9.online chuyển sang rophim.net — giao diện Next.js mới (/phim-bo, /phim-le, /phim/<slug>, /xem-phim/<slug>.<id>, /tim-kiem?q=) và phát qua trình nhúng a.rophim.net có mã thông báo ký theo trình duyệt → chưa phát thẳng được trong app; dùng VPN + WebView"
   },
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
