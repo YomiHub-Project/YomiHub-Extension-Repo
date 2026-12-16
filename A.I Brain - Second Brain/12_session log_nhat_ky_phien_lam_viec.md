@@ -156,3 +156,8 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Antigravity: đợt 1 (107→120/185, 4 commit cục bộ), BỔ SUNG 1 (search-check Phim 44/44, Truyện tranh 56/56; 11 nguồn), đợt 3 (00:03: triage 0.1.3 xong; @docs viết phần lớn TECHNICAL notes rồi hết AI Credits 00:18).
 - 14/12 phiên mới (23:52): đọc lại toàn bộ, xin quyền (Antigravity, Cốc Cốc, PowerShell/CMD, Cài đặt, GitHub Desktop, YomiHub, clipboard, toàn màn hình, quyền xoá thư mục dự án); dựng f240 (23:02–23:21), Aidoku 012b, commit `3b506303`, CHANGELOG `2bf0b477`, Release v0.1.2 11/11 (00:13). Nhắc tiến độ mỗi giờ bằng lời nhắc hẹn giờ.
 - Đo: đầu phiên 115/196 → cuối 127/196.
+
+## 16/12/2026 — bản 0.1.3, Copilot (đang thực hiện)
+- AG1: Truyenfull v21 → v22 sửa lỗi tìm kiếm khi không có trang kế; hai truy vấn thực tế đạt cả chuỗi sau sửa, `run-tests` 1/1. Fixture sinh riêng từ generator hiện có, không chạy build phát hành hay sửa `repo/`, `android/`.
+- Bài học: `search-check.mjs` trong worktree nhận cặp qua argv, không đọc trực tiếp JSON; truyền argv từ Node để giữ UTF-8. `run-tests` xét PASS theo popular/detail/chapters/content nên phải xem riêng kết quả bước search.
+- Tiến độ, truy vấn và kết quả trong `_work/v013/`; AG1 còn dở, các nhiệm vụ tiếp theo chưa thực hiện. Không coi fixture thử nghiệm là build phát hành; không vượt chống bot hoặc giải mã.
