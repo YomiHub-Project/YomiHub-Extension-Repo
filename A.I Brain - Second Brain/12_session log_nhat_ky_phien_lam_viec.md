@@ -163,3 +163,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Tiến độ, truy vấn và kết quả trong `_work/v013/`; AG1 còn dở, các nhiệm vụ tiếp theo chưa thực hiện. Không coi fixture thử nghiệm là build phát hành; không vượt chống bot hoặc giải mã.
 - Truyenfulln có cùng lỗi null nút trang kế: v21 → v22, hai truy vấn và run-tests đạt sau sửa. Bài học: `search-check` chỉ kiểm mục kết quả đầu tiên và không so khớp tên với từ khóa, nên có thể PASS giả khi trang trả danh sách phổ biến cho mọi truy vấn.
 - Syosetu v11 → v12: chuẩn hóa link trang thông tin tìm kiếm thành link trang đọc cùng host; hai truy vấn và run-tests đạt sau sửa. AG1 vẫn chưa xong.
+- Tinhlinh v10 → v11 sửa tham số tìm kiếm; Matt Reading v11 → v12 lọc danh sách theo từ khóa; Xbanxia v11 → v12 xử lý kết quả duy nhất chuyển hướng cùng miền. Mỗi nguồn qua hai truy vấn thực tế, run-tests và test hồi quy; không lấy PASS cũ của runner làm bằng chứng khớp từ khóa.
