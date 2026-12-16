@@ -28,6 +28,12 @@ class IconTests(unittest.TestCase):
         self.assertEqual(image.getpixel((220, 220)), (255, 255, 255))
         self.assertEqual(image.getpixel((204, 220)), icons.TYPE_COLOR['video'])
 
+    def test_brand_mark_trims_transparent_padding(self):
+        logo = Image.new('RGBA', (100, 100), (0, 0, 0, 0))
+        logo.paste((255, 0, 0, 255), (40, 40, 60, 60))
+        image = icons.compose(logo, Image.new('RGBA', (256, 256), (0, 0, 255, 255)))
+        self.assertEqual(image.getpixel((226, 50)), (255, 0, 0))
+
     def test_google_favicon_is_not_selected(self):
         with patch('builtins.open') as open_file:
             self.assertIsNone(icons.pick({'got': [{'src': 'google256', 'file': 'logo'}]}, '.'))

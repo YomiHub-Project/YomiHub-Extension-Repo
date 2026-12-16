@@ -63,7 +63,7 @@ def pick(meta, folder):
         except OSError:
             continue
         im = load_image(data, c.get('ct'))
-        if im is None or im.width < 16 or im.height < 16:
+        if im is None or im.width <= 16 or im.height <= 16:
             continue
         if c['src'] == 'ddg' and is_generic_globe(im):
             continue
@@ -93,6 +93,9 @@ def compose(logo, brand=None):
     if brand is not None:
         base = ImageOps.contain(brand, (SIZE, SIZE), Image.Resampling.LANCZOS)
         canvas.paste(base, ((SIZE - base.width) // 2, (SIZE - base.height) // 2), base)
+        bbox = logo.getchannel('A').getbbox()
+        if bbox:
+            logo = logo.crop(bbox)
         mark = ImageOps.contain(logo, (70, 70), Image.Resampling.LANCZOS)
         draw = ImageDraw.Draw(canvas)
         draw.ellipse((164, 8, 248, 92), fill='white', outline=(220, 220, 220), width=2)
