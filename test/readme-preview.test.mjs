@@ -8,6 +8,7 @@ const readme = new URL('../README.md', import.meta.url);
 const before = fs.readFileSync(readme, 'utf8');
 const result = spawnSync(process.execPath, [fileURLToPath(script), '--stdout', '--preview-version', '0.1.3'], { encoding: 'utf8' });
 assert.equal(result.status, 0, result.stderr);
+assert.ok(result.stdout.startsWith('# YomiHub Extension Repo\n'));
 assert.equal(fs.readFileSync(readme, 'utf8'), before, 'stdout must not rewrite README');
 const section = result.stdout.split('### Bản dự kiến 0.1.3 / Planned 0.1.3 release')[1]?.split('\n---')[0];
 assert.ok(section);

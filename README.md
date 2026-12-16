@@ -1,4 +1,4 @@
-# Kiritokmn - Extension Repo
+# YomiHub Extension Repo
 
 <p align="center">
   <img src="data/brand/repo-icon.png" alt="YomiHub Extension Repo Logo" width="128" height="128">
@@ -43,9 +43,9 @@
 
 ## Giới thiệu dự án / About The Project
 
-**VI**: **Kiritokmn - Extension Repo** là kho tiện ích mở rộng đa năng cho các ứng dụng xem phim hoạt hình (Anime), đọc truyện tranh (Manga) và tiểu thuyết chữ (Light Novel / Web Novel). Kiến trúc **Write Once, Run Everywhere** cho phép định nghĩa mỗi nguồn **một lần duy nhất** theo chuẩn vBook (JavaScript), sau đó bộ biên dịch tự động đóng gói sang định dạng gốc của toàn bộ **9 ứng dụng** phổ biến nhất hiện nay.
+**VI**: **YomiHub Extension Repo** là kho tiện ích mở rộng đa năng cho các ứng dụng xem phim hoạt hình (Anime), đọc truyện tranh (Manga) và tiểu thuyết chữ (Light Novel / Web Novel). Kiến trúc **Write Once, Run Everywhere** cho phép định nghĩa mỗi nguồn **một lần duy nhất** theo chuẩn vBook (JavaScript), sau đó bộ biên dịch tự động đóng gói sang định dạng gốc của **9 ứng dụng**.
 
-**EN**: **Kiritokmn - Extension Repo** is a universal multi-platform extension repository for Anime, Manga, and Novel reader applications. Each source is authored **once** in standard vBook JavaScript and automatically transpiled, optimized, and packaged into native extension formats for all **9 supported applications**.
+**EN**: **YomiHub Extension Repo** is a universal multi-platform extension repository for Anime, Manga, and Novel reader applications. Each source is authored **once** in standard vBook JavaScript and automatically transpiled, optimized, and packaged into native extension formats for all **9 supported applications**.
 
 ### Ứng dụng hỗ trợ / Supported Applications
 
