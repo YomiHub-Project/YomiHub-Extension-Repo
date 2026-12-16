@@ -4,7 +4,7 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/[?page={p}]"
  },
- "search": "/?q={q}",
+ "search": "/tim-kiem?q={q}",
  "ch_list": "ol.divide-y.divide-zinc-100 a",
  "item": "ul.grid-cols-1 > li.rounded-xl.border, article.group.rounded-xl",
  "link": "h3 a@href",

@@ -1,4 +1,30 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-function execute(key, page) { return X.search(key, page); }
+function execute(key, page) {
+  if (C.isUrl(key)) return X.search(key, page);
+  var p = C.page(page);
+  var result = C.json(BASE_URL + '/api/stories?q=' + C.enc(key) + '&page=' + p + '&page_size=20');
+  if (!result || !Array.isArray(result.data) || !result.pagination ||
+      typeof result.pagination.total_pages !== 'number' ||
+      !isFinite(result.pagination.total_pages) || result.pagination.total_pages < 0 ||
+      Math.floor(result.pagination.total_pages) !== result.pagination.total_pages) {
+    return Response.error('Dữ liệu tìm kiếm không hợp lệ');
+  }
+  var items = [];
+  for (var i = 0; i < result.data.length; i++) {
+    var story = result.data[i];
+    if (!story || typeof story.slug !== 'string' || !story.slug ||
+        typeof story.title_translated !== 'string' || !story.title_translated) {
+      return Response.error('Dữ liệu truyện tìm kiếm không hợp lệ');
+    }
+    items.push({
+      name: story.title_translated,
+      link: BASE_URL + '/' + encodeURIComponent(story.slug),
+      cover: story.cover_url || '',
+      description: story.author_translated || '',
+      host: BASE_URL
+    });
+  }
+  return Response.success(items, C.next(p < result.pagination.total_pages, p));
+}

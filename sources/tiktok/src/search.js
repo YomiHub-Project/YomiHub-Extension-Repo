@@ -14,10 +14,12 @@ function execute(key, page) {
       var j = SV.dtk('tiktok/search/posts', { keyword: key, cursor: n > 1 ? page : '', count: 20 });
       return Response.success(SV.dtkItems(j).map(SV.dtkItem), SV.dtkNext(j));
     } catch (e) {
-      // TikTok refuses keyword search to guest identities (IDENTITY_LOGIN_REQUIRED): fall back to tikwm, page 1 only
-      if (n > 1) throw e;
+      if (n > 1 || !/^(NETWORK|UPSTREAM_UNREACHABLE|HTTP 502|HTTP 504|TIMEOUT)$/.test(e.svCode || '')) throw e;
       srvErr = e;
     }
   }
-  try { return SV.twSearch(key, n); } catch (e2) { throw srvErr || e2; }
+  try { return SV.twSearch(key, n); } catch (e2) {
+    if (e2.svCode === 'CF' || e2.svCode === 'BLOCKED' || e2.svCode === 'LIMIT') throw e2;
+    throw srvErr || e2;
+  }
 }

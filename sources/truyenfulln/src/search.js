@@ -10,7 +10,8 @@ function execute(key, page) {
     if (response.ok) {
         let doc = response.html();
         let novelList = [];
-        let next = doc.select(".pagination > li.active + li").last().text();
+        let nextPage = doc.select(".pagination > li.active + li").last();
+        let next = nextPage ? nextPage.text() : null;
         doc.select(".list-truyen div[itemscope]").forEach(e => {
             novelList.push({
                 name: e.select(".truyen-title > a").text(),

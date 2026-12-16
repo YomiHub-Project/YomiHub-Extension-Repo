@@ -7,7 +7,7 @@
 //  * tikwm.com (measured 15/11/2026): free limit = 1 request/second ("Free Api Limit"), the region feed
 //    sometimes answers "Oops, an error occurred", and /api/feed/search, /api/user/posts, /api/user/info sit
 //    behind a Cloudflare challenge. So: one request per ~1.2 s, retries, the other host name as a second
-//    try, hashtag lists through /api/challenge/*, keyword search falls back to the best matching hashtag,
+//    try for ordinary failures, hashtag lists through /api/challenge/*,
 //    and everything a list already returned (title, cover, stream links) is cached so opening a clip
 //    costs no further request.
 // No request signing happens here: signed TikTok/Douyin calls stay with the user's own DTK server.
@@ -20,7 +20,7 @@ SV.nap = function (ms) { try { sleep(ms); } catch (e) { } };
 SV.fail = function (msg, code) { var e = new Error(msg); e.svCode = code || ''; return e; };
 
 // ---------------------------------------------------------------- Douyin_TikTok_Download_API
-SV.DTK_RETRY = { RATE_LIMITED: 1, QUEUE_FULL: 1, IDENTITY_POOL_EXHAUSTED: 1, ENDPOINT_CIRCUIT_OPEN: 1, UPSTREAM_RISK_CONTROL: 1, SIGNING_FAILED: 1, UPSTREAM_UNREACHABLE: 1, INTERNAL: 1 };
+SV.DTK_RETRY = { QUEUE_FULL: 1, IDENTITY_POOL_EXHAUSTED: 1, ENDPOINT_CIRCUIT_OPEN: 1, UPSTREAM_UNREACHABLE: 1, INTERNAL: 1 };
 SV.DTK_HINT = {
   NETWORK: 'không kết nối được máy chủ — kiểm tra địa chỉ DTK_SERVER và mạng',
   'HTTP 401': 'máy chủ từ chối khoá — kiểm tra DTK_KEY (X-API-Key)',
@@ -52,6 +52,7 @@ SV.dtkPoll = function (id) {
   for (var i = 0; i < 12; i++) {
     SV.nap(2000);
     var x = SV.dtkGet(u + '?_=' + i), d = x.j && x.j.data;
+    if (x.st === 401 || x.st === 403 || x.st === 429) return { err: { code: 'HTTP ' + x.st } };
     if (!d) { if (x.j && x.j.error) return { err: x.j.error }; continue; }
     if (d.state === 'done') return { j: { success: true, data: d.data, error: null, meta: d.result_meta || {} } };
     if (d.state === 'failed') return { err: d.error || { code: 'INTERNAL' } };
@@ -68,7 +69,9 @@ SV.dtk = function (path, q) {
     } else if (x.st >= 200 && x.st < 300 && j && j.success !== false) return j;
     else err = j && j.error ? j.error : { code: x.st ? 'HTTP ' + x.st : 'NETWORK' };
     code = String(err.code || 'INTERNAL'); msg = String(err.message || '');
-    var again = SV.DTK_RETRY[code] || x.st === 0 || x.st === 502 || x.st === 504 || (err.retryable === true && code !== 'TASK_NOT_FOUND');
+    if (x.st === 401 || x.st === 403 || x.st === 429) code = 'HTTP ' + x.st;
+    var stopped = x.st === 401 || x.st === 403 || x.st === 429 || /^(HTTP (401|403|429)|RATE_LIMITED|UPSTREAM_RISK_CONTROL|SIGNING_FAILED|UNAUTHORIZED|FORBIDDEN)$/.test(code);
+    var again = !stopped && (SV.DTK_RETRY[code] || x.st === 0 || x.st === 502 || x.st === 504 || (err.retryable === true && code !== 'TASK_NOT_FOUND'));
     if (!again || a === 2) break;
     var wait = err.retry_after ? err.retry_after * 1000 : 1500 * (a + 1);
     SV.nap(wait > 8000 ? 8000 : wait < 500 ? 500 : wait);
@@ -98,10 +101,11 @@ SV.tw = function (path, q, post) {
     var r = null, j = null;
     try { r = fetch(u, opt); } catch (e) { r = null; }
     if (r) { try { j = r.json(); } catch (e2) { j = null; } }
+    if (SV.twCf(r)) { why = 'tikwm.com đang bật kiểm tra Cloudflare cho ' + path; code = 'CF'; break; }
+    if (r && (r.status === 401 || r.status === 403 || r.status === 429)) { why = 'tikwm.com từ chối yêu cầu (HTTP ' + r.status + ')'; code = r.status === 429 ? 'LIMIT' : 'BLOCKED'; break; }
     if (j && j.code === 0) return j.data;
-    if (SV.twCf(r)) { why = 'tikwm.com đang bật kiểm tra Cloudflare cho ' + path; code = 'CF'; if (a >= 1) break; continue; }
     var m = j && j.msg ? String(j.msg) : '';
-    if (/limit/i.test(m)) { why = 'tikwm.com giới hạn tốc độ (1 yêu cầu/giây)'; code = 'LIMIT'; SV.nap(1300); continue; }
+    if (/limit/i.test(m)) { why = 'tikwm.com giới hạn tốc độ (1 yêu cầu/giây)'; code = 'LIMIT'; break; }
     if (!j || /oops|try again|timeout|busy|later/i.test(m)) { why = 'tikwm.com ' + (m ? 'báo lỗi: ' + m : 'không trả lời (HTTP ' + (r ? r.status : 0) + ')'); code = 'DOWN'; if (a >= 2) break; SV.nap(800 * (a + 1)); continue; }
     why = 'tikwm.com: ' + m; code = 'API'; break;
   }
@@ -145,7 +149,7 @@ SV.twTagId = function (name) {
   try { id = localStorage.getItem(k) || ''; } catch (e) { }
   if (id) return id;
   var bare = name.replace(/\s+/g, '');
-  try { id = String((SV.tw('/api/challenge/info', { challenge_name: bare }) || {}).id || ''); } catch (e1) { if (e1.svCode === 'CF' || e1.svCode === 'LIMIT' || e1.svCode === 'DOWN') throw e1; }
+  try { id = String((SV.tw('/api/challenge/info', { challenge_name: bare }) || {}).id || ''); } catch (e1) { if (e1.svCode === 'CF' || e1.svCode === 'BLOCKED' || e1.svCode === 'LIMIT' || e1.svCode === 'DOWN') throw e1; }
   if (!id) {
     var l = (SV.tw('/api/challenge/search', { keywords: name, count: 5, cursor: 0 }) || {}).challenge_list || [];
     for (var i = 0; i < l.length && !id; i++) if (String(l[i].cha_name).toLowerCase() === bare.toLowerCase()) id = String(l[i].id);
@@ -156,13 +160,10 @@ SV.twTagId = function (name) {
   return id;
 };
 SV.twTag = function (name, n) { return SV.twPage(SV.tw('/api/challenge/posts', { challenge_id: SV.twTagId(name), count: 20, cursor: (n - 1) * 20 }), n); };
-// keyword search: /api/feed/search when it answers; when Cloudflare blocks it (remembered for 30 min) the
-// videos of the closest hashtag are returned instead
+// keyword search falls back to a hashtag only for ordinary API or network failures.
 SV.twSearch = function (key, n) {
-  if (!SV.cget('tw_nosearch', 1800000)) {
-    try { return SV.twPage(SV.tw('/api/feed/search', { keywords: key, count: 20, cursor: (n - 1) * 20, HD: 1 }, true), n); }
-    catch (e) { if (e.svCode === 'CF') SV.cset('tw_nosearch', 1); else if (e.svCode !== 'DOWN' && e.svCode !== 'API') throw e; }
-  }
+  try { return SV.twPage(SV.tw('/api/feed/search', { keywords: key, count: 20, cursor: (n - 1) * 20, HD: 1 }, true), n); }
+  catch (e) { if (e.svCode !== 'DOWN' && e.svCode !== 'API') throw e; }
   return SV.twTag(key, n);
 };
 // TikTok list: "feed" (region feed) | "tag:<hashtag>" | "user:<unique_id>"
@@ -189,10 +190,10 @@ SV.ttList = function (input, page) {
     d = SV.tw('/api/feed/list', { region: SV.region(), count: 20, _p: n > 1 ? n : '' });
     if (d && d.length) { SV.twRemember(d); if (n === 1) SV.cset(ck, d.map(SV.twPack)); return Response.success(d.map(SV.twItem), n < 30 ? String(n + 1) : ''); }
   } catch (e3) {
+    if (e3.svCode === 'CF' || e3.svCode === 'BLOCKED' || e3.svCode === 'LIMIT') throw e3;
     var old = n === 1 ? SV.cget(ck, 12 * 3600000) : null;
     if (old && old.length) return Response.success(old.map(SV.twUnpack).map(SV.twItem), '2');
-    if (e3.svCode === 'CF') throw e3;
-    try { return SV.twTag('fyp', n); } catch (e4) { throw e3; }
+    try { return SV.twTag('fyp', n); } catch (e4) { if (e4.svCode === 'CF' || e4.svCode === 'BLOCKED' || e4.svCode === 'LIMIT') throw e4; throw e3; }
   }
   return SV.twTag('fyp', n);
 };

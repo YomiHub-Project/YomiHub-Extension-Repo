@@ -4,7 +4,7 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/[?page={p}]"
  },
- "search": "/tim-kiem?keyword={q}[&page={p}]",
+ "search": "/tim-kiem?q={q}[&page={p}]",
  "item": "div.media.m-b-30 > div.media-left.m-r-15",
  "title": "a@title",
  "link": "a@href",
