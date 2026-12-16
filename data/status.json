@@ -74,18 +74,15 @@
     "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView",
     "cbhentai": "hentaicube.xyz / 2tencb.pro bị Cloudflare Turnstile (403) — mở trong WebView",
     "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView",
-    "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView"
+    "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView",
+    "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
+    "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",
     "douyin": "danh sách chủ đề nóng chạy không cần máy chủ; xem video cần máy chủ Douyin_TikTok_Download_API tự dựng (đặt trong cài đặt nguồn)",
-    "dailymotion": "SPA — cần API, để bản sau",
     "iqiyi": "SPA — cần API, để bản sau",
     "mgtv": "SPA — cần API, để bản sau",
-    "twitch": "SPA — cần API GraphQL, để bản sau",
-    "allin1": "Sáng Tác Việt (IP) — danh sách tải bằng JavaScript",
-    "stvappvi": "Sáng Tác Việt — danh sách tải bằng JavaScript",
-    "novelpiaglobal": "danh sách tải bằng JavaScript; bản trước \"đạt\" nhầm vì lấy các nút \"MORE\"",
     "taonovel": "máy chủ API di động (tybook.taoyuewenhua.net) yêu cầu app id/token (errcode 202: Empty app id)"
   }
 }

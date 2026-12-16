@@ -1,16 +1,16 @@
 {
- "date": "2026-12-13T16:21:08.333Z",
+ "date": "2026-12-16T03:52:44.665Z",
  "checked": {
   "Aniyomi/Nekoyomi anime/index.min.json": 44,
   "Aniyomi/Nekoyomi manga/index.min.json": 37,
   "Aniyomi/Nekoyomi novel/index.min.json": 115,
   "Aniyomi/Nekoyomi index.min.json (tổng hợp)": 81,
-  "Mangayomi/YomiHub index.json": 200,
-  "Mangayomi/YomiHub mangayomi/anime.json": 47,
+  "Mangayomi/YomiHub index.json": 201,
+  "Mangayomi/YomiHub mangayomi/anime.json": 48,
   "Mangayomi/YomiHub mangayomi/manga.json": 37,
   "Mangayomi/YomiHub mangayomi/novel.json": 116,
   "LNReader/IReader plugins.min.json": 115,
-  "vBook/LeechText plugin.json": 196,
+  "vBook/LeechText plugin.json": 197,
   "Aidoku index.min.json": 152
  },
  "problems": []

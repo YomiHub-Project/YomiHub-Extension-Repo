@@ -5,20 +5,23 @@ import { fileURLToPath } from 'node:url';
 
 const script = new URL('../tools/docs/gen-readme.mjs', import.meta.url);
 const readme = new URL('../README.md', import.meta.url);
+const cur = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version.split('.').map(Number);
+const V = [cur[0], cur[1], cur[2] + 1].join('.'); // bản dự kiến = bản hiện tại + 1
+const VR = V.replace(/\./g, '\\.');
 const before = fs.readFileSync(readme, 'utf8');
-const result = spawnSync(process.execPath, [fileURLToPath(script), '--stdout', '--preview-version', '0.1.3'], { encoding: 'utf8' });
+const result = spawnSync(process.execPath, [fileURLToPath(script), '--stdout', '--preview-version', V], { encoding: 'utf8' });
 assert.equal(result.status, 0, result.stderr);
 assert.ok(result.stdout.startsWith('# YomiHub Extension Repo\n'));
 assert.equal(fs.readFileSync(readme, 'utf8'), before, 'stdout must not rewrite README');
-const section = result.stdout.split('### Bản dự kiến 0.1.3 / Planned 0.1.3 release')[1]?.split('\n---')[0];
+const section = result.stdout.split(`### Bản dự kiến ${V} / Planned ${V} release`)[1]?.split('\n---')[0];
 assert.ok(section);
 assert.match(section, /Chưa phát hành/);
-const links = [...section.matchAll(/https:\/\/github\.com\/YomiHub-Project\/YomiHub-Extension-Repo\/releases\/download\/v0\.1\.3\/([^\s)]+)/g)].map(m => m[1]);
+const links = [...section.matchAll(new RegExp(`https://github\\.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v${VR}/([^\\s)]+)`, 'g'))].map(m => m[1]);
 assert.equal(links.length, 11);
 assert.equal(new Set(links).size, 11);
 const expected = [
   ...['aidoku', 'aniyomi-apks', 'lnreader-ireader', 'mangayomi-yomihub', 'nekoyomi-novel-apks', 'tachiyomi-apks', 'vbook-leechtext']
-    .map(suffix => `YomiHub-Extension-0.1.3-${suffix}.zip`),
+    .map(suffix => `YomiHub-Extension-${V}-${suffix}.zip`),
   'index.json', 'index.min.json', 'plugin.json', 'plugins.min.json'
 ];
 assert.deepEqual([...links].sort(), expected.sort());

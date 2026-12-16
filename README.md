@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#điểm-mới-trong-phiên-bản-012--whats-new-in-012"><img src="https://img.shields.io/badge/Version-0.1.2-blue.svg?style=flat-square" alt="Version 0.1.2"></a>
-  <a href="#danh-mục-nguồn--source-catalog"><img src="https://img.shields.io/badge/Sources-196%20Total-green.svg?style=flat-square" alt="196 Sources"></a>
-  <a href="#phim--video--anime--video-44"><img src="https://img.shields.io/badge/Anime-44%20Sources-orange.svg?style=flat-square" alt="44 Anime Sources"></a>
+  <a href="#điểm-mới-trong-phiên-bản-013--whats-new-in-013"><img src="https://img.shields.io/badge/Version-0.1.3-blue.svg?style=flat-square" alt="Version 0.1.3"></a>
+  <a href="#danh-mục-nguồn--source-catalog"><img src="https://img.shields.io/badge/Sources-197%20Total-green.svg?style=flat-square" alt="197 Sources"></a>
+  <a href="#phim--video--anime--video-45"><img src="https://img.shields.io/badge/Anime-45%20Sources-orange.svg?style=flat-square" alt="45 Anime Sources"></a>
   <a href="#truyện-tranh--manga--comic-37"><img src="https://img.shields.io/badge/Manga-37%20Sources-purple.svg?style=flat-square" alt="37 Manga Sources"></a>
   <a href="#tiểu-thuyết--novel--light-novel-115"><img src="https://img.shields.io/badge/Novel-115%20Sources-red.svg?style=flat-square" alt="115 Novel Sources"></a>
   <a href="#đóng-góp--giấy-phép--contributing--license"><img src="https://img.shields.io/badge/License-GPL--3.0-lightgrey.svg?style=flat-square" alt="GPL-3.0 License"></a>
@@ -30,9 +30,9 @@
   - [Cài đặt nhanh bằng Deep Link / One-Click Deep Links](#cài-đặt-nhanh-bằng-deep-link--one-click-deep-links)
   - [Hướng dẫn chi tiết từng ứng dụng / Installation by App](#hướng-dẫn-chi-tiết-từng-ứng-dụng--installation-by-app)
 - [Tải về bản phát hành / Releases & Downloads](#tải-về-bản-phát-hành--releases--downloads)
-- [Điểm mới trong phiên bản 0.1.2 / What's New in 0.1.2](#điểm-mới-trong-phiên-bản-012--whats-new-in-012)
+- [Điểm mới trong phiên bản 0.1.3 / What's New in 0.1.3](#điểm-mới-trong-phiên-bản-013--whats-new-in-013)
 - [Danh mục nguồn / Source Catalog](#danh-mục-nguồn--source-catalog)
-  - [Phim & Video / Anime & Video (44)](#phim--video--anime--video-44)
+  - [Phim & Video / Anime & Video (45)](#phim--video--anime--video-45)
   - [Truyện tranh / Manga & Comic (37)](#truyện-tranh--manga--comic-37)
   - [Tiểu thuyết / Novel & Light Novel (115)](#tiểu-thuyết--novel--light-novel-115)
   - [Tiện ích YomiHub / YomiHub Extensions (29)](#tiện-ích-yomihub--yomihub-extensions-29)
@@ -51,14 +51,14 @@
 
 | # | Ứng dụng / Application | Nền tảng / OS | Thể loại / Category | Định dạng xuất / Target Format |
 |---|---|---|---|---|
-| 1 | **Aniyomi** | Android | Anime, Phim & Video (44) | APK riêng từng nguồn (`eu.kanade.tachiyomi.animeextension.*`, Rhino + jsoup) |
+| 1 | **Aniyomi** | Android | Anime, Phim & Video (45) | APK riêng từng nguồn (`eu.kanade.tachiyomi.animeextension.*`, Rhino + jsoup) |
 | 2 | **Nekoyomi / Tachiyomi** | Android | Manga (37) + Novel (115) | APK riêng từng nguồn (`extension.*` & `novelextension.*` chuẩn `NovelSource`) |
 | 3 | **Mangayomi** | Android, iOS, Desktop | Anime, Manga, Novel | Module JavaScript (`MProvider`), hỗ trợ chỉ mục tổng hợp & tách mục |
 | 4 | **YomiHub** | Android, Desktop | Anime, Manga, Novel | Mangayomi JS modules + gói vBook + cờ Short Video |
 | 5 | **LNReader** | Android | Tiểu thuyết (Novel, 115) | Plugin JavaScript CommonJS ES5 |
 | 6 | **IReader** | Android, Desktop | Tiểu thuyết (Novel, 115) | Dùng chung kho plugin JS ES5 với LNReader |
-| 7 | **vBook** | Android | Manga, Novel (196) | Gói zip chuẩn vBook (`.zip`) |
-| 8 | **LeechText** | Android | Manga, Novel (196) | Dùng chung kho gói zip chuẩn vBook |
+| 7 | **vBook** | Android | Manga, Novel (197) | Gói zip chuẩn vBook (`.zip`) |
+| 8 | **LeechText** | Android | Manga, Novel (197) | Dùng chung kho gói zip chuẩn vBook |
 | 9 | **Aidoku** | iOS, iPadOS, macOS | Manga + Novel (152) | Gói `.aix` (WebAssembly Rust + JavaScriptCore) — xem [docs/AIDOKU.md](docs/AIDOKU.md) |
 
 ### Tính năng nổi bật / Key Features
@@ -84,10 +84,10 @@
 
 | Ứng dụng / App | Mục đích / Purpose | Đường dẫn Repo / Repository URL |
 |---|---|---|
-| **Aniyomi** | Chỉ Anime & Video (44 APK) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/anime/index.min.json` |
+| **Aniyomi** | Chỉ Anime & Video (45 APK) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/anime/index.min.json` |
 | **Nekoyomi** | Chỉ Truyện tranh (37 APK) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/manga/index.min.json` |
 | **Nekoyomi (Novel)** | Chỉ Tiểu thuyết (115 APK `NovelSource`) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/novel/index.min.json` |
-| **Aniyomi / Nekoyomi (Tổng hợp)** | Anime + Manga (81 APK; từ 0.1.1 không kèm Novel để Novel không lọt vào mục Manga) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/index.min.json` |
+| **Aniyomi / Nekoyomi (Tổng hợp)** | Anime + Manga (82 APK; từ 0.1.1 không kèm Novel để Novel không lọt vào mục Manga) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/index.min.json` |
 | **Mangayomi / YomiHub (Tổng hợp)** | Tất cả Anime, Manga & Novel | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/index.json` |
 | **Mangayomi / YomiHub (Tách mục)** | Chỉ Anime / Manga / Novel | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/mangayomi/anime.json` · `.../manga.json` · `.../novel.json` |
 | **LNReader / IReader** | Tiểu thuyết (115 nguồn) | `https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/plugins.min.json` |
@@ -100,7 +100,7 @@
 
 Mở trang này trên điện thoại và chạm vào liên kết tương ứng để thêm kho tự động:
 
-- **Aniyomi (Anime — 44 nguồn)**:  
+- **Aniyomi (Anime — 45 nguồn)**:  
   [`aniyomi://add-repo?url=https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/anime/index.min.json`](aniyomi://add-repo?url=https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/anime/index.min.json)
 - **Nekoyomi / Tachiyomi (Manga — 37 nguồn)**:  
   [`tachiyomi://add-repo?url=https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/manga/index.min.json`](tachiyomi://add-repo?url=https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/manga/index.min.json)
@@ -129,46 +129,28 @@ Mở trang này trên điện thoại và chạm vào liên kết tương ứng 
 
 ## Tải về bản phát hành / Releases & Downloads
 
-Trang phát hành chính thức: **https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.2**
+Trang phát hành chính thức: **https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.3**
 
 Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Release. / Sizes come from local `Output/`, not from verified Release assets.
 
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
-| [YomiHub-Extension-0.1.2-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-aidoku.zip) | 23.46 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
-| [YomiHub-Extension-0.1.2-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-aniyomi-apks.zip) | 24.51 MB | Gói ZIP 44 APK Anime cho Aniyomi / *44 Anime APKs for Aniyomi* |
-| [YomiHub-Extension-0.1.2-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-lnreader-ireader.zip) | 7.93 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.2-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-mangayomi-yomihub.zip) | 13.70 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
-| [YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip) | 62.65 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
-| [YomiHub-Extension-0.1.2-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-tachiyomi-apks.zip) | 20.38 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.2-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/YomiHub-Extension-0.1.2-vbook-leechtext.zip) | 4.64 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
-| [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/index.json) | 134.8 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
-| [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/index.min.json) | 24.9 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
-| [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/plugin.json) | 97.4 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
-| [plugins.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.2/plugins.min.json) | 41.4 KB | Chỉ mục kho LNReader / IReader / *LNReader & IReader plugin index* |
-
-### Bản dự kiến 0.1.3 / Planned 0.1.3 release
-
-**Chưa phát hành; các liên kết dự kiến có thể chưa hoạt động. / Not released; these planned links may not work yet.**
-
-| Tệp dự kiến / Planned asset | Mô tả / Description |
-|---|---|
-| [YomiHub-Extension-0.1.3-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-aidoku.zip) | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
-| [YomiHub-Extension-0.1.3-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-aniyomi-apks.zip) | Gói ZIP 44 APK Anime cho Aniyomi / *44 Anime APKs for Aniyomi* |
-| [YomiHub-Extension-0.1.3-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-lnreader-ireader.zip) | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.3-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-mangayomi-yomihub.zip) | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
-| [YomiHub-Extension-0.1.3-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-nekoyomi-novel-apks.zip) | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
-| [YomiHub-Extension-0.1.3-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-tachiyomi-apks.zip) | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.3-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.3-vbook-leechtext.zip) | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
-| [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/index.json) | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
-| [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/index.min.json) | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
-| [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/plugin.json) | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
-| [plugins.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/plugins.min.json) | Chỉ mục kho LNReader / IReader / *LNReader & IReader plugin index* |
+| [YomiHub-Extension-0.1.2-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-aidoku.zip) | 23.46 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
+| [YomiHub-Extension-0.1.2-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-aniyomi-apks.zip) | 24.51 MB | Gói ZIP 44 APK Anime cho Aniyomi / *44 Anime APKs for Aniyomi* |
+| [YomiHub-Extension-0.1.2-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-lnreader-ireader.zip) | 7.93 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
+| [YomiHub-Extension-0.1.2-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-mangayomi-yomihub.zip) | 13.70 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
+| [YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-nekoyomi-novel-apks.zip) | 62.65 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
+| [YomiHub-Extension-0.1.2-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-tachiyomi-apks.zip) | 20.38 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
+| [YomiHub-Extension-0.1.2-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/YomiHub-Extension-0.1.2-vbook-leechtext.zip) | 4.64 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
+| [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/index.json) | 134.8 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
+| [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/index.min.json) | 24.9 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
+| [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/plugin.json) | 95.1 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
+| [plugins.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.3/plugins.min.json) | 41.4 KB | Chỉ mục kho LNReader / IReader / *LNReader & IReader plugin index* |
 
 
 ---
 
-## Điểm mới trong phiên bản 0.1.2 / What's New in 0.1.2
+## Điểm mới trong phiên bản 0.1.3 / What's New in 0.1.3
 
 Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ thuật tại [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md).
 
@@ -186,8 +168,8 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
     8. `rating` — *Đánh Giá* (9+, 8+, 7+, 5+ sao)
     9. `translation` — *Bản Dịch* (Vietsub / Dịch, Thuyết minh / Lồng tiếng, Convert, Raw / Gốc)
     10. `genres` — *Thể Loại* (nhóm CheckBox theo nguồn / thể loại chuẩn)
-- **Tách riêng hoàn toàn Anime / Manga / Novel (44 / 37 / 115):**
-  - Bổ sung module Android `novel-core` và `novel` chuẩn ABI `NovelSource` của Nekoyomi, dựng **196 APK** (44 Anime + 37 Manga + 115 Novel) với `APK_REV = 2`.
+- **Tách riêng hoàn toàn Anime / Manga / Novel (45 / 37 / 115):**
+  - Bổ sung module Android `novel-core` và `novel` chuẩn ABI `NovelSource` của Nekoyomi, dựng **197 APK** (45 Anime + 37 Manga + 115 Novel) với `APK_REV = 2`.
   - Xuất 3 kho APK độc lập (`repo/anime/`, `repo/manga/`, `repo/novel/`) có đầy đủ `index.min.json`, `repo.json`, `apk/`, `icon/` và 3 chỉ mục tách mục Mangayomi (`repo/mangayomi/{anime,manga,novel}.json`).
 - **Phát video trực tiếp trong ứng dụng (Direct In-App Playback — KHÔNG qua WebView):**
   - Nâng cấp `track()` trong `lib/lib_generic.js` và `videos()` trong `runtime/engine.js`: bóc iframe nhiều tầng (tối đa depth 3), loại bỏ `type: 'webview'` khi dò được luồng phát, gắn đầy đủ `Referer`/`Origin`/`User-Agent`.
@@ -195,17 +177,17 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
   - Bổ sung `C.cleanAds(docOrHtml)` trong `lib/lib_common.js` (loại banner, popup, overlay, iframe quảng cáo không kích hoạt anti-adblock), lọc ảnh rác trong `pages()` và iframe quảng cáo trong `track()`, củng cố `C.cleanDevTools` và `C.sniff`.
 - **Chuyển kho chính thức sang tổ chức `YomiHub-Project/YomiHub-Extension-Repo`:**
   - Cập nhật toàn bộ URL `raw.githubusercontent.com`, GitHub Releases, và cấu hình `publish.ps1` / `build-all.mjs` / `aniyomi-index.mjs`.
-- **Kiểm thử mạng thật / Live tests (2026-12-13):** **127/196 PASS (64.8%)** (Phim 26/44 · Truyện tranh 29/37 · Tiểu thuyết 72/115); mô phỏng Aidoku đạt **102/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
+- **Kiểm thử mạng thật / Live tests (2026-12-13):** **127/197 PASS (64.5%)** (Phim 26/45 · Truyện tranh 29/37 · Tiểu thuyết 72/115); mô phỏng Aidoku đạt **102/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
 
 ---
 
 ## Danh mục nguồn / Source Catalog
 
-Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam (2026-12-13): **127/196** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps.
+Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam (2026-12-13): **127/197** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps.
 
 Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động (vẫn giữ trong kho) · 🛡️ Cloudflare · 🌐 bị chặn ở VN · 🔐 cần đăng nhập · 🔒 chống lấy dữ liệu · 🧩 cần API/máy chủ riêng · 🟡 chạy một phần · 🔴 không truy cập được. Kết quả có thể đã cũ / Results may be stale.
 
-### Phim & Video / Anime & Video (44)
+### Phim & Video / Anime & Video (45)
 
 | # | Nguồn / Source | Tên miền / Domain | Ngôn ngữ / Lang | 18+ | Trạng thái / Status |
 |---|---|---|---|---|---|
@@ -253,6 +235,7 @@ Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động
 | 42 | Twitch | www.twitch.tv | all |  | ✅ Đạt lần kiểm thử đã ghi |
 | 43 | WatchHentai.net | watchhentai.net | en | 🔞 | ✅ Đạt lần kiểm thử đã ghi |
 | 44 | YouTube | www.youtube.com | all |  | ✅ Đạt lần kiểm thử đã ghi |
+| 45 | AnimeHay | animehay.ac | vi |  | 🌐 0.1.3 (16/12/2026): nguồn mới. Hai giới hạn chồng nhau: (1) nhà mạng VN chặn animehay.ac theo SNI (curl/Node 000; Cốc Cốc qua được nhờ ECH); (2) CDN video kkphimplayer chặn IP ngoài VN ("Vui lòng sử dụng mạng trong nước", thấy khi bật WARP toàn máy). → YomiHub: bật VPN/Tor CHO TIỆN ÍCH (trang qua VPN, video phát thẳng IP VN); Aniyomi/Mangayomi: chạy khi nhà mạng không chặn animehay.ac, KHÔNG bật VPN toàn máy. Miền phụ: animehay.tv lỗi, animehay.vip ngừng, các TLD khác không phân giải. Bộ chọn kiểm trên trang thật (Claude in Chrome) + Aniyomi/Note9 qua WARP: danh sách/chi tiết OK. |
 
 ### Truyện tranh / Manga & Comic (37)
 
