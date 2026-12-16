@@ -3,6 +3,34 @@ load('lib_common.js');
 
 function execute(key, page, filters) {
   var isUrl = /^https?:\/\//i.test(String(key || '').trim());
+  if (!isUrl && String(key || '').trim()) {
+    var p = C.page(page), size = 20;
+    var j = C.json(API_URL + '/v1/novel/search?search_val=' + C.enc(String(key).trim()) +
+      '&search_type=novel_name&flag_adult=0&rows=' + size + '&page=' + p);
+    if (!j || j.code !== '0000' || !j.result || !Array.isArray(j.result.list) ||
+        typeof j.result.total_cnt !== 'number' || !isFinite(j.result.total_cnt) ||
+        j.result.total_cnt < 0 || Math.floor(j.result.total_cnt) !== j.result.total_cnt) {
+      return Response.error((j && j.errmsg) || 'Dữ liệu tìm kiếm không hợp lệ');
+    }
+    var results = [];
+    for (var n = 0; n < j.result.list.length; n++) {
+      var novel = j.result.list[n] && j.result.list[n].novel;
+      if (!novel || !/^\d+$/.test(String(novel.novel_no)) ||
+          typeof novel.novel_name !== 'string' || !novel.novel_name ||
+          (novel.novel_img != null && typeof novel.novel_img !== 'string')) {
+        return Response.error('Dữ liệu truyện tìm kiếm không hợp lệ');
+      }
+      var image = novel.novel_img || '';
+      if (image.indexOf('//') === 0) image = 'https:' + image;
+      results.push({
+        name: novel.novel_name,
+        link: BASE_URL + '/novel/' + novel.novel_no,
+        cover: image,
+        host: BASE_URL
+      });
+    }
+    return Response.success(results, C.next(p * size < j.result.total_cnt, p));
+  }
   var targetUrl = isUrl ? String(key).trim() : (BASE_URL + '/ranking');
   var res = fetch(targetUrl, {
     headers: {
