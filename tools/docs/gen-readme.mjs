@@ -301,6 +301,8 @@ Mở trang này trên điện thoại và chạm vào liên kết tương ứng 
 
 Trang phát hành chính thức: **https://github.com/${GH}/releases/tag/v${VERSION}**
 
+Kích thước lấy từ \`Output/\` cục bộ, không xác minh tệp trên Release. / Sizes come from local \`Output/\`, not from verified Release assets.
+
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
 ${dlRows}

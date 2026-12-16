@@ -24,6 +24,10 @@ assert.deepEqual([...links].sort(), expected.sort());
 if (!fs.existsSync(new URL('../data/test-results.json', import.meta.url))) {
   assert.match(result.stdout, /Chưa có dữ liệu kiểm thử \/ Test results unavailable/);
   assert.doesNotMatch(result.stdout, /0\/196 PASS/);
+} else {
+  const recorded = JSON.parse(fs.readFileSync(new URL('../data/test-results.json', import.meta.url), 'utf8'));
+  if (recorded.date) assert.ok(result.stdout.includes(recorded.date.slice(0, 10)));
+  assert.match(result.stdout, /Recorded results do not guarantee current availability/);
 }
 const invalid = spawnSync(process.execPath, [fileURLToPath(script), '--stdout', '--preview-version', 'bad'], { encoding: 'utf8' });
 assert.notEqual(invalid.status, 0);
