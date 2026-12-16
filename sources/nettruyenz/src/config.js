@@ -3,9 +3,13 @@ try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
   "Mới cập nhật": "/[?page={p}]",
-  "Tìm truyện": "/tim-truyen[?page={p}]"
+  "Tìm truyện": "/tim-truyen[?page={p}]",
+  "Đang tiến hành": "/tim-truyen?status=1[&page={p}]",
+  "Hoàn thành": "/tim-truyen?status=2[&page={p}]"
  },
  "search": "/tim-truyen?keyword={q}[&page={p}]",
+ "genrePage": "/tim-truyen?status=-1&sort=",
+ "genre": "a[href^='/tim-truyen/']:not([href='/tim-truyen/'])",
  "item": "div.items div.item",
  "link": "figcaption h3 a@href || .image a@href",
  "title": "figcaption h3 a || .image a@title || img@alt",
