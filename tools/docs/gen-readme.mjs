@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const args = process.argv.slice(2);
+const previewIndex = args.indexOf('--preview-version');
+const previewVersion = previewIndex === -1 ? null : args[previewIndex + 1];
+if (previewIndex !== -1 && (!previewVersion || !/^\d+\.\d+\.\d+$/.test(previewVersion))) {
+  throw new Error('--preview-version requires a version such as 0.1.3');
+}
 const GH = 'YomiHub-Project/YomiHub-Extension-Repo';
 const RAW = `https://raw.githubusercontent.com/${GH}/main/repo`;
 const REL = `https://github.com/${GH}/releases/download/v${VERSION}`;
@@ -82,16 +88,16 @@ function akCount() {
 }
 
 function status(r, id) {
-  if (r && r.pass) return '✅ Hoạt động';
+  if (r && r.pass) return '✅ Đạt lần kiểm thử đã ghi';
   if ((ST.dead || {})[id]) return '⛔ **Ngừng hoạt động** – ' + ST.dead[id];
   if ((ST.blocked || {})[id]) return '🌐 ' + ST.blocked[id];
   if ((ST.login || {})[id]) return '🔐 ' + ST.login[id];
   if ((ST.protected || {})[id]) return '🔒 ' + ST.protected[id];
   if ((ST.api || {})[id]) return '🧩 ' + ST.api[id];
   if ((CF.interactive || []).includes(id)) return '🛡️ Cloudflare Turnstile – cần **xác minh thủ công** trong WebView';
-  if ((CF.ipblock || []).includes(id)) return '🛡️ Cloudflare chặn IP Việt Nam – cần VPN';
+  if ((CF.ipblock || []).includes(id)) return '🛡️ Cloudflare chặn IP Việt Nam';
   if ((CF.notcf || {})[id]) return '🟠 ' + CF.notcf[id];
-  if ((CF.auto || []).includes(id) && !(r && r.pass)) return '🛡️ Cloudflare (tự vượt qua trong WebView) – mở WebView 1 lần';
+  if ((CF.auto || []).includes(id) && !(r && r.pass)) return '🛡️ Cloudflare – cần xác minh theo hướng dẫn của trang';
   if (!r) return '⚪ Chưa kiểm thử';
   const s = r.steps || {};
   const f = Object.entries(s).find(([, v]) => !v.ok);
@@ -146,8 +152,22 @@ const dlRows = assets.length
     }).join('\n')
   : '| *(đang cập nhật)* | — | — |';
 
+const releaseAssetNames = version => [
+  ...['aidoku', 'aniyomi-apks', 'lnreader-ireader', 'mangayomi-yomihub', 'nekoyomi-novel-apks', 'tachiyomi-apks', 'vbook-leechtext']
+    .map(suffix => `YomiHub-Extension-${version}-${suffix}.zip`),
+  'index.json', 'index.min.json', 'plugin.json', 'plugins.min.json',
+];
+const previewDownloads = previewVersion && previewVersion !== VERSION
+  ? `\n### Bản dự kiến ${previewVersion} / Planned ${previewVersion} release\n\n` +
+    `**Chưa phát hành; các liên kết dự kiến có thể chưa hoạt động. / Not released; these planned links may not work yet.**\n\n` +
+    '| Tệp dự kiến / Planned asset | Mô tả / Description |\n|---|---|\n' +
+    releaseAssetNames(previewVersion).map(a => `| [${a}](https://github.com/${GH}/releases/download/v${previewVersion}/${encodeURIComponent(a)}) | ${assetDesc(a)} |`).join('\n') + '\n'
+  : '';
 const verSlug = VERSION.replace(/\./g, '');
 const passPct = src.length ? ((passCount * 100) / src.length).toFixed(1) : '0.0';
+const testSummary = tr
+  ? `**${passCount}/${src.length} PASS (${passPct}%)** (Phim ${passByType('movie')}/${counts.movie} · Truyện tranh ${passByType('comic')}/${counts.comic} · Tiểu thuyết ${passByType('novel')}/${counts.novel})`
+  : '**Chưa có dữ liệu kiểm thử / Test results unavailable**';
 
 const md = `# Kiritokmn - Extension Repo
 
@@ -214,15 +234,17 @@ const md = `# Kiritokmn - Extension Repo
 ### Tính năng nổi bật / Key Features
 
 - **Phân loại chặt Anime / Manga / Novel (0.1.1)**: bộ kiểm \`tools/test/category-check.mjs\` đối chiếu mọi chỉ mục của 9 ứng dụng với loại của từng nguồn; kho APK tổng hợp không còn chứa APK Novel (trước đây Novel hiện nhầm ở mục Manga của Aniyomi/Nekoyomi).
-- **HTTP/2 cho luồng bị Cloudflare chặn HTTP/1.1 (0.1.1)**: NguonC (\`streamc.xyz\`) phát lại được; bộ kiểm tự động thử lại HTTP/2 giống OkHttp trong APK.
+- **Hỗ trợ HTTP/2 (0.1.1)**: Một số ứng dụng và bộ kiểm hỗ trợ HTTP/2; nguồn bị từ chối hoặc yêu cầu xác minh cần được xử lý theo quy định của trang.
 - **Báo lỗi rõ ràng (0.1.1)**: trang yêu cầu đăng nhập (\`ĐĂNG NHẬP\`) hoặc Cloudflare Turnstile được báo đúng tên lỗi và cách xử lý (mở WebView, đăng nhập/xác minh).
 - **Ảnh bìa & ảnh chương ổn định hơn trên Mangayomi/YomiHub (0.1.1)**: \`Referer\` của ảnh CDN dùng trang gốc; MangaDex dùng User-Agent ứng dụng.
-- **Filter Extension 10 mục thống nhất (0.0.9)**: Bộ lọc tìm kiếm & duyệt đầy đủ 10 tiêu chí (*Sắp Xếp, Tình Trạng, Danh Mục, Phân Loại Nội Dung, Quốc Gia Phát Hành, Năm Phát Hành, Tìm Theo, Đánh Giá, Bản Dịch, Thể Loại*) hoạt động đồng bộ trên Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader và Aidoku.
+- **Filter Extension 10 mục (0.0.9)**: Bộ lọc tìm kiếm & duyệt có 10 tiêu chí (*Sắp Xếp, Tình Trạng, Danh Mục, Phân Loại Nội Dung, Quốc Gia Phát Hành, Năm Phát Hành, Tìm Theo, Đánh Giá, Bản Dịch, Thể Loại*); lựa chọn và khả năng hỗ trợ tùy nguồn và ứng dụng.
 - **Tách riêng 3 kho Anime / Manga / Novel (0.0.9)**: Cung cấp 3 kho APK độc lập (\`repo/anime/index.min.json\`, \`repo/manga/index.min.json\`, \`repo/novel/index.min.json\`) kèm 3 chỉ mục tách mục cho Mangayomi/YomiHub (\`repo/mangayomi/{anime,manga,novel}.json\`).
-- **Phát video trực tiếp trong app — không qua WebView (0.0.9)**: Tự động bóc iframe đa tầng (tối đa 3 lớp), giải mã luồng \`m3u8\`/\`mp4\` kèm \`Referer\`/\`Origin\`/\`User-Agent\` để phát thẳng trong trình phát nội bộ.
+- **Phát video trong app (0.0.9)**: Khi nguồn cung cấp luồng \`m3u8\`/\`mp4\` tương thích, ứng dụng có thể phát bằng trình phát nội bộ; khả năng phát tùy nguồn.
 - **Chặn quảng cáo & Bảo vệ runtime (0.0.9)**: Tích hợp \`C.cleanAds\` (Tampermonkey Adblock rules), \`C.cleanDevTools\` và \`C.sniff\` (chuẩn Tiyo / StreamSniper) trong \`lib/lib_common.js\`.
 - **Tùy biến tên miền & Giữ nguyên tiến độ xem**: Cho phép chọn gương hoặc nhập \`DOMAIN_CUSTOM\` trên mọi app mà không làm mất thư viện, lịch sử hay mốc **Resume A Video** (\`canon()\`/\`decanon()\`).
 - **Biểu tượng riêng 256×256 & Kiểm thử mạng thật**: 196/196 nguồn có logo PNG 256×256 riêng biệt và được kiểm thử tự động trước khi phát hành.
+
+**EN:** The repository provides separate Anime, Manga and Novel indexes, configurable domains, filter controls and source-specific icons. Native playback and progress preservation depend on the source, app and available stream; recorded test results can become outdated.
 
 ---
 
@@ -271,6 +293,8 @@ Mở trang này trên điện thoại và chạm vào liên kết tương ứng 
 4. **vBook / LeechText**: Vào **Cài đặt** → **Kho tiện ích** → **Thêm** → dán \`${RAW}/plugin.json\`.
 5. **Aidoku** (≥ 0.8.3): Vào **Settings** → **Source Lists** → \`+\` → dán \`${RAW}/aidoku/index.min.json\`, sau đó vào **Browse** để cài gói \`.aix\`.
 
+**EN:** In your app's extension repository settings, add the matching URL from the table above, then browse and install the desired source. Aidoku uses **Settings → Source Lists → +**. When upgrading an old bundled APK, remove the old bundle first; source IDs remain stable.
+
 ---
 
 ## Tải về bản phát hành / Releases & Downloads
@@ -280,12 +304,15 @@ Trang phát hành chính thức: **https://github.com/${GH}/releases/tag/v${VERS
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
 ${dlRows}
+${previewDownloads}
 
 ---
 
 ## Điểm mới trong phiên bản ${VERSION} / What's New in ${VERSION}
 
 Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ thuật tại [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md).
+
+**EN:** See [CHANGELOG.md](CHANGELOG.md) and [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md) for the full release history and technical notes. The ten filter fields are sort, status, category, content rating, country, year, search by, rating, translation and genres; available choices depend on each source and app.
 
 - **Hệ thống Bộ Lọc thống nhất 10 mục (Filter Extension + chuẩn Tiyo):**
   - Triển khai đồng bộ 10 bộ lọc trên \`runtime/engine.js\`, \`runtime/rhino-prelude.js\`, \`hosts/mangayomi.tail.js\`, \`hosts/lnreader.js\`, \`hosts/aidoku.tail.js\`, \`aidoku/bridge\` (\`BRIDGE_REV = 5\`), và các module Android Kotlin (\`VBookAnimeFactory\`, \`VBookMangaFactory\`, \`VBookNovelFactory\`):
@@ -308,15 +335,15 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
   - Bổ sung \`C.cleanAds(docOrHtml)\` trong \`lib/lib_common.js\` (loại banner, popup, overlay, iframe quảng cáo không kích hoạt anti-adblock), lọc ảnh rác trong \`pages()\` và iframe quảng cáo trong \`track()\`, củng cố \`C.cleanDevTools\` và \`C.sniff\`.
 - **Chuyển kho chính thức sang tổ chức \`${GH}\`:**
   - Cập nhật toàn bộ URL \`raw.githubusercontent.com\`, GitHub Releases, và cấu hình \`publish.ps1\` / \`build-all.mjs\` / \`aniyomi-index.mjs\`.
-- **Kiểm thử mạng thật (${testDate || 'mới nhất'}):** Đạt **${passCount}/${src.length} PASS (${passPct}%)** (Phim ${passByType('movie')}/${counts.movie} · Truyện tranh ${passByType('comic')}/${counts.comic} · Tiểu thuyết ${passByType('novel')}/${counts.novel}); mô phỏng Aidoku đạt **${akPass}/${akTotal}**.
+- **Kiểm thử mạng thật / Live tests (${testDate || 'chưa rõ ngày / date unavailable'}):** ${testSummary}; mô phỏng Aidoku đạt **${akPass}/${akTotal}**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
 
 ---
 
 ## Danh mục nguồn / Source Catalog
 
-Kiểm thử tự động trên mạng Việt Nam${testDate ? ` (${testDate})` : ''}: **${passCount}/${src.length}** nguồn chạy trọn chuỗi danh sách → chi tiết → mục lục → nội dung/luồng phát.
+Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam${testDate ? ` (${testDate})` : ''}: ${tr ? `**${passCount}/${src.length}** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps` : '**Chưa có dữ liệu / Results unavailable**'}.
 
-Ký hiệu: ✅ hoạt động · ⛔ ngừng hoạt động (vẫn giữ trong kho) · 🛡️ Cloudflare · 🌐 bị chặn ở VN (cần VPN) · 🔐 cần đăng nhập · 🔒 chống lấy dữ liệu · 🧩 cần API/máy chủ riêng · 🟡 chạy một phần · 🔴 không truy cập được. Nguồn lỗi truy cập thường do trang đổi tên miền — vào cài đặt nguồn để đổi **Tên miền**.
+Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động (vẫn giữ trong kho) · 🛡️ Cloudflare · 🌐 bị chặn ở VN · 🔐 cần đăng nhập · 🔒 chống lấy dữ liệu · 🧩 cần API/máy chủ riêng · 🟡 chạy một phần · 🔴 không truy cập được. Kết quả có thể đã cũ / Results may be stale.
 ${catalogRows}${yh.md}
 
 ---
@@ -343,6 +370,8 @@ YomiHub-Extension-Repo/
 
 ### Quy trình biên dịch & kiểm thử / Build & Test Commands
 
+**Điều kiện / Prerequisites:** Node.js, npm và các công cụ build của nền tảng đích; Android SDK và khoá ký chỉ cần khi dựng APK. / Node.js, npm and the target platform's build tools are required; Android SDK and signing keys are needed only for APK builds.
+
 \`\`\`bash
 npm install
 node test/domain-switch.test.mjs
@@ -354,6 +383,14 @@ powershell android/build_apks.ps1                        # Dựng & ký 196 APK 
 node tools/build/make-output.mjs                         # Đóng gói Output/
 node tools/docs/gen-readme.mjs                           # Sinh README.md
 \`\`\`
+
+### Sử dụng & phát hành / Usage & Deployment
+
+Thêm URL kho của ứng dụng ở trên và cài nguồn mong muốn. Sau khi build và kiểm thử, tải các tệp trong \`Output/\` lên GitHub Release; không công bố khoá ký. / Add the appropriate repository URL above and install a source. After building and testing, upload the \`Output/\` files to a GitHub Release; never publish signing keys.
+
+### Công nghệ / Built Using
+
+JavaScript vBook, Node.js, Rhino, jsoup và các adapter của từng ứng dụng. / vBook JavaScript, Node.js, Rhino, jsoup and application-specific adapters.
 
 ---
 
@@ -371,6 +408,10 @@ node tools/docs/gen-readme.mjs                           # Sinh README.md
 
 Dự án được phân phối dưới giấy phép mã nguồn mở **GNU General Public License v3.0 (GPL-3.0)**. Một số nguồn tái sử dụng tiện ích vBook mã nguồn mở của cộng đồng (ghi công tác giả gốc trong \`plugin.json\`).
 
+### Tác giả & Ghi nhận / Authors & Acknowledgements
+
+Kiritokmn và YomiHub-Project; cảm ơn các tác giả tiện ích nguồn mở được ghi nhận trong từng nguồn. / Kiritokmn and YomiHub-Project; thanks to the open-source extension authors credited in each source.
+
 ---
 
 <p align="center">
@@ -378,5 +419,9 @@ Dự án được phân phối dưới giấy phép mã nguồn mở **GNU Gener
 </p>
 `;
 
-fs.writeFileSync(path.join(ROOT, 'README.md'), md);
-console.log('README written', md.length, 'bytes, version', VERSION, 'assets', assets.length);
+if (args.includes('--stdout')) {
+  process.stdout.write(md);
+} else {
+  fs.writeFileSync(path.join(ROOT, 'README.md'), md);
+  console.log('README written', md.length, 'bytes, version', VERSION, 'assets', assets.length);
+}
