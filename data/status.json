@@ -16,7 +16,6 @@
     "truyenmoikk": "tên miền chết",
     "truyenchu": "truyenchu.net trả HTTP 503 Service Temporarily Unavailable",
     "vipbachngocsach": "máy chủ ngắt kết nối (ECONNRESET)",
-    "duahau": "HTTP 404 toàn trang",
     "langgee": "HTTP 502",
     "quanwenyuedu": "chứng chỉ SSL hết hạn",
     "animevnnet": "0.1.1 (04/12/2026): animevn.net hiện \"Sorry, the website has been stopped\" (kiểm bằng trình duyệt + domprobe)",
@@ -76,7 +75,8 @@
     "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView",
     "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView",
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
-    "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView"
+    "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView",
+    "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",
