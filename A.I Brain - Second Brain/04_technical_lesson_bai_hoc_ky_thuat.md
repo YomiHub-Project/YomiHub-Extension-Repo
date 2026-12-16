@@ -102,3 +102,7 @@
 - **(0.1.2) media_kit/libmpv (Mangayomi/YomiHub) không mở `data:` URI** → engine trả thêm trường `original` (URL HTTPS gốc); `hosts/mangayomi.tail.js` phát `original`.
 - **(0.1.2) Trang GBK trên LNReader/host-sim:** `text()` giải UTF-8 phá byte GBK → đọc Latin-1 rồi để `runtime/vbook.js` dựng lại bằng bảng GBK.
 - **(0.1.2) Nekoyomi coi `KEYCODE_ENTER` từ adb là thoát trang tìm kiếm** → bấm nút kính lúp trên bàn phím ảo.
+- **(0.1.3) Runner `_work/run/q/*.ps1` phải thuần ASCII:** tệp viết từ Linux là UTF-8 không BOM; PowerShell 5 đọc theo ANSI nên "—" (E2 80 94) thành byte 0x94 = dấu ngoặc kép → lỗi cú pháp, cả script không chạy, không có log, chỉ có `.done`.
+- **(0.1.3) Chỉ mục Samsung TV (`anime_index.json`)** phải loại nguồn "(Ngừng hoạt động)" và gộp trùng theo tên tệp nguồn (bản `repo/yomihub/` thắng bản sinh tự động), nếu không TV hiện 2 mục cho cùng nguồn.
+- **(0.1.3) Nguồn chặn IP nước ngoài/nhà mạng (AnimeHay):** `run-tests` trên máy đo báo `HTTP 0` nhưng điện thoại VN vẫn tải và phát được → luôn xác nhận trên Note9 trước khi gắn nhãn `blocked`.
+- **(0.1.3) Bộ lọc APK Tachiyomi/Aniyomi:** nhóm "Thể Loại" trong APK là danh sách chung; `genre.js` động (VinaHentai 172, WebtoonScan 18) chỉ hiện ở tab thể loại vBook/YomiHub — việc 0.1.4.

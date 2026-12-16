@@ -1,3 +1,27 @@
+# YomiHub Extension Repo — v0.1.3 (16/12/2026)
+
+> Cập nhật thẳng từ 0.1.2: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật" / "Cập nhật tất cả".
+
+## Tính năng mới
+- **Nguồn mới: AnimeHay** (Phim, `animehay.*`) cho cả 9 app. Lưu ý: trang chặn IP nước ngoài và một số nhà mạng VN chặn SNI — nếu không tải được, bật **DNS riêng tư** (vd. `1dot1dot1dot1.cloudflare-dns.com`).
+- **YomiHub trên Samsung TV:** `anime_index.json` (gốc kho + `repo/tv/`) chỉ còn nguồn Phim đang hoạt động, mỗi nguồn một mục (ưu tiên bản YomiHub viết tay) — 48 → 39 nguồn.
+- **Bộ lọc mới:** NetTruyenZ (thể loại + trạng thái), VinaHentai (172 thể loại), WebtoonScan (18 thể loại).
+- **README song ngữ Việt – Anh** tạo tự động; logo thương hiệu mới cho các tiện ích còn dùng logo chung.
+- **AVSub:** thêm miền dự phòng `animevietsub.zone`, `.news`, `.best` (miền `.nl` nay chuyển hướng sang `.zone`).
+
+## Sửa lỗi nguồn (42 nguồn, Claude + Google Antigravity + GitHub Copilot `/swarm`)
+- **Phim & Video:** Anime47, AVSub, BLVietsub, Douyin, FapReel, FreeReels, HentaiVietsub.com, HHPanda, HiHiPhim, Hồng Quả, HotPhim, Kwiky, LuPhim, NextPhim, SexVietTop, TikTok, VTV Go, WatchHentai.net, XemPhimGi, Xôi Lạc.
+- **Truyện tranh:** Góc Truyện Tranh, NetTruyenZ, VinaHentai, WebtoonScan.
+- **Tiểu thuyết (chủ yếu sửa tìm kiếm):** Truyện Full (2 bản), Syosetu, Tinh Linh, Matt Reading Translations, Xbanxia, Web Truyện Chữ, TruyenCV.io, Mê Đọc Truyện, Novelpia Global, Dưa Hấu (hoạt động lại, miền `www.zuanqianyi.com`), 75zw, douban, MangaDM, Novel Next, Qimao, sohu, Viblo.
+- **Trạng thái:** RoPhim → bị chặn (luồng gắn token theo trình duyệt, nhà mạng VN chặn); Vfilm → Ngừng hoạt động; ixdzs8, Kho Truyện Chữ, 75zw (tìm kiếm có CAPTCHA) → được bảo vệ; Dailymotion, Twitch, All in 1, STV App, Novelpia Global bỏ nhãn API (đạt).
+
+## Kiểm thử
+- Mạng thật: **124/197** nguồn đạt trọn chuỗi — Phim 24/45, Truyện tranh 29/37, Tiểu thuyết 71/115 (0.1.2: 127/196). Nguồn còn lỗi chủ yếu do Cloudflare/Turnstile, bắt đăng nhập, trang chết hoặc nhà mạng/IP chặn.
+- Aidoku (mô phỏng) 99/152; YomiHub viết tay 14/29; bản Mangayomi/YomiHub 121/124; category-check OK; filter-extension 9/9; domain-switch OK.
+- Galaxy Note9 (Android 10), ảnh/video trong `tests/test app/0.1.3/`: Aniyomi — **AnimeHay** duyệt/chi tiết/**phát** ✅, **AVSub** tìm "Frieren" + phát ✅, **Anime47** duyệt + danh sách tập ✅ (phát cần đăng nhập trên trang); Nekoyomi — VinaHentai danh sách + bảng lọc ✅.
+
+---
+
 # YomiHub Extension Repo — v0.1.2 (13/12/2026)
 
 > Cập nhật thẳng từ 0.1.1: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật" / "Cập nhật tất cả". Trên YomiHub/Mangayomi nên bấm **Cập nhật tất cả** ở cả Truyện tranh và Phim (bản cũ 0.5.7–0.6.8 còn trỏ tên miền chết như `damconuong.help`, `rophim.at`).
