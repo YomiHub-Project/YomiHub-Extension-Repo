@@ -11,7 +11,7 @@ var G = {
  "item": ".item, .list-novel .row",
  "title": "h3 a || h3 || a@title || img@alt",
  "link": "h3 a@href || a@href",
- "s_item": ".list-novel .row, .item",
+ "s_item": ".col-novel-main .list-novel .row, .col-novel-main .item",
  "s_title": "h3.novel-title a || h3 a || a@title",
  "s_link": "h3.novel-title a@href || h3 a@href || a@href",
  "s_cover": "img@img",

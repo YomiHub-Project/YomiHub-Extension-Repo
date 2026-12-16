@@ -22,7 +22,8 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
- "ch_list": "#page a, .entry-content a[href*='mangadm.me/']:not([href*='truyen-chu'])",
+ "ch_list": ".page-links a, .entry-content a[href*='mangadm.me/']:not([href*='truyen-chu'])",
+ "ch_fallback_single": "Đọc truyện",
  "cover": "img@img",
  "content": "div.entry-content"
 };

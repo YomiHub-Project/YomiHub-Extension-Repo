@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Dưa Hấu",
     "author": "Kiritokmn",
-    "version": 9,
-    "source": "https://xgmf.zuanqianyi.com",
+    "version": 10,
+    "source": "https://www.zuanqianyi.com",
     "description": "Dưa Hấu — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "xgmf\\.zuanqianyi\\.com",
+    "regexp": "(?:xgmf|www)\\.zuanqianyi\\.com",
     "type": "novel",
     "nsfw": false
   },
@@ -21,8 +21,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://xgmf.zuanqianyi.com",
+      "default": "https://www.zuanqianyi.com",
       "values": [
+        "https://www.zuanqianyi.com",
         "https://xgmf.zuanqianyi.com"
       ],
       "mode": "input",

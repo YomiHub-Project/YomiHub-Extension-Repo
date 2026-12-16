@@ -52,6 +52,12 @@ function xlParseMatches(doc) {
       var dv2 = el.select('div.grid-match[title]').first();
       if (dv2) title = dv2.attr('title');
     }
+    if (!title) {
+      var hm = el.select('.gmd-home_team .team-name-group').text().trim();
+      var aw = el.select('.gmd-away_team .team-name-group').text().trim();
+      var dt = el.select('.gmd-match-date').text().trim();
+      if (hm && aw) title = hm + ' vs ' + aw + (dt ? ' (' + dt + ')' : '');
+    }
     title = String(title || '').trim();
     if (!title) continue;
     var imgEl = el.select('img.gmd-comp_logo, img.team-logo-0, img').first();

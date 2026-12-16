@@ -48,25 +48,33 @@ function execute(key, page) {
       }
     }
 
-    // Fallback to filtering homepage catalog if ByteDance suggestion API rate-limits (HTTP 444)
+    // Fallback to filtering SSR catalog pages if ByteDance suggestion API rate-limits (HTTP 444 or empty)
     if (!items.length) {
-      var doc = C.html(BASE_URL + '/', G.req);
-      var els = doc.select(G.item);
-      var needle = (cut || raw).toLowerCase();
-      for (var j = 0; j < els.size(); j++) {
-        var el = els.get(j);
-        var nm = X.pick(el, G.title);
-        var lk = X.pick(el, G.link);
-        if (!nm || !lk) continue;
-        if (!needle || nm.toLowerCase().indexOf(needle) >= 0) {
-          items.push({
-            name: nm,
-            link: C.fix(lk),
-            cover: C.fix(X.pick(el, G.cover)),
-            description: '',
-            tag: ''
-          });
-        }
+      var needle = raw.toLowerCase();
+      var needleCut = (cut || raw).toLowerCase();
+      var pages = ['/', '/rank/hot-drama', '/category'];
+      for (var pi = 0; pi < pages.length; pi++) {
+        try {
+          var doc = C.html(BASE_URL + pages[pi], G.req);
+          var els = doc.select(G.item);
+          for (var j = 0; j < els.size(); j++) {
+            var el = els.get(j);
+            var nm = X.pick(el, G.title);
+            var lk = C.fix(X.pick(el, G.link));
+            if (!nm || !lk || seen[lk]) continue;
+            var low = nm.toLowerCase();
+            if (!needle || low.indexOf(needle) >= 0 || (needleCut && low.indexOf(needleCut) >= 0)) {
+              seen[lk] = 1;
+              items.push({
+                name: nm,
+                link: lk,
+                cover: C.fix(X.pick(el, G.cover)),
+                description: '',
+                tag: ''
+              });
+            }
+          }
+        } catch (e2) {}
       }
     }
 

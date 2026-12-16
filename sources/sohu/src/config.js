@@ -12,6 +12,6 @@ var G = {
  "d_title": "meta[property=og:title]@content || title",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
- "content": "div.hidden-content, div.display-content",
+ "content": "div.hidden-content, div.display-content, article#mp-editor, article.article",
  "ch_fallback_single": "正文"
 };

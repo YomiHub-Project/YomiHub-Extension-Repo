@@ -1,6 +1,6 @@
 load('crypto.js');
 function execute(url) {
-    if (String(url).indexOf('wtzw.com/book/') >= 0) {
+    if (/^https?:\/\/(?:www\.)?wtzw\.com\/book\//i.test(String(url))) {
         var r = fetch(url);
         if (!r.ok) return Response.error('HTTP ' + r.status);
         var doc = r.html();
