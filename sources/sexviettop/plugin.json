@@ -2,11 +2,11 @@
   "metadata": {
     "name": "SexVietTop",
     "author": "Kiritokmn",
-    "version": 12,
+    "version": 13,
     "source": "https://sexviet247.ink",
     "description": "SexVietTop — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "(sexviet247|sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(ink|com|net)",
+    "regexp": "(sexviet247|xemphimsexviet|sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(ink|com|net)",
     "type": "video",
     "nsfw": true
   },
@@ -25,6 +25,7 @@
       "default": "https://sexviet247.ink",
       "values": [
         "https://sexviet247.ink",
+        "https://xemphimsexviet.com",
         "https://sexviettuyenchon.com",
         "https://sexvietnam69.com",
         "https://phimsexviet113.com",

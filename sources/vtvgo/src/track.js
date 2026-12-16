@@ -26,24 +26,43 @@ function execute(data) {
     return Response.error('Không lấy được luồng phát: ' + ((j && j.error && j.error.message) || 'Lỗi phát'));
   }
 
-  var modes = j.data.sourceModes;
-  var streamUrl = '';
+  var modes = j.data.sourceModes.slice();
+  modes.sort(function (a, b) { return (a && a.isVip ? 1 : 0) - (b && b.isVip ? 1 : 0); });
+  var candidates = [];
+  var seen = {};
   for (var m = 0; m < modes.length; m++) {
-    var ms = modes[m].multiSource || [];
+    var ms = (modes[m] && modes[m].multiSource) || [];
     for (var s = 0; s < ms.length; s++) {
-      var sources = ms[s].sources || [];
+      var sources = (ms[s] && ms[s].sources) || [];
       for (var k = 0; k < sources.length; k++) {
-        if (sources[k] && sources[k].url) {
-          streamUrl = sources[k].url;
-          break;
+        var u = sources[k] && sources[k].url;
+        if (u && !seen[u]) {
+          seen[u] = 1;
+          candidates.push(u);
         }
       }
-      if (streamUrl) break;
     }
-    if (streamUrl) break;
   }
 
-  if (!streamUrl) return Response.error('Kênh hiện không có luồng phát');
+  if (!candidates.length) return Response.error('Kênh hiện không có luồng phát');
+
+  var streamUrl = '';
+  for (var i = 0; i < candidates.length; i++) {
+    try {
+      var chk = fetch(candidates[i], {
+        headers: {
+          'User-Agent': VTV.UA,
+          'Referer': BASE_URL + '/',
+          'Origin': BASE_URL
+        }
+      });
+      if (chk && chk.ok && (chk.text() || '').indexOf('#EXTM3U') >= 0) {
+        streamUrl = candidates[i];
+        break;
+      }
+    } catch (e) {}
+  }
+  if (!streamUrl) streamUrl = candidates[0];
 
   return Response.success({
     type: 'native',
