@@ -207,7 +207,7 @@ class DefaultExtension extends MProvider {
     prefs.push({ key: 'DOMAIN_CUSTOM', editTextPreference: { title: 'Tên miền tuỳ chỉnh / Custom domain', summary: 'Để trống = dùng tên miền đã chọn ở trên', value: '', dialogTitle: 'Custom domain', dialogMessage: 'Nhập tên miền mới khi trang đổi tên miền (VD: https://example.com). Để trống để dùng danh sách.' } });
     // 0.0.4: every other plugin.json config entry becomes an editable setting (e.g. TikTok/Douyin API server, region)
     Object.keys(m.config || {}).forEach(k => {
-      if (k === 'DOMAIN') return; const o = m.config[k] || {};
+      if (k === 'DOMAIN' || k === 'DOMAIN_CUSTOM') return; const o = m.config[k] || {};
       prefs.push({ key: k, editTextPreference: { title: o.title || k, summary: o.subtitle || '', value: String(o.default == null ? '' : o.default), dialogTitle: o.title || k, dialogMessage: o.subtitle || '' } });
     });
     return prefs;

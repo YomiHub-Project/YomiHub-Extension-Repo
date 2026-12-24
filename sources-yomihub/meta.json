@@ -59,7 +59,7 @@
    "id": 920260002,
    "name": "RoPhim",
    "asset": "rophim.js",
-   "baseUrl": "https://www.rophimhd.com",
+   "baseUrl": "https://rophim.mobile",
    "itemType": 1,
    "appVersion": "0.1.4",
    "nsfw": false,
