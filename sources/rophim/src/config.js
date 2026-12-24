@@ -29,3 +29,33 @@ var G = {
  "ch_list": "a.rp-ep-item",
  "ch_fallback_single": "Xem phim"
 };
+
+// 0.1.4: phim đã lưu trong thư viện từ các bản trước còn giữ link kiểu cũ (rophimhd.com/phim/<slug>, tập "<slug>|<tap>").
+// Trang mới dùng /phim-<slug>.html và /xem-<slug>-<số>-tap-<n>.html.
+function rpOldLink(url) {
+  var u = String(url || '').trim();
+  var m = /^https?:\/\/[^\/?#]*rophim[^\/?#]*\/(?:phim|xem-phim)\/([^\/?#|]+)(?:[\/|]([^\/?#]*))?/i.exec(u)
+    || /^(?:https?:\/\/[^\/?#]*rophim[^\/?#]*\/)?([a-z0-9-]+)\|([^?#]*)$/i.exec(u);
+  return m ? { slug: m[1].replace(/\.html$/i, ''), ep: m[2] || '' } : null;
+}
+function rpMovie(url) {
+  var o = rpOldLink(url);
+  return o ? BASE_URL + '/phim-' + o.slug + '.html' : url;
+}
+function rpEpNo(s) {
+  var m = /(?:tap|tập|ep)[\s_-]*0*(\d+)/i.exec(String(s || '')) || /^\s*0*(\d+)\s*$/.exec(String(s || ''));
+  return m ? m[1] : '';
+}
+// Link tập hiện nay của một tập lưu theo kiểu cũ: dò theo số tập trong trang phim. Phim lẻ: tập duy nhất.
+function rpEpisode(url) {
+  var o = rpOldLink(url);
+  if (!o) return url;
+  var page = rpMovie(url), els = C.html(page, G.req).select(G.ch_list), want = rpEpNo(o.ep);
+  for (var i = 0; i < els.size(); i++) {
+    var href = els.get(i).attr('href');
+    if (!href) continue;
+    if (!want || (rpEpNo(els.get(i).text()) || rpEpNo(href.replace(/[?#].*$/, ''))) === want) return X.rel(href, page);
+  }
+  if (els.size()) throw new Error('RoPhim không còn tập ' + o.ep + ' của phim này');
+  return page;
+}

@@ -7,6 +7,7 @@ function rpDecodeAttr(s) {
 }
 
 function execute(url) {
+  url = rpEpisode(url);
   try {
     var doc = C.html(url, G.req);
     var stage = doc.select('#rpArtPlayer').first();
