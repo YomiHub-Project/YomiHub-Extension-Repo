@@ -629,7 +629,7 @@ export class VBookEngine {
     return {
       name: str(d.name).trim(), cover: abs(d.host || this.base + '/', d.cover), author: str(d.author).trim(),
       description: stripHtml(str(d.description)), detail: stripHtml(str(d.detail)), ongoing: d.ongoing !== false && d.ongoing !== 'false',
-      genres: uniq(genres.map(s => String(s).trim())), url: this.canon(url), format: str(d.format),
+      genres: uniq(genres.map(s => String(s).trim())), url: this.canon(str(d.link) || url), format: str(d.format), // d.link: the title's new page when the site changed its URLs
     };
   }
   async chapters(url) {

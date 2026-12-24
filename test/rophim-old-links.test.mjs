@@ -30,7 +30,9 @@ const run = (script, url) => {
 };
 
 for (const link of ['https://rophim.me/phim/vision', 'https://www.rophimhd.com/phim/vision/', B + '/phim-vision.html']) {
-  assert.equal(run('detail', link).data.name, 'Vision', link);
+  const detail = run('detail', link).data;
+  assert.equal(detail.name, 'Vision', link);
+  assert.equal(detail.link, /\/phim\//.test(link) ? B + '/phim-vision.html' : undefined);
   assert.equal(run('toc', link).data.length, 2, link);
 }
 for (const [link, episode] of [

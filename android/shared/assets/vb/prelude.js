@@ -1022,7 +1022,7 @@ var VBookEngine = (function () {
         return {
             name: str(d.name).trim(), cover: abs(d.host || this.base + '/', d.cover), author: str(d.author).trim(),
             description: stripHtml(str(d.description)), detail: stripHtml(str(d.detail)), ongoing: d.ongoing !== false && d.ongoing !== 'false',
-            genres: uniq(genres.map(function (s) { return String(s).trim(); })), url: this.canon(url), format: str(d.format),
+            genres: uniq(genres.map(function (s) { return String(s).trim(); })), url: this.canon(str(d.link) || url), format: str(d.format),
         };
     };
     VBookEngine.prototype.chapters = function (url) {

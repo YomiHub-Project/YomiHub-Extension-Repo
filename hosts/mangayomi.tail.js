@@ -73,7 +73,7 @@ class DefaultExtension extends MProvider {
     const e = this.__eng();
     const d = await e.detail(url);
     const ch = (await e.chapters(url)).map(c => ({ name: c.name, url: c.url })).reverse();
-    const out = { name: d.name, imageUrl: d.cover, description: d.description, author: d.author, status: d.ongoing ? 0 : 1, genre: d.genres, link: url };
+    const out = { name: d.name, imageUrl: d.cover, description: d.description, author: d.author, status: d.ongoing ? 0 : 1, genre: d.genres, link: d.url || url };
     if (__VB.META.itemType === 1) out.episodes = ch; else out.chapters = ch;
     return out;
   }
