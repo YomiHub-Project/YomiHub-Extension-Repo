@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Rổ Phim",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://www.rophim.info",
     "description": "Rổ Phim — YomiHub Extension Repo",
     "locale": "vi",
@@ -22,8 +22,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://www.rophim.info",
+      "default": "https://rophim.mobile",
       "values": [
+        "https://rophim.mobile",
         "https://www.rophim.info",
         "https://rophim789.com",
         "https://www.rophim.soy",

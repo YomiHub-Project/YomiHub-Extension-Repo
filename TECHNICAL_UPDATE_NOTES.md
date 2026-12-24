@@ -6,6 +6,11 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.4 (24/12/2026, đang làm, đi cùng YomiHub 0.7.4)
+
+- RoPhim (`sources/rophim`, v11): thêm `https://rophim.mobile` làm `DOMAIN.default`; `metadata.source` giữ `www.rophim.info` để link tập đã lưu không đổi. Đo trên máy ở Việt Nam: tên miền cũ nối TCP được nhưng TLS treo; `rophim.mobile` 200 sau 0,5 giây, trang tập có `#rpArtPlayer`.
+- `sources-yomihub/meta.json` lên 0.7.0 để bản đã cài nhận cập nhật. Đã `npm run build` và chạy 5 tệp test ngoại tuyến (đạt); chưa chạy `run-tests.mjs` trên mạng thật, chưa dựng APK.
+
 ## Trạng thái hiện tại
 
 | Hạng mục | Trạng thái |

@@ -1,3 +1,10 @@
+# YomiHub Extension Repo — v0.1.4 (chưa phát hành)
+
+## Sửa lỗi nguồn
+- **RoPhim:** `rophim.mobile` là tên miền mặc định (trang `www.rophim.info` nay chuyển hướng sang đây). Nhà mạng Việt Nam chặn các tên miền cũ nên phim quay khoảng 90 giây rồi báo trống. Tên miền cũ vẫn chọn được trong cài đặt tiện ích; lịch sử xem không đổi.
+
+---
+
 # YomiHub Extension Repo — v0.1.3 (16/12/2026)
 
 > Cập nhật thẳng từ 0.1.2: tên gói APK, khoá ký và ID nguồn **không đổi** — chỉ cần "Cập nhật" / "Cập nhật tất cả".

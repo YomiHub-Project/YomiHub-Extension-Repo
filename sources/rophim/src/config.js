@@ -1,4 +1,4 @@
-var BASE_URL = "https://www.rophim.info";
+var BASE_URL = "https://rophim.mobile";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
@@ -6,6 +6,7 @@ try {
     BASE_URL = String(DOMAIN).replace(/\/+$/, "");
   }
 } catch (e) {}
+// 0.1.4 (24/12/2026): www.rophim.info chuyển hướng sang rophim.mobile; các tên miền cũ bị nhà mạng Việt Nam chặn.
 // 0.1.1 (04/12/2026): rophim789.com chuyển hướng sang www.rophim.info (giao diện mới rp-card / rp-ep-item);
 // trang xem tập chứa sẵn luồng .m3u8 (ArtPlayer) → X.track bóc luồng, phát trực tiếp bằng trình phát của app.
 var G = {
