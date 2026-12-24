@@ -23,14 +23,17 @@
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://rophim.mobile",
-      "moved": { "https://www.rophim.info": "https://rophim.mobile" },
+      "moved": {
+        "https://www.rophim.info": "https://rophim.mobile",
+        "https://www.rophimhd.com": "https://rophim.mobile"
+      },
       "values": [
         "https://rophim.mobile",
         "https://www.rophim.info",
         "https://rophim789.com",
         "https://www.rophim.soy",
-        "https://www.rophimhd.com",
-        "https://rophim9.online"
+        "https://rophim9.online",
+        "https://www.rophimhd.com"
       ],
       "mode": "select",
       "format": "single"
