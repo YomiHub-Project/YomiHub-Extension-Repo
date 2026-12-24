@@ -152,6 +152,15 @@ const dlRows = assets.length
     }).join('\n')
   : '| *(đang cập nhật)* | — | — |';
 
+// Set in package.json when a release ships no new APKs: the table links the zips of that release instead.
+const APKS_FROM = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).apksFrom;
+const oldApkRows = APKS_FROM
+  ? '\n' + ['aniyomi-apks', 'nekoyomi-novel-apks', 'tachiyomi-apks'].map(suffix => {
+      const a = `YomiHub-Extension-${APKS_FROM}-${suffix}.zip`;
+      return `| [${a}](https://github.com/${GH}/releases/download/v${APKS_FROM}/${encodeURIComponent(a)}) | — | ${assetDesc(a)}; bản ${APKS_FROM}, chưa có bản mới / *still ${APKS_FROM}* |`;
+    }).join('\n')
+  : '';
+
 const releaseAssetNames = version => [
   ...['aidoku', 'aniyomi-apks', 'lnreader-ireader', 'mangayomi-yomihub', 'nekoyomi-novel-apks', 'tachiyomi-apks', 'vbook-leechtext']
     .map(suffix => `YomiHub-Extension-${version}-${suffix}.zip`),
@@ -305,7 +314,7 @@ Kích thước lấy từ \`Output/\` cục bộ, không xác minh tệp trên R
 
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
-${dlRows}
+${dlRows}${oldApkRows}
 ${previewDownloads}
 
 ---

@@ -1,6 +1,7 @@
 {
   "name": "yomihub-extension-repo",
   "version": "0.1.4",
+  "apksFrom": "0.1.3",
   "private": true,
   "type": "module",
   "description": "Universal extension repo: one source definition -> vBook, LeechText, YomiHub, Mangayomi, LNReader, IReader, Aniyomi, Nekoyomi, Aidoku",

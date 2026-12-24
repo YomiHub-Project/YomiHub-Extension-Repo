@@ -7,6 +7,9 @@
 - **Trạng thái:** RoPhim hoạt động lại. Alicesw: nội dung chương nay chỉ đọc được bằng trình duyệt, hãy mở trong WebView. Deqixs: máy chủ của trang đang báo lỗi 500 (24/12/2026).
 - **Cài đặt tiện ích trong YomiHub/Mangayomi:** ô "Tên miền tuỳ chỉnh" không còn hiện hai lần (45 nguồn).
 
+## Phạm vi
+- Các sửa lỗi trên có cho **YomiHub, Mangayomi, LNReader, IReader, vBook, LeechText và Aidoku**. APK cho **Aniyomi, Tachiyomi và Nekoyomi** vẫn là bản 0.1.3, chưa có các sửa lỗi này.
+
 ---
 
 # YomiHub Extension Repo — v0.1.3 (16/12/2026)

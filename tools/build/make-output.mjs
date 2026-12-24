@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { makeZip } from './zip.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const V = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const V = PKG.version;
 const OUT = path.join(ROOT, 'Output');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -40,7 +41,9 @@ pack(['mangayomi', 'yomihub'], `YomiHub-Extension-${V}-mangayomi-yomihub.zip`);
 pack('lnreader', `YomiHub-Extension-${V}-lnreader-ireader.zip`);
 
 // individual extension APKs (already compressed -> the zip just bundles them)
-for (const [name, mod, re] of [
+// 0.1.4: `apksFrom` in package.json names the release whose APKs are still the current ones. Nothing was
+// rebuilt then, so no zip is made: old APKs must not carry the new version number.
+for (const [name, mod, re] of PKG.apksFrom ? [] : [
   ['aniyomi-apks', 'anime', /\.animeextension\./],
   ['tachiyomi-apks', 'manga', /\.tachiyomi\.extension\./],
   ['nekoyomi-novel-apks', 'novel', /\.novelextension\./],
