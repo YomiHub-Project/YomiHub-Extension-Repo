@@ -10,6 +10,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 - RoPhim (`sources/rophim`, v11): thêm `https://rophim.mobile` làm `DOMAIN.default`; `metadata.source` giữ `www.rophim.info` để link tập đã lưu không đổi. Đo trên máy ở Việt Nam: tên miền cũ nối TCP được nhưng TLS treo; `rophim.mobile` 200 sau 0,5 giây, trang tập có `#rpArtPlayer`.
 - Link kiểu cũ trong thư viện (`rophim.me/phim/<slug>`, tập `<slug>|<tap>`) đổi sang `/phim-<slug>.html`, tập dò theo số (`rpMovie`, `rpEpisode` trong `config.js`; test `test/rophim-old-links.test.mjs`).
+- `runtime/engine.js` `pickedDomain()`: app lưu tên miền mặc định cũ như thể người dùng đã chọn, nên `DOMAIN.moved` trong `plugin.json` đổi tên miền trang đã bỏ (đang chuyển hướng) sang tên mới. Tên miền tự nhập không bị đổi.
 - `sources-yomihub/meta.json` lên 0.7.0 để bản đã cài nhận cập nhật. Đã `npm run build` và chạy 6 tệp test ngoại tuyến (đạt); chưa chạy `run-tests.mjs` trên mạng thật, chưa dựng APK.
 
 ## Trạng thái hiện tại

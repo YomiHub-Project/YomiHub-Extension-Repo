@@ -37,4 +37,11 @@ let pass = 0;
   const h = mkHost(); const e = new VBookEngine({ meta, scripts: {}, host: h });
   const r = await e.env.fetch('https://dead2.cdn-other.net/img.jpg'); assert.equal(r.status, 0); assert.equal(h.calls.length, 1); pass++;
 }
-console.log(`domain-fallback: ${pass}/7 PASS`);
+{ // 8. a stored domain the site has moved away from is replaced; other choices and a typed domain are kept
+  const m = { source: 'https://old.example', config: { DOMAIN: { default: 'https://new.example', values: ['https://new.example', 'https://old.example', 'https://alt.example'], moved: { 'https://old.example': 'https://new.example' } } } };
+  const base = cfg => new VBookEngine({ meta: m, scripts: {}, host: mkHost(cfg) }).base;
+  assert.equal(base({ DOMAIN: 'https://old.example/' }), 'https://new.example');
+  assert.equal(base({ DOMAIN: 'https://alt.example' }), 'https://alt.example');
+  assert.equal(base({ DOMAIN_CUSTOM: 'https://old.example' }), 'https://old.example'); pass++;
+}
+console.log(`domain-fallback: ${pass}/8 PASS`);

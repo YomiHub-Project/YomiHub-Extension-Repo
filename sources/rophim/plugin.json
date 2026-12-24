@@ -23,6 +23,7 @@
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
       "default": "https://rophim.mobile",
+      "moved": { "https://www.rophim.info": "https://rophim.mobile" },
       "values": [
         "https://rophim.mobile",
         "https://www.rophim.info",

@@ -714,13 +714,19 @@ var VBookEngine = (function () {
         this.cache = {};
         this.tokens = {};
     }
+    VBookEngine.prototype.pickedDomain = function () {
+        var ok = function (v) { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
+        var picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+        var moved = ((this.meta.config || {}).DOMAIN || {}).moved || {};
+        return moved[picked] || picked;
+    };
     Object.defineProperty(VBookEngine.prototype, "base", {
         get: function () {
             var ok = function (v) { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
             var custom = ok(this.host.config('DOMAIN_CUSTOM'));
             if (custom)
                 return custom.replace(/\/+$/, '');
-            var picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+            var picked = this.pickedDomain();
             var auto = this.autoBase();
             return auto && auto.from === picked ? auto.to : picked;
         },
@@ -746,7 +752,7 @@ var VBookEngine = (function () {
         var ok = function (v) { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
         if (ok(this.host.config('DOMAIN_CUSTOM')))
             return;
-        var picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+        var picked = this.pickedDomain();
         this._auto = { from: picked, to: str(origin).replace(/\/+$/, '') };
         try {
             this.host.storageSet && this.host.storageSet('__autoBase__', JSON.stringify(this._auto));

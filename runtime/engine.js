@@ -428,12 +428,20 @@ export class VBookEngine {
     this.cache = {};
     this.tokens = {};
   }
+  // The domain chosen in the settings. 0.1.4: apps store the old default as if the user had chosen it, so a domain the
+  // site has moved away from (plugin.json DOMAIN.moved: old -> new) is replaced by the new one.
+  pickedDomain() {
+    const ok = v => { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
+    const picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+    const moved = ((this.meta.config || {}).DOMAIN || {}).moved || {};
+    return moved[picked] || picked;
+  }
   // 0.0.6: DOMAIN_CUSTOM (free text, any new domain) > DOMAIN (picked from the list) > default domain
   get base() {
     const ok = v => { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
     const custom = ok(this.host.config('DOMAIN_CUSTOM'));
     if (custom) return custom.replace(/\/+$/, '');
-    const picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+    const picked = this.pickedDomain();
     const auto = this.autoBase();
     return auto && auto.from === picked ? auto.to : picked;
   }
@@ -446,7 +454,7 @@ export class VBookEngine {
   setAutoBase(origin) {
     const ok = v => { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
     if (ok(this.host.config('DOMAIN_CUSTOM'))) return;
-    const picked = (ok(this.host.config('DOMAIN')) || ok((this.meta.configDefaults || {}).DOMAIN) || str(this.meta.source)).replace(/\/+$/, '');
+    const picked = this.pickedDomain();
     this._auto = { from: picked, to: str(origin).replace(/\/+$/, '') };
     try { this.host.storageSet && this.host.storageSet('__autoBase__', JSON.stringify(this._auto)); } catch (e) { }
     try { this.host.log && this.host.log('[YomiHub Ext] ' + picked + ' lỗi mạng → tự chuyển sang ' + this._auto.to); } catch (e) { }
