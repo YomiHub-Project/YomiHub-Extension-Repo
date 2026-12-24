@@ -11,7 +11,13 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - RoPhim (`sources/rophim`, v11): thêm `https://rophim.mobile` làm `DOMAIN.default`; `metadata.source` giữ `www.rophim.info` để link tập đã lưu không đổi. Đo trên máy ở Việt Nam: tên miền cũ nối TCP được nhưng TLS treo; `rophim.mobile` 200 sau 0,5 giây, trang tập có `#rpArtPlayer`.
 - Link kiểu cũ trong thư viện (`rophim.me/phim/<slug>`, tập `<slug>|<tap>`) đổi sang `/phim-<slug>.html`, tập dò theo số (`rpMovie`, `rpEpisode` trong `config.js`; test `test/rophim-old-links.test.mjs`).
 - `runtime/engine.js` `pickedDomain()`: app lưu tên miền mặc định cũ như thể người dùng đã chọn, nên `DOMAIN.moved` trong `plugin.json` đổi tên miền trang đã bỏ (đang chuyển hướng) sang tên mới. Tên miền tự nhập không bị đổi.
-- `sources-yomihub/meta.json` lên 0.7.0 để bản đã cài nhận cập nhật. Đã `npm run build` và chạy 6 tệp test ngoại tuyến (đạt); chưa chạy `run-tests.mjs` trên mạng thật, chưa dựng APK.
+- `sources-yomihub/meta.json` lên 0.7.0 để bản đã cài nhận cập nhật. Kết quả build và kiểm thử: xem mục *Kiểm thử* dưới đây.
+- RoPhim gom nhiều nhóm máy chủ thành một mục cho mỗi tập; trang xem liệt kê đủ máy chủ (`toc.js`, `chap.js`).
+- TruyenQQ (v33): trang đổi thẻ tiêu đề, `detail.js` nhận thêm `.book_detail h1`.
+- Moyue (v11): API sách trả "success" nhưng mọi trường trống với nguồn 番茄; `detail.js` lấy lại tên, tác giả, ảnh bìa từ danh sách khám phá (`fromDiscover`).
+- Alicesw: nội dung chương trả 403 `READER_TICKET_REQUIRED`; chuyển sang nhóm có bảo vệ, không vượt, đọc trong WebView.
+- `hosts/mangayomi.tail.js`: trả `link` mới khi trang đổi URL; bỏ qua `DOMAIN_CUSTOM` khi dựng danh sách tuỳ chọn nên ô "Tên miền tuỳ chỉnh" không hiện hai lần.
+- **Kiểm thử (24/12, mạng Việt Nam):** build 197/197; test ngoại tuyến 16/16 tệp; mạng thật **126/197** (Phim 25/45, Truyện tranh 30/37, Tiểu thuyết 71/115). `run-tests.mjs` nay tính cả chương chỉ có ảnh và thử thêm hai truyện kế tiếp, nên không so trực tiếp với 124/197 của 0.1.3.
 - **Gói Aidoku (24/12, Linux, rustc 1.97.0):** chỉ TruyenQQ (v833) và Moyue (v811) đổi phiên bản nên chỉ dựng lại hai gói này bằng `aidoku-build.mjs --only`; 150 gói còn lại giữ bản 0.1.3. Chỉ mục 152 nguồn, đủ tệp. Đã kiểm cấu trúc gói, chưa chạy thử trong app Aidoku.
 - **APK Android:** không dựng ở 0.1.4 theo quyết định của chủ dự án 24/12; `apksFrom` trong `package.json` làm README liên kết về zip APK của 0.1.3. Bản nào dựng lại APK thì xoá trường này.
 - **README:** mục "Điểm mới" lấy từ mục đầu của `CHANGELOG.md`; HTTP 5xx ghi là máy chủ của trang đang lỗi, không gộp với Cloudflare.
