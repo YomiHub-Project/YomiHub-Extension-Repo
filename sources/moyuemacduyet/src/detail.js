@@ -1,12 +1,23 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+// For some sources (番茄, 12/2026) the book endpoint answers "success" with every
+// field empty, while the discovery list still has the title, author and cover.
+function fromDiscover(info) {
+  var j = C.json(BASE_URL + "/api/v1/discover?source=" + C.enc(info.source) + "&tab=" + C.enc("小说") + "&page=1");
+  var books = (j && j.code === 0 && j.data && j.data.books) || [];
+  for (var i = 0; i < books.length; i++) {
+    if (books[i] && String(books[i].book_id) === String(info.bookId)) return books[i];
+  }
+  return null;
+}
 function execute(url) {
   var info = parseMoyueUrl(url);
   if (!info.bookId) return Response.error("URL sách không hợp lệ");
   var j = C.json(BASE_URL + "/api/v1/book/" + C.enc(info.bookId) + "?source=" + C.enc(info.source));
   if (!j || j.code !== 0 || !j.data) return Response.error((j && j.message) || "Không lấy được thông tin sách");
   var d = j.data;
+  if (!d.book_name) d = fromDiscover(info) || d;
   var genres = [];
   if (d.category) {
     var cats = String(d.category).split(/[,，、]/);

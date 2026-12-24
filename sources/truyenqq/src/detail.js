@@ -45,7 +45,7 @@ function execute(url) {
     if (doc) {
         var cover = normalizeCover(doc.select(".book_avatar img").first().attr("src"));
         var status = doc.select(".book_info .status").text().replace(/\s+/g, " ").trim();
-        var name = doc.select("h1[itemprop=name]").text();
+        var name = doc.select("h1[itemprop=name], .book_detail h1").first().text().trim();
         var author = doc.select(".book_info .author a.org").first().text();
         return Response.success({
             name: name,

@@ -62,15 +62,15 @@ async function testOne(id) {
   try {
     const mod = await import(pathToFileURL(path.join(dir, 'test', id + '.mjs')).href);
     const eng = makeEngineFor(mod.META, mod.SCRIPTS, { log: () => {} }); res.type = mod.META.type; res.name = mod.META.name;
-    const pop = await step('popular', async () => { const r = await eng.popular(1); if (!r.items.length) throw new Error('0 items'); const ml = menuLike(r.items); if (ml >= 0.5) throw new Error('items look like site menu/category links (' + Math.round(ml * 100) + '%): ' + r.items.slice(0, 3).map(x => x.name).join(' | ')); return { n: r.items.length, first: r.items[0], hasNext: r.hasNext }; });
+    const pop = await step('popular', async () => { const r = await eng.popular(1); if (!r.items.length) throw new Error('0 items'); const ml = menuLike(r.items); if (ml >= 0.5) throw new Error('items look like site menu/category links (' + Math.round(ml * 100) + '%): ' + r.items.slice(0, 3).map(x => x.name).join(' | ')); return { n: r.items.length, first: r.items[0], hasNext: r.hasNext, items3: r.items.slice(0, 3).map(x => x.link) }; });
     await step('search', async () => { const q = pop ? pop.first.name.split(/\s+/).slice(0, 2).join(' ') : 'a'; const r = await eng.search(q, 1); if (!r.items.length) throw new Error('0 items for ' + q); return { n: r.items.length, q }; });
     if (pop) {
       const link = pop.first.link;
       await step('detail', async () => { const d = await eng.detail(link); if (!d.name) throw new Error('no name'); return { name: d.name, author: d.author, genres: d.genres.length, cover: !!d.cover, desc: d.description.length }; });
-      const ch = await step('chapters', async () => { const c = await eng.chapters(link); if (!c.length) throw new Error('0 chapters'); return { n: c.length, first: c[0] }; });
+      const ch = await step('chapters', async () => { for (const it of pop.items3) { const c = await eng.chapters(it); if (c.length) return { n: c.length, first: c[0], ...(it === link ? {} : { from: it }) }; } throw new Error('0 chapters'); }); // 0.1.4: a title the site itself lists without chapters yet: try the next two
       if (ch) {
         const u = ch.first.url;
-        if (res.type === 'novel') await step('content', async () => { const c = await eng.content(u); const len = c.html.replace(/<[^>]+>/g, '').trim().length; if (len < 50) throw new Error('content too short: ' + len); return { len }; });
+        if (res.type === 'novel') await step('content', async () => { const c = await eng.content(u); const len = c.html.replace(/<[^>]+>/g, '').trim().length; const imgs = (c.html.match(/<img\b/gi) || []).length; if (len < 50 && !imgs) throw new Error('content too short: ' + len); return imgs ? { len, imgs } : { len }; }); // 0.1.4: an illustrations-only chapter is images, not a failure
         if (res.type === 'comic') await step('pages', async () => { const p = await eng.pages(u); if (!p.length) throw new Error('0 pages'); return { n: p.length, first: p[0] }; });
         let vids = null;
         if (res.type === 'video') await step('videos', async () => { const v = await eng.videos(u); if (!v.length) throw new Error('0 streams'); vids = v; return { n: v.length, first: v[0].url }; });

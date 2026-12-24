@@ -28,8 +28,7 @@
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN",
-    "animehay": "0.1.3 (16/12/2026): nguồn mới. Hai giới hạn chồng nhau: (1) nhà mạng VN chặn animehay.ac theo SNI (curl/Node 000; Cốc Cốc qua được nhờ ECH); (2) CDN video kkphimplayer chặn IP ngoài VN (\"Vui lòng sử dụng mạng trong nước\", thấy khi bật WARP toàn máy). → YomiHub: bật VPN/Tor CHO TIỆN ÍCH (trang qua VPN, video phát thẳng IP VN); Aniyomi/Mangayomi: chạy khi nhà mạng không chặn animehay.ac, KHÔNG bật VPN toàn máy. Miền phụ: animehay.tv lỗi, animehay.vip ngừng, các TLD khác không phân giải. Bộ chọn kiểm trên trang thật (Claude in Chrome) + Aniyomi/Note9 qua WARP: danh sách/chi tiết OK.",
-    "rophim": "16/12/2026: rophim.info / rophimhd.com / rophim.soy không vào được (nhà mạng VN chặn, HTTP 0); rophim9.online chuyển sang rophim.net — giao diện Next.js mới (/phim-bo, /phim-le, /phim/<slug>, /xem-phim/<slug>.<id>, /tim-kiem?q=) và phát qua trình nhúng a.rophim.net có mã thông báo ký theo trình duyệt → chưa phát thẳng được trong app; dùng VPN + WebView"
+    "animehay": "0.1.3 (16/12/2026): nguồn mới. Hai giới hạn chồng nhau: (1) nhà mạng VN chặn animehay.ac theo SNI (curl/Node 000; Cốc Cốc qua được nhờ ECH); (2) CDN video kkphimplayer chặn IP ngoài VN (\"Vui lòng sử dụng mạng trong nước\", thấy khi bật WARP toàn máy). → YomiHub: bật VPN/Tor CHO TIỆN ÍCH (trang qua VPN, video phát thẳng IP VN); Aniyomi/Mangayomi: chạy khi nhà mạng không chặn animehay.ac, KHÔNG bật VPN toàn máy. Miền phụ: animehay.tv lỗi, animehay.vip ngừng, các TLD khác không phân giải. Bộ chọn kiểm trên trang thật (Claude in Chrome) + Aniyomi/Note9 qua WARP: danh sách/chi tiết OK."
   },
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
@@ -45,6 +44,7 @@
     "anime47": "từ 11/2026 API animevui.com trả 401 PRIVATE_MODE: phải đăng nhập tài khoản Anime47 mới xem được tập (danh sách/tìm kiếm/chi tiết vẫn chạy)"
   },
   "protected": {
+    "alicesw": "24/12/2026: danh sách, tìm kiếm, chi tiết, mục lục chạy; nội dung chương trả 403 READER_TICKET_REQUIRED (trang bắt mở bằng trình duyệt) — đọc trong WebView",
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
     "hhpanda": "trình phát (streamfree.vip) mã hoá luồng phát bằng bytecode + nonce, không lấy được link phát",
     "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView (webtruyendich.com hiện ENOTFOUND qua 1.1.1.1/8.8.8.8)",
