@@ -354,6 +354,8 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 
 Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam${testDate ? ` (${testDate})` : ''}: ${tr ? `**${passCount}/${src.length}** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps` : '**Chưa có dữ liệu / Results unavailable**'}.
 
+Từ 0.1.4, cách đếm của bộ kiểm thử đã đổi: chương chỉ có ảnh không còn bị tính là lỗi, nên không so trực tiếp với số của bản trước / Counting changed in 0.1.4: image-only chapters no longer count as failures, so the number is not directly comparable with earlier releases.
+
 Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động (vẫn giữ trong kho) · 🛡️ Cloudflare · 🌐 bị chặn ở VN · 🔐 cần đăng nhập · 🔒 chống lấy dữ liệu · 🧩 cần API/máy chủ riêng · 🟡 chạy một phần · 🔴 không truy cập được. Kết quả có thể đã cũ / Results may be stale.
 ${catalogRows}${yh.md}
 
