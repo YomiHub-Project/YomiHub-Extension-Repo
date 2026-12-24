@@ -12,6 +12,9 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Link kiểu cũ trong thư viện (`rophim.me/phim/<slug>`, tập `<slug>|<tap>`) đổi sang `/phim-<slug>.html`, tập dò theo số (`rpMovie`, `rpEpisode` trong `config.js`; test `test/rophim-old-links.test.mjs`).
 - `runtime/engine.js` `pickedDomain()`: app lưu tên miền mặc định cũ như thể người dùng đã chọn, nên `DOMAIN.moved` trong `plugin.json` đổi tên miền trang đã bỏ (đang chuyển hướng) sang tên mới. Tên miền tự nhập không bị đổi.
 - `sources-yomihub/meta.json` lên 0.7.0 để bản đã cài nhận cập nhật. Đã `npm run build` và chạy 6 tệp test ngoại tuyến (đạt); chưa chạy `run-tests.mjs` trên mạng thật, chưa dựng APK.
+- **Gói Aidoku (24/12, Linux, rustc 1.97.0):** chỉ TruyenQQ (v833) và Moyue (v811) đổi phiên bản nên chỉ dựng lại hai gói này bằng `aidoku-build.mjs --only`; 150 gói còn lại giữ bản 0.1.3. Chỉ mục 152 nguồn, đủ tệp. Đã kiểm cấu trúc gói, chưa chạy thử trong app Aidoku.
+- **APK Android:** không dựng ở 0.1.4 theo quyết định của chủ dự án 24/12; `apksFrom` trong `package.json` làm README liên kết về zip APK của 0.1.3. Bản nào dựng lại APK thì xoá trường này.
+- **README:** mục "Điểm mới" lấy từ mục đầu của `CHANGELOG.md`; HTTP 5xx ghi là máy chủ của trang đang lỗi, không gộp với Cloudflare.
 
 ## Trạng thái hiện tại
 

@@ -135,7 +135,7 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
-| [YomiHub-Extension-0.1.4-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.4/YomiHub-Extension-0.1.4-aidoku.zip) | 23.54 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
+| [YomiHub-Extension-0.1.4-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.4/YomiHub-Extension-0.1.4-aidoku.zip) | 23.55 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
 | [YomiHub-Extension-0.1.4-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.4/YomiHub-Extension-0.1.4-lnreader-ireader.zip) | 8.01 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
 | [YomiHub-Extension-0.1.4-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.4/YomiHub-Extension-0.1.4-mangayomi-yomihub.zip) | 13.88 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
 | [YomiHub-Extension-0.1.4-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.4/YomiHub-Extension-0.1.4-vbook-leechtext.zip) | 4.38 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
@@ -155,6 +155,15 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ thuật tại [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md).
 
 **EN:** See [CHANGELOG.md](CHANGELOG.md) and [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md) for the full release history and technical notes. The ten filter fields are sort, status, category, content rating, country, year, search by, rating, translation and genres; available choices depend on each source and app.
+
+- **RoPhim:** `rophim.mobile` là tên miền mặc định (trang `www.rophim.info` nay chuyển hướng sang đây). Nhà mạng Việt Nam chặn các tên miền cũ nên phim quay khoảng 90 giây rồi báo trống. Tên miền cũ vẫn chọn được trong cài đặt tiện ích; lịch sử xem không đổi. Phim đã lưu trong thư viện từ bản trước (link kiểu cũ) cũng mở được: tiện ích tự dò sang trang và tập tương ứng. Sau khi làm mới phim, nút Webview và Chia sẻ mở đúng trang mới.
+- **TruyenQQ:** hiện lại tên truyện ở trang chi tiết (trang đổi thẻ tiêu đề).
+- **Moyue:** truyện từ nguồn 番茄 hiện lại tên, tác giả và ảnh bìa khi mở từ danh sách khám phá; máy chủ của trang đang trả thông tin trống.
+- **Trạng thái:** RoPhim hoạt động lại. Alicesw: nội dung chương nay chỉ đọc được bằng trình duyệt, hãy mở trong WebView. Deqixs: máy chủ của trang đang báo lỗi 500 (24/12/2026).
+- **Cài đặt tiện ích trong YomiHub/Mangayomi:** ô "Tên miền tuỳ chỉnh" không còn hiện hai lần (45 nguồn).
+- Các sửa lỗi trên có cho **YomiHub, Mangayomi, LNReader, IReader, vBook, LeechText và Aidoku**. APK cho **Aniyomi, Tachiyomi và Nekoyomi** vẫn là bản 0.1.3, chưa có các sửa lỗi này.
+
+### Có từ các bản trước / From earlier releases
 
 - **Hệ thống Bộ Lọc thống nhất 10 mục (Filter Extension + chuẩn Tiyo):**
   - Triển khai đồng bộ 10 bộ lọc trên `runtime/engine.js`, `runtime/rhino-prelude.js`, `hosts/mangayomi.tail.js`, `hosts/lnreader.js`, `hosts/aidoku.tail.js`, `aidoku/bridge` (`BRIDGE_REV = 5`), và các module Android Kotlin (`VBookAnimeFactory`, `VBookMangaFactory`, `VBookNovelFactory`):
@@ -302,7 +311,7 @@ Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động
 | 15 | Bàn Long | blhvip.vn | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 16 | ciyuanji | www.ciyuanji.com | zh |  | ✅ Đạt lần kiểm thử đã ghi |
 | 17 | czbooks - repo Đường đen | czbooks.net | zh |  | 🔒 czbooks.net bị Cloudflare 403 JS challenge — mở trong WebView |
-| 18 | Deqixs | www.deqixss.com | zh |  | 🟠 Bị Cloudflare / máy chủ chặn |
+| 18 | Deqixs | www.deqixss.com | zh |  | 🟠 Máy chủ của trang đang lỗi (HTTP 500) |
 | 19 | douban | read.douban.com | zh |  | ✅ Đạt lần kiểm thử đã ghi |
 | 20 | Dưa Hấu | xgmf.zuanqianyi.com | zh |  | ✅ Đạt lần kiểm thử đã ghi |
 | 21 | Faloo | faloo.com | zh |  | ✅ Đạt lần kiểm thử đã ghi |

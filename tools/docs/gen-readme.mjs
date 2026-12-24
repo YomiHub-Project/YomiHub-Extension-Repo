@@ -105,7 +105,8 @@ function status(r, id) {
   if (/HTTP 0|ENOTFOUND|fetch failed|ECONN|timeout popular/.test(e) || (f && f[0] === 'popular' && /HTTP 0/.test(e))) {
     return '🔴 Không truy cập được (tên miền chết / bị chặn)';
   }
-  if (/HTTP 403|HTTP 5\d\d/.test(e)) return '🟠 Bị Cloudflare / máy chủ chặn';
+  if (/HTTP 5\d\d/.test(e)) return '🟠 Máy chủ của trang đang lỗi (' + e.match(/HTTP 5\d\d/)[0] + ')';
+  if (/HTTP 403/.test(e)) return '🟠 Bị Cloudflare / máy chủ chặn';
   if (/Headless browser/.test(e)) return '🟠 Cần WebView (chỉ chạy trên vBook)';
   const ok = Object.entries(s).filter(([, v]) => v.ok).map(([k]) => k);
   return '🟡 Một phần (' + (ok.length ? ok.join(', ') + ' ✓; ' : '') + (f ? f[0] + ' lỗi' : 'lỗi') + ')';
@@ -173,6 +174,9 @@ const previewDownloads = previewVersion && previewVersion !== VERSION
     releaseAssetNames(previewVersion).map(a => `| [${a}](https://github.com/${GH}/releases/download/v${previewVersion}/${encodeURIComponent(a)}) | ${assetDesc(a)} |`).join('\n') + '\n'
   : '';
 const verSlug = VERSION.replace(/\./g, '');
+// The newest CHANGELOG entry, so the section never describes an older release under the new number.
+const newest = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').split(/^---$/m)[0];
+const whatsNew = newest.includes(`v${VERSION} `) ? newest.split('\n').filter(l => /^\s*- /.test(l)).join('\n') : '';
 const passPct = src.length ? ((passCount * 100) / src.length).toFixed(1) : '0.0';
 const testSummary = tr
   ? `**${passCount}/${src.length} PASS (${passPct}%)** (Phim ${passByType('movie')}/${counts.movie} · Truyện tranh ${passByType('comic')}/${counts.comic} · Tiểu thuyết ${passByType('novel')}/${counts.novel})`
@@ -324,6 +328,10 @@ ${previewDownloads}
 Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ thuật tại [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md).
 
 **EN:** See [CHANGELOG.md](CHANGELOG.md) and [TECHNICAL_UPDATE_NOTES.md](TECHNICAL_UPDATE_NOTES.md) for the full release history and technical notes. The ten filter fields are sort, status, category, content rating, country, year, search by, rating, translation and genres; available choices depend on each source and app.
+
+${whatsNew}
+
+### Có từ các bản trước / From earlier releases
 
 - **Hệ thống Bộ Lọc thống nhất 10 mục (Filter Extension + chuẩn Tiyo):**
   - Triển khai đồng bộ 10 bộ lọc trên \`runtime/engine.js\`, \`runtime/rhino-prelude.js\`, \`hosts/mangayomi.tail.js\`, \`hosts/lnreader.js\`, \`hosts/aidoku.tail.js\`, \`aidoku/bridge\` (\`BRIDGE_REV = 5\`), và các module Android Kotlin (\`VBookAnimeFactory\`, \`VBookMangaFactory\`, \`VBookNovelFactory\`):
