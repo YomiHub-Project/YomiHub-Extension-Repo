@@ -37,7 +37,7 @@ class VBookLNPlugin {
         if (r.body != null && r.method !== 'GET') init.body = r.body;
         const res = await fetchApi(r.url, init);
         const headers = {};
-        try { res.headers.forEach((v, k) => { headers[k] = v; }); } catch (e) { }
+        try { res.headers.forEach((v, k) => { headers[k] = k in headers ? headers[k] + ', ' + v : v; }); } catch (e) { }
         // 0.1.2: GBK/GB2312/GB18030 pages → bytes as Latin-1 so runtime/vbook.js rebuilds the GBK text
         // (React Native's text() decodes as UTF-8 and destroys GBK bytes: po18sm, Biquge sites).
         let text = null;

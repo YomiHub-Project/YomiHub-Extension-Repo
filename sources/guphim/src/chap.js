@@ -4,8 +4,14 @@ load('lib_generic.js');
 load('lib_public.js');
 // Trang mã hoá luồng của mình: phát cùng phim, cùng tập từ thư mục phim công khai.
 function execute(url) {
-  var u = url.replace(/[?#].*$/, ''), m = /-tap-([\w-]+)$/.exec(u);
-  var doc = C.html(u.replace(/-tap-[\w-]+$/, ''));
-  var out = PUB.servers(PUB.names(doc), m ? 'tap ' + m[1] : 0, { year: PUB.pageYear(doc) });
-  return out.length ? Response.success(out) : Response.error(PUB.MISSING);
+  var u = url.replace(/[?#].*$/, ''), film = u.replace(/-tap-[\w-]+$/, ''), m = /-tap-([\w-]+)$/.exec(u);
+  var doc = C.html(film), names = [], all = [], opt, els = doc.select('h1, h2.mb-0, [aria-label^="Tên khác"] > span');
+  for (var i = 0; i < els.size() && i < 8; i++) names.push(els.get(i).text());
+  els = doc.select('a[href^="' + film.replace(/^https?:\/\/[^\/]+/i, '') + '-tap-"]');
+  for (i = 0; i < els.size(); i++) all.push('tap ' + els.get(i).attr('href').split('-tap-').pop());
+  // trang không có ô năm; năm nhắc trong lời giới thiệu chỉ dùng để loại phim trùng tên
+  opt = PUB.span(all);
+  opt.years = PUB.years(doc.select('#mvHead').text());
+  var out = PUB.servers(names, m ? 'tap ' + m[1] : 0, opt);
+  return PUB.reply(out);
 }

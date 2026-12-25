@@ -1,7 +1,10 @@
 load('config.js');
 load('lib_common.js');
+load('lib_public.js');
 
 function execute(url) {
+  var open = PUB.track(url);
+  if (open) return open;
   if (/\.m3u8|\.mp4/i.test(url)) {
     return Response.success({
       type: 'native',

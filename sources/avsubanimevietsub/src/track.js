@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
@@ -103,5 +104,5 @@ function resolveTrack(url, depth) {
 }
 
 function execute(url) {
-  return resolveTrack(url, 0);
+  return PUB.track(url) || resolveTrack(url, 0);
 }

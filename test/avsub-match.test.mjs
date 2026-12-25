@@ -22,9 +22,10 @@ let film;
 const json = o => ({ ok: true, status: 200, text: () => JSON.stringify(o) });
 const context = {
   load() {},
+  sleep() {},
   fetch(url, opt) {
     if (url.startsWith('https://graphql.anilist.co')) return json({ data: { Page: { media: /mashle/i.test(JSON.parse(opt.body).variables.s) ? ANILIST : [] } } });
-    const search = /\/search\?q=([^&]*)/.exec(url), movie = /\/movie\/([^?]+)/.exec(url);
+    const search = /\/search\?(?:page=1&)?q=([^&]*)/.exec(url), movie = /\/movie\/([^?]+)/.exec(url);
     if (search) { const q = decodeURIComponent(search[1]).toLowerCase(); return json({ data: { movies: { data: MOVIES.filter(m => (m.name + ' ' + m.origin_name).toLowerCase().includes(q)), current_page: 1, last_page: 1 } } }); }
     if (movie) return json({ data: { movie: MOVIES.find(m => m.slug === movie[1]) } });
     if (url.startsWith(SITE + '/ajax/')) return json({ link: 'encrypted' });
@@ -37,7 +38,7 @@ const context = {
 };
 const play = (title, sub, from, to, no) => {
   film = { title, sub, nums: Array.from({ length: to - from + 1 }, (_, i) => from + i) };
-  vm.runInNewContext(['../sources/avsubanimevietsub/src/config.js', '../lib/lib_common.js', '../lib/lib_generic.js', '../sources/avsubanimevietsub/src/chap.js'].map(read).join('\n'), context);
+  vm.runInNewContext(['../sources/avsubanimevietsub/src/config.js', '../lib/lib_common.js', '../lib/lib_generic.js', '../lib/lib_public.js', '../sources/avsubanimevietsub/src/chap.js'].map(read).join('\n'), context);
   const r = context.execute(`${SITE}/phim/x-a1/tap-${no}-1.html`);
   return r.code ? '' : r.data[0].data;
 };

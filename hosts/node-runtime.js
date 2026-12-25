@@ -36,7 +36,7 @@ export function makeEngineFor(META, SCRIPTS, opts = {}) {
         let text = new TextDecoder('utf-8').decode(bytes);
         if (!cs) cs = (text.slice(0, 3000).match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1];
         if (cs && !/utf-?8/i.test(cs)) { try { text = new TextDecoder(cs.toLowerCase()).decode(bytes); } catch (e) { } }
-        const headers = {}; res.headers.forEach((v, k) => { headers[k] = v; });
+        const headers = {}; res.headers.forEach((v, k) => { headers[k] = k in headers ? headers[k] + ', ' + v : v; });
         return { status: res.status, url: res.url, headers, text, bytes };
       } finally { clearTimeout(t); }
     },
