@@ -126,21 +126,11 @@ class DefaultExtension extends MProvider {
     out.push({ type_name: 'TextFilter', type: 'search_by', name: 'Tìm Theo (Tên / Tác giả / Từ khóa)', state: '' });
     out.push(sel('rating', 'Đánh Giá', [['Tất Cả', ''], ['Từ 9+ sao', '9'], ['Từ 8+ sao', '8'], ['Từ 7+ sao', '7'], ['Từ 5+ sao', '5']]));
     out.push(sel('translation', 'Bản Dịch', [['Tất Cả', ''], ['Vietsub / Dịch', 'sub'], ['Thuyết minh / Lồng tiếng', 'dub'], ['Convert', 'convert'], ['Raw / Gốc', 'raw']]));
-    const gMap = {
-      1: ['Hành động', 'Tình cảm', 'Hài hước', 'Cổ trang', 'Hoạt hình', 'Kinh dị', 'Viễn tưởng', 'Tâm lý', 'Võ thuật', 'Phiêu lưu', 'Anime', '18+'],
-      0: ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Manhwa', 'Manhua', 'Manga', 'Romance', 'School Life', 'Shounen', 'Slice of Life', 'Tiên Hiệp', 'Xuyên Không'],
-      2: ['Tiên Hiệp', 'Kiếm Hiệp', 'Ngôn Tình', 'Đô Thị', 'Huyền Huyễn', 'Xuyên Không', 'Trọng Sinh', 'Hệ Thống', 'Đam Mỹ', 'Bách Hợp', 'Light Novel', 'Mạt Thế'],
-    };
-    const genres = Array.isArray(m.genres) && m.genres.length ? m.genres : (gMap[m.itemType] || gMap[2]);
-    out.push({
+    if (Array.isArray(m.genres) && m.genres.length) out.push({
       type_name: 'GroupFilter',
       type: 'genres',
       name: 'Thể Loại',
-      state: genres.map(g => {
-        const label = typeof g === 'string' ? g : String(g.title || g.name || g.label || '');
-        const val = typeof g === 'string' ? g : String(g.input || g.value || label);
-        return { type_name: 'CheckBox', type: 'genres', name: label, value: val, state: false };
-      }).filter(c => c.name),
+      state: m.genres.map(g => ({ type_name: 'CheckBox', type: 'genres', name: g.title, value: g.input, state: false })),
     });
     return out;
   }

@@ -57,7 +57,10 @@ const catalogOf = id => {
   if (c.tabs && c.tabs.length) m.tabs = c.tabs.map(title => ({ title }));
   if (c.genres && c.genres.length) m.genres = c.genres;
   const f = path.join(ROOT, 'sources', id, 'src/search.js');
-  if (fs.existsSync(f) && /\b(?:filters|f)\.status\b/.test(fs.readFileSync(f, 'utf8'))) m.statusSearch = true;
+  // filters the source's search script hands to the site itself; the engine filters by the others
+  const code = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  const own = ['sort', 'status', 'country', 'year', 'rating'].filter(k => new RegExp('\\b(?:filters|f)\\.' + k + '\\b').test(code));
+  if (own.length) m.filters = own;
   return m;
 };
 const CF_IDS = new Set([...(CF.auto || []), ...(CF.interactive || []), ...(CF.ipblock || [])]);
