@@ -14,7 +14,7 @@ function execute(url) {
     var out = [];
     for (var i = 0; i < arr.length; i++) {
         var c = arr[i];
-        out.push({ name: String(c.name || ('#' + (i + 1))) + (c.isvip && !c.isUnlocked ? ' 🔒' : ''), url: BASE_URL + '/book/chapter/' + c.id, host: BASE_URL });
+        out.push({ name: String(c.name || ('#' + (i + 1))) + (c.isvip && !c.isUnlocked ? ' 🔒' : ''), url: BASE_URL + '/book/chapter/' + c.id, pay: !!(c.isvip && !c.isUnlocked), host: BASE_URL });
     }
     return Response.success(out);
 }
