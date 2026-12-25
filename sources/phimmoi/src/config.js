@@ -1,13 +1,7 @@
-var BACKUP_DOMAINS = [
-  "https://phimmoii.run",
-  "https://phimmoii.beer",
-  "https://phimmoic.vc",
-  "https://phimmoii.bid",
-  "https://phimmoii.mom",
-  "https://phimmoic.ws",
-  "https://phimmois.sh"
-];
-var BASE_URL = BACKUP_DOMAINS[0];
+// 0.1.4 (25/12/2026): cả 7 tên miền cũ đều không mở được (4 không phân giải, 3 không kết nối; messiahelartista.com chỉ là
+// bản demo chép lại, không có phim). Thử lần lượt làm app chờ hơn 60 giây nên chỉ thử tên miền đang chọn.
+var BACKUP_DOMAINS = [];
+var BASE_URL = "https://phimmoii.run";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
@@ -58,7 +52,8 @@ function fetchWithDomainFallback(pathOrUrl, opt) {
   }
   if (isAbs) {
     var m = /^https?:\/\/[^\/]+/i.exec(pathOrUrl);
-    if (m && domList.indexOf(m[0]) === -1) domList.unshift(m[0]);
+    // link đã lưu ở tên miền Phimmoi cũ: mở bằng tên miền hiện tại
+    if (m && !/phimmoi/i.test(m[0]) && domList.indexOf(m[0]) === -1) domList.unshift(m[0]);
   }
 
   var lastErr = '';
@@ -92,5 +87,5 @@ function fetchWithDomainFallback(pathOrUrl, opt) {
       lastErr = dom + ': ' + (e && e.message ? e.message : String(e));
     }
   }
-  throw new Error('Không thể kết nối đến máy chủ Phimmoi sau khi thử các tên miền dự phòng (' + (lastErr || 'lỗi mạng') + ') – trang có thể đang lỗi hoặc bị nhà mạng chặn. Thử bật VPN/Tor cho tiện ích hoặc đổi tên miền.');
+  throw new Error('Không thể kết nối đến máy chủ Phimmoi (' + (lastErr || 'lỗi mạng') + ') – trang có thể đang lỗi hoặc bị nhà mạng chặn. Thử bật VPN/Tor cho tiện ích hoặc đổi tên miền.');
 }
