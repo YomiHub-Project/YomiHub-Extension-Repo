@@ -8,7 +8,7 @@ function execute(input, page) {
   var p = C.page(page), path = String(input || '/');
   if (path.charAt(0) !== '/' || path.indexOf('[') >= 0) path = '/'; // tab lưu từ bản trước
   try {
-    if (path === '/' && p > 1) return Response.success([]);
+    if (path === '/' && p > 1) throw new Error('trang chủ chỉ có một trang'); // chỉ tới đây khi trang 1 lấy từ JSON
     var doc = siteDoc(path + (p > 1 ? 'trang-' + p + '.html' : ''));
     var items = siteItems(doc);
     if (items.length) return Response.success(items, C.next(doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0, p));

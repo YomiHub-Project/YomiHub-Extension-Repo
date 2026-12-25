@@ -20,6 +20,8 @@ var G = {
  "pageSize": 20,
  "d_title": "section.md-hero h1 || h1",
  "d_cover": "section.md-hero img@img || meta[property=og:image]@content",
+ "d_status": "section.md-hero .md-badge-done, section.md-hero .md-badge-ongoing",
+ "d_author": "section.md-hero a.md-chip[href*=tac-gia]",
  "d_genres": "section.md-hero a.md-chip[href*=the-loai]",
  "ch_list": "a.md-ch",
  "ch_name": ".md-ch-title",

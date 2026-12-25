@@ -130,8 +130,21 @@ object Http2Bridge {
         self + (if (playlist) "p/" else "s/") + hex(abs) + (if (playlist) ".m3u8" else ext ?: extOf(abs))
 
     private fun serveMedia(out: OutputStream, e: Entry, target: String, range: String?, headOnly: Boolean) {
-        val up = e.fetcher.open(target, if (range == null) e.headers else e.headers + ("Range" to range))
+        // 0.1.4: some CDNs (vsmov) glue a small real PNG in front of every MPEG-TS segment. ffmpeg then probes the segment as a
+        // picture and drops it, so the player jumps to the end. The leading picture is cut off here; nothing is decrypted.
+        val from = if (range == null) 0L else Regex("^bytes=(\\d+)-$").find(range)?.groupValues?.get(1)?.toLongOrNull() ?: -1L
+        val known = padded.containsKey(target)
+        val up = e.fetcher.open(target, if (range == null || from == 0L || known) e.headers else e.headers + ("Range" to range))
         try {
+            if (up.code == 200 && up.body != null && from >= 0 && (from == 0L || known)) {
+                val head = readUpTo(up.body, HEAD)
+                val skip = tsOffsetAfterPng(head)
+                if (skip > 0) {
+                    padded[target] = true
+                    return serveStripped(out, up, head, skip, from, headOnly)
+                }
+                return serveWhole(out, up, head, headOnly)
+            }
             val sb = StringBuilder("HTTP/1.1 ").append(up.code).append(if (up.code == 206) " Partial Content" else if (up.code == 200) " OK" else " Upstream").append("\r\n")
             // The CDN labels MPEG-TS segments as image/png; ffmpeg does not care, but never forward a wrong length/encoding.
             for ((k, v) in up.headers) {
@@ -148,6 +161,58 @@ object Http2Bridge {
             }
             out.flush()
         } finally { up.close() }
+    }
+
+    private const val HEAD = 64 * 1024
+    private val padded = ConcurrentHashMap<String, Boolean>()
+
+    private fun readUpTo(inp: InputStream, max: Int): ByteArray {
+        val buf = ByteArray(max)
+        var n = 0
+        while (n < max) { val r = inp.read(buf, n, max - n); if (r < 0) break; n += r }
+        return buf.copyOf(n)
+    }
+
+    /** Offset of the first MPEG-TS packet when [b] starts with a PNG picture, 0 when it does not (or no TS follows). */
+    internal fun tsOffsetAfterPng(b: ByteArray): Int {
+        val png = intArrayOf(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
+        if (b.size < 8 || png.indices.any { (b[it].toInt() and 0xff) != png[it] }) return 0
+        for (i in 8 until b.size - 3 * 188) if ((0..3).all { b[i + it * 188].toInt() == 0x47 }) return i
+        return 0
+    }
+
+    private fun serveWhole(out: OutputStream, up: Upstream, head: ByteArray, headOnly: Boolean) {
+        val type = up.headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value ?: "application/octet-stream"
+        val len = up.headers.entries.firstOrNull { it.key.equals("Content-Length", true) }?.value?.toLongOrNull()
+        val h = "HTTP/1.1 200 OK\r\nContent-Type: " + (if (type.startsWith("image/") || type.startsWith("text/")) "application/octet-stream" else type) +
+            (if (len != null) "\r\nContent-Length: $len" else "") + "\r\nConnection: close\r\n\r\n"
+        out.write(h.toByteArray(Charsets.ISO_8859_1))
+        if (!headOnly) { out.write(head); up.body?.copyTo(out, 64 * 1024) }
+        out.flush()
+    }
+
+    private fun serveStripped(out: OutputStream, up: Upstream, head: ByteArray, skip: Int, from: Long, headOnly: Boolean) {
+        val all = up.headers.entries.firstOrNull { it.key.equals("Content-Length", true) }?.value?.toLongOrNull()?.minus(skip)
+        val sb = StringBuilder(if (from > 0 && all != null) "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes $from-${all - 1}/$all" else "HTTP/1.1 200 OK")
+        sb.append("\r\nContent-Type: video/mp2t")
+        if (all != null) sb.append("\r\nContent-Length: ").append(maxOf(0L, all - from))
+        out.write(sb.append("\r\nConnection: close\r\n\r\n").toString().toByteArray(Charsets.ISO_8859_1))
+        if (!headOnly) {
+            var left = skip + from
+            val inHead = minOf(left, head.size.toLong()).toInt()
+            out.write(head, inHead, head.size - inHead)
+            left -= inHead
+            val body = up.body!!
+            val buf = ByteArray(64 * 1024)
+            while (true) {
+                val n = body.read(buf)
+                if (n < 0) break
+                val s = minOf(left, n.toLong()).toInt()
+                left -= s
+                out.write(buf, s, n - s)
+            }
+        }
+        out.flush()
     }
 
     private fun readHead(inp: InputStream): String? {

@@ -106,7 +106,11 @@ class VBookHost(
                 HostResponse(res.code, res.request.url.toString(), hj.toString(), bytes, res.body?.contentType()?.charset())
             }
         } catch (e: Exception) {
-            HostResponse(0, url, "{}", ByteArray(0), null)
+            // 0.1.4: the app's own Cloudflare check throws instead of answering. Hand the scripts a plain 403 challenge page, so
+            // they show "mở WebView" instead of the meaningless "HTTP 0". Any other failure stays 0 (no connection).
+            val why = generateSequence<Throwable>(e) { it.cause }.take(4).joinToString(" ") { (it.message ?: "") + " " + it.javaClass.name }
+            if (why.contains("cloudflare", true)) HostResponse(403, url, "{}", "cf_chl".toByteArray(), Charsets.UTF_8)
+            else HostResponse(0, url, "{}", ByteArray(0), null)
         }
     }
 
