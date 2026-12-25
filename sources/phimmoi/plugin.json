@@ -22,14 +22,16 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://phimmoii.run",
+      "default": "https://phimmoic.ws",
+      "moved": {
+        "https://phimmoii.run": "https://phimmoic.ws",
+        "https://phimmoii.beer": "https://phimmoic.ws",
+        "https://phimmoii.bid": "https://phimmoic.ws",
+        "https://phimmoii.mom": "https://phimmoic.ws"
+      },
       "values": [
-        "https://phimmoii.run",
-        "https://phimmoii.beer",
-        "https://phimmoic.vc",
-        "https://phimmoii.bid",
-        "https://phimmoii.mom",
         "https://phimmoic.ws",
+        "https://phimmoic.vc",
         "https://phimmois.sh"
       ],
       "mode": "select",
@@ -37,7 +39,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoii.run) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoic.ws) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

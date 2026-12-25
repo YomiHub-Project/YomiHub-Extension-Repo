@@ -1,7 +1,8 @@
-// 0.1.4 (25/12/2026): cả 7 tên miền cũ đều không mở được (4 không phân giải, 3 không kết nối; messiahelartista.com chỉ là
-// bản demo chép lại, không có phim). Thử lần lượt làm app chờ hơn 60 giây nên chỉ thử tên miền đang chọn.
+// 0.1.4 (25/12/2026): phimmoii.run/.beer/.bid/.mom không còn phân giải; phimmoic.ws, phimmoic.vc, phimmois.sh có máy chủ nhưng bị
+// chặn theo tên miền ở mạng đã thử (cần VPN/DNS khác). messiahelartista.com chỉ là bản chép không có phim.
+// Thử lần lượt 7 tên miền làm app chờ hơn 60 giây nên chỉ thử tên miền đang chọn.
 var BACKUP_DOMAINS = [];
-var BASE_URL = "https://phimmoii.run";
+var BASE_URL = "https://phimmoic.ws";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
