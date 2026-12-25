@@ -8,7 +8,6 @@ function execute(url) {
   var id = (/\/m(\d+)\.html/.exec(url) || /\/xem\/[^\/]*-(\d+)\//.exec(url) || [])[1], no = (/(?:#ep=|\/ep-)([0-9.]+)/.exec(url) || [])[1], info = {};
   // đã đăng nhập: luồng của chính trang. Trình phát nhúng (iframe) không phải luồng nên bỏ qua.
   var own = siteStreams((/\/ep-[0-9.]+-([0-9]+)/.exec(url) || [])[1], id, no);
-  if (own.length) return Response.success(own);
   // chưa đăng nhập: phát cùng phim, cùng tập từ thư mục phim công khai
   if (id) { try { info = requestApiJson('/anime/info/' + id).data || {}; } catch (e) {} }
   // API đòi đăng nhập thì tên lấy từ đường dẫn: /phim/linh-vu-dai-luc/m9481.html
@@ -16,6 +15,8 @@ function execute(url) {
   // "–" trong tên thành "aeur", đuôi "-1" chỉ để phân biệt đường dẫn trùng
   slug = slug.replace(/-aeur-/g, '-').replace(/-1$/, '');
   var out = no ? PUB.servers([info.title, info.name, info.original_title, info.origin_name, info.other_name, slug.replace(/-/g, ' ')], parseFloat(no), { year: info.year, anime: true }) : [];
+  // máy chủ công khai đứng sau: app không có cầu nối (Mangayomi) không đọc được đoạn phim có ảnh ở đầu
+  if (own.length) return Response.success(own.concat(out));
   if (out.length || PUB.down) return PUB.reply(out);
   return Response.error('ĐĂNG NHẬP: Anime47 chỉ cho thành viên xem. Mở nguồn bằng WebView, đăng nhập tài khoản Anime47 rồi tải lại tập này.');
 }

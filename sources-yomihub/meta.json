@@ -93,7 +93,8 @@
    "lang": "vi",
    "iconUrl": "https://anime47.best/icons/favicon-128x128.png",
    "notes": "Xem tập phim cần đăng nhập: mở một phim, bấm Webview và đăng nhập Anime47 như trên trình duyệt.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "anime47"
   },
   {
    "id": 920260005,
@@ -345,7 +346,8 @@
    "lang": "vi",
    "iconUrl": "https://phimmoii.run/favicon.ico",
    "notes": "Kho phim bộ, phim lẻ, phim chiếu rạp Phimmoi Vietsub. Tên miền dự phòng: phimmoii.beer, phimmoic.vc, phimmois.sh. Thử bật VPN/Tor nếu mạng chặn.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "phimmoi"
   },
   {
    "id": 920260027,
@@ -385,7 +387,8 @@
    "lang": "vi",
    "iconUrl": "https://phimmoihd.online/favicon.ico",
    "notes": "Xem phim HD online Vietsub thuyết minh chất lượng cao trên PhimMoiHD.",
-   "shorts": false
+   "shorts": false,
+   "useRepo": "phimmoihd"
   }
  ]
 }

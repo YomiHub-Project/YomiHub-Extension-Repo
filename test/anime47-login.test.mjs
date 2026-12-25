@@ -29,7 +29,7 @@ const U = 'https://anime47.best/phim/a-b/m10.html#ep=2';
 
 test('đã đăng nhập: lấy luồng trực tiếp, bỏ trình phát nhúng', () => {
   const { r, seen } = run('chap.js', U, true);
-  assert.equal(r.data.length, 1);
+  assert.equal(r.data.length, 2);
   assert.match(r.data[0].title, /NF/);
   assert.ok(seen.some(([u, a]) => u.endsWith('/anime/watch/episode/902') && a === 'Bearer TOK'));
   assert.ok(seen.every(([u, a]) => !a || u.startsWith('https://animevui.com/')));
