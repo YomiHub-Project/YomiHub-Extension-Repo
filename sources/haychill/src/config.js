@@ -13,7 +13,7 @@ var G = {
   "Hoạt hình": "/phim-hoat-hinh-hay/[page/{p}/]"
  },
  "search": "/?s={q}[&paged={p}]",
- "item": "article.post-item",
+ "item": "#main-content article.post-item",
  "title": "a.blog-img@title || h3 a || a@title",
  "link": "a.blog-img@href || a@href",
  "cover": "img.blog-picture@data-src || img.blog-picture@src || img@data-src || img@src",

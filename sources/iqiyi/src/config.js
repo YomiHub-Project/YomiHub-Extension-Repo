@@ -16,3 +16,6 @@ var G = {
  "d_desc": "meta[name=description]@content",
  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]"
 };
+// 0.1.4: hiện lý do khi trang không trả danh sách nào
+var NO_LIST = "iQIYI chỉ phát qua ứng dụng/trang chính thức: luồng phát cần chữ ký và DRM nên tiện ích không đọc được. Mở bằng WebView.";
+function orWhy(r) { return r && r.data && r.data.length ? r : Response.error(NO_LIST); }

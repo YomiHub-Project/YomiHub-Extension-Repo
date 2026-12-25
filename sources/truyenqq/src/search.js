@@ -29,6 +29,8 @@ function execute(key, page) {
     // run-tests 13/12: "0 items"). Ô tìm kiếm của chính trang dùng POST /frontend/search/search (không cần phiên)
     // → dùng làm dự phòng cho trang 1.
     if (!data.length && page === '1') data = ajaxSearch(key);
+    // 0.1.4: máy chủ coi "d" khác "đ" ("vo luyen dinh phong" → 0, "vo luyen đinh phong" → đúng truyện) → thử đổi d đầu từ.
+    if (!data.length && page === '1' && /(^|\s)d/i.test(key)) data = ajaxSearch(key.replace(/(^|\s)d/gi, '$1đ'));
     // Tên romaji dài thường không khớp (truyện lưu theo tên Việt): thử cụm ngắn hơn — từ dài nhất, rồi 2 từ đầu.
     if (!data.length && page === '1') {
         var words = key.replace(/[!?:;,.'"()\[\]~-]+/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1; });

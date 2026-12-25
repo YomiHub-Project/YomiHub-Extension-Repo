@@ -14,3 +14,6 @@ var G = {
  "search": "/tim-kiem?keyword={q}[&page={p}]",
  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]"
 };
+// 0.1.4: hiện lý do khi trang không trả danh sách nào
+var NO_LIST = "FreeReels chỉ trả dữ liệu cho ứng dụng của họ (API cần chữ ký), tiện ích không đọc được danh sách. Mở bằng WebView.";
+function orWhy(r) { return r && r.data && r.data.length ? r : Response.error(NO_LIST); }

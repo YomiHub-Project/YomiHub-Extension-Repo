@@ -2,11 +2,11 @@
   "metadata": {
     "name": "AnimeHay",
     "author": "Kiritokmn",
-    "version": 1,
+    "version": 2,
     "source": "https://animehay.ac",
     "description": "AnimeHay — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "animehay\\.(ac|cx|tv|co|link|in|pro|club|fan|top|bio)",
+    "regexp": "animehay\\.(ac|cx|tv|co|link|in|pro|club|fan|top|bio|fm)|animevsub\\.(fm|co\\.uk)",
     "type": "video",
     "nsfw": false
   },
@@ -23,8 +23,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://animehay.ac",
+      "default": "https://animevsub.fm",
+      "moved": {
+        "https://animevsub.co.uk": "https://animevsub.fm",
+        "https://animehay.ac": "https://animevsub.fm"
+      },
       "values": [
+        "https://animevsub.fm",
         "https://animehay.ac"
       ],
       "mode": "input",
@@ -32,7 +37,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://animehay.ac) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://animevsub.fm) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"
