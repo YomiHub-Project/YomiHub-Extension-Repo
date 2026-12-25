@@ -159,6 +159,7 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **Phim phát bằng trình phát của ứng dụng, không qua WebView:** khi trình phát của trang được bảo vệ, tiện ích tìm đúng phim, đúng phần, đúng tập ở các kho phim công khai (KKPhim, VSMOV, AnimeAPI). Có cho Phimmoi, GuPhim, HHPanda, Anime47 và AVSub. Phim không có ở kho công khai thì báo rõ, không mở nhầm phim khác.
 - **Thể loại thật của từng trang:** 114 nguồn đọc danh sách thể loại ngay trên trang; bỏ danh sách mẫu dùng chung ở mọi ứng dụng. Trang không có thể loại thì không hiện mục này.
 - **Bộ lọc:** lọc trạng thái chạy cả khi không nhập từ khoá; bộ lọc trong APK Aniyomi, Tachiyomi và Nekoyomi dùng danh sách của từng trang.
+- **YomiHub Samsung TV:** mỗi nguồn Phim có thêm tệp ES5 trong `repo/tv/` cho TV đời cũ (đã kiểm cú pháp và nạp thử, chưa chạy trên TV thật).
 - **APK mới** cho Aniyomi, Tachiyomi và Nekoyomi (0.1.3 → 0.1.4 chỉ cần bấm Cập nhật).
 - **AVSub:** đọc lại từ `animevietsub.zone`, đủ tập (Conan tới tập 1224), 47 thể loại, phụ đề.
 - **AnimeHay:** chuyển sang `animevsub.fm`, có 28 thể loại và năm, tìm được khi gõ không dấu.
