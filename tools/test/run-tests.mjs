@@ -39,7 +39,7 @@ if (REC || REP) {
   const wrap = (real, tag) => async (u, o = {}) => {
     const f = path.join(D, key(String(u), tag ? { method: tag } : o) + '.json');
     if (REP) { if (fs.existsSync(f)) { const d = JSON.parse(fs.readFileSync(f, 'utf8')); return mk(Buffer.from(d.b64, 'base64'), d); } misses.push(String(u)); throw new Error('replay miss ' + u); }
-    const res = await real(u, o); const buf = Buffer.from(await res.arrayBuffer()); const headers = {}; res.headers.forEach((v, k) => { if (k !== 'content-encoding' && k !== 'content-length') headers[k] = v; });
+    const res = await real(u, o); const buf = Buffer.from(await res.arrayBuffer()); const headers = {}; res.headers.forEach((v, k) => { if (k !== 'content-encoding' && k !== 'content-length') headers[k] = headers[k] ? headers[k] + ', ' + v : v; });
     const d = { url: String(u), final: res.url, status: res.status, headers, b64: buf.toString('base64') };
     try { fs.writeFileSync(f, JSON.stringify(d)); } catch { }
     return mk(buf, d);

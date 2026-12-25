@@ -9,8 +9,8 @@ try {
 var G = {
  "tabs": {
   "Phim mới": "/[page/{p}/]",
-  "Phim bộ": "/phim-bo/[page/{p}/]",
-  "Phim lẻ": "/phim-le/[page/{p}/]"
+  "Xem nhiều": "/most-viewed/[page/{p}/]",
+  "Hoàn thành": "/hoan-thanh/[page/{p}/]"
  },
  "search": "/[page/{p}/]?s={q}",
  "item": "div.halim-item",

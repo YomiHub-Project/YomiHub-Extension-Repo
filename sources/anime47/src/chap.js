@@ -11,7 +11,9 @@ function execute(url) {
   // chưa đăng nhập: phát cùng phim, cùng tập từ thư mục phim công khai
   var id = (/\/m(\d+)\.html/.exec(url) || /\/xem\/[^\/]*-(\d+)\//.exec(url) || [])[1], no = (/(?:#ep=|\/ep-)([0-9.]+)/.exec(url) || [])[1], info = {};
   if (id) { try { info = requestApiJson('/anime/info/' + id).data || {}; } catch (e) {} }
-  var out = no ? PUB.servers([info.title, info.name, info.original_title, info.origin_name, info.other_name], parseFloat(no), { year: info.year }) : [];
-  if (out.length) return Response.success(out);
+  // API đòi đăng nhập thì tên lấy từ đường dẫn: /phim/linh-vu-dai-luc/m9481.html
+  var slug = (/\/phim\/([^\/]+)\/m\d+/.exec(url) || /\/xem\/([^\/]*)-\d+\//.exec(url) || [])[1] || '';
+  var out = no ? PUB.servers([info.title, info.name, info.original_title, info.origin_name, info.other_name, slug.replace(/-/g, ' ')], parseFloat(no), { year: info.year, anime: true }) : [];
+  if (out.length || PUB.down) return PUB.reply(out);
   return Response.error('ĐĂNG NHẬP: Anime47 chỉ cho thành viên xem. Mở nguồn bằng WebView, đăng nhập tài khoản Anime47 rồi tải lại tập này.');
 }

@@ -12,7 +12,8 @@ try {
 //  2. JSON công khai anime-api.clubc.org: link /phim/<tên>-<số dài> (thư viện của các bản trước) và luồng .m3u8 để phát.
 var API_URL = "https://anime-api.clubc.org";
 var G = {};
-var TABS = [["Mới cập nhật", "/"], ["Đang chiếu", "/danh-sach/list-dang-chieu/"], ["Anime bộ", "/anime-bo/"], ["Anime lẻ", "/anime-le/"], ["Trọn bộ", "/danh-sach/list-tron-bo/"], ["Hoạt hình Trung Quốc", "/hoat-hinh-trung-quoc/"], ["Sắp chiếu", "/anime-sap-chieu/"]];
+// "api:" = phim có luồng phát trong app; "Trang: …" = mục đọc thẳng từ animevietsub, có phim chỉ xem được bằng WebView.
+var TABS = [["Mới cập nhật", "api:phim-moi"], ["Phim bộ", "api:phim-bo"], ["Phim lẻ", "api:phim-le"], ["Trang: Mới cập nhật", "/"], ["Trang: Đang chiếu", "/danh-sach/list-dang-chieu/"], ["Trang: Anime bộ", "/anime-bo/"], ["Trang: Anime lẻ", "/anime-le/"], ["Trang: Trọn bộ", "/danh-sach/list-tron-bo/"], ["Trang: Hoạt hình Trung Quốc", "/hoat-hinh-trung-quoc/"], ["Trang: Sắp chiếu", "/anime-sap-chieu/"]];
 
 function apiData(path) {
   var res = fetch(API_URL + '/api/v1/' + path, { headers: { 'Accept': 'application/json' } });
@@ -32,6 +33,16 @@ function apiSearch(q, p) {
 }
 function slugify(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+// Khoá so tên: phần tên + mùa + phần. "X 2nd Season" = "X (Season 2)" = "X (Phần 2)" = "X 2"; khác mùa thì khác khoá.
+function nameKey(s) {
+  var t = String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'), se = 1, pa = 1;
+  t = t.replace(/\b(\d+)(?:st|nd|rd|th) season\b/, function (m, n) { se = +n; return ' '; })
+    .replace(/\b(?:season|mua|phan)\s*(\d+)\b/, function (m, n) { se = +n; return ' '; })
+    .replace(/\b(?:part|cour)\s*(\d+)\b/, function (m, n) { pa = +n; return ' '; });
+  t = t.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  if (se === 1) t = t.replace(/-(ii|iii|[2-9])$/, function (m, n) { se = n === 'ii' ? 2 : n === 'iii' ? 3 : +n; return ''; });
+  return t.length > 2 ? t + '|' + se + '|' + pa : '';
 }
 function pathOf(url) { return String(url || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/[?#].*$/, '') || '/'; }
 function isSite(url) { return /\/phim\/[^\/]+-a\d+(\/|$)/.test(pathOf(url)); }

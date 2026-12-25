@@ -14,6 +14,14 @@ function execute(url) {
   // 0.1.4: server nhúng streamfree.vip mã hoá luồng → phát cùng phim, cùng tập từ thư mục phim công khai
   var ok = [];
   for (i = 0; i < out.length; i++) if (!/streamfree\./i.test(C.get(out[i].data, { headers: { Referer: url } }).text() || '')) ok.push(out[i]);
-  if (!ok.length) ok = PUB.servers(PUB.names(doc), a.text() || a.attr('data-ep'), { year: PUB.pageYear(doc) });
-  return ok.length ? Response.success(ok) : Response.error(PUB.MISSING);
+  if (!ok.length) {
+    // trang phim có tên gốc (h2.org_title), trang tập thì không
+    var film = C.html(url.replace(/\/watch-([^\/]+)\/[\s\S]*$/, '/$1'));
+    var els = doc.select('.halim-episode a, .halim-list-eps a'), all = [];
+    for (i = 0; i < els.size(); i++) all.push(els.get(i).text());
+    var opt = PUB.span(all);
+    opt.anime = true;
+    ok = PUB.servers(PUB.names(film), a.text() || a.attr('data-ep'), opt);
+  }
+  return PUB.reply(ok);
 }

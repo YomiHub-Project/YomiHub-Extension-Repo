@@ -21,7 +21,7 @@ async function http(q) {
     if (q.b != null && q.m !== 'GET') init.body = q.b;
     const r = await fetch(q.u, init);
     const buf = Buffer.from(await r.arrayBuffer());
-    const h = {}; r.headers.forEach((v, k) => { h[k] = v; });
+    const h = {}; r.headers.forEach((v, k) => { h[k] = h[k] ? h[k] + ", " + v : v; });
     return { i: q.i, s: r.status, u: r.url, h, b: buf.toString('base64') };
   } catch (e) { return { i: q.i, s: 0, u: q.u, h: {}, b: '', e: String(e.message || e) }; } finally { clearTimeout(t); }
 }

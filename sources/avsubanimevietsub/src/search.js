@@ -53,18 +53,22 @@ function variants(name) {
 
 function apiFind(q, p) { try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
 
-// 1. ô tìm của trang (khớp romaji, không dấu); 2. JSON công khai; 3. tên khác từ AniList.
+// Phim phát được trong app (JSON công khai) xếp trước, rồi tới phim khác của trang; cả hai không có thì thử tên khác từ AniList.
 function execute(q, page) {
-  var p = C.page(page), key = String(q || '').trim(), r, i, k, items;
+  var p = C.page(page), key = String(q || '').trim(), r, i, k, items = [], more = false, have = {};
   if (!key) return Response.success([]);
+  r = apiFind(key, p);
+  if (r) {
+    items = r.list.map(movieItem);
+    more = r.more;
+    r.list.forEach(function (m) { have[nameKey(m.name)] = have[nameKey(m.origin_name)] = 1; });
+  }
   try {
     var path = '/tim-kiem/' + encodeURIComponent(key.replace(/[\/?#%]+/g, ' ').trim()).replace(/%20/g, '+') + '/', doc = siteDoc(path + (p > 1 ? 'trang-' + p + '.html' : ''));
-    items = siteItems(doc);
-    if (items.length) return Response.success(items, C.next(doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0, p));
+    siteItems(doc).forEach(function (x) { var nk = nameKey(x.name); if (!nk || !have[nk]) items.push(x); });
+    more = more || doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0;
   } catch (e) {}
-  r = apiFind(key, p);
-  if (r) return Response.success(r.list.map(movieItem), C.next(r.more, p));
-  if (p > 1) return Response.success([]);
+  if (items.length || p > 1) return Response.success(items, C.next(more && items.length > 0, p));
   var tries = variants(key);
   for (i = 0; i < tries.length; i++) if ((r = apiFind(tries[i], 1))) return Response.success(r.list.map(movieItem));
   var names = anilistNames(cleanQuery(key) || key);

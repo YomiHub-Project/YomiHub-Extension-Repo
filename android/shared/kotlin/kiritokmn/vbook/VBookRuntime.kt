@@ -102,7 +102,7 @@ class VBookHost(
             shortClient.newCall(req).execute().use { res ->
                 val bytes = res.body?.bytes() ?: ByteArray(0)
                 val hj = JSONObject()
-                res.headers.names().forEach { n -> hj.put(n, res.header(n)) }
+                res.headers.names().forEach { n -> hj.put(n, res.headers(n).joinToString(", ")) } // every Set-Cookie, not only the last
                 HostResponse(res.code, res.request.url.toString(), hj.toString(), bytes, res.body?.contentType()?.charset())
             }
         } catch (e: Exception) {
