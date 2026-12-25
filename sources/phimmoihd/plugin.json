@@ -2,11 +2,11 @@
   "metadata": {
     "name": "PhimMoiHD",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://phimmoihd.online",
     "description": "PhimMoiHD — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "phimmoihd\\.online",
+    "regexp": "phimmoihd\\.(online|shop)",
     "type": "video",
     "nsfw": false
   },
@@ -16,14 +16,19 @@
     "detail": "detail.js",
     "toc": "toc.js",
     "chap": "chap.js",
-    "track": "track.js"
+    "track": "track.js",
+    "genre": "genre.js"
   },
   "config": {
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://phimmoihd.online",
+      "default": "https://phimmoihd.shop",
+      "moved": {
+        "https://phimmoihd.online": "https://phimmoihd.shop"
+      },
       "values": [
+        "https://phimmoihd.shop",
         "https://phimmoihd.online"
       ],
       "mode": "input",
@@ -31,7 +36,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoihd.online) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoihd.shop) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"
