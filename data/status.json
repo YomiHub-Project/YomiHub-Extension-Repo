@@ -37,12 +37,12 @@
     "douban": "đọc thử chương 1 (/reader/ebook/.../toc/1) và truyện ngắn/essay công khai (/reader/essay/) chạy không cần đăng nhập (PASS 5/5); chương sách trả phí (toc/2+) yêu cầu đăng nhập tài khoản Douban",
     "tutienpro": "tutien.pro yêu cầu đăng nhập để đọc chương (API trả 403 Vui lòng đăng nhập để đọc chương); danh sách/tìm kiếm/mục lục chạy bình thường",
     "kwiky": "trang SPA (kwiky.com) không có danh sách video công khai; mọi endpoint /api/v1/*, /api/v2/*, /api/state/v1/{user,config} đều trả 401 Unauthorized khi chưa đăng nhập",
-    "anime47": "từ 11/2026 API animevui.com trả 401 PRIVATE_MODE: phải đăng nhập tài khoản Anime47 mới xem được tập (danh sách/tìm kiếm/chi tiết vẫn chạy)"
+    "anime47": "0.1.4 (25/12/2026): API của trang trả 401 PRIVATE_MODE nên luồng của chính trang cần tài khoản. Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 27 phim: 18 phát được)"
   },
   "protected": {
     "alicesw": "24/12/2026: danh sách, tìm kiếm, chi tiết, mục lục chạy; nội dung chương trả 403 READER_TICKET_REQUIRED (trang bắt mở bằng trình duyệt) — đọc trong WebView",
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
-    "hhpanda": "trình phát (streamfree.vip) mã hoá luồng phát bằng bytecode + nonce, không lấy được link phát",
+    "hhpanda": "0.1.4 (25/12/2026): trình phát streamfree.vip được bảo vệ (không vượt). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 20 phim, tập mới nhất: 6 phát được; các tập cũ nhiều hơn)",
     "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView (webtruyendich.com hiện ENOTFOUND qua 1.1.1.1/8.8.8.8)",
     "ypshuobinhluansach": "ypshuo.com là trang đánh giá/review sách (liên kết sang qidian.com), không lưu nội dung chương",
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",
@@ -72,10 +72,11 @@
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
     "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView",
     "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView",
-    "guphim": "0.1.4 (25/12/2026): guphimz.com đã chuyển sang guphim.cfd; danh sách, tìm kiếm, thể loại, tập đọc được; trang mã hoá đường dẫn luồng nên xem bằng WebView",
-    "phimmoi": "0.1.4 (25/12/2026): phimmois.sh đã chuyển sang phimmoiw.co; danh sách, tìm kiếm, thể loại, tập đọc được; trang mã hoá đường dẫn luồng (encrypted_url) nên xem bằng WebView",
+    "guphim": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 24 phim: 20 phát được)",
+    "phimmoi": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 30 phim: 28 phát được)",
     "allin1": "0.1.4 (25/12/2026): trang đòi xác minh JavaScript/cookie khi đọc chương; đọc bằng WebView",
-    "blbattu": "0.1.4 (25/12/2026): ảnh chương được mã hoá (InitMangaEncryptedChapter); xem bằng WebView"
+    "blbattu": "0.1.4 (25/12/2026): ảnh chương được mã hoá (InitMangaEncryptedChapter); xem bằng WebView",
+    "dailymotion": "0.1.4 (25/12/2026): danh sách, tìm kiếm, chi tiết chạy; máy chủ luồng trả 403 cho trình phát ngoài trang nên chưa phát được"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",
