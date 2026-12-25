@@ -52,6 +52,7 @@ function encGbk(str) {
 function execute(key, page) {
   var q = String(key || '').trim();
   if (!q) return Response.success([], '');
+  if (C.isUrl(q)) return X.search(q, page);
   var res = C.check(C.get(BASE_URL + '/modules/article/search.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Referer': BASE_URL + '/' },

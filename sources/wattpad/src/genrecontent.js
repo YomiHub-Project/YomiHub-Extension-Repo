@@ -12,5 +12,5 @@ function execute(input, page) {
   });
 
   if (data) return parseStories(data);
-  return Response.error("Không thể tải dữ liệu");
+  return Response.error("KẾT NỐI: không tới được wattpad.com (bị chặn tại Việt Nam — cần bật VPN rồi thử lại).");
 }

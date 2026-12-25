@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Shinigami LN Team",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://shinigamilnteam.com",
     "description": "Shinigami LN Team — YomiHub Extension Repo",
     "locale": "vi",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

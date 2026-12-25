@@ -2,7 +2,8 @@ var BASE_URL = "https://quanben5.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/"
+  "玄幻": "/category/1[_{p}].html",
+  "首页": "/"
  },
  "search": "/index.php?c=book&a=search&keywords={q}",
  "ch_url": "div.tool_button a@href",

@@ -3,7 +3,8 @@ try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "urlSingle": true,
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/",
+  "Truyện nam": "/truyen-nam"
  },
  "search": "/tim-kiem?q={q}&qs=1",
  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]",

@@ -2,7 +2,7 @@ load("config.js");
 
 function execute() {
     let response = fetch(BASE_URL + "/api/categories-sorted-by-alphabet?per_page=200");
-    if (response.ok) {
+    if (response && response.ok) {
         let genres = [];
         response.json().data.forEach(item => {
             genres.push({
@@ -13,5 +13,6 @@ function execute() {
         });
         return Response.success(genres);
     }
-    return null;
+    let st = response ? response.status : 0;
+    return Response.error("KẾT NỐI: Không kết nối được danh mục thể loại BNSVIP (" + BASE_URL + ", HTTP " + st + ") — máy chủ/tên miền hiện ngừng hoạt động.");
 }

@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Truyện Mới",
     "author": "kychi (Kiritokmn repack)",
-    "version": 14,
+    "version": 15,
     "source": "https://truyenmoi.app/",
     "regexp": "(www\\.)?truyenmoi\\.(app|com|qq\\.com)/.+",
     "description": "Truyện Mới (truyenmoi.app) — YomiHub Extension Repo",

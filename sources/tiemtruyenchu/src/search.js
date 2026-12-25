@@ -1,5 +1,5 @@
 load("config.js");
 
 function execute(query, page) {
-    return Response.success([DEMO_STORY], "");
+    return Response.error("ĐĂNG NHẬP: tiemtruyenchu.cloud chuyển hướng sang /login (trang riêng tư, không tìm kiếm công khai được).");
 }
