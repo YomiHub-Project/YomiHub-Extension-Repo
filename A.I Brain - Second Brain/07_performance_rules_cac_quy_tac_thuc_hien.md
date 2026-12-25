@@ -44,3 +44,13 @@ Bổ sung cho `AGENTS.md`; khi hai nơi khác nhau thì làm theo quy tắc ch�
 27. **(0.1.1)** Không giải xáo trộn ảnh (canvas/ReaderScramble), Turnstile hay "chapter guard" của trang; trang chỉ cho thành viên → báo lỗi `ĐĂNG NHẬP`/`CLOUDFLARE` rõ ràng để người dùng tự đăng nhập/xác minh trong WebView của app.
 28. **(0.1.1)** Khi đọc trang đã đăng nhập của chủ dự án bằng Claude in Chrome: không trích cookie/token/mật khẩu, không lưu HTML trang thành viên vào kho; chỉ lấy cấu trúc (selector, đường dẫn).
 29. **(Chủ dự án, 04/12/2026 23:28) Luôn kiểm tra kỹ nguồn Anime47 và AVSub – AnimeVietsub (AnimeVietsubOnline)** ở MỌI bản cập nhật: chạy `run-tests --only anime47,avsubanimevietsub --stream`, kiểm sâu trình phát AVSub (nhiều phim, tập đầu/giữa/cuối, Vietsub/Thuyết Minh/Lồng Tiếng, tua, chuyển tập, Resume) và kiểm trên thiết bị thật (Aniyomi + YomiHub, ghi ảnh/video). Anime47 hiện bắt đăng nhập (API 401 `PRIVATE_MODE`) → mỗi bản phải xác nhận lại còn đúng không và tìm tên miền/API công khai mới.
+
+## Dọn tệp trên máy (chủ dự án đặt 25/12/2026)
+30. **Cái gì phải xoá thì đẩy lên GitHub trước, đối chiếu xong rồi mới xoá.** Áp dụng cho tệp kiểm thử, ghi chú và kết quả của tác nhân, bản sao kho, worktree cũ.
+    - Kiểm cả tệp chưa theo dõi và tệp bị `.gitignore`, không chỉ commit: worktree của tác nhân thường có ghi chú và kết quả thử không nằm trong git.
+    - Tệp thô, ảnh và video gốc, ghi chú tác nhân: kho riêng tư `YomiHub-Project/YomiHub-Private-Test-Evidence`, thư mục `extension-repo/`. Kiểm kho còn riêng tư trước khi đẩy. Kho công khai chỉ nhận ảnh và video đã lọc trong `tests/test app/<phiên bản>/`.
+    - Không đẩy mật khẩu, token, cookie, khoá ký, kể cả vào kho riêng tư. Che địa chỉ IP, email, số máy trong nhật ký.
+    - So số tệp và mã băm giữa GitHub và máy, đưa danh sách cho chủ dự án duyệt, rồi mới xoá.
+    - Gỡ liên kết (junction) trỏ vào `_work\deps` trước khi xoá worktree, nếu không sẽ xoá luôn thư viện của dự án.
+    - Luôn giữ khoá ký, `keystore.properties`, tệp Excel, NOTES. Khoá ký cần có bản sao ở ngoài máy.
+31. **(Chủ dự án, 25/12/2026) Video phải phát bằng trình phát của ứng dụng, không qua WebView.**
