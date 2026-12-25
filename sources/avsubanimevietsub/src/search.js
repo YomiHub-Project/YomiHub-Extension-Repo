@@ -2,14 +2,6 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 
-// 0.1.2: tìm kiếm nhiều tầng. API (KKPhim) chỉ khớp tên tiếng Việt / tiếng Anh, không khớp tên romaji
-// ("Yasei no Last Boss ga Arawareta! 2nd Season" → 0 kết quả, log YomiHub 06–10/12). Trang AnimeVietsub
-// (animevietsub.zone, tìm bằng /tim-kiem/<từ+khoá>/) khớp romaji và có tên tiếng Anh ở .SubTitle → dùng tên đó
-// tìm lại trên API để vẫn phát luồng m3u8 trực tiếp. Không còn ném lỗi "không kết nối … tên miền dự phòng".
-var S_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-// Chỉ tên miền còn sống (13/12/2026: .news/.best/.bid/.sale/.nl hết giờ kết nối 10 s mỗi miền → bỏ khỏi vòng tìm).
-var SITE_DOMAINS = ['https://animevietsub.zone'];
-
 // AniList GraphQL công khai: đổi tên romaji → tên tiếng Anh / tên khác để khớp API (API chỉ khớp tên Việt/Anh).
 function anilistNames(q) {
   var names = [];
@@ -20,7 +12,7 @@ function anilistNames(q) {
     });
     var r = fetch('https://graphql.anilist.co', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': S_UA },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0' },
       body: body
     });
     if (!r || !r.ok) return names;
@@ -34,36 +26,6 @@ function anilistNames(q) {
     }
   } catch (e) {}
   return names;
-}
-
-function apiSearch(q, p) {
-  if (!q) return null;
-  try {
-    var res = fetch(API_URL + '/api/v1/search?q=' + encodeURIComponent(q) + '&page=' + (p || 1), {
-      headers: { 'User-Agent': S_UA }
-    });
-    if (!res || !res.ok) return null;
-    var d = JSON.parse(res.text());
-    var mv = d && d.data && d.data.movies;
-    if (!mv || !mv.data || !mv.data.length) return null;
-    var items = [];
-    for (var i = 0; i < mv.data.length; i++) {
-      var m = mv.data[i];
-      if (!m || !m.slug) continue;
-      var cover = m.poster_url || m.thumb_url || '';
-      if (cover && cover.indexOf('http') !== 0) cover = API_URL + cover;
-      items.push({
-        name: m.name,
-        link: BASE_URL + '/phim/' + m.slug,
-        cover: cover,
-        description: [m.origin_name, m.episode_current].filter(function (x) { return x; }).join(' • '),
-        host: BASE_URL
-      });
-    }
-    return items.length ? { items: items, hasNext: mv.current_page < mv.last_page } : null;
-  } catch (e) {
-    return null;
-  }
 }
 
 function cleanQuery(q) {
@@ -89,145 +51,26 @@ function variants(name) {
   return out;
 }
 
-function apiSearchAny(name) {
-  var v = variants(name);
-  for (var i = 0; i < v.length; i++) {
-    var r = apiSearch(v[i], 1);
-    if (r) return r;
-  }
-  return null;
-}
+function apiFind(q, p) { try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
 
-function siteGet(url, dom) {
-  try {
-    var r = fetch(url, { headers: { 'User-Agent': S_UA, 'Referer': dom + '/' } });
-    if (r && r.ok) {
-      var t = r.text();
-      if (t && !/cf_chl|challenge-platform|Just a moment/i.test(t)) return Html.parse(t, url);
-    }
-  } catch (e) {}
-  return null;
-}
-
-function siteSearch(q) {
-  if (!q) return null;
-  var kw = encodeURIComponent(q).replace(/%20/g, '+');
-  for (var i = 0; i < SITE_DOMAINS.length; i++) {
-    var dom = SITE_DOMAINS[i];
-    var doc = siteGet(dom + '/tim-kiem/' + kw + '/', dom);
-    if (!doc) continue;
-    var els = doc.select('.TPostMv');
-    var out = [];
-    var seen = {};
-    for (var j = 0; j < els.size(); j++) {
-      var el = els.get(j);
-      var a = el.select('a').first();
-      if (!a) continue;
-      var href = a.attr('href');
-      if (!href || seen[href]) continue;
-      seen[href] = true;
-      if (href.indexOf('http') !== 0) href = dom + (href.charAt(0) === '/' ? '' : '/') + href;
-      var t = el.select('.Title').first();
-      var img = el.select('img').first();
-      out.push({
-        name: (t ? t.text() : a.attr('title') || '').trim(),
-        link: href,
-        cover: img ? (img.attr('src') || img.attr('data-src') || '') : '',
-        description: 'AnimeVietsub',
-        host: dom
-      });
-    }
-    if (out.length) return { dom: dom, items: out };
-  }
-  return null;
-}
-
-function siteAltNames(item, dom) {
-  var names = [];
-  var doc = siteGet(item.link, dom);
-  if (!doc) return names;
-  var sub = doc.select('.SubTitle').first();
-  if (sub && sub.text()) names.push(sub.text().trim());
-  var h1 = doc.select('h1.Title').first();
-  if (h1 && h1.text()) names.push(h1.text().trim());
-  return names;
-}
-
+// 1. ô tìm của trang (khớp romaji, không dấu); 2. JSON công khai; 3. tên khác từ AniList.
 function execute(q, page) {
-  var p = C.page(page);
-  var keyword = String(q || '').trim();
-  if (!keyword) return Response.success([]);
-
-  // 1. API như cũ (giữ phân trang)
-  var r = apiSearch(keyword, p);
-  if (r) return Response.success(r.items, C.next(r.hasNext, p));
+  var p = C.page(page), key = String(q || '').trim(), r, i, k, items;
+  if (!key) return Response.success([]);
+  try {
+    var path = '/tim-kiem/' + encodeURIComponent(key.replace(/[\/?#%]+/g, ' ').trim()).replace(/%20/g, '+') + '/', doc = siteDoc(path + (p > 1 ? 'trang-' + p + '.html' : ''));
+    items = siteItems(doc);
+    if (items.length) return Response.success(items, C.next(doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0, p));
+  } catch (e) {}
+  r = apiFind(key, p);
+  if (r) return Response.success(r.list.map(movieItem), C.next(r.more, p));
   if (p > 1) return Response.success([]);
-
-  var items = [];
-  var seen = {};
-  function add(list, max) {
-    for (var i = 0; i < list.length && (!max || i < max); i++) {
-      if (!seen[list[i].link]) {
-        seen[list[i].link] = true;
-        items.push(list[i]);
-      }
-    }
+  var tries = variants(key);
+  for (i = 0; i < tries.length; i++) if ((r = apiFind(tries[i], 1))) return Response.success(r.list.map(movieItem));
+  var names = anilistNames(cleanQuery(key) || key);
+  for (i = 0; i < names.length && i < 6; i++) {
+    var v = variants(names[i]);
+    for (k = 0; k < v.length; k++) if ((r = apiFind(v[k], 1))) return Response.success(r.list.map(movieItem));
   }
-
-  // 2. Bỏ đuôi mùa/phần/movie rồi tìm lại trên API
-  var cq = cleanQuery(keyword);
-  if (cq && cq.toLowerCase() !== keyword.toLowerCase()) {
-    r = apiSearch(cq, 1);
-    if (r) add(r.items);
-  }
-
-  // 3. AniList: tên tiếng Anh / tên khác → API
-  if (!items.length) {
-    var qv = variants(keyword);
-    var al = [];
-    for (var b = 0; b < qv.length && !al.length && b < 4; b++) al = anilistNames(qv[b]);
-    for (var a = 0; a < al.length && items.length < 8; a++) {
-      var ra = apiSearchAny(al[a]);
-      if (ra) add(ra.items, 4);
-    }
-  }
-
-  // 4. Tìm trên trang AnimeVietsub (khớp romaji) → tên Anh/Việt → API. Một yêu cầu thường; trang chặn thì bỏ qua.
-  var s = null;
-  if (!items.length) {
-    s = siteSearch(keyword) || (cq && cq !== keyword ? siteSearch(cq) : null);
-    if (s) {
-      for (var i = 0; i < s.items.length && i < 2 && items.length < 8; i++) {
-        var cands = [s.items[i].name].concat(siteAltNames(s.items[i], s.dom));
-        for (var k = 0; k < cands.length; k++) {
-          var c = cands[k];
-          var rr = apiSearchAny(c);
-          if (rr) { add(rr.items, 4); break; }
-        }
-      }
-    }
-  }
-
-  // 5. Không ánh xạ được sang API → trả kết quả của trang (không báo lỗi)
-  if (!items.length && s) add(s.items);
-
-  // 6. Dự phòng cũ: movies.xml của tên miền đang chọn
-  if (!items.length) {
-    try {
-      var rXml = fetchWithDomainFallback('/movies.xml');
-      var docXml = rXml.html();
-      var itemEls = docXml.select('item');
-      var kLower = (cq || keyword).toLowerCase();
-      for (var x = 0; x < itemEls.size() && items.length < 30; x++) {
-        var el = itemEls.get(x);
-        var title = el.select('title').text();
-        var link = el.select('link').text() || el.select('guid').text();
-        if (title && link && title.toLowerCase().indexOf(kLower) !== -1) {
-          add([{ name: title.trim(), link: C.fix(link.trim()), cover: '', description: '', host: BASE_URL }]);
-        }
-      }
-    } catch (e) {}
-  }
-
-  return Response.success(items);
+  return Response.success([]);
 }

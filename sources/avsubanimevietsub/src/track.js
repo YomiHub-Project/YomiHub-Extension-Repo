@@ -56,22 +56,15 @@ function resolveTrack(url, depth) {
   var doc = null;
   var pageUrl = url;
   try {
-    if (/^https?:\/\/[^\/]*(?:animevietsub|animevsub)/i.test(url) || !/^https?:\/\//i.test(url)) {
-      var res = fetchWithDomainFallback(url);
-      html = res.text();
-      doc = res.html();
-      pageUrl = res.url || url;
-    } else {
-      var rExt = fetch(url, {
-        headers: {
-          'User-Agent': UA,
-          'Referer': BASE_URL + '/'
-        }
-      });
-      if (rExt && rExt.ok) {
-        html = rExt.text();
-        doc = Html.parse(html, url);
+    var rExt = fetch(url, {
+      headers: {
+        'User-Agent': UA,
+        'Referer': BASE_URL + '/'
       }
+    });
+    if (rExt && rExt.ok) {
+      html = rExt.text();
+      doc = Html.parse(html, url);
     }
   } catch (e) {}
 

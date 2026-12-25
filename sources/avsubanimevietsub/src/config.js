@@ -1,95 +1,57 @@
-var BACKUP_DOMAINS = [
-  "https://animevsub.co.uk",
-  "https://animevietsub.bid",
-  "https://animevietsub.tv",
-  "https://animevietsub.fan",
-  "https://animevietsub.moe",
-  "https://animevietsub.cc",
-  "https://animevietsub.vip",
-  "https://animevietsub.sale",
-  "https://animevietsub.nl",
-  "https://animevietsub.zone",
-  "https://animevietsub.news",
-  "https://animevietsub.best"
-];
-var BASE_URL = BACKUP_DOMAINS[0];
+var BASE_URL = "https://animevietsub.zone";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && String(DOMAIN_CUSTOM).trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
   } else if (typeof DOMAIN !== 'undefined' && DOMAIN && String(DOMAIN).trim()) {
     BASE_URL = String(DOMAIN).trim().replace(/\/+$/, "");
   }
-  if (BASE_URL && BACKUP_DOMAINS.indexOf(BASE_URL) === -1) {
-    BACKUP_DOMAINS.unshift(BASE_URL);
-  }
 } catch (e) {}
+// 0.1.4 (25/12/2026): trang của AVSub là animevietsub.zone (animevsub.* thuộc AnimeHay). Hai nguồn dữ liệu:
+//  1. Trang animevietsub: link /phim/<tên>-a<số>/ — danh sách, thể loại, tìm kiếm, đủ tập. Trang chỉ nhận trình duyệt, nơi khác
+//     có thể bị 403; khi đó báo CLOUDFLARE để người dùng mở WebView, không vượt.
+//  2. JSON công khai anime-api.clubc.org: link /phim/<tên>-<số dài> (thư viện của các bản trước) và luồng .m3u8 để phát.
 var API_URL = "https://anime-api.clubc.org";
+var G = {};
+var TABS = [["Mới cập nhật", "/"], ["Đang chiếu", "/danh-sach/list-dang-chieu/"], ["Anime bộ", "/anime-bo/"], ["Anime lẻ", "/anime-le/"], ["Trọn bộ", "/danh-sach/list-tron-bo/"], ["Hoạt hình Trung Quốc", "/hoat-hinh-trung-quoc/"], ["Sắp chiếu", "/anime-sap-chieu/"]];
 
-var G = {
-  "tabs": {
-    "Mới cập nhật": "/[?page={p}]"
-  },
-  "search": "/tim-kiem?keyword={q}[&page={p}]",
-  "item": ".item, .film-item, .flw-item",
-  "title": ".title || .name || h3 || a@title",
-  "link": "a@href",
-  "cover": "img@src || img@data-src",
-  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]"
-};
-
-// Auto-switch domain helper for TLS handshake EOF / ENOTFOUND / network errors
-function fetchWithDomainFallback(pathOrUrl, opt) {
-  opt = opt || {};
-  var headers = opt.headers || {};
-  headers['User-Agent'] = headers['User-Agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-
-  var isAbs = /^https?:\/\//i.test(pathOrUrl);
-  var path = isAbs ? pathOrUrl.replace(/^https?:\/\/[^\/]+/i, '') : pathOrUrl;
-  if (!path || path.charAt(0) !== '/') path = '/' + path;
-
-  var domList = BACKUP_DOMAINS.slice();
-  if (isAbs) {
-    var m = /^https?:\/\/[^\/]+/i.exec(pathOrUrl);
-    if (m && domList.indexOf(m[0]) === -1) domList.unshift(m[0]);
-  }
-
-  var lastErr = null;
-  var hadCf = false;
-  for (var i = 0; i < domList.length; i++) {
-    var dom = domList[i];
-    var targetUrl = dom + path;
-    try {
-      headers['Referer'] = dom + '/';
-      var res = fetch(targetUrl, {
-        method: opt.method || 'GET',
-        headers: headers,
-        body: opt.body
-      });
-      if (res && res.ok) {
-        var text = res.text();
-        BASE_URL = dom;
-        return {
-          ok: true,
-          status: res.status,
-          text: function () { return text; },
-          html: function () { return Html.parse(text, targetUrl); },
-          url: targetUrl
-        };
-      }
-      if (res && (res.status === 403 || res.status === 503)) {
-        var cfText = res.text() || '';
-        if (/cf_chl|challenge-platform|Just a moment|Attention Required|cf-turnstile|Verifying you are human/i.test(cfText)) {
-          hadCf = true;
-          continue;
-        }
-      }
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-
-  if (hadCf) {
-    throw new Error('CLOUDFLARE: Trang AnimeVietsub yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng để tiếp tục.');
-  }
-  throw new Error('Không thể kết nối đến máy chủ AnimeVietsub sau khi thử các tên miền dự phòng: ' + (lastErr ? lastErr.message : 'HTTP lỗi'));
+function apiData(path) {
+  var res = fetch(API_URL + '/api/v1/' + path, { headers: { 'Accept': 'application/json' } });
+  if (!res || !res.ok) throw new Error('AVSub: máy chủ dữ liệu trả HTTP ' + (res ? res.status : 0));
+  return JSON.parse(res.text()).data || {};
 }
+function movieItem(m) {
+  var cover = m.poster_url || m.thumb_url || '';
+  if (cover && cover.indexOf('http') !== 0) cover = API_URL + cover;
+  return { name: m.name, link: BASE_URL + '/phim/' + m.slug, cover: cover, description: [m.origin_name, m.episode_current].filter(function (x) { return x; }).join(' • '), host: BASE_URL };
+}
+// Máy chủ tìm coi "d" khác "đ": "dao hai tac" → 0 kết quả, "đao hai tac" → đúng phim. Gõ không dấu thì thử lại với đ đầu từ.
+function apiSearch(q, p) {
+  var mv = apiData('search?q=' + encodeURIComponent(q) + '&page=' + p).movies || {};
+  if (!(mv.data || []).length && /(^|\s)d/i.test(q)) mv = apiData('search?q=' + encodeURIComponent(q.replace(/(^|\s)d/gi, '$1đ')) + '&page=' + p).movies || {};
+  return { list: mv.data || [], more: mv.current_page < mv.last_page };
+}
+function slugify(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function pathOf(url) { return String(url || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/[?#].*$/, '') || '/'; }
+function isSite(url) { return /\/phim\/[^\/]+-a\d+(\/|$)/.test(pathOf(url)); }
+function siteDoc(path) {
+  var url = BASE_URL + path, res = fetch(url, { headers: { 'Referer': BASE_URL + '/' } });
+  if (res && res.ok) return Html.parse(res.text(), url);
+  if (res && (res.status === 403 || res.status === 503)) throw new Error('CLOUDFLARE: AnimeVietsub chỉ cho trình duyệt vào. Mở nguồn bằng WebView trong ứng dụng rồi tải lại.');
+  throw new Error('AVSub: không mở được ' + BASE_URL + ' (HTTP ' + (res ? res.status : 0) + ')');
+}
+function siteItems(doc) {
+  var els = doc.select('.TPostMv'), out = [], seen = {};
+  for (var i = 0; i < els.size(); i++) {
+    var a = els.get(i).select('a[href*="/phim/"]').first(), img = els.get(i).select('img').first();
+    if (!a) continue;
+    var path = pathOf(a.attr('href')), t = els.get(i).select('.Title').first(), name = String((t ? t.text() : '') || a.attr('title') || '').trim();
+    if (!name || seen[path]) continue;
+    seen[path] = 1;
+    var ep = els.get(i).select('.mli-eps, .AAIco-access_time').first();
+    out.push({ name: name, link: BASE_URL + path, cover: img ? C.fix(img.attr('data-src') || img.attr('src') || '') : '', description: ep ? String(ep.text() || '').trim() : '', host: BASE_URL });
+  }
+  return out;
+}
+function apiSlug(url) { return (/\/phim\/([^\/?#]+-\d{6,})/.exec(url) || [])[1] || ''; }

@@ -2,11 +2,11 @@
   "metadata": {
     "name": "AVSub – AnimeVietsub",
     "author": "Kiritokmn",
-    "version": 14,
+    "version": 15,
     "source": "https://animevsub.co.uk",
     "description": "AVSub – AnimeVietsub — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "(animevietsub|animevsub)",
+    "regexp": "animevietsub\\.",
     "type": "video",
     "nsfw": false
   },
@@ -16,33 +16,36 @@
     "detail": "detail.js",
     "toc": "toc.js",
     "chap": "chap.js",
-    "track": "track.js"
+    "track": "track.js",
+    "genre": "genre.js"
   },
   "config": {
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://animevsub.co.uk",
+      "default": "https://animevietsub.zone",
+      "moved": {
+        "https://animevsub.co.uk": "https://animevietsub.zone",
+        "https://animevietsub.tv": "https://animevietsub.zone",
+        "https://animevietsub.fan": "https://animevietsub.zone",
+        "https://animevietsub.moe": "https://animevietsub.zone",
+        "https://animevietsub.cc": "https://animevietsub.zone",
+        "https://animevietsub.vip": "https://animevietsub.zone"
+      },
       "values": [
-        "https://animevsub.co.uk",
-        "https://animevietsub.bid",
-        "https://animevietsub.tv",
-        "https://animevietsub.fan",
-        "https://animevietsub.moe",
-        "https://animevietsub.cc",
-        "https://animevietsub.vip",
-        "https://animevietsub.sale",
-        "https://animevietsub.nl",
         "https://animevietsub.zone",
+        "https://animevietsub.nl",
         "https://animevietsub.news",
-        "https://animevietsub.best"
+        "https://animevietsub.best",
+        "https://animevietsub.bid",
+        "https://animevietsub.sale"
       ],
       "mode": "select",
       "format": "text"
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://animevsub.co.uk) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://animevietsub.zone) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

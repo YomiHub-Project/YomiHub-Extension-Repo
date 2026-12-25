@@ -1,88 +1,28 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-
+function names(list) {
+  return (Array.isArray(list) ? list : []).map(function (x) { return String((x && x.name) || x || '').trim(); }).filter(function (n) { return n && n.toLowerCase() !== 'đang cập nhật'; });
+}
+function siteDetail(url) {
+  var doc = siteDoc(pathOf(url).replace(/\/?$/, '/')), one = function (q) { var e = doc.select(q).first(); return e ? String(e.text() || '').replace(/\s+/g, ' ').trim() : ''; };
+  var img = doc.select('.Image img, .TPost img').first(), li = doc.select('.InfoList li'), genres = [], author = '', status = '';
+  for (var i = 0; i < li.size(); i++) {
+    var t = String(li.get(i).text() || '').replace(/\s+/g, ' ').trim();
+    if (/^Thể loại/i.test(t)) genres = t.replace(/^[^:]*:/, '').split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+    if (/^Đạo diễn/i.test(t)) author = t.replace(/^[^:]*:/, '').trim();
+    if (/^Trạng thái/i.test(t)) status = t.replace(/^[^:]*:/, '').trim();
+  }
+  return Response.success({ name: one('h1.Title') || one('h1'), cover: img ? C.fix(img.attr('data-src') || img.attr('src') || '') : '', author: author, description: [one('.SubTitle'), one('.Description')].filter(function (x) { return x; }).join('\n\n'), detail: status, ongoing: /đang chiếu|cập nhật/i.test(status), genres: genres, url: url });
+}
 function execute(url) {
-  var slugMatch = /[\/=]([^\/?#]+-[0-9]+)/.exec(url) || /\/phim\/([^\/?#]+)/.exec(url);
-  var slug = slugMatch ? slugMatch[1] : '';
-
-  // 1. Try Anime-API first
-  if (slug) {
-    try {
-      var resApi = fetch(API_URL + '/api/v1/movie/' + slug, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-        }
-      });
-      if (resApi && resApi.ok) {
-        var d = JSON.parse(resApi.text());
-        var m = (d.data && d.data.movie) ? d.data.movie : null;
-        if (m && m.name) {
-          var cover = m.poster_url || m.thumb_url || '';
-          if (cover && cover.indexOf('http') !== 0) cover = API_URL + cover;
-          var genres = [];
-          if (m.categories && m.categories.length) {
-            for (var i = 0; i < m.categories.length; i++) {
-              if (m.categories[i] && m.categories[i].name) genres.push(m.categories[i].name);
-            }
-          }
-          var fmtNames = function (arr) {
-            if (!arr) return '';
-            if (typeof arr === 'string') return arr.trim();
-            if (!Array.isArray(arr)) return arr.name ? String(arr.name).trim() : '';
-            var out = [];
-            for (var k = 0; k < arr.length; k++) {
-              var n = typeof arr[k] === 'string' ? arr[k] : (arr[k] && arr[k].name ? arr[k].name : '');
-              n = String(n || '').trim();
-              if (n && n.toLowerCase() !== 'đang cập nhật' && out.indexOf(n) === -1) out.push(n);
-            }
-            return out.slice(0, 5).join(', ');
-          };
-          var author = fmtNames(m.directors) || fmtNames(m.actors) || 'AnimeVietsub';
-          return Response.success({
-            name: m.name,
-            cover: cover,
-            author: author,
-            description: (m.content || m.content2 || '').replace(/<[^>]+>/g, '').trim(),
-            detail: m.episode_current ? ('Tiến độ: ' + m.episode_current) : '',
-            ongoing: m.status === 'ongoing',
-            genres: genres,
-            url: url
-          });
-        }
-      }
-    } catch (e) {}
-  }
-
-  // 2. Fallback: HTML parsing
-  var res = fetchWithDomainFallback(url);
-  var doc = res.html();
-
-  var name = doc.select('h1, .title, .film-name').text();
-  if (!name) name = doc.select('meta[property="og:title"]').attr('content');
-  if (name) name = name.replace(/^Xem Phim\s+/i, '').replace(/\s+-\s+Anime.*$/i, '').trim();
-
-  var cover = doc.select('.film-poster-img, .thumb img').attr('src');
-  if (!cover) cover = doc.select('meta[property="og:image"]').attr('content');
-
-  var desc = doc.select('.film-description, .description, #film-content').text();
-  if (!desc) desc = doc.select('meta[property="og:description"]').attr('content');
-
-  var genresHtml = [];
-  var genreEls = doc.select('a[href*="/the-loai/"]');
-  for (var i = 0; i < genreEls.size(); i++) {
-    var g = genreEls.get(i).text();
-    if (g && genresHtml.indexOf(g) === -1) genresHtml.push(g);
-  }
-
+  if (isSite(url)) return siteDetail(url);
+  var slug = apiSlug(url), m = slug ? apiData('movie/' + slug).movie : null;
+  if (!m || !m.name) return Response.error('AVSub: không tìm thấy phim này. Hãy tìm lại theo tên.');
   return Response.success({
-    name: name || 'AnimeVietsub',
-    cover: C.fix(cover),
-    author: 'AnimeVietsub',
-    description: desc || '',
-    detail: '',
-    ongoing: true,
-    genres: genresHtml,
-    url: url
+    name: m.name, cover: movieItem(m).cover, author: (names(m.directors).length ? names(m.directors) : names(m.actors)).slice(0, 5).join(', '),
+    description: String(m.content || '').replace(/<[^>]+>/g, '').trim(),
+    detail: m.episode_current ? 'Tiến độ: ' + m.episode_current : '',
+    ongoing: m.status === 'ongoing', genres: names(m.categories), url: url
   });
 }
