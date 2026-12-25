@@ -25,6 +25,9 @@ function ttList(path, page) {
   var n = C.page(page);
   var d = ttJson(path + (path.indexOf('?') >= 0 ? '&' : '?') + 'page=' + n);
   var items = ttItems(d);
-  return Response.success(items, C.next(!!(d && d.next) && items.length > 0, page));
+  var psm = /[?&]page_size=(\d+)/.exec(path);
+  var ps = psm ? parseInt(psm[1], 10) : (items.length || 24);
+  var hasMore = !!(d && d.next) || (!!(d && typeof d.count === 'number') && n * ps < d.count);
+  return Response.success(items, C.next(hasMore && items.length > 0, page));
 }
 function ttEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

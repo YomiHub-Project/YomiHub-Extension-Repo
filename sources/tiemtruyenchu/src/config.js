@@ -1,14 +1,5 @@
 var BASE_URL = "https://kychitoge.pages.dev";
 
-var Response = {
-    success: function(data, data2) {
-        return JSON.stringify({ code: 0, data: data, data2: data2 });
-    },
-    error: function(data) {
-        return JSON.stringify({ code: 1, data: data });
-    }
-};
-
 function cleanText(text) {
     if (text === undefined || text === null) return "";
     return String(text).replace(/\s+/g, " ").trim();

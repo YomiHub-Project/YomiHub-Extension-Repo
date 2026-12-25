@@ -1,4 +1,6 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-function execute(key, page) { return X.search(key, page); }
+function execute(key, page) {
+  return Response.error('BẢO VỆ: ' + BASE_URL + ' (阅评说) là trang đánh giá/xếp hạng sách, không lưu nội dung chương truyện.');
+}
