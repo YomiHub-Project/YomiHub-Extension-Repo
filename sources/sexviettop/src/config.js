@@ -1,6 +1,6 @@
 var BACKUP_DOMAINS = [
+  "https://xemphimsexviet.com", // 0.1.4: tên miền còn mở được đứng đầu, tránh chờ hết giờ
   "https://sexviet247.ink",
-  "https://xemphimsexviet.com",
   "https://sexviettuyenchon.com",
   "https://sexvietnam69.com",
   "https://phimsexviet113.com",

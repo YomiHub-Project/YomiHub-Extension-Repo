@@ -2,7 +2,7 @@
   "metadata": {
     "name": "SexVietTop",
     "author": "Kiritokmn",
-    "version": 13,
+    "version": 14,
     "source": "https://sexviet247.ink",
     "description": "SexVietTop — YomiHub Extension Repo",
     "locale": "vi",
@@ -22,10 +22,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://sexviet247.ink",
+      "default": "https://xemphimsexviet.com",
+      "moved": {
+        "https://sexviet247.ink": "https://xemphimsexviet.com"
+      },
       "values": [
-        "https://sexviet247.ink",
         "https://xemphimsexviet.com",
+        "https://sexviet247.ink",
         "https://sexviettuyenchon.com",
         "https://sexvietnam69.com",
         "https://phimsexviet113.com",
