@@ -9,6 +9,7 @@ var G = {
  "title": "img@alt || a@title || a",
  "link": "a@href",
  "d_title": "h1 || meta[property=og:title]@content",
+ "d_author": "meta[property=og:novel:author]@content || meta[name=author]@content || .item-info-author",
  "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
  "d_desc": "meta[name=description]@content",
  "ch_list": "#chapters a.episode_li",

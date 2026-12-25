@@ -2,7 +2,7 @@
   "metadata": {
     "name": "LOFTER",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://www.sudugu520.com",
     "description": "LOFTER — YomiHub Extension Repo",
     "locale": "zh-CN",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",
