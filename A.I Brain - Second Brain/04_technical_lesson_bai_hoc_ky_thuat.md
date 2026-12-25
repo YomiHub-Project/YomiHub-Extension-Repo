@@ -111,3 +111,6 @@
 - **(0.1.4) Trong `lib/`, `forEach` có `fetch` bên trong không được chờ** khi dựng bản async: dùng vòng `for`.
 - **(0.1.4) Kiểm tên miền theo sheet Main trước khi đổi:** `animevsub.fm` là của AnimeHay, `animevietsub.*` là của AVSub.
 - **(0.1.4) Đổi `runtime/`, `lib/` hoặc `hosts/` thì tăng version mọi nguồn một lần** ở cuối, so với bản đã phát hành.
+- **(0.1.4) `node_modules` của worktree là liên kết tới `_work/deps`:** gỡ bằng PowerShell `[IO.Directory]::Delete($path, $false)`, không xoá đệ quy. Gọi `cmd rmdir` từ Git Bash bị sai dấu nháy.
+- **(0.1.4) `aidoku-build.mjs --no-build` làm trống `repo/aidoku`:** chạy xong phải `git restore repo/aidoku`.
+- **(0.1.4) Node trên Windows:** gọi `process.exit()` ngay sau `fetch` có thể lỗi assertion; đặt `process.exitCode` rồi để tiến trình tự kết thúc.
