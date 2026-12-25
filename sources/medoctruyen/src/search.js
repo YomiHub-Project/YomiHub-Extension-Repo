@@ -2,8 +2,17 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 function execute(key, page) {
-  if (C.isUrl(key)) return X.search(key, page);
   var p = C.page(page);
+  if (C.isUrl(key)) {
+    var genre = MEDOC.genreFromUrl(key);
+    if (genre) {
+      return MEDOC.mapStoryList(
+        MEDOC.api('/api/stories?genre=' + C.enc(genre) + '&page=' + p + '&page_size=20'),
+        p
+      );
+    }
+    return Response.error('URL tìm kiếm/lọc không được hỗ trợ');
+  }
   var result = C.json(BASE_URL + '/api/stories?q=' + C.enc(key) + '&page=' + p + '&page_size=20');
   if (!result || !Array.isArray(result.data) || !result.pagination ||
       typeof result.pagination.total_pages !== 'number' ||
