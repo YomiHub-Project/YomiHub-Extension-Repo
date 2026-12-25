@@ -2,7 +2,8 @@ var BASE_URL = "https://webtruyenchu.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/danh-sach?sapXep=cap_nhat[&page={p}]",
+  "Hoàn thành": "/danh-sach?trangThai=HOAN_THANH[&page={p}]"
  },
  "search": "/tim-kiem?q={q}",
  "ch_list": "ol.divide-y.divide-zinc-100 a",

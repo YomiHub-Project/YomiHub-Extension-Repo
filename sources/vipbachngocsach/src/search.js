@@ -8,7 +8,7 @@ function execute(key, page) {
             page: page,
         }
     });
-    if (response.ok) {
+    if (response && response.ok) {
         let json = response.json();
         let currentPage = json.current_page;
         let lastPage = json.last_page;
@@ -25,8 +25,8 @@ function execute(key, page) {
         if (currentPage < lastPage) {
             return Response.success(books, (currentPage + 1) + "");
         }
-
         return Response.success(books);
     }
-    return null;
+    let st = response ? response.status : 0;
+    return Response.error("KẾT NỐI: Không kết nối được máy chủ tìm kiếm BNSVIP (" + BASE_URL + ", HTTP " + st + ") — máy chủ/tên miền hiện ngừng hoạt động.");
 }

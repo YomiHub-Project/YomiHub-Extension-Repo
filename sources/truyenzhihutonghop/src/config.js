@@ -2,7 +2,9 @@ var BASE_URL = "https://truyendexuat.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/moi-cap-nhat/[page/{p}/]",
+  "Truyện mới": "/truyen-moi/[page/{p}/]",
+  "Đề cử": "/truyen-de-cu/[page/{p}/]"
  },
  "search": "/[page/{p}/]?s={q}&post_type=manga",
  "ch_list": "#chapterGrid a",
