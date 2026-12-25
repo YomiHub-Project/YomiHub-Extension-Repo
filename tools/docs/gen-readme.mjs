@@ -65,7 +65,7 @@ function fmtBytes(bytes) {
 }
 
 function assetDesc(name) {
-  if (name.includes('aniyomi-apks')) return 'Gói ZIP 44 APK Anime cho Aniyomi / *44 Anime APKs for Aniyomi*';
+  if (name.includes('aniyomi-apks')) return `Gói ZIP ${counts.movie} APK Anime cho Aniyomi / *${counts.movie} Anime APKs for Aniyomi*`;
   if (name.includes('tachiyomi-apks')) return 'Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs*';
   if (name.includes('nekoyomi-novel-apks')) return 'Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs*';
   if (name.includes('mangayomi-yomihub')) return 'Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle*';
