@@ -1,6 +1,22 @@
 # YomiHub Extension Repo — v0.1.4 (chưa phát hành)
 
+## Điểm mới
+- **Phim phát bằng trình phát của ứng dụng, không qua WebView:** khi trình phát của trang được bảo vệ, tiện ích tìm đúng phim, đúng phần, đúng tập ở các kho phim công khai (KKPhim, VSMOV, AnimeAPI). Có cho Phimmoi, GuPhim, HHPanda, Anime47 và AVSub. Phim không có ở kho công khai thì báo rõ, không mở nhầm phim khác.
+- **Thể loại thật của từng trang:** 114 nguồn đọc danh sách thể loại ngay trên trang; bỏ danh sách mẫu dùng chung ở mọi ứng dụng. Trang không có thể loại thì không hiện mục này.
+- **Bộ lọc:** lọc trạng thái chạy cả khi không nhập từ khoá; bộ lọc trong APK Aniyomi, Tachiyomi và Nekoyomi dùng danh sách của từng trang.
+- **APK mới** cho Aniyomi, Tachiyomi và Nekoyomi (0.1.3 → 0.1.4 chỉ cần bấm Cập nhật).
+
 ## Sửa lỗi nguồn
+- **AVSub:** đọc lại từ `animevietsub.zone`, đủ tập (Conan tới tập 1224), 47 thể loại, phụ đề.
+- **AnimeHay:** chuyển sang `animevsub.fm`, có 28 thể loại và năm, tìm được khi gõ không dấu.
+- **Anime47:** không còn đưa trang nhúng cho trình phát; ghép đúng phim và phần ở kho công khai.
+- **Phimmoi, GuPhim, PhimMoiHD:** chuyển sang `phimmoiw.co`, `guphim.cfd`, `phimmoihd.shop`.
+- **Hồng Quả:** danh sách và tập đọc lại được. **HayChill:** bỏ phim của menu khỏi kết quả tìm. **SexVietTop:** danh sách nhanh hơn.
+- **Sonako:** viết lại theo API của wiki, đủ mục lục, 18 thể loại.
+- **Dâm Cô Nương:** thể loại đúng theo trang, tìm kiếm và lọc trạng thái đúng, có trạng thái và tác giả.
+- **TruyenQQ:** tìm được khi gõ không dấu.
+- **LNReader:** hiện bìa, mục lục dài tải nhanh hơn.
+- **73 nguồn truyện tranh và tiểu thuyết** được sửa thêm hai đợt cùng Google Antigravity (Novel Next hoạt động lại).
 - **RoPhim:** `rophim.mobile` là tên miền mặc định (trang `www.rophim.info` nay chuyển hướng sang đây). Nhà mạng Việt Nam chặn các tên miền cũ nên phim quay khoảng 90 giây rồi báo trống. Tên miền cũ vẫn chọn được trong cài đặt tiện ích; lịch sử xem không đổi. Riêng `www.rophimhd.com` nay chỉ còn trang giới thiệu không có phim (khi bật WARP thì hiện "Không có kết quả"), nên lựa chọn này tự chuyển sang `rophim.mobile`. Phim đã lưu trong thư viện từ bản trước (link kiểu cũ) cũng mở được: tiện ích tự dò sang trang và tập tương ứng. Sau khi làm mới phim, nút Webview và Chia sẻ mở đúng trang mới.
 - **NguonC:** trang đã bỏ danh sách "Phim đang chiếu", nên mục Mới nhất hiện "Không có kết quả". Mục này nay lấy danh sách Phim bộ.
 - **TruyenQQ:** hiện lại tên truyện ở trang chi tiết (trang đổi thẻ tiêu đề).
@@ -8,8 +24,10 @@
 - **Trạng thái:** RoPhim hoạt động lại. Alicesw: nội dung chương nay chỉ đọc được bằng trình duyệt, hãy mở trong WebView. Deqixs: máy chủ của trang đang báo lỗi 500 (24/12/2026).
 - **Cài đặt tiện ích trong YomiHub/Mangayomi:** ô "Tên miền tuỳ chỉnh" không còn hiện hai lần (45 nguồn).
 
-## Phạm vi
-- Các sửa lỗi trên có cho **YomiHub, Mangayomi, LNReader, IReader, vBook, LeechText và Aidoku**. APK cho **Aniyomi, Tachiyomi và Nekoyomi** vẫn là bản 0.1.3, chưa có các sửa lỗi này.
+## Lưu ý
+- Có cho cả 9 ứng dụng: Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader, vBook, LeechText và Aidoku.
+- Anime47 khi đăng nhập và Sonako chưa được thử trong ứng dụng.
+- Dailymotion chưa phát được (máy chủ trả lỗi 403).
 
 ---
 

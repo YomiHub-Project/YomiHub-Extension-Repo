@@ -106,3 +106,8 @@
 - **(0.1.3) Chỉ mục Samsung TV (`anime_index.json`)** phải loại nguồn "(Ngừng hoạt động)" và gộp trùng theo tên tệp nguồn (bản `repo/yomihub/` thắng bản sinh tự động), nếu không TV hiện 2 mục cho cùng nguồn.
 - **(0.1.3) Nguồn chặn IP nước ngoài/nhà mạng (AnimeHay):** `run-tests` trên máy đo báo `HTTP 0` nhưng điện thoại VN vẫn tải và phát được → luôn xác nhận trên Note9 trước khi gắn nhãn `blocked`.
 - **(0.1.3) Bộ lọc APK Tachiyomi/Aniyomi:** nhóm "Thể Loại" trong APK là danh sách chung; `genre.js` động (VinaHentai 172, WebtoonScan 18) chỉ hiện ở tab thể loại vBook/YomiHub — việc 0.1.4.
+- **(0.1.4) Phim phải phát bằng trình phát của ứng dụng, không qua WebView** (quy tắc chủ dự án 25/12/2026). Trình phát của trang được bảo vệ thì dùng `lib/lib_public.js` để tìm cùng phim, phần, tập ở kho công khai; không có thì báo lỗi rõ, không vượt bảo vệ.
+- **(0.1.4) Không tạo danh sách thể loại mẫu.** Chỉ hiện thể loại đọc từ trang (`genre.js`); chủ dự án phát hiện mục sai trên Dâm Cô Nương.
+- **(0.1.4) Trong `lib/`, `forEach` có `fetch` bên trong không được chờ** khi dựng bản async: dùng vòng `for`.
+- **(0.1.4) Kiểm tên miền theo sheet Main trước khi đổi:** `animevsub.fm` là của AnimeHay, `animevietsub.*` là của AVSub.
+- **(0.1.4) Đổi `runtime/`, `lib/` hoặc `hosts/` thì tăng version mọi nguồn một lần** ở cuối, so với bản đã phát hành.
