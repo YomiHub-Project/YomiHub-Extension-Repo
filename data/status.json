@@ -30,14 +30,15 @@
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
     "doctruyentranhbl": "chương truyện chỉ mở khi đăng nhập Google (WP Manga Images Protection) — đăng nhập trong WebView",
-    "tiemtruyenchu": "trang demo riêng tư (Tiệm Truyện Chữ (Demo) — kychitoge.pages.dev), không đọc công khai",
+    "tiemtruyenchu": "tiemtruyenchu.cloud chuyển hướng sang trang đăng nhập, không đọc công khai được",
     "po18": "trang www.po18.tw đang tạm ngưng bảo trì hệ thống (thông báo POPO 02/12/2026); không kiểm tra được chương công khai",
     "mintteanovel": "chương truyện (kể cả chương 1) bị khoá đăng nhập (.lock-card)",
     "lohi": "lohi2.com là Next.js SPA, API api.lohi2.com/novel trả 403 authentication_required",
     "douban": "đọc thử chương 1 (/reader/ebook/.../toc/1) và truyện ngắn/essay công khai (/reader/essay/) chạy không cần đăng nhập (PASS 5/5); chương sách trả phí (toc/2+) yêu cầu đăng nhập tài khoản Douban",
     "tutienpro": "tutien.pro yêu cầu đăng nhập để đọc chương (API trả 403 Vui lòng đăng nhập để đọc chương); danh sách/tìm kiếm/mục lục chạy bình thường",
     "kwiky": "trang SPA (kwiky.com) không có danh sách video công khai; mọi endpoint /api/v1/*, /api/v2/*, /api/state/v1/{user,config} đều trả 401 Unauthorized khi chưa đăng nhập",
-    "anime47": "0.1.4 (25/12/2026): API của trang trả 401 PRIVATE_MODE nên luồng của chính trang cần tài khoản. Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 27 phim: 18 phát được)"
+    "anime47": "0.1.4 (25/12/2026): API của trang trả 401 PRIVATE_MODE nên luồng của chính trang cần tài khoản. Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 27 phim: 18 phát được)",
+    "novelpiaglobal": "chương đầu đọc miễn phí; chương sau cần tài khoản trả phí trên Novelpia Global"
   },
   "protected": {
     "alicesw": "24/12/2026: danh sách, tìm kiếm, chi tiết, mục lục chạy; nội dung chương trả 403 READER_TICKET_REQUIRED (trang bắt mở bằng trình duyệt) — đọc trong WebView",
@@ -54,7 +55,7 @@
     "69shuba": "69shuba.com/.cx bị Cloudflare 403 JS challenge (69shuba.tw Turnstile, 69shu.xyz ESA); tìm kiếm dùng Engine.newBrowser() chỉ chạy trên vBook",
     "69shurepoduongden": "trùng nguồn 69shuba.com, bị Cloudflare 403 JS challenge; tìm kiếm dùng Engine.newBrowser() chỉ chạy trên vBook",
     "minotruyen": "minotruyenv6.xyz / api.cloudkk-v2.xyz mã hoá nội dung chương tiểu thuyết trong ảnh PNG 69x69 (renderFromImage)",
-    "quykiep": "quykiep.com đã bỏ trang đọc chương online (/chuong-* 404), chỉ còn tải qua mã traffic (be-traffic.truyenchuhay.org)",
+    "quykiep": "quykiep.com đã gỡ đường dẫn danh sách, thể loại và tìm kiếm truyện chữ (404)",
     "truyenh": "truyenh.top: danh sách/mục lục chạy bình thường, trang chương bị Cloudflare Turnstile (403) — mở chương bằng WebView",
     "sonako": "sonako.fandom.com bị Cloudflare 403 JS challenge",
     "luvevaland": "luvevalandn2.co bị Cloudflare 403 — mở trong WebView",
@@ -68,7 +69,6 @@
     "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView",
     "cbhentai": "hentaicube.xyz / 2tencb.pro bị Cloudflare Turnstile (403) — mở trong WebView",
     "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView",
-    "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView",
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
     "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView",
     "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView",
@@ -76,7 +76,10 @@
     "phimmoi": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 30 phim: 28 phát được)",
     "allin1": "0.1.4 (25/12/2026): trang đòi xác minh JavaScript/cookie khi đọc chương; đọc bằng WebView",
     "blbattu": "0.1.4 (25/12/2026): ảnh chương được mã hoá (InitMangaEncryptedChapter); xem bằng WebView",
-    "dailymotion": "0.1.4 (25/12/2026): danh sách, tìm kiếm, chi tiết chạy; máy chủ luồng trả 403 cho trình phát ngoài trang nên chưa phát được"
+    "dailymotion": "0.1.4 (25/12/2026): danh sách, tìm kiếm, chi tiết chạy; máy chủ luồng trả 403 cho trình phát ngoài trang nên chưa phát được",
+    "stvappvi": "sangtacviet.com yêu cầu xác minh JavaScript/cookie để đọc chương (API trả mã 7); danh sách, tìm kiếm, mục lục chạy bình thường — mở chương bằng WebView",
+    "sobqg": "tìm kiếm đòi GeeTest CAPTCHA; danh sách, mục lục và đọc chương chạy bình thường",
+    "piaotianapp": "tìm kiếm và một số chương mới bị Cloudflare 403; danh sách, mục lục và chương cũ chạy bình thường"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",
