@@ -283,13 +283,8 @@ class DefaultExtension extends MProvider {
       if (s.player_type === "iframe" || !direct) return;
       videos.push({ url: s.url, originalUrl: s.url, quality: label, headers: { "Referer": yhBase(this) + "/", "User-Agent": YH_UA }, subtitles: subs });
     });
-    if (videos.length === 0 && streams.length > 0) {
-      streams.forEach((s, i) => {
-        if (!s.url) return;
-        const label = (s.server_name || s.label || s.provider || `Server ${i + 1}`) + ' (Web Player)';
-        videos.push({ url: s.url, originalUrl: s.url, quality: label, headers: { "Referer": yhBase(this) + "/", "User-Agent": YH_UA }, subtitles: [] });
-      });
-    }
+    // 0.1.4: an embedded web page is never handed to the player as a video
+    if (!videos.length && streams.length) throw new Error("Tập này trên Anime47 chỉ có trình phát nhúng, app không phát trực tiếp được.");
     return videos;
   }
   getFilterList() {
