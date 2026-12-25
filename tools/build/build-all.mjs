@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { asyncify, ASYNC_HELPERS } from './asyncify.mjs';
 import { makeZip } from './zip.mjs';
 
@@ -48,6 +49,16 @@ const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sources.json')
 const regById = Object.fromEntries(registry.map(r => [r.id, r]));
 const CF = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cloudflare.json'), 'utf8'));
 const STATUS = fs.existsSync(path.join(ROOT, 'data/status.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/status.json'), 'utf8')) : {};
+// 0.1.4: home tabs and genres of every source, saved by tools/gen/catalog.mjs, so the filter sheets show the site's own lists
+const CATALOG = fs.existsSync(path.join(ROOT, 'data/catalog.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8')) : {};
+const catalogOf = id => {
+  const c = CATALOG[id] || {}, m = {};
+  if (c.tabs && c.tabs.length) m.tabs = c.tabs.map(title => ({ title }));
+  if (c.genres && c.genres.length) m.genres = c.genres;
+  const f = path.join(ROOT, 'sources', id, 'src/search.js');
+  if (fs.existsSync(f) && /\b(?:filters|f)\.status\b/.test(fs.readFileSync(f, 'utf8'))) m.statusSearch = true;
+  return m;
+};
 const CF_IDS = new Set([...(CF.auto || []), ...(CF.interactive || []), ...(CF.ipblock || [])]);
 
 const TEST_RUNNER_TAIL = `
@@ -198,7 +209,7 @@ function generateScriptsModule(id, pj, dir, reg = {}) {
     id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version,
     config: pj.config || {}, configDefaults: cfgDefaults, itemType: ITEM_TYPE[md.type],
     short: !!reg.short, shorts: !!reg.short,
-    lnId: 'kiritokmn.' + id, lnIcon: '', lnVersion: '1.4.' + md.version,
+    lnId: 'kiritokmn.' + id, lnIcon: '', lnVersion: '1.4.' + md.version, ...catalogOf(id),
   };
   return `${needCrypto ? "import CryptoJS from 'crypto-js';\nglobalThis.CryptoJS = CryptoJS;\n" : ''}${ASYNC_HELPERS}\nexport const META = ${JSON.stringify(META)};\nexport const SCRIPTS = {\n${parts.join(',\n')}\n};\n`;
 }
@@ -241,14 +252,14 @@ function rhinoSourceFile(id, pj, dir) {
     parts.push(`${JSON.stringify(key)}: function (__env, __cfg) {\nreturn (function (${ENV_NAMES.join(', ')}) {\n${cfg}\nreturn (function () {\n${code}\nreturn typeof execute === 'function' ? execute : undefined;\n})();\n})(${ENV_NAMES.map(n => '__env.' + n).join(', ')});\n}`);
   }
   const md = pj.metadata;
-  const META = { id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version, config: pj.config || {}, configDefaults: Object.fromEntries(cfgKeys.map(k => [k, String((pj.config[k] || {}).default ?? '')])) };
+  const META = { id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version, config: pj.config || {}, configDefaults: Object.fromEntries(cfgKeys.map(k => [k, String((pj.config[k] || {}).default ?? '')])), ...catalogOf(id) };
   return `__register({ META: ${JSON.stringify(META)}, SCRIPTS: {\n${parts.join(',\n')}\n} });\n`;
 }
 const ANDROID = path.join(ROOT, 'android');
 // 0.0.5: one extension APK per source (own package / label / icon) so Aniyomi / Nekoyomi / Mihon can tell them apart.
 // versionCode = 1000 * APK_REV + plugin version. Bump APK_REV whenever the shared Android runtime changes
 // (android/shared, android/*/src/main/kotlin, runtime/engine.js, runtime/rhino-prelude.js, lib/*) so every APK gets an update.
-const APK_REV = 3; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
+const APK_REV = 4; // 0.1.4: packed tabs/genres, status filter; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
 const APK_LANG = { vi: 'vi', 'zh-CN': 'zh', zh: 'zh', en: 'en', ja: 'ja', all: 'all', global: 'all' };
 const APK_MODS = {
   anime: { pkg: 'eu.kanade.tachiyomi.animeextension', label: 'Aniyomi: ', ver: c => '14.' + c },
@@ -321,7 +332,7 @@ for (const id of ids) {
       fs.mkdirSync(path.join(GEN, 'aidoku'), { recursive: true });
       fs.writeFileSync(path.join(GEN, 'aidoku', id + '.js'), (needGbk ? `var __GBK_TABLE = ${JSON.stringify(GBK_TABLE)};\n` : '') + core + '\n' + AIDOKU_TAIL);
       const doms = ((pj.config || {}).DOMAIN || {}).values || [md.source];
-      akIndex.push({ id, name: md.name, lang: md.locale, type: md.type, nsfw: !!md.nsfw, version: md.version, source: md.source, domains: doms, author: md.author || '', icon: fs.existsSync(path.join(dir, 'icon.png')) ? path.join('sources', id, 'icon.png') : '' });
+      akIndex.push({ id, name: md.name, lang: md.locale, type: md.type, nsfw: !!md.nsfw, version: md.version, source: md.source, domains: doms, ...catalogOf(id), author: md.author || '', icon: fs.existsSync(path.join(dir, 'icon.png')) ? path.join('sources', id, 'icon.png') : '' });
     }
     mg = `const mangayomiSources = [${JSON.stringify(mgMeta)}];\n` + (needGbk ? `var __GBK_TABLE = ${JSON.stringify(GBK_TABLE)};\n` : '') + mg + '\n' + fs.readFileSync(path.join(ROOT, 'hosts/mangayomi.tail.js'), 'utf8');
     fs.writeFileSync(path.join(OUT, 'mangayomi', id + '.js'), mg);
@@ -413,6 +424,18 @@ if (!ONLY) {
     const tv = [...tvPick.values()].map(e => ({ ...e, pkg: e.pkg || ('yomihub.ext.' + tvBase(e)), tv: true }))
       .sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
     fs.mkdirSync(path.join(OUT, 'tv'), { recursive: true });
+    // 0.1.4 (issue #5): Samsung TVs of 2017-2021 run Chromium 47-76 → an ES5 copy of every listed source, with the few
+    // library functions those engines lack. The other apps keep the modern file (pkgPath).
+    const tvDir = path.join(OUT, 'tv');
+    for (const f of fs.readdirSync(tvDir)) if (f.endsWith('.js')) fs.rmSync(path.join(tvDir, f));
+    const poly = esbuild.transformSync(fs.readFileSync(path.join(ROOT, 'hosts/tv-polyfill.js'), 'utf8'), { minify: true, target: 'es5' }).code;
+    for (const e of tv) {
+      const src = fs.readFileSync(path.join(ROOT, e.pkgPath), 'utf8');
+      const code = poly + esbuild.transformSync(downlevelES5(src), { minifyWhitespace: true, minifySyntax: true, target: 'es5', legalComments: 'none', charset: 'utf8' }).code;
+      e.tvPkgPath = `repo/tv/${tvBase(e)}.js`;
+      e.tvSha256 = createHash('sha256').update(code).digest('hex');
+      fs.writeFileSync(path.join(ROOT, e.tvPkgPath), code);
+    }
     fs.writeFileSync(path.join(OUT, 'tv', 'anime_index.json'), JSON.stringify(tv));
     fs.writeFileSync(path.join(ROOT, 'anime_index.json'), JSON.stringify(tv));
     console.log(`samsung-tv: anime_index.json ${tv.length} sources`);

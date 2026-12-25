@@ -115,7 +115,7 @@ class DefaultExtension extends MProvider {
     out.push(sel('status', 'Tình Trạng', [['Tất Cả', ''], ['Đang Tiến Hành', 'ongoing'], ['Tạm Ngưng', 'hiatus'], ['Hoàn Thành', 'completed']]));
     const catOpts = [['Tất Cả', '']];
     if (Array.isArray(m.tabs) && m.tabs.length) {
-      m.tabs.forEach((t, i) => catOpts.push([String(t.title || t.name || ('Danh mục ' + (i + 1))), 'tab:' + i]));
+      m.tabs.forEach(t => { const n = String(t.title || t.name || ''); if (n) catOpts.push([n, n]); });
     } else {
       catOpts.push(['Phổ biến', 'popular'], ['Mới cập nhật', 'latest'], ['Hoàn thành', 'completed']);
     }

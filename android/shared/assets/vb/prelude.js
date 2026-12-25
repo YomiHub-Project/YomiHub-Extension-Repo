@@ -406,7 +406,7 @@ function buildFilterSchema(meta, tabs, genres) {
                 continue;
             var title = str(t.title || t.name || ('Danh mục ' + (i + 1))).trim();
             if (title)
-                catOpts.push({ label: title, value: 'tab:' + i });
+                catOpts.push({ label: title, value: title });
         }
     }
     else {
@@ -657,6 +657,11 @@ function applyClientFilters(items, f, meta) {
     }
     return res;
 }
+var STATUS_TAB = {
+    completed: /hoàn\s*thành|hoàn\s*tất|mới hoàn|(?:truyện|truyen|phim)\s*full(?!\s*(?:màu|hd))|trọn bộ|completed?|finished|完本|完結|完结|全本/i,
+    ongoing: /đang\s*(?:tiến hành|ra|cập nhật|chiếu)|ongoing|连载|連載/i,
+    hiatus: /tạm\s*(?:ngưng|dừng)|hiatus/i,
+};
 var VBookEngine = (function () {
     function VBookEngine(opts) {
         var meta = opts.meta, scripts = opts.scripts, host = opts.host;
@@ -883,8 +888,10 @@ var VBookEngine = (function () {
             }
             catch (e) { }
         }
-        this.cache.tabs = tabs.filter(function (t) { return t && t.script; });
-        return this.cache.tabs;
+        tabs = tabs.filter(function (t) { return t && t.script; });
+        if (tabs.length)
+            this.cache.tabs = tabs;
+        return tabs;
     };
     VBookEngine.prototype.genres = function () {
         if (this.cache.genres)
@@ -897,15 +904,25 @@ var VBookEngine = (function () {
         catch (e) {
             this.host.log && this.host.log('genre: ' + e.message);
         }
-        this.cache.genres = list.filter(Boolean);
-        return this.cache.genres;
+        list = list.filter(Boolean);
+        if (list.length) {
+            this.cache.genres = list;
+            return list;
+        }
+        return this.meta.genres || [];
+    };
+    VBookEngine.prototype.findGenre = function (v) {
+        var low = str(v).toLowerCase();
+        var hit = function (l) { return (l || []).find(function (g) { return str(g.input) === v || str(g.title || g.name).trim().toLowerCase() === low; }); };
+        return hit(this.meta.genres) || hit(this.genres());
     };
     VBookEngine.prototype.getFilters = function () {
         if (this.cache.filters)
             return this.cache.filters;
-        var tabs = this.tabs();
-        var genres = this.genres();
-        this.cache.filters = buildFilterSchema(this.meta, tabs, genres);
+        var m = this.meta;
+        var tabs = m.tabs && m.tabs.length ? m.tabs : this.tabs();
+        var genres = m.genres && m.genres.length ? m.genres : this.genres();
+        this.cache.filters = buildFilterSchema(m, tabs, genres);
         return this.cache.filters;
     };
     VBookEngine.prototype.list = function (scriptName, input, page, filterArg) {
@@ -952,6 +969,7 @@ var VBookEngine = (function () {
         if (sb && !isModeOnly && !query)
             query = sb;
         var res = null;
+        var rest = Object.assign({}, f);
         if (f.feed === 'shorts' && !query) {
             var tabs = this.tabs();
             var st = tabs.find(function (t) { return /short/i.test(str(t.title || t.name) + ' ' + str(t.input)); });
@@ -959,16 +977,17 @@ var VBookEngine = (function () {
                 res = this.list(this.scriptFile(st.script), str(st.input), page);
         }
         if (!res && !query && f.genres && f.genres.length) {
-            var g0_1 = f.genres[0];
-            var glist = this.genres();
-            var match = glist.find(function (g) { return str(g.input) === g0_1 || str(g.title || g.name).toLowerCase() === g0_1.toLowerCase(); });
+            var g0 = f.genres[0];
+            var match = this.findGenre(g0);
             if (match && match.input) {
                 var scr = this.scriptFile(match.script || 'search');
-                if (this.has(scr))
+                if (this.has(scr)) {
                     res = this.list(scr, str(match.input), page);
+                    rest.genres = f.genres.slice(1);
+                }
             }
-            else if (/^https?:\/\/|^\//i.test(g0_1) && this.has('search')) {
-                res = this.list('search', g0_1, page);
+            else if (/^https?:\/\/|^\//i.test(g0) && this.has('search')) {
+                res = this.list('search', g0, page);
             }
         }
         if (!res && !query && f.category) {
@@ -993,6 +1012,16 @@ var VBookEngine = (function () {
                 res = this.list('search', f.category, page);
             }
         }
+        if (!res && !query && f.status) {
+            var re_2 = STATUS_TAB[f.status];
+            var tab = re_2 && (this.tabs()).find(function (t) { return re_2.test(str(t.title || t.name)); });
+            if (tab)
+                res = this.list(this.scriptFile(tab.script), str(tab.input), page);
+            else if (this.meta.statusSearch && this.has('search'))
+                res = this.list('search', '', page, f);
+            if (res)
+                rest.status = '';
+        }
         if (!res) {
             if (query) {
                 if (!this.has('search'))
@@ -1013,7 +1042,7 @@ var VBookEngine = (function () {
                 }
             }
         }
-        return { items: applyClientFilters(res.items || [], f, this.meta), hasNext: !!res.hasNext };
+        return { items: applyClientFilters(res.items || [], rest, this.meta), hasNext: !!res.hasNext };
     };
     VBookEngine.prototype.detail = function (url) {
         url = this.decanon(url);

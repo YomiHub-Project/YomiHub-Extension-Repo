@@ -91,8 +91,8 @@ await test('VBookEngine.getFilters() returns all 10 standard filters with dynami
   assert.equal(list.length, 10);
   assert.deepEqual(list.map(f => f.id), REQUIRED_FILTER_IDS);
   const cat = list.find(f => f.id === 'category');
-  assert.ok(cat.options.some(o => o.label === 'Phổ biến' && o.value === 'tab:0'));
-  assert.ok(cat.options.some(o => o.label === 'Mới cập nhật' && o.value === 'tab:1'));
+  assert.ok(cat.options.some(o => o.label === 'Phổ biến' && o.value === 'Phổ biến'));
+  assert.ok(cat.options.some(o => o.label === 'Mới cập nhật' && o.value === 'Mới cập nhật'));
   const gen = list.find(f => f.id === 'genres');
   assert.ok(gen.options.some(o => o.label === 'Tiên Hiệp' && o.value === '/the-loai/tien-hiep'));
 });
@@ -300,7 +300,7 @@ await test('Aidoku tail handles filters op & FilterValue list search; BRIDGE_REV
   assert.deepEqual(Array.from(listRes.e, x => x.t), ['Zeta Novel']);
 
   const buildSrc = fs.readFileSync(path.join(ROOT, 'tools/build/aidoku-build.mjs'), 'utf8');
-  assert.match(buildSrc, /const BRIDGE_REV = 8;/);
+  assert.match(buildSrc, /const BRIDGE_REV = 9;/);
   assert.match(buildSrc, /Payload\/filters\.json/);
   const rustSrc = fs.readFileSync(path.join(ROOT, 'aidoku/bridge/src/lib.rs'), 'utf8');
   assert.match(rustSrc, /filters: Vec<FilterValue>/);

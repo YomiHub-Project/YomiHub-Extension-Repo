@@ -178,7 +178,7 @@ export function buildFilterSchema(meta, tabs, genres) {
       const t = tabs[i];
       if (!t) continue;
       const title = str(t.title || t.name || ('Danh mục ' + (i + 1))).trim();
-      if (title) catOpts.push({ label: title, value: 'tab:' + i });
+      if (title) catOpts.push({ label: title, value: title }); // 0.1.4: the title, not the position: packages carry the list of build time
     }
   } else {
     catOpts.push({ label: 'Phổ biến', value: 'popular' }, { label: 'Mới cập nhật', value: 'latest' }, { label: 'Hoàn thành', value: 'completed' });
@@ -388,6 +388,12 @@ function applyClientFilters(items, f, meta) {
   return res;
 }
 
+const STATUS_TAB = {
+  completed: /hoàn\s*thành|hoàn\s*tất|mới hoàn|(?:truyện|truyen|phim)\s*full(?!\s*(?:màu|hd))|trọn bộ|completed?|finished|完本|完結|完结|全本/i,
+  ongoing: /đang\s*(?:tiến hành|ra|cập nhật|chiếu)|ongoing|连载|連載/i,
+  hiatus: /tạm\s*(?:ngưng|dừng)|hiatus/i,
+};
+
 export class VBookEngine {
   constructor(opts) {
     const meta = opts.meta, scripts = opts.scripts, host = opts.host;
@@ -520,21 +526,31 @@ export class VBookEngine {
     let tabs = [];
     try { if (this.has('home')) tabs = (await this.run('home')).data || []; } catch (e) { this.host.log && this.host.log('home: ' + e.message); }
     if (!tabs.length && this.has('genre')) { try { tabs = ((await this.run('genre')).data || []).slice(0, 2); } catch (e) { } }
-    this.cache.tabs = tabs.filter(t => t && t.script);
-    return this.cache.tabs;
+    tabs = tabs.filter(t => t && t.script);
+    if (tabs.length) this.cache.tabs = tabs; // 0.1.4: a network error is not remembered
+    return tabs;
   }
   async genres() {
     if (this.cache.genres) return this.cache.genres;
     let list = [];
     try { if (this.has('genre')) list = (await this.run('genre')).data || []; } catch (e) { this.host.log && this.host.log('genre: ' + e.message); }
-    this.cache.genres = list.filter(Boolean);
-    return this.cache.genres;
+    list = list.filter(Boolean);
+    if (list.length) { this.cache.genres = list; return list; }
+    return this.meta.genres || []; // 0.1.4: list saved at build time (data/catalog.json)
+  }
+  // 0.1.4: the genre a filter value names (its link or its title). The list packed at build time answers without network.
+  async findGenre(v) {
+    const low = str(v).toLowerCase();
+    const hit = l => (l || []).find(g => str(g.input) === v || str(g.title || g.name).trim().toLowerCase() === low);
+    return hit(this.meta.genres) || hit(await this.genres());
   }
   async getFilters() {
     if (this.cache.filters) return this.cache.filters;
-    const tabs = await this.tabs();
-    const genres = await this.genres();
-    this.cache.filters = buildFilterSchema(this.meta, tabs, genres);
+    // 0.1.4: apps ask for the filters on the UI thread, where Android refuses network: use the packed lists first
+    const m = this.meta;
+    const tabs = m.tabs && m.tabs.length ? m.tabs : await this.tabs();
+    const genres = m.genres && m.genres.length ? m.genres : await this.genres();
+    this.cache.filters = buildFilterSchema(m, tabs, genres);
     return this.cache.filters;
   }
   async list(scriptName, input, page, filterArg) {
@@ -575,6 +591,7 @@ export class VBookEngine {
     if (sb && !isModeOnly && !query) query = sb;
 
     let res = null;
+    const rest = Object.assign({}, f); // what is left to filter here once the site has done its part
     if (f.feed === 'shorts' && !query) {
       const tabs = await this.tabs();
       const st = tabs.find(t => /short/i.test(str(t.title || t.name) + ' ' + str(t.input)));
@@ -582,11 +599,10 @@ export class VBookEngine {
     }
     if (!res && !query && f.genres && f.genres.length) {
       const g0 = f.genres[0];
-      const glist = await this.genres();
-      const match = glist.find(g => str(g.input) === g0 || str(g.title || g.name).toLowerCase() === g0.toLowerCase());
+      const match = await this.findGenre(g0);
       if (match && match.input) {
         const scr = this.scriptFile(match.script || 'search');
-        if (this.has(scr)) res = await this.list(scr, str(match.input), page);
+        if (this.has(scr)) { res = await this.list(scr, str(match.input), page); rest.genres = f.genres.slice(1); }
       } else if (/^https?:\/\/|^\//i.test(g0) && this.has('search')) {
         res = await this.list('search', g0, page);
       }
@@ -606,6 +622,14 @@ export class VBookEngine {
         res = await this.list('search', f.category, page);
       }
     }
+    // 0.1.4: status without a keyword: the site's own "completed" / "ongoing" list, or a search script that reads the filter
+    if (!res && !query && f.status) {
+      const re = STATUS_TAB[f.status];
+      const tab = re && (await this.tabs()).find(t => re.test(str(t.title || t.name)));
+      if (tab) res = await this.list(this.scriptFile(tab.script), str(tab.input), page);
+      else if (this.meta.statusSearch && this.has('search')) res = await this.list('search', '', page, f);
+      if (res) rest.status = '';
+    }
     if (!res) {
       if (query) {
         if (!this.has('search')) return { items: [], hasNext: false };
@@ -620,7 +644,7 @@ export class VBookEngine {
         }
       }
     }
-    return { items: applyClientFilters(res.items || [], f, this.meta), hasNext: !!res.hasNext };
+    return { items: applyClientFilters(res.items || [], rest, this.meta), hasNext: !!res.hasNext };
   }
   async detail(url) {
     url = this.decanon(url);

@@ -22,7 +22,7 @@ const WS = path.join(ROOT, '.build/aidoku-ws');
 const OUT = path.join(ROOT, 'repo/aidoku');
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 // Bump when the bridge or the Aidoku adapter changes: package version = BRIDGE_REV * 100 + source version.
-const BRIDGE_REV = 8; // 0.1.2: engine `original` stream field, lib_generic ch_url; // 0.1.1: lib_common login error + HTTP/2-aware hosts; // 0.1.0: engine automatic mirror fallback; // 0.0.9: 10-filter system (filters.json + FilterValue bridge); 0.0.6: DOMAIN_CUSTOM + engine domain redirect (live())
+const BRIDGE_REV = 9; // 0.1.4: packed tabs/genres, status filter without a keyword; // 0.1.2: engine `original` stream field, lib_generic ch_url; // 0.1.1: lib_common login error + HTTP/2-aware hosts; // 0.1.0: engine automatic mirror fallback; // 0.0.9: 10-filter system (filters.json + FilterValue bridge); 0.0.6: DOMAIN_CUSTOM + engine domain redirect (live())
 const LANG = { vi: 'vi', 'zh-CN': 'zh', zh: 'zh', en: 'en', ja: 'ja', global: 'multi', all: 'multi' };
 const crate = id => 'kiri-' + id.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 export const aidokuId = s => `${LANG[s.lang] || 'multi'}.kiritokmn.${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
@@ -56,7 +56,7 @@ export function filtersJson(s) {
   });
   const catPairs = [['Tất Cả', '']];
   if (Array.isArray(s.tabs) && s.tabs.length) {
-    s.tabs.forEach((t, i) => catPairs.push([String(t.title || t.name || ('Danh mục ' + (i + 1))), 'tab:' + i]));
+    s.tabs.forEach(t => { const n = String(t.title || t.name || ''); if (n) catPairs.push([n, n]); });
   } else {
     catPairs.push(['Phổ biến', 'popular'], ['Mới cập nhật', 'latest'], ['Hoàn thành', 'completed']);
   }
