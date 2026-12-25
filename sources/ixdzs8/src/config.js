@@ -7,7 +7,7 @@ var G = {
   }
  },
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "热门排行": "/hot/[?page={p}]"
  },
  "search": "/bsearch?q={q}[&page={p}]",
  "item": "li.burl",

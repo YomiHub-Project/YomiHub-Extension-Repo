@@ -10,10 +10,11 @@ function execute(key, page) {
     // Inputs: searchkey, searchtype=articlename
     // Falls back to GET for pagination
 
-    let browser = Engine.newBrowser();
+    let browser = null;
     let doc = null;
 
     try {
+        browser = Engine.newBrowser();
         browser.launch(BASE_URL, 8000);
         // Fill search form and submit
         browser.callJs(
@@ -30,13 +31,13 @@ function execute(key, page) {
         sleep(500);
         doc = browser.html();
     } catch (e) {
-        try { browser.close(); } catch (ce) {}
-        return Response.success([], '');
+        try { if (browser) browser.close(); } catch (ce) {}
+        return Response.error('CLOUDFLARE: trang ' + BASE_URL + ' yêu cầu xác minh hoặc trình duyệt WebView khi tìm kiếm. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.');
     }
 
     if (!doc) {
-        try { browser.close(); } catch (ce) {}
-        return Response.success([], '');
+        try { if (browser) browser.close(); } catch (ce) {}
+        return Response.error('CLOUDFLARE: trang ' + BASE_URL + ' không trả kết quả tìm kiếm (có thể đang bị Cloudflare chặn). Mở nguồn bằng WebView trong ứng dụng.');
     }
 
     // Parse results
