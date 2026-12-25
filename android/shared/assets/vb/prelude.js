@@ -901,7 +901,7 @@ var VBookEngine = (function () {
             this.cache.genres = list;
             return list;
         }
-        return this.meta.genres || [];
+        return (this.meta.genres || []).filter(function (g) { return !MINOR_TAG.test(str(g.title || g.name)); });
     };
     VBookEngine.prototype.findGenre = function (v) {
         var low = str(v).toLowerCase();
