@@ -1214,3 +1214,6 @@ Nhóm nguồn Phim & Video ngắn (Mục I), `lib/lib_common.js`, `lib/lib_gener
 - **Mangayomi 0.9.97 trên Note9 (vấn đề đã biết):** luồng HLS mẫu công khai không thuộc kho cũng có tiếng mà hình đen; đổi YUV420P và tắt tăng tốc phần cứng không hết. YomiHub, Aniyomi phát cùng nguồn có hình.
 - **vBook:** Truyện QQ đạt (danh sách, chi tiết, 3898 chương, đọc ảnh). **YomiHub:** Short Video với TikTok đạt.
 - **Ảnh, video thử:** bảng ở `tests/test app/0.1.4/README.md`.
+- **Mô phỏng Aidoku (25/12, mạng Việt Nam, `aidoku-sim.mjs --all --conc 6`):** 97/152 (0.1.3: 99/152).
+- **So với 0.1.3 trên `run-tests`:** 5 nguồn tụt (allin1, stvappvi, blbattu, 75zwcom, moyuemacduyet), 8 nguồn đạt thêm. Chạy lại mã 0.1.3 cùng ngày: blbattu, 75zwcom, moyuemacduyet cũng hỏng; allin1 và stvappvi trước đây "đạt" nhầm vì `chap.js` trả câu nhắc 116 ký tự bằng `Response.success`.
+- **Cẩn thận:** `aidoku-build.mjs --no-build` xoá trắng `repo/aidoku` (0 gói); chạy xong phải `git restore -- repo/aidoku`. `node_modules` trong dự án và trong worktree là liên kết tới `_work/deps/node_modules`: xoá đệ quy thư mục chứa nó có thể xoá luôn thư mục đích.
