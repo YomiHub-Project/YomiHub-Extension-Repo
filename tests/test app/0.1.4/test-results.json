@@ -1,0 +1,6433 @@
+{
+ "date": "2026-12-25T13:38:28.491Z",
+ "note": "3 nguồn hihiphim, lofter, luottruyen lấy kết quả thử lại; đã bỏ liên kết và khoá tạm",
+ "total": 197,
+ "pass": 127,
+ "results": [
+  {
+   "id": "07br",
+   "type": "novel",
+   "name": "07br",
+   "ms": 1278,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 292,
+     "n": 124
+    },
+    "search": {
+     "ok": true,
+     "ms": 90,
+     "n": 8,
+     "q": "万相之王"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 334,
+     "genres": 0,
+     "cover": true,
+     "desc": 21
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 141,
+     "n": 1849
+    },
+    "content": {
+     "ok": true,
+     "ms": 88,
+     "len": 5248
+    }
+   }
+  },
+  {
+   "id": "101kks",
+   "type": "novel",
+   "name": "101kks",
+   "ms": 1673,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 762,
+     "error": "CLOUDFLARE: trang https://101kks.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 617,
+     "error": "CLOUDFLARE: trang https://101kks.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "101minc",
+   "type": "novel",
+   "name": "101Minc",
+   "ms": 1355,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 628,
+     "error": "CLOUDFLARE: trang https://www.101minc.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 525,
+     "error": "CLOUDFLARE: trang https://www.101minc.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "52shukubyquocbao",
+   "type": "novel",
+   "name": "52shuku",
+   "ms": 1922,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 839,
+     "n": 25
+    },
+    "search": {
+     "ok": true,
+     "ms": 835,
+     "n": 2,
+     "q": "玩家为所欲为怎么了_云清流【完结】"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 67,
+     "genres": 0,
+     "cover": false,
+     "desc": 240
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 3,
+     "n": 34
+    },
+    "content": {
+     "ok": true,
+     "ms": 59,
+     "len": 2877
+    }
+   }
+  },
+  {
+   "id": "69shuba",
+   "type": "novel",
+   "name": "69shuba",
+   "ms": 722,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 636,
+     "error": "CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 0,
+     "error": "search: CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh hoặc trình duyệt WebView khi tìm kiếm. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "69shurepoduongden",
+   "type": "novel",
+   "name": "69shuba",
+   "ms": 490,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 443,
+     "error": "CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh hoặc trình duyệt WebView khi tìm kiếm. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "75zwcom",
+   "type": "novel",
+   "name": "75zwcom",
+   "ms": 6081,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 3473,
+     "error": "KẾT NỐI: không tới được https://m.75biquge.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 2433,
+     "error": "KẾT NỐI: không tới được https://m.75biquge.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "8book",
+   "type": "novel",
+   "name": "8book",
+   "ms": 3212,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 447,
+     "n": 42
+    },
+    "search": {
+     "ok": true,
+     "ms": 612,
+     "n": 24,
+     "q": "僵約：我！僵屍始祖！"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 868,
+     "genres": 0,
+     "cover": true,
+     "desc": 321
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 23,
+     "n": 1209
+    },
+    "content": {
+     "ok": true,
+     "ms": 1196,
+     "len": 2350
+    }
+   }
+  },
+  {
+   "id": "abcbiquge",
+   "type": "novel",
+   "name": "笔趣阁-abcbiquge",
+   "ms": 7780,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 688,
+     "n": 6
+    },
+    "search": {
+     "ok": true,
+     "ms": 287,
+     "n": 3,
+     "q": "万相之王"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 653,
+     "genres": 1,
+     "cover": true,
+     "desc": 6
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5710,
+     "n": 200
+    },
+    "content": {
+     "ok": true,
+     "ms": 408,
+     "len": 206
+    }
+   }
+  },
+  {
+   "id": "alicesw",
+   "type": "novel",
+   "name": "AliceSW",
+   "ms": 3221,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1433,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 497,
+     "n": 1,
+     "q": "仙母难驯"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 818,
+     "genres": 2,
+     "cover": true,
+     "desc": 10
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 195,
+     "n": 7
+    },
+    "content": {
+     "ok": false,
+     "ms": 199,
+     "error": "chap: BẢO VỆ: alicesw.com trả HTTP 403 (READER_TICKET_REQUIRED — yêu cầu mở trang bằng trình duyệt). Đọc chương trong WebView."
+    }
+   }
+  },
+  {
+   "id": "allin1",
+   "type": "novel",
+   "name": "allin1",
+   "ms": 689,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 135,
+     "n": 58
+    },
+    "search": {
+     "ok": true,
+     "ms": 101,
+     "n": 48,
+     "q": "Cẩu tại"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 49,
+     "genres": 0,
+     "cover": true,
+     "desc": 102
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 41,
+     "n": 60
+    },
+    "content": {
+     "ok": false,
+     "ms": 93,
+     "error": "chap: XÁC MINH: Trang Sáng Tác Việt (https://14.225.254.182) yêu cầu xác minh JavaScript/cookie chống bot (mã 7). Không vượt bảo vệ; mở chương bằng WebView trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "anime47",
+   "type": "video",
+   "name": "Anime47",
+   "ms": 10722,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 422,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 187,
+     "n": 1,
+     "q": "Demons' Crest"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1,
+     "genres": 3,
+     "cover": true,
+     "desc": 300
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 201,
+     "n": 9
+    },
+    "videos": {
+     "ok": true,
+     "ms": 9234,
+     "n": 2
+    },
+    "stream": {
+     "ok": true,
+     "ms": 635,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "animehay",
+   "type": "video",
+   "name": "AnimeHay",
+   "ms": 2714,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 186,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 797,
+     "n": 6,
+     "q": "Đấu trường"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 962,
+     "genres": 5,
+     "cover": true,
+     "desc": 177
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 2,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 575,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "animevnnet",
+   "type": "video",
+   "name": "AnimeVn.Net (Ngừng hoạt động)",
+   "ms": 2226,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1578,
+     "error": "browse: AnimeVn.Net đã ngừng hoạt động (trang báo \"the website has been stopped\"). Nhập tên miền mới trong Cài đặt nếu trang mở lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 616,
+     "error": "0 items for a"
+    }
+   }
+  },
+  {
+   "id": "apptruyenchu",
+   "type": "novel",
+   "name": "App Truyện Chữ",
+   "ms": 2628,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 297,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 228,
+     "n": 18,
+     "q": "Ta Là"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 188,
+     "genres": 4,
+     "cover": true,
+     "desc": 158
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1673,
+     "n": 693
+    },
+    "content": {
+     "ok": true,
+     "ms": 192,
+     "len": 7293
+    }
+   }
+  },
+  {
+   "id": "avsubanimevietsub",
+   "type": "video",
+   "name": "AVSub – AnimeVietsub",
+   "ms": 1267,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 75,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 874,
+     "n": 6,
+     "q": "Đấu trường"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 94,
+     "genres": 5,
+     "cover": true,
+     "desc": 177
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 4,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 149,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "banlong",
+   "type": "novel",
+   "name": "Bàn Long",
+   "ms": 3040,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1068,
+     "n": 50
+    },
+    "search": {
+     "ok": true,
+     "ms": 369,
+     "n": 1,
+     "q": "Kiếm Chúc"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 327,
+     "genres": 2,
+     "cover": true,
+     "desc": 798
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 875,
+     "n": 378
+    },
+    "content": {
+     "ok": true,
+     "ms": 382,
+     "len": 11295
+    }
+   }
+  },
+  {
+   "id": "bilibili",
+   "type": "video",
+   "name": "Bilibili",
+   "ms": 1956,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 623,
+     "n": 2
+    },
+    "search": {
+     "ok": true,
+     "ms": 652,
+     "n": 21,
+     "q": "Black Clover"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 112,
+     "genres": 6,
+     "cover": true,
+     "desc": 450
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 132,
+     "n": 171
+    },
+    "videos": {
+     "ok": true,
+     "ms": 213,
+     "n": 8
+    },
+    "stream": {
+     "ok": true,
+     "ms": 188,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "blbattu",
+   "type": "comic",
+   "name": "BL Bất Tử",
+   "ms": 2476,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1362,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 901,
+     "n": 1,
+     "q": "Tình Anh"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 79,
+     "genres": 0,
+     "cover": true,
+     "desc": 117
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 7
+    },
+    "pages": {
+     "ok": false,
+     "ms": 68,
+     "error": "chap: MÃ HOÁ: BL Bất Tử mã hoá nội dung chương (InitMangaEncryptedChapter). Mở chương bằng WebView trong ứng dụng để xem."
+    }
+   }
+  },
+  {
+   "id": "blvietsub",
+   "type": "video",
+   "name": "BLVietsub",
+   "ms": 3092,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 521,
+     "n": 16
+    },
+    "search": {
+     "ok": true,
+     "ms": 797,
+     "n": 1,
+     "q": "Trận Chiến"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 255,
+     "genres": 0,
+     "cover": true,
+     "desc": 171
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 2,
+     "n": 3
+    },
+    "videos": {
+     "ok": true,
+     "ms": 732,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 710,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "boylovebattu",
+   "type": "novel",
+   "name": "Boylove Bất Tử (Ngừng hoạt động)",
+   "ms": 1548,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1062,
+     "error": "KẾT NỐI: không tới được https://boylovebattu.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 421,
+     "error": "KẾT NỐI: không tới được https://boylovebattu.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "cbhentai",
+   "type": "comic",
+   "name": "HentaiCube -18+ (iOS)",
+   "ms": 1253,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 517,
+     "error": "CLOUDFLARE: Trang HentaiCube đang bật Cloudflare bảo vệ (HTTP 403 'Just a moment...'). Hãy mở WebView trong YomiHub để vượt qua xác minh."
+    },
+    "search": {
+     "ok": false,
+     "ms": 679,
+     "error": "CLOUDFLARE: Trang HentaiCube đang bật Cloudflare bảo vệ (HTTP 403 'Just a moment...'). Hãy mở WebView trong YomiHub để vượt qua xác minh."
+    }
+   }
+  },
+  {
+   "id": "cbunucomic",
+   "type": "comic",
+   "name": "CBunu Comic",
+   "ms": 815,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 307,
+     "n": 40
+    },
+    "search": {
+     "ok": true,
+     "ms": 106,
+     "n": 21,
+     "q": "Tình Yêu"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 96,
+     "genres": 0,
+     "cover": true,
+     "desc": 154
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 15
+    },
+    "pages": {
+     "ok": true,
+     "ms": 250,
+     "n": 60
+    }
+   }
+  },
+  {
+   "id": "ciyuanji",
+   "type": "novel",
+   "name": "ciyuanji",
+   "ms": 14592,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 3162,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 3529,
+     "n": 10,
+     "q": "咒回：憧憬成为不朽之神"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 4959,
+     "genres": 2,
+     "cover": true,
+     "desc": 50
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4,
+     "n": 141
+    },
+    "content": {
+     "ok": true,
+     "ms": 2871,
+     "len": 5622
+    }
+   }
+  },
+  {
+   "id": "cosplaytele",
+   "type": "comic",
+   "name": "Cosplaytele",
+   "ms": 2580,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 646,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 825,
+     "n": 12,
+     "q": "Tiny Asa"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 891,
+     "genres": 0,
+     "cover": true,
+     "desc": 81
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "pages": {
+     "ok": true,
+     "ms": 18,
+     "n": 59
+    }
+   }
+  },
+  {
+   "id": "czbooksrepoduongden",
+   "type": "novel",
+   "name": "czbooks - repo Đường đen",
+   "ms": 1194,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 661,
+     "error": "CLOUDFLARE: trang https://czbooks.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 473,
+     "error": "CLOUDFLARE: trang https://czbooks.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "dailymotion",
+   "type": "video",
+   "name": "Dailymotion",
+   "ms": 3572,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1211,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 889,
+     "n": 30,
+     "q": "[COURSES2DAY.ORG] James"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 372,
+     "genres": 7,
+     "cover": true,
+     "desc": 915
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 600,
+     "n": 1
+    },
+    "stream": {
+     "ok": false,
+     "ms": 454,
+     "error": "HTTP 403 https://cdndirector.dailymotion.com"
+    }
+   }
+  },
+  {
+   "id": "damconuong",
+   "type": "comic",
+   "name": "Dâm Cô Nương",
+   "ms": 2548,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 985,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 910,
+     "n": 14,
+     "q": "Trận chiến"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 124,
+     "genres": 2,
+     "cover": true,
+     "desc": 111
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 17,
+     "n": 1
+    },
+    "pages": {
+     "ok": true,
+     "ms": 204,
+     "n": 48
+    }
+   }
+  },
+  {
+   "id": "deqixs",
+   "type": "novel",
+   "name": "Deqixs",
+   "ms": 3527,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 458,
+     "n": 11
+    },
+    "search": {
+     "ok": true,
+     "ms": 1234,
+     "n": 1,
+     "q": "没钱修什么仙？"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 619,
+     "genres": 0,
+     "cover": true,
+     "desc": 263
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 13,
+     "n": 999
+    },
+    "content": {
+     "ok": true,
+     "ms": 990,
+     "len": 6207
+    }
+   }
+  },
+  {
+   "id": "destinteam",
+   "type": "comic",
+   "name": "Destin Team",
+   "ms": 2719,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 967,
+     "n": 28
+    },
+    "search": {
+     "ok": true,
+     "ms": 665,
+     "n": 2,
+     "q": "Nhật Ký"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 471,
+     "genres": 0,
+     "cover": true,
+     "desc": 199
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 3
+    },
+    "pages": {
+     "ok": true,
+     "ms": 504,
+     "n": 11
+    }
+   }
+  },
+  {
+   "id": "doctruyentranhbl",
+   "type": "comic",
+   "name": "Đọc Truyện Tranh BL",
+   "ms": 6183,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2172,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 3260,
+     "n": 30,
+     "q": "Dạ Ký"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 311,
+     "genres": 10,
+     "cover": true,
+     "desc": 471
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 144
+    },
+    "pages": {
+     "ok": false,
+     "ms": 339,
+     "error": "Trang https://truyentranhbl.com chỉ cho đọc khi đã đăng nhập (Google). Mở chương bằng WebView trong ứng dụng, đăng nhập rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "douban",
+   "type": "novel",
+   "name": "douban",
+   "ms": 4748,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1562,
+     "n": 40
+    },
+    "search": {
+     "ok": true,
+     "ms": 1080,
+     "n": 19,
+     "q": "甲乙丙丁"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1241,
+     "genres": 0,
+     "cover": true,
+     "desc": 625
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 422,
+     "n": 121
+    },
+    "content": {
+     "ok": true,
+     "ms": 345,
+     "len": 798
+    }
+   }
+  },
+  {
+   "id": "douyin",
+   "type": "video",
+   "name": "Douyin",
+   "ms": 531,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 468,
+     "n": 50
+    },
+    "search": {
+     "ok": true,
+     "ms": 1,
+     "n": 1,
+     "q": "鸣潮二创已经卷到做电影了"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1,
+     "genres": 0,
+     "cover": false,
+     "desc": 38
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "videos": {
+     "ok": false,
+     "ms": 1,
+     "error": "chap: Douyin yêu cầu máy chủ DTK_SERVER để phân giải luồng phát trực tiếp"
+    }
+   }
+  },
+  {
+   "id": "duahau",
+   "type": "novel",
+   "name": "Dưa Hấu",
+   "ms": 2104,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1009,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 579,
+     "n": 1,
+     "q": "张恨水散文集"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 171,
+     "genres": 1,
+     "cover": true,
+     "desc": 315
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 153,
+     "n": 7
+    },
+    "content": {
+     "ok": true,
+     "ms": 153,
+     "len": 819
+    }
+   }
+  },
+  {
+   "id": "dualeotruyen",
+   "type": "comic",
+   "name": "Dưa Leo truyện",
+   "ms": 877,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 374,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 143,
+     "n": 3,
+     "q": "Thần Tình"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 165,
+     "genres": 0,
+     "cover": true,
+     "desc": 69
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 4
+    },
+    "pages": {
+     "ok": false,
+     "ms": 149,
+     "error": "ĐĂNG NHẬP: Trang Dưa Leo Truyện yêu cầu đăng nhập để đọc chương. Mở chương bằng WebView trong ứng dụng, đăng nhập rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "ehentai",
+   "type": "comic",
+   "name": "E Hentai",
+   "ms": 6540,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 444,
+     "n": 25
+    },
+    "search": {
+     "ok": true,
+     "ms": 297,
+     "n": 25,
+     "q": "(Kemoket 10)"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 270,
+     "genres": 0,
+     "cover": true,
+     "desc": 171
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 2
+    },
+    "pages": {
+     "ok": true,
+     "ms": 5517,
+     "n": 20
+    }
+   }
+  },
+  {
+   "id": "faloo",
+   "type": "novel",
+   "name": "bFaloo (飞卢小说)",
+   "ms": 2164,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 396,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 399,
+     "n": 30,
+     "q": "玄幻：我！天命大反派"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 802,
+     "genres": 0,
+     "cover": true,
+     "desc": 218
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 344,
+     "n": 63
+    },
+    "content": {
+     "ok": true,
+     "ms": 222,
+     "len": 4390
+    }
+   }
+  },
+  {
+   "id": "fanmtl",
+   "type": "novel",
+   "name": "Fan MTL",
+   "ms": 10304,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 413,
+     "n": 56
+    },
+    "search": {
+     "ok": true,
+     "ms": 2116,
+     "n": 6,
+     "q": "Pirates: Building"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 306,
+     "genres": 0,
+     "cover": true,
+     "desc": 52
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 7059,
+     "n": 1942
+    },
+    "content": {
+     "ok": true,
+     "ms": 400,
+     "len": 7327
+    }
+   }
+  },
+  {
+   "id": "fapreel",
+   "type": "video",
+   "name": "FapReel",
+   "ms": 4458,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2657,
+     "n": 19
+    },
+    "search": {
+     "ok": true,
+     "ms": 1499,
+     "n": 6,
+     "q": "Ava Nicks"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1,
+     "genres": 0,
+     "cover": true,
+     "desc": 8
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 2,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 288,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "fikfap",
+   "type": "video",
+   "name": "FikFap",
+   "ms": 2529,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 555,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 725,
+     "n": 10,
+     "q": "My roommate"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 390,
+     "genres": 1,
+     "cover": true,
+     "desc": 11
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 2,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 851,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "freereels",
+   "type": "video",
+   "name": "FreeReels",
+   "ms": 1608,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1343,
+     "error": "browse: FreeReels chỉ trả dữ liệu cho ứng dụng của họ (API cần chữ ký), tiện ích không đọc được danh sách. Mở bằng WebView."
+    },
+    "search": {
+     "ok": false,
+     "ms": 255,
+     "error": "search: FreeReels chỉ trả dữ liệu cho ứng dụng của họ (API cần chữ ký), tiện ích không đọc được danh sách. Mở bằng WebView."
+    }
+   }
+  },
+  {
+   "id": "gaumeoteam",
+   "type": "novel",
+   "name": "Gấu Mèo Team",
+   "ms": 1299,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 569,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 167,
+     "n": 1,
+     "q": "Deflower Me"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 233,
+     "genres": 10,
+     "cover": true,
+     "desc": 2748
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 134,
+     "n": 230
+    },
+    "content": {
+     "ok": true,
+     "ms": 188,
+     "len": 8154
+    }
+   }
+  },
+  {
+   "id": "gioitruyen",
+   "type": "novel",
+   "name": "Giới Truyện",
+   "ms": 1440,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 572,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 380,
+     "n": 4,
+     "q": "Tôi Làm"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 193,
+     "genres": 22,
+     "cover": true,
+     "desc": 1417
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 211,
+     "n": 159
+    },
+    "content": {
+     "ok": true,
+     "ms": 80,
+     "len": 2260
+    }
+   }
+  },
+  {
+   "id": "goctruyentranh",
+   "type": "comic",
+   "name": "Góc Truyện Tranh",
+   "ms": 1321,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 523,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 216,
+     "n": 1,
+     "q": "Shark -"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 169,
+     "genres": 0,
+     "cover": true,
+     "desc": 149
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 178,
+     "n": 432
+    },
+    "pages": {
+     "ok": true,
+     "ms": 223,
+     "n": 5
+    }
+   }
+  },
+  {
+   "id": "gongzicp",
+   "type": "novel",
+   "name": "gongzicp",
+   "ms": 8,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 0,
+     "error": "browse: API: https://www.gongzicp.com (Vue SPA) không có danh sách công khai — API /webapi/novel/* mã hoá AES và bảo vệ bởi Alibaba NoCaptcha (hiện kết nối hết giờ từ mạng này)."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: API: https://www.gongzicp.com (Vue SPA) không hỗ trợ tìm kiếm công khai — API /webapi/novel/* mã hoá AES và bảo vệ bởi Alibaba NoCaptcha (hiện kết nối hết giờ từ mạng này)."
+    }
+   }
+  },
+  {
+   "id": "guphim",
+   "type": "video",
+   "name": "GuPhim",
+   "ms": 1611,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 243,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 107,
+     "n": 12,
+     "q": "Tử Dạ"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 449,
+     "genres": 0,
+     "cover": true,
+     "desc": 989
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 25,
+     "n": 85
+    },
+    "videos": {
+     "ok": true,
+     "ms": 308,
+     "n": 2
+    },
+    "stream": {
+     "ok": true,
+     "ms": 449,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "hacamchicac",
+   "type": "comic",
+   "name": "Hắc Ám Chi Các",
+   "ms": 6079,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1760,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 910,
+     "n": 6,
+     "q": "Đến Bên"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1064,
+     "genres": 0,
+     "cover": true,
+     "desc": 137
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1398,
+     "n": 25
+    },
+    "pages": {
+     "ok": true,
+     "ms": 916,
+     "n": 10
+    }
+   }
+  },
+  {
+   "id": "hamelnsyosetuorg",
+   "type": "novel",
+   "name": "Hameln (Syosetu.org)",
+   "ms": 637,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 320,
+     "error": "CLOUDFLARE: trang https://syosetu.org yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 308,
+     "error": "CLOUDFLARE: trang https://syosetu.org yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "hangtruyenchu",
+   "type": "novel",
+   "name": "Hang Truyện Chữ",
+   "ms": 8712,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2460,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 2102,
+     "n": 24,
+     "q": "Trọng Sinh"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1800,
+     "genres": 1,
+     "cover": true,
+     "desc": 715
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 16,
+     "n": 545
+    },
+    "content": {
+     "ok": true,
+     "ms": 2325,
+     "len": 8572
+    }
+   }
+  },
+  {
+   "id": "haychill",
+   "type": "video",
+   "name": "HayChill",
+   "ms": 7361,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1365,
+     "n": 32
+    },
+    "search": {
+     "ok": true,
+     "ms": 1919,
+     "n": 10,
+     "q": "Khủng Bố"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 337,
+     "genres": 0,
+     "cover": true,
+     "desc": 306
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 17,
+     "n": 5
+    },
+    "videos": {
+     "ok": true,
+     "ms": 3099,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 612,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "hentaivietsubcom",
+   "type": "video",
+   "name": "HentaiVietsub.com",
+   "ms": 5344,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 247,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 1410,
+     "n": 4,
+     "q": "Sare Tsuma"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 92,
+     "genres": 0,
+     "cover": true,
+     "desc": 117
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 1904,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 1672,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "hentaivn",
+   "type": "comic",
+   "name": "HentaiVN",
+   "ms": 552,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 199,
+     "n": 40
+    },
+    "search": {
+     "ok": true,
+     "ms": 183,
+     "n": 2,
+     "q": "[GEULIMYKUN] MARIO!!"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 67,
+     "genres": 7,
+     "cover": true,
+     "desc": 3
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4,
+     "n": 1
+    },
+    "pages": {
+     "ok": true,
+     "ms": 90,
+     "n": 10
+    }
+   }
+  },
+  {
+   "id": "hhpanda",
+   "type": "video",
+   "name": "HHPanda",
+   "ms": 10879,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 240,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 99,
+     "n": 20,
+     "q": "Hoả Vượng"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 87,
+     "genres": 0,
+     "cover": true,
+     "desc": 1135
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 6
+    },
+    "videos": {
+     "ok": false,
+     "ms": 10433,
+     "error": "chap: Trang này chỉ phát bằng trình phát nhúng, và chưa thư mục phim công khai nào có đúng tập này để phát trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "hhtqhayvip",
+   "type": "video",
+   "name": "HHTQHAY.VIP",
+   "ms": 753,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 396,
+     "error": "CLOUDFLARE: trang https://hhtqhay.vip yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 347,
+     "error": "CLOUDFLARE: trang https://hhtqhay.vip yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "hihiphim",
+   "type": "video",
+   "name": "HiHiPhim",
+   "ms": 3086,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 989,
+     "n": 23
+    },
+    "search": {
+     "ok": true,
+     "ms": 1104,
+     "n": 3,
+     "q": "Thắp Sáng"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 155,
+     "genres": 0,
+     "cover": true,
+     "desc": 300
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 391,
+     "n": 36
+    },
+    "videos": {
+     "ok": true,
+     "ms": 411,
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "hongqua",
+   "type": "video",
+   "name": "Hồng Quả",
+   "ms": 4985,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1650,
+     "n": 27
+    },
+    "search": {
+     "ok": true,
+     "ms": 1473,
+     "n": 1,
+     "q": "凡人百世书第十一季"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1482,
+     "genres": 0,
+     "cover": true,
+     "desc": 88
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 5
+    },
+    "videos": {
+     "ok": true,
+     "ms": 2,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 369,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "hotphim",
+   "type": "video",
+   "name": "HotPhim",
+   "ms": 30118,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2173,
+     "n": 78
+    },
+    "search": {
+     "ok": true,
+     "ms": 5399,
+     "n": 1,
+     "q": "Trục Ngọc"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 17285,
+     "genres": 0,
+     "cover": true,
+     "desc": 155
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 11,
+     "n": 40
+    },
+    "videos": {
+     "ok": true,
+     "ms": 4715,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 517,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "html5qqcom",
+   "type": "novel",
+   "name": "html5.qq.com",
+   "ms": 1642,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 362,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 520,
+     "n": 18,
+     "q": "圣墟"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 85,
+     "genres": 5,
+     "cover": true,
+     "desc": 66
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 430,
+     "n": 1696
+    },
+    "content": {
+     "ok": true,
+     "ms": 242,
+     "len": 2136
+    }
+   }
+  },
+  {
+   "id": "idejian",
+   "type": "novel",
+   "name": "idejian",
+   "ms": 3534,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1173,
+     "error": "CLOUDFLARE: trang https://www.idejian.com bật kiểm tra chống bot (HTTP 202). Mở nguồn bằng WebView trong ứng dụng."
+    },
+    "search": {
+     "ok": false,
+     "ms": 2350,
+     "error": "CLOUDFLARE: trang https://www.idejian.com bật kiểm tra chống bot (HTTP 202). Mở nguồn bằng WebView trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "ijjjxsxzw",
+   "type": "novel",
+   "name": "ijjjxsxzw",
+   "ms": 2440,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 859,
+     "n": 106
+    },
+    "search": {
+     "ok": true,
+     "ms": 997,
+     "n": 1,
+     "q": "假想童话"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 184,
+     "genres": 0,
+     "cover": true,
+     "desc": 209
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 191,
+     "n": 139
+    },
+    "content": {
+     "ok": true,
+     "ms": 199,
+     "len": 542
+    }
+   }
+  },
+  {
+   "id": "iqiyi",
+   "type": "video",
+   "name": "iQIYI",
+   "ms": 11277,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10630,
+     "error": "KẾT NỐI: không tới được https://www.iq.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 637,
+     "error": "HTTP 404 https://www.iq.com"
+    }
+   }
+  },
+  {
+   "id": "ixdzs8",
+   "type": "novel",
+   "name": "ixdzs8",
+   "ms": 832,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 454,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 86,
+     "n": 1,
+     "q": "封总，太太想跟你离婚很久了"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 87,
+     "genres": 0,
+     "cover": true,
+     "desc": 177
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 116,
+     "n": 794
+    },
+    "content": {
+     "ok": false,
+     "ms": 81,
+     "error": "chap: CHALLENGE: trang chương https://ixdzs8.com yêu cầu chạy JavaScript kiểm tra trình duyệt (\"Loading...\"). Đọc chương bằng WebView trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "jellycomics",
+   "type": "comic",
+   "name": "Jelly Comics",
+   "ms": 9071,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1102,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 6151,
+     "n": 24,
+     "q": "Tuyển Tập"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 430,
+     "genres": 4,
+     "cover": true,
+     "desc": 621
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 173
+    },
+    "pages": {
+     "ok": true,
+     "ms": 1371,
+     "n": 6
+    }
+   }
+  },
+  {
+   "id": "jjwxcrepoduongden",
+   "type": "novel",
+   "name": "Jjwxc-repo duongden💰✅",
+   "ms": 2411,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 674,
+     "n": 200
+    },
+    "search": {
+     "ok": true,
+     "ms": 1647,
+     "n": 25,
+     "q": "十二月花事"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 37,
+     "genres": 0,
+     "cover": true,
+     "desc": 336
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 12,
+     "n": 12
+    },
+    "content": {
+     "ok": true,
+     "ms": 31,
+     "len": 5926
+    }
+   }
+  },
+  {
+   "id": "jjwxctangiang",
+   "type": "novel",
+   "name": "JJWXC · Tấn Giang",
+   "ms": 7467,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 7182,
+     "n": 200
+    },
+    "search": {
+     "ok": true,
+     "ms": 188,
+     "n": 25,
+     "q": "十二月花事"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 40,
+     "genres": 0,
+     "cover": true,
+     "desc": 336
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 14,
+     "n": 12
+    },
+    "content": {
+     "ok": true,
+     "ms": 34,
+     "len": 5926
+    }
+   }
+  },
+  {
+   "id": "julycomic",
+   "type": "comic",
+   "name": "JulyComic",
+   "ms": 780,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 361,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 107,
+     "n": 3,
+     "q": "Mồi Nhử"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 107,
+     "genres": 7,
+     "cover": true,
+     "desc": 942
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 98,
+     "n": 1
+    },
+    "pages": {
+     "ok": true,
+     "ms": 104,
+     "n": 12
+    }
+   }
+  },
+  {
+   "id": "kakuyomu",
+   "type": "novel",
+   "name": "Kakuyomu",
+   "ms": 1363,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 226,
+     "n": 56
+    },
+    "search": {
+     "ok": true,
+     "ms": 518,
+     "n": 1,
+     "q": "魔法創造の転生貴族 ～貧乏男爵家の3男から始まる異世界産業革命～"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 382,
+     "genres": 1,
+     "cover": true,
+     "desc": 22
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 7,
+     "n": 22
+    },
+    "content": {
+     "ok": true,
+     "ms": 216,
+     "len": 8184
+    }
+   }
+  },
+  {
+   "id": "khotruyenchu",
+   "type": "novel",
+   "name": "Kho Truyện Chữ",
+   "ms": 5039,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1228,
+     "n": 47
+    },
+    "search": {
+     "ok": true,
+     "ms": 958,
+     "n": 2,
+     "q": "Để Tiên"
+    },
+    "detail": {
+     "ok": false,
+     "ms": 1195,
+     "error": "HTTP 403 https://khotruyenchu.fun"
+    },
+    "chapters": {
+     "ok": false,
+     "ms": 1653,
+     "error": "HTTP 403 https://khotruyenchu.fun"
+    }
+   }
+  },
+  {
+   "id": "kwiky",
+   "type": "video",
+   "name": "Kwiky",
+   "ms": 1304,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1090,
+     "error": "browse: ĐĂNG NHẬP: Kwiky chỉ trả danh sách video cho tài khoản đã đăng nhập. Mở nguồn bằng WebView, đăng nhập rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 204,
+     "error": "search: ĐĂNG NHẬP: Kwiky chỉ trả danh sách video cho tài khoản đã đăng nhập. Mở nguồn bằng WebView, đăng nhập rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "lacatruyen",
+   "type": "novel",
+   "name": "La Cà Truyện (Ngừng hoạt động)",
+   "ms": 42386,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 21008,
+     "error": "KẾT NỐI: không tới được https://lacatruyen.homes. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 21367,
+     "error": "KẾT NỐI: không tới được https://lacatruyen.homes. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "langgee",
+   "type": "novel",
+   "name": "Langgee (Ngừng hoạt động)",
+   "ms": 635,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 321,
+     "error": "HTTP 526 https://v5.langge.uk"
+    },
+    "search": {
+     "ok": false,
+     "ms": 306,
+     "error": "HTTP 526 https://v5.langge.uk"
+    }
+   }
+  },
+  {
+   "id": "lnhakovnhako",
+   "type": "novel",
+   "name": "Hako Novel",
+   "ms": 1204,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 431,
+     "n": 42
+    },
+    "search": {
+     "ok": true,
+     "ms": 412,
+     "n": 25,
+     "q": "Các Nữ"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 174,
+     "genres": 4,
+     "cover": true,
+     "desc": 996
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 16
+    },
+    "content": {
+     "ok": true,
+     "ms": 176,
+     "len": 79
+    }
+   }
+  },
+  {
+   "id": "lnkuro",
+   "type": "novel",
+   "name": "LN Kuro",
+   "ms": 1351,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 228,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 167,
+     "n": 2,
+     "q": "Khách Sạn"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 618,
+     "genres": 8,
+     "cover": true,
+     "desc": 448
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 19,
+     "n": 300
+    },
+    "content": {
+     "ok": true,
+     "ms": 314,
+     "len": 21528
+    }
+   }
+  },
+  {
+   "id": "lofter",
+   "type": "novel",
+   "name": "LOFTER",
+   "ms": 4752,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1089,
+     "n": 23
+    },
+    "search": {
+     "ok": true,
+     "ms": 2086,
+     "n": 1,
+     "q": "没钱修什么仙？"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 645,
+     "genres": 0,
+     "cover": true,
+     "desc": 258
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 675,
+     "n": 1099
+    },
+    "content": {
+     "ok": true,
+     "ms": 240,
+     "len": 1718
+    }
+   }
+  },
+  {
+   "id": "lohi",
+   "type": "novel",
+   "name": "LoHi",
+   "ms": 8,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 0,
+     "error": "browse: ĐĂNG NHẬP: https://lohi2.com (Next.js SPA) yêu cầu đăng nhập — API api.lohi2.com/novel trả HTTP 403 authentication_required."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: ĐĂNG NHẬP: https://lohi2.com (Next.js SPA) yêu cầu đăng nhập — API api.lohi2.com/novel trả HTTP 403 authentication_required."
+    }
+   }
+  },
+  {
+   "id": "loppytoon",
+   "type": "novel",
+   "name": "LoppyToon (Ngừng hoạt động)",
+   "ms": 458,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 332,
+     "error": "KẾT NỐI: không tới được https://loppytoon.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 117,
+     "error": "KẾT NỐI: không tới được https://loppytoon.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "luottruyen",
+   "type": "comic",
+   "name": "LuotTruyen",
+   "ms": 1587,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 935,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 353,
+     "n": 1,
+     "q": "Taidana Akuhazukashime"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 161,
+     "genres": 0,
+     "cover": true,
+     "desc": 239
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 29
+    },
+    "pages": {
+     "ok": true,
+     "ms": 126,
+     "n": 56
+    }
+   }
+  },
+  {
+   "id": "luphim",
+   "type": "video",
+   "name": "LuPhim",
+   "ms": 17244,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2790,
+     "n": 96
+    },
+    "search": {
+     "ok": true,
+     "ms": 2572,
+     "n": 60,
+     "q": "Không Thể"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 3250,
+     "genres": 0,
+     "cover": true,
+     "desc": 149
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 2896,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 4082,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 1641,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "luvevaland",
+   "type": "novel",
+   "name": "Luvevaland",
+   "ms": 1080,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 707,
+     "error": "CLOUDFLARE: trang https://luvevalandn2.co yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 365,
+     "error": "CLOUDFLARE: trang https://luvevalandn2.co yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "mangadex",
+   "type": "comic",
+   "name": "MangaDex",
+   "ms": 1129,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 496,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 253,
+     "n": 24,
+     "q": "I Met"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 112,
+     "genres": 9,
+     "cover": true,
+     "desc": 1091
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 127,
+     "n": 14
+    },
+    "pages": {
+     "ok": true,
+     "ms": 138,
+     "n": 17
+    }
+   }
+  },
+  {
+   "id": "mangadm",
+   "type": "novel",
+   "name": "MangaDM",
+   "ms": 1177,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 201,
+     "n": 8
+    },
+    "search": {
+     "ok": true,
+     "ms": 365,
+     "n": 2,
+     "q": "Lick me"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 357,
+     "genres": 0,
+     "cover": true,
+     "desc": 0
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 290
+    },
+    "content": {
+     "ok": true,
+     "ms": 229,
+     "len": 4173
+    }
+   }
+  },
+  {
+   "id": "manhwabuddy",
+   "type": "comic",
+   "name": "ManhwaBuddy",
+   "ms": 10757,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 5910,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 2465,
+     "n": 2,
+     "q": "Wireless Onahole"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 657,
+     "genres": 0,
+     "cover": true,
+     "desc": 176
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 139
+    },
+    "pages": {
+     "ok": true,
+     "ms": 1705,
+     "n": 59
+    }
+   }
+  },
+  {
+   "id": "mattreadingtranslations",
+   "type": "novel",
+   "name": "Matt Reading Translations",
+   "ms": 6258,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 382,
+     "n": 8
+    },
+    "search": {
+     "ok": true,
+     "ms": 6,
+     "n": 1,
+     "q": "I Became"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 331,
+     "genres": 0,
+     "cover": true,
+     "desc": 274
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5458,
+     "n": 885
+    },
+    "content": {
+     "ok": true,
+     "ms": 70,
+     "len": 10087
+    }
+   }
+  },
+  {
+   "id": "medoctruyen",
+   "type": "novel",
+   "name": "Mê Đọc Truyện",
+   "ms": 2553,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 407,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 168,
+     "n": 4,
+     "q": "Xuyên Hai"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 148,
+     "genres": 5,
+     "cover": true,
+     "desc": 1845
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1592,
+     "n": 1060
+    },
+    "content": {
+     "ok": true,
+     "ms": 224,
+     "len": 489
+    }
+   }
+  },
+  {
+   "id": "metruyenchu",
+   "type": "novel",
+   "name": "MeTruyenChu",
+   "ms": 58818,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 9870,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 8439,
+     "n": 16,
+     "q": "Con Rể"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1425,
+     "genres": 3,
+     "cover": true,
+     "desc": 694
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 38214,
+     "n": 1400
+    },
+    "content": {
+     "ok": true,
+     "ms": 866,
+     "len": 8553
+    }
+   }
+  },
+  {
+   "id": "metruyencv",
+   "type": "novel",
+   "name": "Mê Truyện CV (Ngừng hoạt động)",
+   "ms": 14748,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 2846,
+     "error": "book: empty result"
+    },
+    "search": {
+     "ok": false,
+     "ms": 11897,
+     "error": "search: empty result"
+    }
+   }
+  },
+  {
+   "id": "mgtv",
+   "type": "video",
+   "name": "MGTV",
+   "ms": 3656,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1810,
+     "error": "browse: MGTV chỉ phát qua ứng dụng/trang chính thức: luồng phát cần chữ ký và DRM nên tiện ích không đọc được. Mở bằng WebView."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1836,
+     "error": "search: MGTV chỉ phát qua ứng dụng/trang chính thức: luồng phát cần chữ ký và DRM nên tiện ích không đọc được. Mở bằng WebView."
+    }
+   }
+  },
+  {
+   "id": "mimimoe",
+   "type": "comic",
+   "name": "MimiHentai - Mimimoe",
+   "ms": 739,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 364,
+     "error": "CLOUDFLARE: trang https://mimihentai.moe yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 367,
+     "error": "CLOUDFLARE: trang https://mimihentai.moe yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "minotruyen",
+   "type": "novel",
+   "name": "Mino Truyện",
+   "ms": 8,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 2,
+     "error": "browse: BẢO VỆ: https://minotruyenv6.xyz là Next.js SPA mã hoá nội dung chương thành ảnh PNG 69×69 (không giải mã). Không hỗ trợ đọc tự động."
+    },
+    "search": {
+     "ok": false,
+     "ms": 0,
+     "error": "search: BẢO VỆ: https://minotruyenv6.xyz là Next.js SPA mã hoá nội dung chương thành ảnh PNG 69×69 (không giải mã). Không hỗ trợ tìm kiếm/đọc tự động."
+    }
+   }
+  },
+  {
+   "id": "mintteanovel",
+   "type": "novel",
+   "name": "Minttea Novel",
+   "ms": 1397,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 648,
+     "n": 33
+    },
+    "search": {
+     "ok": true,
+     "ms": 206,
+     "n": 1,
+     "q": "Topaz Của"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 244,
+     "genres": 0,
+     "cover": true,
+     "desc": 193
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 13,
+     "n": 28
+    },
+    "content": {
+     "ok": false,
+     "ms": 276,
+     "error": "chap: ĐĂNG NHẬP: Chương này bị khoá trên mintteanovel.com. Vui lòng mở nguồn bằng WebView trong ứng dụng, đăng nhập rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "misskon",
+   "type": "comic",
+   "name": "Misskon",
+   "ms": 2535,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 793,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 689,
+     "n": 20,
+     "q": "Yeha (예하):"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 517,
+     "genres": 0,
+     "cover": true,
+     "desc": 0
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "pages": {
+     "ok": true,
+     "ms": 523,
+     "n": 23
+    }
+   }
+  },
+  {
+   "id": "moetruyen",
+   "type": "comic",
+   "name": "MoeTruyen",
+   "ms": 1371,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 675,
+     "n": 81
+    },
+    "search": {
+     "ok": true,
+     "ms": 257,
+     "n": 23,
+     "q": "Anh Hùng"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 210,
+     "genres": 0,
+     "cover": true,
+     "desc": 153
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 3
+    },
+    "pages": {
+     "ok": false,
+     "ms": 216,
+     "error": "CLOUDFLARE: MoeTruyen bảo vệ ảnh chương bằng canvas mã hoá (page-access). Mở chương bằng WebView trong ứng dụng để xem."
+    }
+   }
+  },
+  {
+   "id": "monkeyd",
+   "type": "novel",
+   "name": "MonkeyD",
+   "ms": 1912,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 341,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 1148,
+     "n": 8,
+     "q": "ĐỪNG TRÊU"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 188,
+     "genres": 0,
+     "cover": true,
+     "desc": 114
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 40
+    },
+    "content": {
+     "ok": true,
+     "ms": 218,
+     "len": 8929
+    }
+   }
+  },
+  {
+   "id": "motphim",
+   "type": "video",
+   "name": "MotPhim",
+   "ms": 12726,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2560,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 5163,
+     "n": 6,
+     "q": "Cuồng Si"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1401,
+     "genres": 0,
+     "cover": true,
+     "desc": 208
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 9,
+     "n": 2
+    },
+    "videos": {
+     "ok": true,
+     "ms": 3011,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 574,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "mottruyen",
+   "type": "novel",
+   "name": "Mọt Truyện",
+   "ms": 2480,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 820,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 890,
+     "n": 5,
+     "q": "NGƯỜI THEO"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 230,
+     "genres": 7,
+     "cover": true,
+     "desc": 1173
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 338,
+     "n": 49
+    },
+    "content": {
+     "ok": true,
+     "ms": 200,
+     "len": 3699
+    }
+   }
+  },
+  {
+   "id": "moyuemacduyet",
+   "type": "novel",
+   "name": "Moyue · Mặc Duyệt",
+   "ms": 61663,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1506,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 10135,
+     "n": 20,
+     "q": "天渊"
+    },
+    "detail": {
+     "ok": false,
+     "ms": 25007,
+     "error": "KẾT NỐI: không tới được https://moyue.app. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "chapters": {
+     "ok": false,
+     "ms": 25005,
+     "error": "KẾT NỐI: không tới được https://moyue.app. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "mtc",
+   "type": "novel",
+   "name": "Mê Truyện CV (Ngừng hoạt động)",
+   "ms": 25756,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 12561,
+     "error": "book: empty result"
+    },
+    "search": {
+     "ok": false,
+     "ms": 13191,
+     "error": "search: empty result"
+    }
+   }
+  },
+  {
+   "id": "myreadingmanga",
+   "type": "comic",
+   "name": "My Reading Manga",
+   "ms": 758,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 308,
+     "error": "CLOUDFLARE: trang https://myreadingmanga.info yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 438,
+     "error": "CLOUDFLARE: trang https://myreadingmanga.info yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "navyteamcomic",
+   "type": "comic",
+   "name": "Navy Team Comic",
+   "ms": 1236,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 427,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 150,
+     "n": 2,
+     "q": "Rốt Cuộc"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 473,
+     "genres": 7,
+     "cover": true,
+     "desc": 9
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 13
+    },
+    "pages": {
+     "ok": true,
+     "ms": 168,
+     "n": 12
+    }
+   }
+  },
+  {
+   "id": "navyteamnovel",
+   "type": "novel",
+   "name": "Navy Team Novel",
+   "ms": 1270,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 297,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 164,
+     "n": 1,
+     "q": "THE DUSK"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 513,
+     "genres": 0,
+     "cover": true,
+     "desc": 106
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 48,
+     "n": 190
+    },
+    "content": {
+     "ok": true,
+     "ms": 235,
+     "len": 9886
+    }
+   }
+  },
+  {
+   "id": "nettruyen",
+   "type": "novel",
+   "name": "NetTruyen",
+   "ms": 252,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 151,
+     "error": "KẾT NỐI: không tới được https://nettruyen.com.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 94,
+     "error": "KẾT NỐI: không tới được https://nettruyen.com.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "nettruyen18",
+   "type": "comic",
+   "name": "NetTruyen18",
+   "ms": 3224,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 268,
+     "n": 36
+    },
+    "search": {
+     "ok": true,
+     "ms": 1028,
+     "n": 10,
+     "q": "Hoàng Thúc"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 791,
+     "genres": 2,
+     "cover": true,
+     "desc": 1618
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 312,
+     "n": 27
+    },
+    "pages": {
+     "ok": true,
+     "ms": 816,
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "nettruyenviet",
+   "type": "comic",
+   "name": "NetTruyenViet",
+   "ms": 2299,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 260,
+     "n": 36
+    },
+    "search": {
+     "ok": true,
+     "ms": 1029,
+     "n": 16,
+     "q": "Vừa Gả"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 101,
+     "genres": 1,
+     "cover": true,
+     "desc": 176
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 531,
+     "n": 34
+    },
+    "pages": {
+     "ok": true,
+     "ms": 371,
+     "n": 37
+    }
+   }
+  },
+  {
+   "id": "nettruyenz",
+   "type": "comic",
+   "name": "NetTruyenZ",
+   "ms": 1743,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 263,
+     "n": 36
+    },
+    "search": {
+     "ok": true,
+     "ms": 770,
+     "n": 10,
+     "q": "Hoàng Thúc"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 84,
+     "genres": 2,
+     "cover": true,
+     "desc": 261
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 525,
+     "n": 27
+    },
+    "pages": {
+     "ok": true,
+     "ms": 91,
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "nextphim",
+   "type": "video",
+   "name": "NextPhim",
+   "ms": 5496,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2876,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 1197,
+     "n": 12,
+     "q": "Chuyện Tình"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 61,
+     "genres": 3,
+     "cover": true,
+     "desc": 144
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 222,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 520,
+     "n": 7
+    },
+    "stream": {
+     "ok": true,
+     "ms": 614,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "nguonc",
+   "type": "video",
+   "name": "NguonC",
+   "ms": 2002,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 210,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 607,
+     "n": 4,
+     "q": "Mù Loà"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 81,
+     "genres": 0,
+     "cover": true,
+     "desc": 999
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 714,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 385,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "novelfullnet",
+   "type": "novel",
+   "name": "NovelFull.Net",
+   "ms": 578,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 321,
+     "error": "CLOUDFLARE: trang https://novelfull.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 247,
+     "error": "CLOUDFLARE: trang https://novelfull.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "novelnext",
+   "type": "novel",
+   "name": "Novel Next",
+   "ms": 412,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 177,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 63,
+     "n": 2,
+     "q": "Conquest of"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 91,
+     "genres": 8,
+     "cover": true,
+     "desc": 341
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 10,
+     "n": 211
+    },
+    "content": {
+     "ok": true,
+     "ms": 59,
+     "len": 8965
+    }
+   }
+  },
+  {
+   "id": "novelphoenix",
+   "type": "novel",
+   "name": "NovelPhoenix",
+   "ms": 2175,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 499,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 445,
+     "n": 13,
+     "q": "Achievement Quest:"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 345,
+     "genres": 7,
+     "cover": true,
+     "desc": 1153
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 370,
+     "n": 100
+    },
+    "content": {
+     "ok": true,
+     "ms": 507,
+     "len": 13961
+    }
+   }
+  },
+  {
+   "id": "novelpiaglobal",
+   "type": "novel",
+   "name": "Novelpia Global",
+   "ms": 4626,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2129,
+     "n": 200
+    },
+    "search": {
+     "ok": true,
+     "ms": 937,
+     "n": 4,
+     "q": "I Dumped"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 230,
+     "genres": 2,
+     "cover": true,
+     "desc": 107
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1103,
+     "n": 97
+    },
+    "content": {
+     "ok": true,
+     "ms": 218,
+     "len": 9807
+    }
+   }
+  },
+  {
+   "id": "phim4k",
+   "type": "video",
+   "name": "Phim4K (Ngừng hoạt động)",
+   "ms": 1337,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1224,
+     "error": "KẾT NỐI: không tới được https://phim4k.xyz. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 101,
+     "error": "KẾT NỐI: không tới được https://phim4k.xyz. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "phimmoi",
+   "type": "video",
+   "name": "Phimmoi",
+   "ms": 4354,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1010,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 717,
+     "n": 20,
+     "q": "Siêu Nhân"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 606,
+     "genres": 0,
+     "cover": true,
+     "desc": 145
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 45
+    },
+    "videos": {
+     "ok": true,
+     "ms": 1488,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 513,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "phimmoihd",
+   "type": "video",
+   "name": "PhimMoiHD",
+   "ms": 1239,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 304,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 137,
+     "n": 1,
+     "q": "Dexter: Hồi"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 135,
+     "genres": 3,
+     "cover": true,
+     "desc": 160
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4,
+     "n": 4
+    },
+    "videos": {
+     "ok": true,
+     "ms": 140,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 507,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "phimnhua",
+   "type": "video",
+   "name": "Phim Nhựa (Ngừng hoạt động)",
+   "ms": 1323,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1216,
+     "error": "KẾT NỐI: không tới được https://phimnhua.online. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 98,
+     "error": "KẾT NỐI: không tới được https://phimnhua.online. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "phimtv",
+   "type": "video",
+   "name": "PhimTV",
+   "ms": 19493,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 2416,
+     "n": 48
+    },
+    "search": {
+     "ok": true,
+     "ms": 2377,
+     "n": 60,
+     "q": "Mùa Hè"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 2560,
+     "genres": 0,
+     "cover": true,
+     "desc": 149
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4448,
+     "n": 20
+    },
+    "videos": {
+     "ok": true,
+     "ms": 7244,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 437,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "piaotia",
+   "type": "novel",
+   "name": "飘天文学",
+   "ms": 2591,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 389,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 744,
+     "n": 1,
+     "q": "不是吧君子也防"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 286,
+     "genres": 0,
+     "cover": true,
+     "desc": 277
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 732,
+     "n": 1134
+    },
+    "content": {
+     "ok": true,
+     "ms": 427,
+     "len": 4431
+    }
+   }
+  },
+  {
+   "id": "piaotianapp",
+   "type": "novel",
+   "name": "piaotian-app",
+   "ms": 2095,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 231,
+     "n": 30
+    },
+    "search": {
+     "ok": false,
+     "ms": 232,
+     "error": "CLOUDFLARE: trang https://www.piaotianapp.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "detail": {
+     "ok": true,
+     "ms": 415,
+     "genres": 0,
+     "cover": false,
+     "desc": 85
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 101,
+     "n": 7496
+    },
+    "content": {
+     "ok": true,
+     "ms": 1103,
+     "len": 12952
+    }
+   }
+  },
+  {
+   "id": "po18",
+   "type": "novel",
+   "name": "po18",
+   "ms": 842,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 840,
+     "error": "gen2: Bạn phải xác minh trên 18 tuổi/đăng nhập ở website này để có thể đọc."
+    },
+    "search": {
+     "ok": false,
+     "ms": 0,
+     "error": "ĐĂNG NHẬP: trang www.po18.tw đang tạm ngưng bảo trì hệ thống (POPO)."
+    }
+   }
+  },
+  {
+   "id": "po18sm",
+   "type": "novel",
+   "name": "po18sm",
+   "ms": 2774,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1440,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 775,
+     "n": 2,
+     "q": "女皇的神途（NPH，重口，SM）"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 291,
+     "genres": 0,
+     "cover": false,
+     "desc": 142
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 120
+    },
+    "content": {
+     "ok": true,
+     "ms": 252,
+     "len": 3367
+    }
+   }
+  },
+  {
+   "id": "pornhub",
+   "type": "video",
+   "name": "PornHub",
+   "ms": 20938,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10302,
+     "error": "KẾT NỐI: không tới được https://www.pornhub.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 10627,
+     "error": "KẾT NỐI: không tới được https://www.pornhub.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "qimao",
+   "type": "novel",
+   "name": "Qimao (七猫文化)",
+   "ms": 4751,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1295,
+     "n": 15
+    },
+    "search": {
+     "ok": true,
+     "ms": 385,
+     "n": 10,
+     "q": "我的少年班"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 903,
+     "genres": 0,
+     "cover": true,
+     "desc": 110
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 11,
+     "n": 211
+    },
+    "content": {
+     "ok": true,
+     "ms": 2140,
+     "len": 2530
+    }
+   }
+  },
+  {
+   "id": "qmbook",
+   "type": "novel",
+   "name": "qmbook",
+   "ms": 1064,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 446,
+     "n": 150
+    },
+    "search": {
+     "ok": true,
+     "ms": 175,
+     "n": 8,
+     "q": "万相之王"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 152,
+     "genres": 0,
+     "cover": true,
+     "desc": 21
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 140,
+     "n": 1849
+    },
+    "content": {
+     "ok": true,
+     "ms": 147,
+     "len": 5248
+    }
+   }
+  },
+  {
+   "id": "quanben",
+   "type": "novel",
+   "name": "quanben",
+   "ms": 2081,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 936,
+     "n": 18
+    },
+    "search": {
+     "ok": true,
+     "ms": 217,
+     "n": 4,
+     "q": "异世邪君"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 221,
+     "genres": 0,
+     "cover": true,
+     "desc": 95
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 461,
+     "n": 1302
+    },
+    "content": {
+     "ok": true,
+     "ms": 235,
+     "len": 4568
+    }
+   }
+  },
+  {
+   "id": "quanwenyuedu",
+   "type": "novel",
+   "name": "quanwenyuedu (Ngừng hoạt động)",
+   "ms": 1347,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 843,
+     "error": "KẾT NỐI: không tới được https://www.quanwenyuedu.io. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 487,
+     "error": "KẾT NỐI: không tới được https://www.quanwenyuedu.io. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "quykiep",
+   "type": "novel",
+   "name": "LightNovel VN",
+   "ms": 3,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 0,
+     "error": "gen: BẢO VỆ: quykiep.com đã đổi cấu trúc sang danh mục sách/truyện tranh (/sach/, /truyen-tranh/); các đường dẫn truyện chữ (/truyen-dich-ds, /the-loai, /api/book-search) đều trả HTTP 404."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: BẢO VỆ: quykiep.com đã gỡ endpoint tìm kiếm truyện chữ (/api/book-search trả HTTP 404)."
+    }
+   }
+  },
+  {
+   "id": "roadsteam",
+   "type": "comic",
+   "name": "Roads Team",
+   "ms": 1958,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 713,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 480,
+     "n": 10,
+     "q": "VẬN MAY"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 300,
+     "genres": 8,
+     "cover": true,
+     "desc": 748
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 11,
+     "n": 76
+    },
+    "pages": {
+     "ok": true,
+     "ms": 437,
+     "n": 13
+    }
+   }
+  },
+  {
+   "id": "rophim",
+   "type": "video",
+   "name": "Rổ Phim",
+   "ms": 1585,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 406,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 278,
+     "n": 17,
+     "q": "Phản Bội"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 199,
+     "genres": 0,
+     "cover": true,
+     "desc": 48
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 4
+    },
+    "videos": {
+     "ok": true,
+     "ms": 392,
+     "n": 2
+    },
+    "stream": {
+     "ok": true,
+     "ms": 290,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "sayhentai",
+   "type": "comic",
+   "name": "SayHentai -18+",
+   "ms": 814,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 361,
+     "error": "CLOUDFLARE: trang https://sayhentai.cx yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 449,
+     "error": "CLOUDFLARE: trang https://sayhentai.cx yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "sexviettop",
+   "type": "video",
+   "name": "SexVietTop",
+   "ms": 1461,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 577,
+     "n": 28
+    },
+    "search": {
+     "ok": true,
+     "ms": 152,
+     "n": 28,
+     "q": "Phim sex"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 65,
+     "genres": 0,
+     "cover": true,
+     "desc": 44
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 147,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 505,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "shinigamilnteam",
+   "type": "novel",
+   "name": "Shinigami LN Team",
+   "ms": 3026,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1260,
+     "n": 25
+    },
+    "search": {
+     "ok": true,
+     "ms": 809,
+     "n": 1,
+     "q": "Cultivation Online"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 621,
+     "genres": 0,
+     "cover": true,
+     "desc": 320
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 3,
+     "n": 6
+    },
+    "content": {
+     "ok": true,
+     "ms": 323,
+     "len": 15124
+    }
+   }
+  },
+  {
+   "id": "showbox",
+   "type": "video",
+   "name": "Showbox (Ngừng hoạt động)",
+   "ms": 20942,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10226,
+     "error": "KẾT NỐI: không tới được https://pixnet.cc. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 10704,
+     "error": "KẾT NỐI: không tới được https://pixnet.cc. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "shubenshu",
+   "type": "novel",
+   "name": "书本书 Shubenshu",
+   "ms": 4639,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1006,
+     "n": 70
+    },
+    "search": {
+     "ok": true,
+     "ms": 1395,
+     "n": 1,
+     "q": "夜无疆"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 660,
+     "genres": 1,
+     "cover": true,
+     "desc": 36
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 898,
+     "n": 894
+    },
+    "content": {
+     "ok": true,
+     "ms": 668,
+     "len": 1212
+    }
+   }
+  },
+  {
+   "id": "sitruyencv",
+   "type": "novel",
+   "name": "Si Truyện CV",
+   "ms": 10492,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1021,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 590,
+     "n": 1,
+     "q": "Đăng TikTok"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 211,
+     "genres": 1,
+     "cover": true,
+     "desc": 1727
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8461,
+     "n": 3832
+    },
+    "content": {
+     "ok": true,
+     "ms": 199,
+     "len": 4252
+    }
+   }
+  },
+  {
+   "id": "snapd",
+   "type": "novel",
+   "name": "Snapd",
+   "ms": 392,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 170,
+     "n": 124
+    },
+    "search": {
+     "ok": true,
+     "ms": 59,
+     "n": 8,
+     "q": "万相之王"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 56,
+     "genres": 0,
+     "cover": true,
+     "desc": 21
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 48,
+     "n": 1849
+    },
+    "content": {
+     "ok": true,
+     "ms": 55,
+     "len": 5248
+    }
+   }
+  },
+  {
+   "id": "sobqg",
+   "type": "novel",
+   "name": "搜笔趣阁",
+   "ms": 752,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 456,
+     "n": 63
+    },
+    "search": {
+     "ok": false,
+     "ms": 0,
+     "error": "search: CAPTCHA: trang https://www.sobqg.com yêu cầu xác minh GeeTest khi tìm kiếm. Mở nguồn bằng WebView trong ứng dụng."
+    },
+    "detail": {
+     "ok": true,
+     "ms": 80,
+     "genres": 0,
+     "cover": true,
+     "desc": 349
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 118,
+     "n": 686
+    },
+    "content": {
+     "ok": true,
+     "ms": 85,
+     "len": 2618
+    }
+   }
+  },
+  {
+   "id": "sohu",
+   "type": "novel",
+   "name": "sohu",
+   "ms": 2234,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 525,
+     "n": 133
+    },
+    "search": {
+     "ok": false,
+     "ms": 1482,
+     "error": "0 items for 华为财经女员工疑遭霸凌跳楼？同事发声"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 212,
+     "genres": 0,
+     "cover": true,
+     "desc": 105
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "content": {
+     "ok": true,
+     "ms": 5,
+     "len": 500
+    }
+   }
+  },
+  {
+   "id": "soixamfanqie",
+   "type": "novel",
+   "name": "Sói Xám (Fanqie) (Ngừng hoạt động)",
+   "ms": 1077,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 602,
+     "error": "KẾT NỐI: không tới được https://api.langge.cf. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 466,
+     "error": "KẾT NỐI: không tới được https://api.langge.cf. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "sonako",
+   "type": "novel",
+   "name": "Sonako",
+   "ms": 822,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 411,
+     "error": "CLOUDFLARE: trang https://sonako.fandom.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 405,
+     "error": "CLOUDFLARE: trang https://sonako.fandom.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "stvappvi",
+   "type": "novel",
+   "name": "STV App Vi",
+   "ms": 972,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 499,
+     "n": 58
+    },
+    "search": {
+     "ok": true,
+     "ms": 299,
+     "n": 48,
+     "q": "Cẩu tại"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 63,
+     "genres": 0,
+     "cover": true,
+     "desc": 102
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 49,
+     "n": 60
+    },
+    "content": {
+     "ok": false,
+     "ms": 52,
+     "error": "chap: XÁC MINH: Trang Sáng Tác Việt (https://sangtacviet.com) yêu cầu xác minh JavaScript/cookie chống bot (mã 7). Không vượt bảo vệ; mở chương bằng WebView trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "sudugu",
+   "type": "novel",
+   "name": "sudugu",
+   "ms": 2169,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 875,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 664,
+     "n": 1,
+     "q": "500万还是谋生技能，选哪个"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 398,
+     "genres": 0,
+     "cover": true,
+     "desc": 64
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 7,
+     "n": 320
+    },
+    "content": {
+     "ok": true,
+     "ms": 214,
+     "len": 684
+    }
+   }
+  },
+  {
+   "id": "sweetastes",
+   "type": "novel",
+   "name": "sweetastes",
+   "ms": 2560,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 837,
+     "n": 19
+    },
+    "search": {
+     "ok": true,
+     "ms": 328,
+     "n": 1,
+     "q": "于青萍之末"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 684,
+     "genres": 5,
+     "cover": true,
+     "desc": 250
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 121,
+     "n": 6
+    },
+    "content": {
+     "ok": true,
+     "ms": 580,
+     "len": 1726
+    }
+   }
+  },
+  {
+   "id": "syosetu",
+   "type": "novel",
+   "name": "Syosetu",
+   "ms": 1892,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 711,
+     "n": 50
+    },
+    "search": {
+     "ok": true,
+     "ms": 578,
+     "n": 2,
+     "q": "ハズレの花嫁と笑われたので、番契約を断りました。"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 581,
+     "genres": 0,
+     "cover": true,
+     "desc": 44
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 1
+    },
+    "content": {
+     "ok": true,
+     "ms": 7,
+     "len": 6346
+    }
+   }
+  },
+  {
+   "id": "syosetur18",
+   "type": "novel",
+   "name": "Syosetu R18",
+   "ms": 2764,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1109,
+     "n": 300
+    },
+    "search": {
+     "ok": true,
+     "ms": 523,
+     "n": 1,
+     "q": "業界を追放された元AD、借金１千万円で同人AVメーカーを幼馴染と立ち上げる〜社長 兼"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 630,
+     "genres": 0,
+     "cover": true,
+     "desc": 218
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 4,
+     "n": 4
+    },
+    "content": {
+     "ok": true,
+     "ms": 489,
+     "len": 5024
+    }
+   }
+  },
+  {
+   "id": "taonovel",
+   "type": "novel",
+   "name": "TaoNovel",
+   "ms": 13,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1,
+     "error": "browse: API: máy chủ https://tybook.taoyuewenhua.net yêu cầu app id/token (errcode 202: Empty app id), không đọc công khai được."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: API: máy chủ https://tybook.taoyuewenhua.net yêu cầu app id/token (errcode 202: Empty app id), không tìm kiếm công khai được."
+    }
+   }
+  },
+  {
+   "id": "thegioitruyen",
+   "type": "comic",
+   "name": "Thế Giới Truyện",
+   "ms": 3657,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1145,
+     "n": 75
+    },
+    "search": {
+     "ok": true,
+     "ms": 1511,
+     "n": 3,
+     "q": "Võng Du:"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 542,
+     "genres": 0,
+     "cover": true,
+     "desc": 155
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 7,
+     "n": 46
+    },
+    "pages": {
+     "ok": true,
+     "ms": 441,
+     "n": 65
+    }
+   }
+  },
+  {
+   "id": "tiemtruyenchu",
+   "type": "novel",
+   "name": "Tiệm Truyện Chữ (Demo)",
+   "ms": 3,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1,
+     "error": "gen: ĐĂNG NHẬP: tiemtruyenchu.cloud chuyển hướng sang /login (trang riêng tư, không đọc công khai được). Bản cũ chỉ là trang demo kychitoge.pages.dev."
+    },
+    "search": {
+     "ok": false,
+     "ms": 0,
+     "error": "search: ĐĂNG NHẬP: tiemtruyenchu.cloud chuyển hướng sang /login (trang riêng tư, không tìm kiếm công khai được)."
+    }
+   }
+  },
+  {
+   "id": "tikporn",
+   "type": "video",
+   "name": "Tik.Porn",
+   "ms": 21232,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10445,
+     "error": "KẾT NỐI: không tới được https://tik.porn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 10777,
+     "error": "KẾT NỐI: không tới được https://tik.porn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "tiktok",
+   "type": "video",
+   "name": "TikTok",
+   "ms": 6498,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 6119,
+     "n": 20
+    },
+    "search": {
+     "ok": false,
+     "ms": 234,
+     "error": "tikwm.com đang bật kiểm tra Cloudflare cho /api/feed/search — có thể đặt máy chủ Douyin_TikTok_Download_API (DTK_SERVER) trong cài đặt nguồn"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 3,
+     "genres": 1,
+     "cover": true,
+     "desc": 40
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 3,
+     "n": 2
+    },
+    "stream": {
+     "ok": true,
+     "ms": 134,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "tinhlinh",
+   "type": "novel",
+   "name": "Tinh Linh",
+   "ms": 2879,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 832,
+     "n": 11
+    },
+    "search": {
+     "ok": true,
+     "ms": 810,
+     "n": 6,
+     "q": "Thỉnh nam"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 942,
+     "genres": 9,
+     "cover": true,
+     "desc": 192
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 21,
+     "n": 972
+    },
+    "content": {
+     "ok": true,
+     "ms": 264,
+     "len": 11964
+    }
+   }
+  },
+  {
+   "id": "truyenc",
+   "type": "novel",
+   "name": "TruyenC",
+   "ms": 1087,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 159,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 539,
+     "n": 2,
+     "q": "Đau thương"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 288,
+     "genres": 0,
+     "cover": true,
+     "desc": 192
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 50
+    },
+    "content": {
+     "ok": true,
+     "ms": 81,
+     "len": 15719
+    }
+   }
+  },
+  {
+   "id": "truyenchu",
+   "type": "novel",
+   "name": "TruyenChu (Ngừng hoạt động)",
+   "ms": 748,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 621,
+     "error": "homecontent: Không tải được trang https://truyenchu.net"
+    },
+    "search": {
+     "ok": false,
+     "ms": 124,
+     "error": "0 items for a"
+    }
+   }
+  },
+  {
+   "id": "truyencv",
+   "type": "novel",
+   "name": "Mê Truyện CV (Ngừng hoạt động)",
+   "ms": 3261,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 2973,
+     "error": "0 items"
+    },
+    "search": {
+     "ok": false,
+     "ms": 282,
+     "error": "0 items for a"
+    }
+   }
+  },
+  {
+   "id": "truyencvio",
+   "type": "novel",
+   "name": "TruyenCV.io",
+   "ms": 2801,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 365,
+     "n": 26
+    },
+    "search": {
+     "ok": true,
+     "ms": 197,
+     "n": 3,
+     "q": "Củi Mục"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 293,
+     "genres": 0,
+     "cover": true,
+     "desc": 775
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1870,
+     "n": 730
+    },
+    "content": {
+     "ok": true,
+     "ms": 56,
+     "len": 7868
+    }
+   }
+  },
+  {
+   "id": "truyendichai",
+   "type": "novel",
+   "name": "TruyenDich.AI",
+   "ms": 7902,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 329,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 221,
+     "n": 24,
+     "q": "Tụ Bảo"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 228,
+     "genres": 20,
+     "cover": true,
+     "desc": 789
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6954,
+     "n": 2498
+    },
+    "content": {
+     "ok": true,
+     "ms": 167,
+     "len": 8290
+    }
+   }
+  },
+  {
+   "id": "truyendichain",
+   "type": "novel",
+   "name": "Truyện Dịch AI",
+   "ms": 2877,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 954,
+     "n": 10
+    },
+    "search": {
+     "ok": true,
+     "ms": 552,
+     "n": 2,
+     "q": "Toàn Viên"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 495,
+     "genres": 6,
+     "cover": true,
+     "desc": 512
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 378,
+     "n": 1924
+    },
+    "content": {
+     "ok": true,
+     "ms": 494,
+     "len": 9585
+    }
+   }
+  },
+  {
+   "id": "truyenfull",
+   "type": "novel",
+   "name": "Truyện Full",
+   "ms": 1642,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 711,
+     "n": 27
+    },
+    "search": {
+     "ok": true,
+     "ms": 359,
+     "n": 5,
+     "q": "Năm Đại"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 82,
+     "genres": 0,
+     "cover": true,
+     "desc": 623
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 425,
+     "n": 216
+    },
+    "content": {
+     "ok": true,
+     "ms": 63,
+     "len": 8781
+    }
+   }
+  },
+  {
+   "id": "truyenfulln",
+   "type": "novel",
+   "name": "Truyện Full",
+   "ms": 1536,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 595,
+     "n": 27
+    },
+    "search": {
+     "ok": true,
+     "ms": 315,
+     "n": 5,
+     "q": "Năm Đại"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 65,
+     "genres": 0,
+     "cover": true,
+     "desc": 623
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 472,
+     "n": 216
+    },
+    "content": {
+     "ok": true,
+     "ms": 87,
+     "len": 8781
+    }
+   }
+  },
+  {
+   "id": "truyengg",
+   "type": "comic",
+   "name": "TruyenGG",
+   "ms": 2754,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 707,
+     "n": 92
+    },
+    "search": {
+     "ok": true,
+     "ms": 444,
+     "n": 2,
+     "q": "Onepunch Man"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1119,
+     "genres": 5,
+     "cover": true,
+     "desc": 5013
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 14,
+     "n": 452
+    },
+    "pages": {
+     "ok": true,
+     "ms": 459,
+     "n": 21
+    }
+   }
+  },
+  {
+   "id": "truyenh",
+   "type": "novel",
+   "name": "Truyen H",
+   "ms": 2111,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 813,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 744,
+     "n": 30,
+     "q": "ta hiền"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 311,
+     "genres": 2,
+     "cover": true,
+     "desc": 561
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 13
+    },
+    "content": {
+     "ok": false,
+     "ms": 228,
+     "error": "chap: CLOUDFLARE: Trang TruyenH yêu cầu xác minh Turnstile. Mở chương bằng WebView trong ứng dụng để tiếp tục đọc."
+    }
+   }
+  },
+  {
+   "id": "truyenmoi",
+   "type": "novel",
+   "name": "Truyện Mới",
+   "ms": 635,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 288,
+     "n": 21
+    },
+    "search": {
+     "ok": true,
+     "ms": 119,
+     "n": 2,
+     "q": "Người Dấu"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 115,
+     "genres": 2,
+     "cover": true,
+     "desc": 60
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 21
+    },
+    "content": {
+     "ok": true,
+     "ms": 96,
+     "len": 4178
+    }
+   }
+  },
+  {
+   "id": "truyenmoikk",
+   "type": "novel",
+   "name": "Truyện Mới KK (Ngừng hoạt động)",
+   "ms": 742,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 331,
+     "error": "KẾT NỐI: không tới được https://truyenmoikk.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 402,
+     "error": "KẾT NỐI: không tới được https://truyenmoikk.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "truyennet",
+   "type": "novel",
+   "name": "Truyện Net",
+   "ms": 2610,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 828,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 644,
+     "n": 17,
+     "q": "Biện Kinh"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 168,
+     "genres": 5,
+     "cover": true,
+     "desc": 0
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 785,
+     "n": 332
+    },
+    "content": {
+     "ok": true,
+     "ms": 183,
+     "len": 2889
+    }
+   }
+  },
+  {
+   "id": "truyenqq",
+   "type": "comic",
+   "name": "Truyện QQ",
+   "ms": 4141,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 972,
+     "n": 42
+    },
+    "search": {
+     "ok": true,
+     "ms": 1333,
+     "n": 2,
+     "q": "Võ Luyện"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1044,
+     "genres": 5,
+     "cover": true,
+     "desc": 6094
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 128,
+     "n": 3898
+    },
+    "pages": {
+     "ok": true,
+     "ms": 662,
+     "n": 17
+    }
+   }
+  },
+  {
+   "id": "truyenqqc",
+   "type": "comic",
+   "name": "TruyenQQ",
+   "ms": 1355,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 365,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 340,
+     "n": 1,
+     "q": "Roxana: Phương"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 472,
+     "genres": 0,
+     "cover": true,
+     "desc": 146
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 51
+    },
+    "pages": {
+     "ok": true,
+     "ms": 162,
+     "n": 29
+    }
+   }
+  },
+  {
+   "id": "truyentranhdammyy",
+   "type": "comic",
+   "name": "Truyentranhdammyy",
+   "ms": 3199,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 805,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 532,
+     "n": 12,
+     "q": "Cả Vũ"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 550,
+     "genres": 3,
+     "cover": true,
+     "desc": 1061
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 810,
+     "n": 31
+    },
+    "pages": {
+     "ok": true,
+     "ms": 496,
+     "n": 8
+    }
+   }
+  },
+  {
+   "id": "truyenzhihutonghop",
+   "type": "novel",
+   "name": "Truyện Zhihu Tổng Hợp",
+   "ms": 1249,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 501,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 419,
+     "n": 23,
+     "q": "Vết Nhơ"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 162,
+     "genres": 0,
+     "cover": true,
+     "desc": 198
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 7
+    },
+    "content": {
+     "ok": true,
+     "ms": 152,
+     "len": 10606
+    }
+   }
+  },
+  {
+   "id": "tutienpro",
+   "type": "novel",
+   "name": "Tu Tiên (.pro)",
+   "ms": 1527,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 463,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 813,
+     "n": 10,
+     "q": "Ve Sầu"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 189,
+     "genres": 3,
+     "cover": true,
+     "desc": 381
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 39,
+     "n": 13
+    },
+    "content": {
+     "ok": false,
+     "ms": 16,
+     "error": "chap: Chương này bị khoá trên tutien.pro (cần đăng nhập / mở khoá bằng vé)."
+    }
+   }
+  },
+  {
+   "id": "tvkh",
+   "type": "comic",
+   "name": "TVKH",
+   "ms": 1987,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 853,
+     "n": 16
+    },
+    "search": {
+     "ok": true,
+     "ms": 540,
+     "n": 4,
+     "q": "Định Mệnh"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 126,
+     "genres": 1,
+     "cover": true,
+     "desc": 1332
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 343,
+     "n": 68
+    },
+    "pages": {
+     "ok": true,
+     "ms": 120,
+     "n": 7
+    }
+   }
+  },
+  {
+   "id": "twitch",
+   "type": "video",
+   "name": "Twitch",
+   "ms": 2907,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 509,
+     "n": 30
+    },
+    "search": {
+     "ok": false,
+     "ms": 274,
+     "error": "0 items for fps_shaka —"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 327,
+     "genres": 1,
+     "cover": true,
+     "desc": 0
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 362,
+     "n": 51
+    },
+    "videos": {
+     "ok": true,
+     "ms": 545,
+     "n": 6
+    },
+    "stream": {
+     "ok": true,
+     "ms": 885,
+     "status": 200
+    }
+   }
+  },
+  {
+   "id": "ungtycomics",
+   "type": "comic",
+   "name": "Ưng Tỷ Comics",
+   "ms": 3522,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 707,
+     "n": 36
+    },
+    "search": {
+     "ok": true,
+     "ms": 470,
+     "n": 6,
+     "q": "Tử Thần"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 245,
+     "genres": 4,
+     "cover": true,
+     "desc": 33
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 485,
+     "n": 150
+    },
+    "pages": {
+     "ok": true,
+     "ms": 1612,
+     "n": 34
+    }
+   }
+  },
+  {
+   "id": "uukanshu",
+   "type": "novel",
+   "name": "uukanshu",
+   "ms": 836,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 493,
+     "error": "CLOUDFLARE: trang https://uukanshu.cc yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 332,
+     "error": "CLOUDFLARE: trang https://uukanshu.cc yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "valvrareteam",
+   "type": "novel",
+   "name": "Valvrareteam",
+   "ms": 7480,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 6649,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 268,
+     "n": 1,
+     "q": "Kiểm Tử"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 217,
+     "genres": 4,
+     "cover": true,
+     "desc": 695
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 49
+    },
+    "content": {
+     "ok": true,
+     "ms": 343,
+     "len": 37120
+    }
+   }
+  },
+  {
+   "id": "vfilm",
+   "type": "video",
+   "name": "Vfilm (Ngừng hoạt động)",
+   "ms": 21159,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10453,
+     "error": "KẾT NỐI: không tới được https://vfilm.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 10696,
+     "error": "KẾT NỐI: không tới được https://vfilm.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "viblo",
+   "type": "novel",
+   "name": "Viblo",
+   "ms": 3523,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 906,
+     "n": 23
+    },
+    "search": {
+     "ok": true,
+     "ms": 676,
+     "n": 20,
+     "q": "[IMPORTANT UPDATE]"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1920,
+     "genres": 0,
+     "cover": true,
+     "desc": 35
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "content": {
+     "ok": true,
+     "ms": 7,
+     "len": 2146
+    }
+   }
+  },
+  {
+   "id": "vietnamthuquan",
+   "type": "novel",
+   "name": "Việt Nam Thư Quán",
+   "ms": 20912,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10198,
+     "error": "KẾT NỐI: không tới được https://vnthuquan.org. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    },
+    "search": {
+     "ok": false,
+     "ms": 10705,
+     "error": "KẾT NỐI: không tới được https://vnthuquan.org. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)"
+    }
+   }
+  },
+  {
+   "id": "vinahentai",
+   "type": "comic",
+   "name": "VinaHentai",
+   "ms": 1097,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 238,
+     "n": 45
+    },
+    "search": {
+     "ok": true,
+     "ms": 353,
+     "n": 40,
+     "q": "Tôi phải"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 231,
+     "genres": 0,
+     "cover": true,
+     "desc": 140
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 3,
+     "n": 3
+    },
+    "pages": {
+     "ok": true,
+     "ms": 262,
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "vipbachngocsach",
+   "type": "novel",
+   "name": "【VIP】Bạch Ngọc Sách (Ngừng hoạt động)",
+   "ms": 555,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 377,
+     "error": "source: KẾT NỐI: Không kết nối được máy chủ BNSVIP (https://be-app-vip.com, HTTP 0) — máy chủ/tên miền hiện ngừng hoạt động."
+    },
+    "search": {
+     "ok": false,
+     "ms": 163,
+     "error": "search: KẾT NỐI: Không kết nối được máy chủ tìm kiếm BNSVIP (https://be-app-vip.com, HTTP 0) — máy chủ/tên miền hiện ngừng hoạt động."
+    }
+   }
+  },
+  {
+   "id": "vivutruyencom",
+   "type": "novel",
+   "name": "Vivu Truyện",
+   "ms": 1988,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 648,
+     "n": 5
+    },
+    "search": {
+     "ok": true,
+     "ms": 907,
+     "n": 24,
+     "q": "CHỒNG TÔI"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 77,
+     "genres": 1,
+     "cover": true,
+     "desc": 307
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 3,
+     "n": 7
+    },
+    "content": {
+     "ok": true,
+     "ms": 350,
+     "len": 8877
+    }
+   }
+  },
+  {
+   "id": "vtvgo",
+   "type": "video",
+   "name": "VTV Go",
+   "ms": 672,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 357,
+     "n": 34
+    },
+    "search": {
+     "ok": true,
+     "ms": 2,
+     "n": 2,
+     "q": "VTV1"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 2,
+     "genres": 3,
+     "cover": true,
+     "desc": 41
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 208,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 99,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "watchhentainet",
+   "type": "video",
+   "name": "WatchHentai.net",
+   "ms": 4938,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 607,
+     "n": 27
+    },
+    "search": {
+     "ok": true,
+     "ms": 1672,
+     "n": 30,
+     "q": "Love is"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 890,
+     "genres": 0,
+     "cover": true,
+     "desc": 193
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 8,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 1062,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 688,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "wattpad",
+   "type": "novel",
+   "name": "Wattpad - Tiếng Việt",
+   "ms": 42337,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 20878,
+     "error": "homecontent: KẾT NỐI: không tới được wattpad.com (bị chặn tại Việt Nam — cần bật VPN rồi thử lại)."
+    },
+    "search": {
+     "ok": false,
+     "ms": 21454,
+     "error": "search: KẾT NỐI: không tới được wattpad.com (bị chặn tại Việt Nam — cần bật VPN rồi thử lại)."
+    }
+   }
+  },
+  {
+   "id": "webtoonscan",
+   "type": "comic",
+   "name": "WebtoonScan",
+   "ms": 1844,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 446,
+     "n": 18
+    },
+    "search": {
+     "ok": true,
+     "ms": 359,
+     "n": 2,
+     "q": "Performance (Sex)"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 325,
+     "genres": 5,
+     "cover": true,
+     "desc": 217
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 372,
+     "n": 62
+    },
+    "pages": {
+     "ok": true,
+     "ms": 334,
+     "n": 30
+    }
+   }
+  },
+  {
+   "id": "webtruyenchu",
+   "type": "novel",
+   "name": "Web Truyện Chữ",
+   "ms": 1896,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1048,
+     "n": 24
+    },
+    "search": {
+     "ok": true,
+     "ms": 286,
+     "n": 3,
+     "q": "Tiên Toái"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 267,
+     "genres": 0,
+     "cover": true,
+     "desc": 223
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 3,
+     "n": 56
+    },
+    "content": {
+     "ok": true,
+     "ms": 281,
+     "len": 13178
+    }
+   }
+  },
+  {
+   "id": "webtruyendich",
+   "type": "novel",
+   "name": "Web Truyện Dịch",
+   "ms": 21042,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 10331,
+     "error": "gen: KẾT NỐI: không tới được https://webtruyendich.com (HTTP 0). Có thể bị chặn mạng/tên miền không phản hồi."
+    },
+    "search": {
+     "ok": false,
+     "ms": 10708,
+     "error": "search: KẾT NỐI: không tới được https://webtruyendich.com (HTTP 0). Có thể bị chặn mạng/tên miền không phản hồi."
+    }
+   }
+  },
+  {
+   "id": "weebcentral",
+   "type": "comic",
+   "name": "Weeb Central",
+   "ms": 2692,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 598,
+     "n": 44
+    },
+    "search": {
+     "ok": true,
+     "ms": 578,
+     "n": 32,
+     "q": "Kingdom"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 456,
+     "genres": 5,
+     "cover": true,
+     "desc": 50
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 791,
+     "n": 902
+    },
+    "pages": {
+     "ok": true,
+     "ms": 259,
+     "n": 58
+    }
+   }
+  },
+  {
+   "id": "weibo",
+   "type": "novel",
+   "name": "Weibo",
+   "ms": 811,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 800,
+     "error": "ĐĂNG NHẬP: trang https://m.weibo.cn yêu cầu xác minh khách truy cập / đăng nhập Sina Weibo. Mở nguồn bằng WebView trong ứng dụng."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "ĐĂNG NHẬP: trang https://m.weibo.cn yêu cầu xác minh khách truy cập / đăng nhập Sina Weibo. Mở nguồn bằng WebView trong ứng dụng."
+    }
+   }
+  },
+  {
+   "id": "wikidich",
+   "type": "novel",
+   "name": "Wiki Dịch",
+   "ms": 1637,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 288,
+     "n": 47
+    },
+    "search": {
+     "ok": true,
+     "ms": 448,
+     "n": 3,
+     "q": "Mạt thế"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 163,
+     "genres": 0,
+     "cover": true,
+     "desc": 1508
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 583,
+     "n": 326
+    },
+    "content": {
+     "ok": true,
+     "ms": 127,
+     "len": 9781
+    }
+   }
+  },
+  {
+   "id": "wodeshucheng5",
+   "type": "novel",
+   "name": "wodeshucheng5",
+   "ms": 3217,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 3208,
+     "error": "CLOUDFLARE: trang https://www.wodeshucheng5.com yêu cầu xác minh CAPTCHA. Mở nguồn bằng WebView trong ứng dụng, hoàn tất xác minh rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "CLOUDFLARE: trang https://www.wodeshucheng5.com yêu cầu xác minh CAPTCHA. Mở nguồn bằng WebView trong ứng dụng, hoàn tất xác minh rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "xbanxiarepoduongden",
+   "type": "novel",
+   "name": "Xbanxia - repo Đường đen",
+   "ms": 4007,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 421,
+     "n": 6
+    },
+    "search": {
+     "ok": true,
+     "ms": 2032,
+     "n": 2,
+     "q": "嫁給殘疾皇子後"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 1445,
+     "genres": 0,
+     "cover": true,
+     "desc": 88
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 165
+    },
+    "content": {
+     "ok": true,
+     "ms": 88,
+     "len": 1786
+    }
+   }
+  },
+  {
+   "id": "xemphimgi",
+   "type": "video",
+   "name": "XemPhimGi",
+   "ms": 26888,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 17516,
+     "n": 39
+    },
+    "search": {
+     "ok": true,
+     "ms": 3254,
+     "n": 26,
+     "q": "Bốn bàn"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 2183,
+     "genres": 0,
+     "cover": true,
+     "desc": 176
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 6,
+     "n": 12
+    },
+    "videos": {
+     "ok": true,
+     "ms": 3511,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 406,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "xfree",
+   "type": "video",
+   "name": "xFree",
+   "ms": 780,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 361,
+     "error": "CLOUDFLARE: trang https://www.xfree.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    },
+    "search": {
+     "ok": false,
+     "ms": 403,
+     "error": "CLOUDFLARE: trang https://www.xfree.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại."
+    }
+   }
+  },
+  {
+   "id": "xianqihaotiamiapp",
+   "type": "novel",
+   "name": "言情小说阁 (APP)",
+   "ms": 14292,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1484,
+     "n": 30
+    },
+    "search": {
+     "ok": true,
+     "ms": 381,
+     "n": 100,
+     "q": "叶辰孙怡夏若雪"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 11963,
+     "genres": 0,
+     "cover": true,
+     "desc": 86
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 171,
+     "n": 13030
+    },
+    "content": {
+     "ok": true,
+     "ms": 282,
+     "len": 3504
+    }
+   }
+  },
+  {
+   "id": "xoilac",
+   "type": "video",
+   "name": "Xôi Lạc",
+   "ms": 13908,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 12285,
+     "n": 61
+    },
+    "search": {
+     "ok": true,
+     "ms": 241,
+     "n": 1,
+     "q": "Nassaji Mazandaran"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 147,
+     "genres": 0,
+     "cover": true,
+     "desc": 149
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 1,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 935,
+     "n": 1
+    },
+    "stream": {
+     "ok": true,
+     "ms": 287,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "xsw",
+   "type": "novel",
+   "name": "xsw",
+   "ms": 2935,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 1663,
+     "n": 12
+    },
+    "search": {
+     "ok": true,
+     "ms": 332,
+     "n": 1,
+     "q": "鬥破蒼穹"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 321,
+     "genres": 1,
+     "cover": true,
+     "desc": 152
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 350,
+     "n": 500
+    },
+    "content": {
+     "ok": true,
+     "ms": 258,
+     "len": 2728
+    }
+   }
+  },
+  {
+   "id": "xtruyen",
+   "type": "novel",
+   "name": "XTruyen",
+   "ms": 1363,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 397,
+     "n": 20
+    },
+    "search": {
+     "ok": true,
+     "ms": 331,
+     "n": 24,
+     "q": "Xuyên Về"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 279,
+     "genres": 3,
+     "cover": true,
+     "desc": 2052
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 5,
+     "n": 5
+    },
+    "content": {
+     "ok": true,
+     "ms": 345,
+     "len": 1989
+    }
+   }
+  },
+  {
+   "id": "youtube",
+   "type": "video",
+   "name": "YouTube",
+   "ms": 2273,
+   "pass": true,
+   "steps": {
+    "popular": {
+     "ok": true,
+     "ms": 890,
+     "n": 41
+    },
+    "search": {
+     "ok": true,
+     "ms": 499,
+     "n": 20,
+     "q": "Bạn Bè"
+    },
+    "detail": {
+     "ok": true,
+     "ms": 161,
+     "genres": 0,
+     "cover": true,
+     "desc": 0
+    },
+    "chapters": {
+     "ok": true,
+     "ms": 0,
+     "n": 1
+    },
+    "videos": {
+     "ok": true,
+     "ms": 183,
+     "n": 4
+    },
+    "stream": {
+     "ok": true,
+     "ms": 538,
+     "status": 206
+    }
+   }
+  },
+  {
+   "id": "ypshuobinhluansach",
+   "type": "novel",
+   "name": "YPShuo - Bình luận sách",
+   "ms": 14,
+   "pass": false,
+   "steps": {
+    "popular": {
+     "ok": false,
+     "ms": 1,
+     "error": "browse: BẢO VỆ: https://www.ypshuo.com (阅评说) là trang đánh giá/xếp hạng sách, không lưu nội dung chương truyện."
+    },
+    "search": {
+     "ok": false,
+     "ms": 1,
+     "error": "search: BẢO VỆ: https://www.ypshuo.com (阅评说) là trang đánh giá/xếp hạng sách, không lưu nội dung chương truyện."
+    }
+   }
+  }
+ ]
+}
