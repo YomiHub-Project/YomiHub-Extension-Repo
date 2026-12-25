@@ -39,7 +39,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - `sources/sonako`: viết lại trên MediaWiki API (home, genre, browse, search, detail, toc, chap). Tên truyện có dấu "/" và chương đặt tên tự do được nhận bằng các mẫu `PART`, `NUMBERED`, `INFO`; 76/76 truyện ở 2 trang đầu có mục lục.
 - `sources/damconuong`: 199 thể loại đều trả truyện; tìm kiếm dùng `filter%5Bname%5D`. Bộ lọc Năm và Bản Dịch của trang không có tác dụng.
 - AVSub v15, AnimeHay v2, PhimMoiHD v10, Phimmoi v14, GuPhim, Hồng Quả v13, TruyenQQ (tìm không dấu), HayChill, SexVietTop, Anime47 (kèm `sources-yomihub/anime47.js`: không trả trang nhúng làm video).
-- Antigravity đợt 1: 39 nguồn (28 đạt, 11 bị trang chặn). Đợt 2: chạy 65 nguồn tiểu thuyết, sửa 34.
+- Antigravity đợt 1: 39 nguồn (28 đạt, 11 bị trang chặn). Đợt 2: chạy 65 nguồn tiểu thuyết, sửa 34; thử lại trên bản dựng mới 25/34 đạt. Không đạt: tiemtruyenchu, tutienpro (đăng nhập); stvappvi (chương cần xác minh, trước báo đạt nhầm); taonovel (đòi mã ứng dụng); quykiep, ypshuobinhluansach (trang không còn hoặc không có truyện đọc được); vipbachngocsach, webtruyendich (không kết nối được); wattpad (bị chặn ở Việt Nam). piaotianapp và sobqg đọc được, tìm kiếm bị trang đòi xác minh.
 
 **Lỗi gặp và cách xử lý**
 - `forEach` chứa `fetch` trong thư viện không được chờ khi dựng bản async: dùng vòng `for`.
