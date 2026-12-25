@@ -6,7 +6,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
-## 0.1.4 (24/12/2026, đang làm, đi cùng YomiHub 0.7.4)
+## 0.1.4 (24–25/12/2026, đi cùng YomiHub 0.7.4)
 
 - RoPhim (`sources/rophim`, v11): thêm `https://rophim.mobile` làm `DOMAIN.default`; `metadata.source` giữ `www.rophim.info` để link tập đã lưu không đổi. Đo trên máy ở Việt Nam: tên miền cũ nối TCP được nhưng TLS treo; `rophim.mobile` 200 sau 0,5 giây, trang tập có `#rpArtPlayer`.
 - Link kiểu cũ trong thư viện (`rophim.me/phim/<slug>`, tập `<slug>|<tap>`) đổi sang `/phim-<slug>.html`, tập dò theo số (`rpMovie`, `rpEpisode` trong `config.js`; test `test/rophim-old-links.test.mjs`).
@@ -21,8 +21,38 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - `hosts/mangayomi.tail.js`: trả `link` mới khi trang đổi URL; bỏ qua `DOMAIN_CUSTOM` khi dựng danh sách tuỳ chọn nên ô "Tên miền tuỳ chỉnh" không hiện hai lần.
 - **Kiểm thử (24/12, mạng Việt Nam):** build 197/197; test ngoại tuyến 16/16 tệp; mạng thật **126/197** (Phim 25/45, Truyện tranh 30/37, Tiểu thuyết 71/115). `run-tests.mjs` nay tính cả chương chỉ có ảnh và thử thêm hai truyện kế tiếp, nên không so trực tiếp với 124/197 của 0.1.3.
 - **Gói Aidoku (24/12, Linux, rustc 1.97.0):** chỉ TruyenQQ (v833) và Moyue (v811) đổi phiên bản nên chỉ dựng lại hai gói này bằng `aidoku-build.mjs --only`; 150 gói còn lại giữ bản 0.1.3. Chỉ mục 152 nguồn, đủ tệp. Đã kiểm cấu trúc gói, chưa chạy thử trong app Aidoku.
-- **APK Android:** không dựng ở 0.1.4 theo quyết định của chủ dự án 24/12; `apksFrom` trong `package.json` làm README liên kết về zip APK của 0.1.3. Bản nào dựng lại APK thì xoá trường này.
+- **APK Android:** quyết định 24/12 là không dựng; ngày 25/12 chủ dự án yêu cầu làm hết và phát hành, nên 0.1.4 dựng lại đủ APK và bỏ `apksFrom` trong `package.json`.
 - **README:** mục "Điểm mới" lấy từ mục đầu của `CHANGELOG.md`; HTTP 5xx ghi là máy chủ của trang đang lỗi, không gộp với Cloudflare.
+
+### 0.1.4, phần ngày 25/12/2026 (Claude điều phối + Google Antigravity `/swarm`; GitHub Copilot không tham gia theo yêu cầu chủ dự án)
+
+**Quy tắc mới của chủ dự án:** video phải phát bằng trình phát của ứng dụng, không qua WebView; được dùng kho mã khác và viết mã mới. Giữ nguyên giới hạn: không vượt đăng nhập, CAPTCHA, Cloudflare, mã hoá, DRM.
+
+**Tệp hạ tầng đã đổi**
+- `lib/lib_public.js` (mới): `PUB.servers(tên, tập, {year})` tìm cùng phim, phần, tập ở thư mục m3u8 công khai (KKPhim `phimapi.com`, VSMOV `vsmov.com/api`, AnimeAPI `anime-api.clubc.org`). Ghép theo tên, phần, năm; "Tập đặc biệt" cần số tập >= 0 để không khớp nhầm phim lẻ. OPhim trả 404 nên bỏ; NguonC không thêm vì phải giả làm trang nhúng của họ. Dùng ở phimmoi, guphim, hhpanda, anime47, AVSub. Test: `test/lib-public.test.mjs`.
+- `runtime/engine.js`: bỏ thể loại mẫu, nhóm Thể Loại chỉ có khi trang có thể loại thật; `meta.filters` chuyển bộ lọc cho trang; `MINOR_TAG` loại các nhãn liên quan trẻ vị thành niên khỏi danh sách. `tools/build/build-all.mjs` tính `m.filters`; `hosts/mangayomi.tail.js` và `tools/build/aidoku-build.mjs` (`BRIDGE_REV = 9`) bỏ danh sách mẫu; APK đọc bộ lọc từ gói, không qua bộ máy script.
+- `lib/lib_generic.js`: `X.genre` đọc thể loại mặc định. 114 nguồn có danh sách chạy thật và sang trang 2 đúng; 53 mục rỗng đã bỏ.
+- `data/sources.json`: đồng bộ sheet *Extension Repo Main* (`animevsub.fm` là của AnimeHay, không phải AVSub; 6 miền AVSub, 5 miền Dâm Cô Nương; nsfw TRUE cho HentaiVN, Mimimoe, NetTruyen18, VinaHentai).
+- Mọi nguồn đều có version cao hơn 0.1.3 vì máy chạy chung đổi. Danh sách tệp và dòng đổi: `git diff --stat v0.1.3..v0.1.4 -- sources sources-yomihub lib runtime hosts tools`.
+
+**Nguồn sửa riêng**
+- `sources/sonako`: viết lại trên MediaWiki API (home, genre, browse, search, detail, toc, chap). Tên truyện có dấu "/" và chương đặt tên tự do được nhận bằng các mẫu `PART`, `NUMBERED`, `INFO`; 76/76 truyện ở 2 trang đầu có mục lục.
+- `sources/damconuong`: 199 thể loại đều trả truyện; tìm kiếm dùng `filter%5Bname%5D`. Bộ lọc Năm và Bản Dịch của trang không có tác dụng.
+- AVSub v15, AnimeHay v2, PhimMoiHD v10, Phimmoi v14, GuPhim, Hồng Quả v13, TruyenQQ (tìm không dấu), HayChill, SexVietTop, Anime47 (kèm `sources-yomihub/anime47.js`: không trả trang nhúng làm video).
+- Antigravity đợt 1: 39 nguồn (28 đạt, 11 bị trang chặn). Đợt 2: chạy 65 nguồn tiểu thuyết, sửa 34.
+
+**Lỗi gặp và cách xử lý**
+- `forEach` chứa `fetch` trong thư viện không được chờ khi dựng bản async: dùng vòng `for`.
+- Anime47 dán ảnh PNG 613 byte vào đầu mỗi đoạn video; PhimMoiHD cũng dán ảnh vào đầu đoạn phim, đã bỏ phần này khi phát.
+- `hihiphim` vẫn dùng đoạn đọc cấu hình trình phát có từ bản trước; không mở rộng ở 0.1.4.
+
+**Chưa kiểm hoặc còn lỗi**
+- Anime47 khi đăng nhập: chỉ thử bằng máy chủ giả lập. Sonako: chỉ thử API trong Cốc Cốc, chưa thử trong ứng dụng. Cả hai bỏ qua theo quyết định của chủ dự án 25/12.
+- Dailymotion trả 403 khi phát.
+- Tỉ lệ phim phát được từ kho công khai (tập mới nhất, đo trên máy 25/12): Phimmoi 28/30, AVSub 20/20, GuPhim 20/24, Anime47 chưa đăng nhập 18/27, HHPanda 6/20.
+- Aidoku chỉ chạy mô phỏng, không thử trên iOS.
+
+**Công cụ:** Node.js, Git, `gh api`, Claude in Chrome (Cốc Cốc), Google Antigravity, adb + Galaxy Note9 (Android 10), Gradle/Android SDK, Rust 1.97.0 (Aidoku), Google Sheets.
 
 ## Trạng thái hiện tại
 
