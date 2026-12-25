@@ -243,7 +243,7 @@ function downlevelES5(code) {
 // ---- Rhino (Aniyomi/Nekoyomi) helpers
 function rhinoEngine() {
   let e = fs.readFileSync(path.join(ROOT, 'runtime/engine.js'), 'utf8');
-  e = e.replace(/^import .*$/gm, '').replace(/^export /gm, '').replace(/\basync\s+(?=[\w(])/g, '').replace(/\bawait\s+/g, '');
+  e = e.replace(/^import .*$/gm, '').replace(/^export /gm, '').replace(/\basync\s+(?=[\w(])/g, '').replace(/\bawait\s+/g, '').replace(/\bPromise\.all\(/g, '('); // Rhino chạy đồng bộ: mảng kết quả đã có sẵn
   if (!ts) throw new Error('typescript needed for Rhino engine build');
   return ts.transpileModule(e, { compilerOptions: { target: ts.ScriptTarget.ES5, module: ts.ModuleKind.None, removeComments: true } }).outputText;
 }

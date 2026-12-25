@@ -101,6 +101,8 @@ var __env = {
   Response: { success: function (d, d2) { return { code: 0, data: d === undefined ? null : d, data2: d2 === undefined ? null : d2 }; }, error: function (m) { return { code: 1, data: __s(m) }; } },
   fetch: function (url, opts) {
     opts = opts || {}; var u = String(url);
+    // 0.1.4: opts.webEval = mã chạy trên trang này trong WebView ẩn của app (phiên người dùng đã tự đăng nhập)
+    if (opts.webEval) { var we = __s(__host.webEval(u, String(opts.webEval))); return new __VResp({ status: we ? 200 : 0, url: u, headers: '{}', text: function () { return we; }, base64: function () { return ''; }, size: function () { return we.length; } }, { url: u, headers: {} }); }
     if (opts.queries) { var q = __qs(opts.queries); if (q) u += (u.indexOf('?') >= 0 ? '&' : '?') + q; }
     var h = { 'User-Agent': __DEFAULT_UA }; var k;
     if (opts.headers) for (k in opts.headers) h[k] = String(opts.headers[k]);

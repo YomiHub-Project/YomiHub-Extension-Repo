@@ -78,7 +78,7 @@ object Http2Bridge {
         if (e == null || target == null) return simple(out, 404, "Not Found")
         val self = "http://127.0.0.1:${sock.localPort}/${parts[0]}/"
         try {
-            if (parts[1] == "p") servePlaylist(out, e, target, self, rl[0] == "HEAD") else serveMedia(out, e, target, range, rl[0] == "HEAD")
+            if (parts[1] == "p") servePlaylist(out, e, target, self, rl[0] == "HEAD") else serveMedia(out, e, target, range, rl[0] == "HEAD", self)
         } catch (ex: java.net.SocketException) {
             throw ex
         } catch (ex: Exception) {
@@ -102,7 +102,11 @@ object Http2Bridge {
             } finally { up.close() }
             base = target
         }
-        val body = rewritePlaylist(text, base, self).toByteArray(Charsets.UTF_8)
+        writePlaylist(out, rewritePlaylist(text, base, self), headOnly)
+    }
+
+    private fun writePlaylist(out: OutputStream, text: String, headOnly: Boolean) {
+        val body = text.toByteArray(Charsets.UTF_8)
         out.write(("HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").toByteArray(Charsets.ISO_8859_1))
         if (!headOnly) out.write(body)
         out.flush()
@@ -129,7 +133,7 @@ object Http2Bridge {
     private fun local(self: String, abs: String, playlist: Boolean, ext: String?): String =
         self + (if (playlist) "p/" else "s/") + hex(abs) + (if (playlist) ".m3u8" else ext ?: extOf(abs))
 
-    private fun serveMedia(out: OutputStream, e: Entry, target: String, range: String?, headOnly: Boolean) {
+    private fun serveMedia(out: OutputStream, e: Entry, target: String, range: String?, headOnly: Boolean, self: String) {
         // 0.1.4: some CDNs (vsmov) glue a small real PNG in front of every MPEG-TS segment. ffmpeg then probes the segment as a
         // picture and drops it, so the player jumps to the end. The leading picture is cut off here; nothing is decrypted.
         val from = if (range == null) 0L else Regex("^bytes=(\\d+)-$").find(range)?.groupValues?.get(1)?.toLongOrNull() ?: -1L
@@ -138,6 +142,11 @@ object Http2Bridge {
         try {
             if (up.code == 200 && up.body != null && from >= 0 && (from == 0L || known)) {
                 val head = readUpTo(up.body, HEAD)
+                // a playlist whose address has no .m3u8 (Anime47: /file/<hex>)
+                if (from == 0L && String(head, 0, minOf(head.size, 16), Charsets.ISO_8859_1).trimStart('\uFEFF', '\u00EF', '\u00BB', '\u00BF').startsWith("#EXTM3U")) {
+                    val text = String(head + up.body.readBytes(), Charsets.UTF_8)
+                    return writePlaylist(out, rewritePlaylist(text, target, self), headOnly)
+                }
                 val skip = tsOffsetAfterPng(head)
                 if (skip > 0) {
                     padded[target] = true

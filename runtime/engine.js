@@ -659,7 +659,11 @@ export class VBookEngine {
     if (this.meta.type === 'novel' && this.has('page') && this.has('toc')) {
       // legacy contract: page.js lists TOC pages, toc.js parses each page
       const pages = (await this.run('page', url)).data || [url];
-      for (const p of pages) list = list.concat((await this.run('toc', str(p))).data || []);
+      // 0.1.4: truyện dài có hơn 100 trang mục lục; tải 4 trang một lượt, ghép lại đúng thứ tự
+      for (let i = 0; i < pages.length; i += 4) {
+        const part = await Promise.all(pages.slice(i, i + 4).map(p => this.run('toc', str(p))));
+        for (const r of part) list = list.concat(r.data || []);
+      }
     } else if (this.has('toc')) list = (await this.run('toc', url)).data || [];
     return list.filter(c => c && c.url && c.type !== 'section').map((c, i) => ({ name: str(c.name).trim() || ('#' + (i + 1)), url: this.canon(abs(c.host || this.base + '/', c.url)), pay: !!(c.pay || c.lock) }));
   }

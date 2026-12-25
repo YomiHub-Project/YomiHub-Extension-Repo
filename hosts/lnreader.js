@@ -15,6 +15,8 @@ class VBookLNPlugin {
     this.icon = META.lnIcon;
     this.site = META.source;
     this.version = META.lnVersion;
+    // 0.1.4: nhiều máy chủ bìa chỉ trả ảnh khi có Referer của trang (Truyện Full trả 403)
+    this.imageRequestInit = { headers: { Referer: META.source.replace(/\/+$/, '') + '/' } };
     this.filters = {};
     for (const def of buildFilterSchema(META, META.tabs, META.genres)) {
       if (def.type === 'text') {

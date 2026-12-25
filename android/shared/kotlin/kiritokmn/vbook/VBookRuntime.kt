@@ -114,6 +114,53 @@ class VBookHost(
         }
     }
 
+    /**
+     * 0.1.4: chạy [js] trên trang [page] trong một WebView ẩn của chính app, để dùng phiên mà người dùng đã tự đăng nhập
+     * ở nút WebView (cùng kho localStorage). [js] nhận hàm `done(text)`. Chỉ mở được trang thuộc tên miền của nguồn;
+     * kết quả chỉ trả về cho mã nguồn, không ghi nhật ký, không lưu xuống máy.
+     */
+    fun webEval(page: String, js: String): String {
+        val site = try { URI(page).host.orEmpty().removePrefix("www.") } catch (e: Exception) { "" }
+        val own = (def.domains + def.baseUrl).mapNotNull { try { URI(it).host?.removePrefix("www.") } catch (e: Exception) { null } }
+        if (!page.startsWith("https://") || site !in own) return ""
+        val main = android.os.Looper.getMainLooper()
+        if (Thread.currentThread() === main.thread) return ""
+        val ui = android.os.Handler(main)
+        val latch = java.util.concurrent.CountDownLatch(1)
+        val out = java.util.concurrent.atomic.AtomicReference("")
+        var view: android.webkit.WebView? = null
+        ui.post {
+            try {
+                val w = android.webkit.WebView(appContext())
+                view = w
+                w.settings.javaScriptEnabled = true
+                w.settings.domStorageEnabled = true
+                var started = false
+                w.webViewClient = object : android.webkit.WebViewClient() {
+                    override fun onPageFinished(v: android.webkit.WebView, url: String) {
+                        val host = try { URI(url).host.orEmpty().removePrefix("www.") } catch (e: Exception) { "" }
+                        if (started || host != site) return
+                        started = true
+                        v.evaluateJavascript("(function(done){$js\n})(function(t){window.__kmnOut=String(t)});", null)
+                        fun poll() {
+                            if (latch.count == 0L) return
+                            v.evaluateJavascript("window.__kmnOut||''") { r ->
+                                val t = try { JSONArray("[$r]").optString(0) } catch (e: Exception) { "" }
+                                if (t.isNotEmpty() && t != "null") { out.set(t); latch.countDown() } else ui.postDelayed({ poll() }, 250)
+                            }
+                        }
+                        poll()
+                    }
+                }
+                w.loadUrl(page)
+            } catch (e: Throwable) { latch.countDown() }
+        }
+        latch.await(20, TimeUnit.SECONDS)
+        latch.countDown()
+        ui.post { try { view?.stopLoading(); view?.destroy() } catch (e: Throwable) { } }
+        return out.get()
+    }
+
     fun parse(html: String, base: String): Document = Jsoup.parse(html, base)
     fun resolve(base: String, rel: String): String = try { URI(base).resolve(rel.trim().replace(" ", "%20")).toString() } catch (e: Exception) { rel }
     fun storageGet(k: String): String? = prefs.getString("vb_$k", null)

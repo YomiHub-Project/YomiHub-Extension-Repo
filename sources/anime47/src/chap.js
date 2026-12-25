@@ -5,11 +5,11 @@ load('lib_public.js');
 // 0.1.4: báo "cần đăng nhập" ngay ở bước này; lỗi ở track.js bị app thay bằng "không có luồng".
 function execute(url) {
   if (/\.m3u8|\.mp4/i.test(url)) return Response.success([{ title: 'Server Anime47', data: url }]);
-  var m = /\/xem\/[^\/]*-[0-9]+\/ep-[0-9.]+-([0-9]+)/.exec(url), d = null;
-  if (m) { try { d = requestApiJson('/anime/watch/episode/' + m[1]).data; } catch (e) {} }
-  if (d && (d.stream_url || d.url || d.link)) return Response.success([{ title: 'Server Anime47', data: url }]);
-  // chưa đăng nhập: phát cùng phim, cùng tập từ thư mục phim công khai
   var id = (/\/m(\d+)\.html/.exec(url) || /\/xem\/[^\/]*-(\d+)\//.exec(url) || [])[1], no = (/(?:#ep=|\/ep-)([0-9.]+)/.exec(url) || [])[1], info = {};
+  // đã đăng nhập: luồng của chính trang. Trình phát nhúng (iframe) không phải luồng nên bỏ qua.
+  var own = siteStreams((/\/ep-[0-9.]+-([0-9]+)/.exec(url) || [])[1], id, no);
+  if (own.length) return Response.success(own);
+  // chưa đăng nhập: phát cùng phim, cùng tập từ thư mục phim công khai
   if (id) { try { info = requestApiJson('/anime/info/' + id).data || {}; } catch (e) {} }
   // API đòi đăng nhập thì tên lấy từ đường dẫn: /phim/linh-vu-dai-luc/m9481.html
   var slug = (/\/phim\/([^\/]+)\/m\d+/.exec(url) || /\/xem\/([^\/]*)-\d+\//.exec(url) || [])[1] || '';
@@ -18,4 +18,24 @@ function execute(url) {
   var out = no ? PUB.servers([info.title, info.name, info.original_title, info.origin_name, info.other_name, slug.replace(/-/g, ' ')], parseFloat(no), { year: info.year, anime: true }) : [];
   if (out.length || PUB.down) return PUB.reply(out);
   return Response.error('ĐĂNG NHẬP: Anime47 chỉ cho thành viên xem. Mở nguồn bằng WebView, đăng nhập tài khoản Anime47 rồi tải lại tập này.');
+}
+
+function siteStreams(epId, id, no) {
+  var d = null, out = [];
+  if (!epId && id && no) {
+    var list = siteEpisodes(id);
+    for (var k = 0; k < list.length; k++) if (list[k].no === parseFloat(no)) epId = list[k].id;
+  }
+  if (!epId) return out;
+  try { d = requestApiJson('/anime/watch/episode/' + epId); } catch (e) { return out; }
+  d = (d && (d.data || d.episode)) || d || {};
+  var st = d.streams || (d.episode && d.episode.streams) || [];
+  for (var i = 0; i < st.length; i++) {
+    var u = String(st[i].url || '');
+    if (st[i].player_type === 'iframe' || !/^https:/.test(u) || !/\.m3u8|\.mp4|\/file\/[0-9a-f]{16,}/i.test(u)) continue;
+    var subs = [], ss = st[i].subtitles || [];
+    for (var n = 0; n < ss.length; n++) if (ss[n].file) subs.push({ data: ss[n].file, label: ss[n].label || 'Phụ đề' });
+    out.push({ title: 'Anime47 ' + (st[i].server_name || (i + 1)), data: 'a47:' + JSON.stringify({ u: u, s: subs }) });
+  }
+  return out;
 }

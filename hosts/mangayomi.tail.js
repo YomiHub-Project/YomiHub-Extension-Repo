@@ -33,6 +33,7 @@ class DefaultExtension extends MProvider {
       storageSet: (k, v) => { try { self.prefs.setString('vb_' + k, v == null ? '' : String(v)); } catch (e) { } },
       config: k => { try { const v = self.prefs.get(k); return v == null || v === '' ? null : String(v); } catch (e) { return null; } },
       log: m => console.log(m),
+      webEval: typeof evaluateJavascriptViaWebview === 'function' ? (page, js) => evaluateJavascriptViaWebview(page, {}, ['(function(done){' + js + '\n})(function(t){window.flutter_inappwebview.callHandler("setResponse",String(t))});']) : null,
     });
     return this.__e;
   }

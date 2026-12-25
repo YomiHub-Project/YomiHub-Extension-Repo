@@ -22,24 +22,14 @@ function execute(url) {
   var mSlug = /\/phim\/([^\/?#]+)/.exec(url);
   if (mSlug) slug = mSlug[1];
 
-  // Try API /anime/{id}/episodes if available
+  // 0.1.4: đã đăng nhập thì có danh sách thật. Đường dẫn tập luôn theo số tập để không mất dấu đã xem khi đăng nhập hay đăng xuất.
   if (id) {
-    try {
-      var d = requestApiJson('/anime/' + id + '/episodes');
-      var list = d.data || d.episodes || [];
-      if (list && list.length > 0) {
-        for (var i = 0; i < list.length; i++) {
-          var item = list[i];
-          chapters.push({
-            name: item.name || ('Tập ' + (i + 1)),
-            // 0.1.3: trang xem mới /xem/<slug>-<animeId>/ep-<số>-<episodeId> (quét Cốc Cốc 16/12/2026)
-            url: item.id ? (BASE_URL + '/xem/' + slug + '-' + id + '/ep-' + (item.episode_number || (i + 1)) + '-' + item.id)
-                         : (BASE_URL + '/phim/' + slug + '/m' + id + '.html#ep=' + (item.episode_number || (i + 1)))
-          });
-        }
-        return Response.success(chapters);
-      }
-    } catch (e) {}
+    var list = siteEpisodes(id);
+    for (var k = 0; k < list.length; k++) {
+      var tt = String(list[k].title || '');
+      chapters.push({ name: 'Tập ' + list[k].no + (tt && !/^(t[aậ]p\s*)?[\d.]+$/i.test(tt) ? ': ' + tt : ''), url: BASE_URL + '/phim/' + slug + '/m' + id + '.html#ep=' + list[k].no });
+    }
+    if (chapters.length) return Response.success(chapters);
   }
 
   // 0.1.3: API danh sách tập trả 401 khi chưa đăng nhập (kể cả /anime/<id>/episodes). Mã tập (episodeId) chỉ có
