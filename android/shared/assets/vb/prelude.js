@@ -373,11 +373,6 @@ var STANDARD_FILTERS = {
         { label: 'Convert', value: 'convert' },
         { label: 'Raw / Gốc', value: 'raw' },
     ],
-    genresByType: {
-        video: ['Hành động', 'Tình cảm', 'Hài hước', 'Cổ trang', 'Hoạt hình', 'Kinh dị', 'Viễn tưởng', 'Tâm lý', 'Võ thuật', 'Phiêu lưu', 'Anime', '18+'],
-        comic: ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Manhwa', 'Manhua', 'Manga', 'Romance', 'School Life', 'Shounen', 'Slice of Life', 'Tiên Hiệp', 'Xuyên Không'],
-        novel: ['Tiên Hiệp', 'Kiếm Hiệp', 'Ngôn Tình', 'Đô Thị', 'Huyền Huyễn', 'Xuyên Không', 'Trọng Sinh', 'Hệ Thống', 'Đam Mỹ', 'Bách Hợp', 'Light Novel', 'Mạt Thế'],
-    },
 };
 function dedupeOptions(arr) {
     var out = [], seenLabel = {}, seenVal = {};
@@ -412,10 +407,7 @@ function buildFilterSchema(meta, tabs, genres) {
     else {
         catOpts.push({ label: 'Phổ biến', value: 'popular' }, { label: 'Mới cập nhật', value: 'latest' }, { label: 'Hoàn thành', value: 'completed' });
     }
-    var typeKey = meta.type === 'video' ? 'video' : meta.type === 'comic' ? 'comic' : 'novel';
-    var rawGenres = (Array.isArray(genres) && genres.length)
-        ? genres.map(function (g) { return (typeof g === 'string' ? { label: g, value: g } : { label: str(g.title || g.name || g.label), value: str(g.input || g.value || g.title || g.name) }); })
-        : (STANDARD_FILTERS.genresByType[typeKey] || STANDARD_FILTERS.genresByType.novel).map(function (g) { return ({ label: g, value: g }); });
+    var rawGenres = (genres || []).map(function (g) { return (typeof g === 'string' ? { label: g, value: g } : { label: str(g.title || g.name || g.label), value: str(g.input || g.value || g.title || g.name) }); });
     return [
         { id: 'sort', title: 'Sắp Xếp', type: 'sort', options: STANDARD_FILTERS.sort.slice(), defaultValue: '' },
         { id: 'status', title: 'Tình Trạng', type: 'select', options: STANDARD_FILTERS.status.slice(), defaultValue: '' },
@@ -426,8 +418,7 @@ function buildFilterSchema(meta, tabs, genres) {
         { id: 'search_by', title: 'Tìm Theo', type: 'text', placeholder: 'Tên, Tác giả hoặc Từ khóa', options: STANDARD_FILTERS.search_by.slice(), defaultValue: '' },
         { id: 'rating', title: 'Đánh Giá', type: 'select', options: STANDARD_FILTERS.rating.slice(), defaultValue: '' },
         { id: 'translation', title: 'Bản Dịch', type: 'select', options: STANDARD_FILTERS.translation.slice(), defaultValue: '' },
-        { id: 'genres', title: 'Thể Loại', type: 'multi-select', options: dedupeOptions(rawGenres), defaultValue: [] },
-    ];
+    ].concat(rawGenres.length ? [{ id: 'genres', title: 'Thể Loại', type: 'multi-select', options: dedupeOptions(rawGenres), defaultValue: [] }] : []);
 }
 function normalizeFilters(raw) {
     var out = {
@@ -657,6 +648,7 @@ function applyClientFilters(items, f, meta) {
     }
     return res;
 }
+var MINOR_TAG = /\b(?:loli|lolis|lolicon|shota|shotas|shotacon|toddlercon)\b/i;
 var STATUS_TAB = {
     completed: /hoàn\s*thành|hoàn\s*tất|mới hoàn|(?:truyện|truyen|phim)\s*full(?!\s*(?:màu|hd))|trọn bộ|completed?|finished|完本|完結|完结|全本/i,
     ongoing: /đang\s*(?:tiến hành|ra|cập nhật|chiếu)|ongoing|连载|連載/i,
@@ -904,7 +896,7 @@ var VBookEngine = (function () {
         catch (e) {
             this.host.log && this.host.log('genre: ' + e.message);
         }
-        list = list.filter(Boolean);
+        list = list.filter(function (g) { return g && !MINOR_TAG.test(str(g.title || g.name)); });
         if (list.length) {
             this.cache.genres = list;
             return list;
@@ -1012,15 +1004,18 @@ var VBookEngine = (function () {
                 res = this.list('search', f.category, page);
             }
         }
+        var own = this.has('search') ? (this.meta.filters || []).filter(function (k) { return f[k]; }) : [];
+        if (!res && own.length) {
+            res = this.list('search', query, page, f);
+            own.forEach(function (k) { rest[k] = ''; });
+        }
         if (!res && !query && f.status) {
             var re_2 = STATUS_TAB[f.status];
             var tab = re_2 && (this.tabs()).find(function (t) { return re_2.test(str(t.title || t.name)); });
-            if (tab)
+            if (tab) {
                 res = this.list(this.scriptFile(tab.script), str(tab.input), page);
-            else if (this.meta.statusSearch && this.has('search'))
-                res = this.list('search', '', page, f);
-            if (res)
                 rest.status = '';
+            }
         }
         if (!res) {
             if (query) {

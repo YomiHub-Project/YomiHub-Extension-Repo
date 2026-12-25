@@ -100,8 +100,10 @@
   "urls": [
    "https://animevietsub.nl/",
    "https://animevietsub.news/",
-   "https://animevietsub.sale/",
-   "https://animevietsub.best/"
+   "https://animevietsub.best/",
+   "https://animevietsub.bid/",
+   "https://animevietsub.zone/",
+   "https://animevietsub.sale/"
   ],
   "lang": "Tiếng Việt",
   "nsfw": false,
@@ -828,7 +830,7 @@
    "https://hentaivnreal.com"
   ],
   "lang": "Tiếng Việt",
-  "nsfw": false,
+  "nsfw": true,
   "short": false,
   "host": "hentaivnreal.com",
   "ref": "/home/claude/vbx/47116e1652",
@@ -928,12 +930,13 @@
  {
   "stt": 17,
   "type": "comic",
-  "name": "Mimimoe",
+  "name": "MimiHentai - Mimimoe",
   "urls": [
-   "https://mimimoe.moe"
+   "https://mimimoe.moe",
+   "https://mimihentai.moe"
   ],
   "lang": "Tiếng Việt",
-  "nsfw": false,
+  "nsfw": true,
   "short": false,
   "host": "mimimoe.moe",
   "ref": null,
@@ -1008,7 +1011,7 @@
    "https://nettruyen18.com"
   ],
   "lang": "Tiếng Việt",
-  "nsfw": false,
+  "nsfw": true,
   "short": false,
   "host": "nettruyen18.com",
   "ref": null,
@@ -1158,7 +1161,7 @@
    "https://vinahentai.bond"
   ],
   "lang": "Tiếng Việt",
-  "nsfw": false,
+  "nsfw": true,
   "short": false,
   "host": "vinahentai.bond",
   "ref": null,
@@ -2986,7 +2989,8 @@
   "type": "movie",
   "name": "AnimeHay",
   "urls": [
-   "https://animehay.ac/"
+   "https://animehay.ac/",
+   "https://animevsub.fm/"
   ],
   "lang": "Tiếng Việt",
   "nsfw": false,

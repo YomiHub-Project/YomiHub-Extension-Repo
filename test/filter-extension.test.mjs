@@ -125,6 +125,13 @@ await test('VBookEngine.search() routes category tab, genre URL, search_by, and 
   assert.deepEqual(rOld.items.map(i => i.name), ['Beta Novel']);
 });
 
+await test('Genre group shows only the genres of the site: none listed, no group; minors are never offered', async () => {
+  const none = makeTestEngine({ scripts: { genre: async () => async () => ({ code: 0, data: [], data2: null }) } });
+  assert.deepEqual((await none.eng.getFilters()).map(f => f.id), REQUIRED_FILTER_IDS.filter(id => id !== 'genres'));
+  const some = makeTestEngine({ scripts: { genre: async () => async () => ({ code: 0, data: [{ title: 'Romance', input: '/r' }, { title: 'Lolicon', input: '/l' }], data2: null }) } });
+  assert.deepEqual((await some.eng.getFilters()).find(f => f.id === 'genres').options.map(o => o.label), ['Romance']);
+});
+
 // 2. VBookEngine.videos() depth-3 iframe unwrapping & NO webview
 await test('VBookEngine.videos() resolves 3-level iframe from webview track and never returns webview', async () => {
   const fetchMap = {
@@ -196,7 +203,7 @@ await test('Rhino prelude (__call filters & search with filtersJson) works in ES
 
 // 4. Mangayomi tail
 await test('Mangayomi tail getFilterList() & search() handle all 10 filters + short video feed', async () => {
-  const { eng, meta } = makeTestEngine({ meta: { type: 'video', itemType: 1, short: true, shorts: true } });
+  const { eng, meta } = makeTestEngine({ meta: { type: 'video', itemType: 1, short: true, shorts: true, genres: [{ title: 'Hành động', input: '/the-loai/hanh-dong', script: 'search.js' }] } });
   const tail = fs.readFileSync(path.join(ROOT, 'hosts/mangayomi.tail.js'), 'utf8');
   class MProvider {}
   class Client { async get() { return { statusCode: 200, headers: {}, body: '' }; } }
@@ -228,7 +235,7 @@ await test('LNReader plugin assigns 10 filters (Picker/Text/Checkbox) & filters 
       b.onResolve({ filter: /^__generated__\/scripts\.js$/ }, () => ({ path: 'stub-scripts', namespace: 'stub' }));
       b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
         contents: `
-          export const META = { id: 'ln1', name: 'LN', source: 'https://ln.example.com', type: 'novel', locale: 'vi', nsfw: false, version: 1, config: {}, configDefaults: {}, itemType: 2, lnId: 'kiritokmn.ln1', lnIcon: '', lnVersion: '1.4.1' };
+          export const META = { id: 'ln1', name: 'LN', source: 'https://ln.example.com', type: 'novel', locale: 'vi', nsfw: false, version: 1, config: {}, configDefaults: {}, itemType: 2, lnId: 'kiritokmn.ln1', lnIcon: '', lnVersion: '1.4.1', genres: [{ title: 'Hành động', input: '/the-loai/hanh-dong', script: 'search.js' }] };
           export const SCRIPTS = {
             home: async (env) => async () => env.Response.success([{ title: 'Mới', input: '/moi', script: 'gen.js' }]),
             gen: async (env) => async () => env.Response.success([
@@ -268,7 +275,7 @@ await test('LNReader plugin assigns 10 filters (Picker/Text/Checkbox) & filters 
 });
 
 // 6. Aidoku tail & Rust/build artifacts
-await test('Aidoku tail handles filters op & FilterValue list search; BRIDGE_REV = 8', async () => {
+await test('Aidoku tail handles filters op & FilterValue list search; BRIDGE_REV = 9', async () => {
   const { eng, meta } = makeTestEngine({ meta: { type: 'comic' } });
   const tail = fs.readFileSync(path.join(ROOT, 'hosts/aidoku.tail.js'), 'utf8');
   const ctx = vm.createContext({

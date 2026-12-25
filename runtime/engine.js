@@ -148,11 +148,6 @@ export const STANDARD_FILTERS = {
     { label: 'Convert', value: 'convert' },
     { label: 'Raw / Gốc', value: 'raw' },
   ],
-  genresByType: {
-    video: ['Hành động', 'Tình cảm', 'Hài hước', 'Cổ trang', 'Hoạt hình', 'Kinh dị', 'Viễn tưởng', 'Tâm lý', 'Võ thuật', 'Phiêu lưu', 'Anime', '18+'],
-    comic: ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Manhwa', 'Manhua', 'Manga', 'Romance', 'School Life', 'Shounen', 'Slice of Life', 'Tiên Hiệp', 'Xuyên Không'],
-    novel: ['Tiên Hiệp', 'Kiếm Hiệp', 'Ngôn Tình', 'Đô Thị', 'Huyền Huyễn', 'Xuyên Không', 'Trọng Sinh', 'Hệ Thống', 'Đam Mỹ', 'Bách Hợp', 'Light Novel', 'Mạt Thế'],
-  },
 };
 
 function dedupeOptions(arr) {
@@ -183,10 +178,7 @@ export function buildFilterSchema(meta, tabs, genres) {
   } else {
     catOpts.push({ label: 'Phổ biến', value: 'popular' }, { label: 'Mới cập nhật', value: 'latest' }, { label: 'Hoàn thành', value: 'completed' });
   }
-  const typeKey = meta.type === 'video' ? 'video' : meta.type === 'comic' ? 'comic' : 'novel';
-  const rawGenres = (Array.isArray(genres) && genres.length)
-    ? genres.map(g => (typeof g === 'string' ? { label: g, value: g } : { label: str(g.title || g.name || g.label), value: str(g.input || g.value || g.title || g.name) }))
-    : (STANDARD_FILTERS.genresByType[typeKey] || STANDARD_FILTERS.genresByType.novel).map(g => ({ label: g, value: g }));
+  const rawGenres = (genres || []).map(g => (typeof g === 'string' ? { label: g, value: g } : { label: str(g.title || g.name || g.label), value: str(g.input || g.value || g.title || g.name) }));
   return [
     { id: 'sort', title: 'Sắp Xếp', type: 'sort', options: STANDARD_FILTERS.sort.slice(), defaultValue: '' },
     { id: 'status', title: 'Tình Trạng', type: 'select', options: STANDARD_FILTERS.status.slice(), defaultValue: '' },
@@ -197,8 +189,7 @@ export function buildFilterSchema(meta, tabs, genres) {
     { id: 'search_by', title: 'Tìm Theo', type: 'text', placeholder: 'Tên, Tác giả hoặc Từ khóa', options: STANDARD_FILTERS.search_by.slice(), defaultValue: '' },
     { id: 'rating', title: 'Đánh Giá', type: 'select', options: STANDARD_FILTERS.rating.slice(), defaultValue: '' },
     { id: 'translation', title: 'Bản Dịch', type: 'select', options: STANDARD_FILTERS.translation.slice(), defaultValue: '' },
-    { id: 'genres', title: 'Thể Loại', type: 'multi-select', options: dedupeOptions(rawGenres), defaultValue: [] },
-  ];
+  ].concat(rawGenres.length ? [{ id: 'genres', title: 'Thể Loại', type: 'multi-select', options: dedupeOptions(rawGenres), defaultValue: [] }] : []); // 0.1.4: only the site's own genres
 }
 
 export function normalizeFilters(raw) {
@@ -388,6 +379,8 @@ function applyClientFilters(items, f, meta) {
   return res;
 }
 
+// Sexual tags about minors are never offered as a genre.
+const MINOR_TAG = /\b(?:loli|lolis|lolicon|shota|shotas|shotacon|toddlercon)\b/i;
 const STATUS_TAB = {
   completed: /hoàn\s*thành|hoàn\s*tất|mới hoàn|(?:truyện|truyen|phim)\s*full(?!\s*(?:màu|hd))|trọn bộ|completed?|finished|完本|完結|完结|全本/i,
   ongoing: /đang\s*(?:tiến hành|ra|cập nhật|chiếu)|ongoing|连载|連載/i,
@@ -534,7 +527,7 @@ export class VBookEngine {
     if (this.cache.genres) return this.cache.genres;
     let list = [];
     try { if (this.has('genre')) list = (await this.run('genre')).data || []; } catch (e) { this.host.log && this.host.log('genre: ' + e.message); }
-    list = list.filter(Boolean);
+    list = list.filter(g => g && !MINOR_TAG.test(str(g.title || g.name)));
     if (list.length) { this.cache.genres = list; return list; }
     return this.meta.genres || []; // 0.1.4: list saved at build time (data/catalog.json)
   }
@@ -622,13 +615,17 @@ export class VBookEngine {
         res = await this.list('search', f.category, page);
       }
     }
-    // 0.1.4: status without a keyword: the site's own "completed" / "ongoing" list, or a search script that reads the filter
+    // 0.1.4: filters the search script passes on to the site (meta.filters), with or without a keyword
+    const own = this.has('search') ? (this.meta.filters || []).filter(k => f[k]) : [];
+    if (!res && own.length) {
+      res = await this.list('search', query, page, f);
+      own.forEach(k => { rest[k] = ''; });
+    }
+    // 0.1.4: status without a keyword: the site's own "completed" / "ongoing" list
     if (!res && !query && f.status) {
       const re = STATUS_TAB[f.status];
       const tab = re && (await this.tabs()).find(t => re.test(str(t.title || t.name)));
-      if (tab) res = await this.list(this.scriptFile(tab.script), str(tab.input), page);
-      else if (this.meta.statusSearch && this.has('search')) res = await this.list('search', '', page, f);
-      if (res) rest.status = '';
+      if (tab) { res = await this.list(this.scriptFile(tab.script), str(tab.input), page); rest.status = ''; }
     }
     if (!res) {
       if (query) {

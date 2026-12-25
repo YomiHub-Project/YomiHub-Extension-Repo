@@ -136,7 +136,7 @@
 "sobqg": {"tabs":["Mới cập nhật"]},
 "sohu": {"tabs":["Mới cập nhật"]},
 "soixamfanqie": {"tabs":["Mới cập nhật"]},
-"sonako": {"tabs":["Mới cập nhật"]},
+"sonako": {"tabs":["Danh sách truyện","Mới cập nhật","Đang tiến hành","Hoàn thành"],"genres":[{"title":"Hành động","input":"cat:Action","script":"browse.js"},{"title":"Phiêu lưu","input":"cat:Adventure","script":"browse.js"},{"title":"Hài hước","input":"cat:Comedy","script":"browse.js"},{"title":"Drama","input":"cat:Drama","script":"browse.js"},{"title":"Ecchi","input":"cat:Ecchi","script":"browse.js"},{"title":"Fantasy","input":"cat:Fantasy","script":"browse.js"},{"title":"Harem","input":"cat:Harem","script":"browse.js"},{"title":"Mature","input":"cat:Mature","script":"browse.js"},{"title":"Bí ẩn","input":"cat:Mystery","script":"browse.js"},{"title":"Truyện sáng tác","input":"cat:Original Light Novel","script":"browse.js"},{"title":"Tâm lý","input":"cat:Psychological","script":"browse.js"},{"title":"Tình cảm","input":"cat:Romance","script":"browse.js"},{"title":"Học đường","input":"cat:School Life","script":"browse.js"},{"title":"Khoa học viễn tưởng","input":"cat:Sci-fi","script":"browse.js"},{"title":"Seinen","input":"cat:Seinen","script":"browse.js"},{"title":"Shounen","input":"cat:Shounen","script":"browse.js"},{"title":"Đời thường","input":"cat:Slice of life","script":"browse.js"},{"title":"Siêu nhiên","input":"cat:Supernatural","script":"browse.js"}]},
 "stvappvi": {"tabs":["Mới cập nhật"]},
 "sudugu": {"tabs":["首页","排行榜","最新更新","完结小说","玄幻小说","仙侠小说","都市小说","历史小说","科幻小说","言情小说"]},
 "sweetastes": {"tabs":["免費日榜","免費總榜","每日上新","收藏榜","今日點擊榜"]},

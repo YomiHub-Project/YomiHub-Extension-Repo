@@ -38,7 +38,7 @@ test('status without a keyword opens the completed list', async () => {
   assert.deepEqual(names(await engine({}).eng.search('', 1, { status: 'completed' })), ['done-1', 'done-2']);
 });
 test('status without a keyword goes to a search script that reads it', async () => {
-  const { eng, calls } = engine({ statusSearch: true });
+  const { eng, calls } = engine({ filters: ['status'] });
   assert.deepEqual(names(await eng.search('', 1, { status: 'ongoing' })), ['found']);
   assert.equal(calls.at(-1)[3].status, 'ongoing');
 });

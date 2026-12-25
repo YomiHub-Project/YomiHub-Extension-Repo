@@ -60,10 +60,7 @@ export function filtersJson(s) {
   } else {
     catPairs.push(['Phổ biến', 'popular'], ['Mới cập nhật', 'latest'], ['Hoàn thành', 'completed']);
   }
-  const defaultGenres = s.type === 'comic'
-    ? ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Manhwa', 'Manhua', 'Manga', 'Romance', 'School Life', 'Shounen', 'Slice of Life', 'Tiên Hiệp', 'Xuyên Không']
-    : ['Tiên Hiệp', 'Kiếm Hiệp', 'Ngôn Tình', 'Đô Thị', 'Huyền Huyễn', 'Xuyên Không', 'Trọng Sinh', 'Hệ Thống', 'Đam Mỹ', 'Bách Hợp', 'Light Novel', 'Mạt Thế'];
-  const genres = [...new Set((Array.isArray(s.genres) && s.genres.length ? s.genres : defaultGenres).map(g => String(typeof g === 'string' ? g : (g.title || g.name || '')).trim()).filter(Boolean))];
+  const genres = [...new Set((s.genres || []).map(g => g.title))];
   return [
     {
       id: 'sort', title: 'Sắp Xếp', type: 'sort', canAscend: true,
@@ -78,7 +75,7 @@ export function filtersJson(s) {
     { id: 'search_by', title: 'Tìm Theo', type: 'text', placeholder: 'Tên, Tác giả hoặc Từ khóa' },
     sel('rating', 'Đánh Giá', [['Tất Cả', ''], ['Từ 9+ sao', '9'], ['Từ 8+ sao', '8'], ['Từ 7+ sao', '7'], ['Từ 5+ sao', '5']]),
     sel('translation', 'Bản Dịch', [['Tất Cả', ''], ['Vietsub / Dịch', 'sub'], ['Thuyết minh / Lồng tiếng', 'dub'], ['Convert', 'convert'], ['Raw / Gốc', 'raw']]),
-    { id: 'genres', title: 'Thể Loại', type: 'multi-select', isGenre: true, usesTagStyle: true, canExclude: false, options: genres, ids: genres },
+    ...(genres.length ? [{ id: 'genres', title: 'Thể Loại', type: 'multi-select', isGenre: true, usesTagStyle: true, canExclude: false, options: genres, ids: genres }] : []),
   ];
 }
 function libRs(s) {
