@@ -187,3 +187,5 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Nền là PR #1 (RoPhim, NguonC, TruyenQQ, Moyue). 25/12 chủ dự án chọn "Làm hết và phát hành", có APK mới; bỏ GitHub Copilot.
 - Claude: kho phim công khai, thể loại thật, Sonako, Dâm Cô Nương, AVSub, Anime47, AnimeHay, Phimmoi, GuPhim, PhimMoiHD, HHPanda. Antigravity: đợt 1 (39 nguồn), đợt 2 (65 nguồn tiểu thuyết, sửa 34).
 - Quyết định 25/12: không phát video qua WebView; bỏ qua thử Anime47 có đăng nhập và Sonako trong ứng dụng. Note9 không có mật khẩu, vuốt lên để mở.
+- Phát hành v0.1.4 lúc 21:52 ngày 25/12: 127/197 nguồn đạt (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115), 197 APK, Aidoku mô phỏng 97/152. Tệp kiểm thử thô (601 tệp) ở kho riêng tư `YomiHub-Private-Test-Evidence/extension-repo/`.
+- Việc cho bản sau: Mangayomi 0.9.97 hình đen trên Note9 (xảy ra cả với video ngoài kho); Dailymotion 403; gói LNReader tăng từ 8,4 lên 12,1 MB, cần xem lý do; Anime47 có đăng nhập và Sonako chưa thử trong ứng dụng.

@@ -44,3 +44,6 @@ Dựng Aidoku trên máy đám mây: xem 06 (cách lấy thư viện chuẩn Rus
 | 0.0.7 | 18/11/2026 | `eee75b4` | 10/10 (06:33) |
 | 0.0.8 | 23/11/2026 | `f620f82` | 10/10 (02:12) |
 | 0.0.9 | 23/11/2026 | *(hiện tại)* | 11/11 tệp |
+| 0.1.4 | 25/12/2026 | `17d902e` | 11/11 (21:52), SHA-256 khớp |
+
+- **(0.1.4)** Phiên Claude trên cloud không được tạo Release (HTTP 403): gộp mã từ cloud, tạo Release từ máy chủ dự án. Nút gộp PR có thể báo lỗi 500 khi PR đổi rất nhiều tệp (PR #6: 2.439 tệp).
