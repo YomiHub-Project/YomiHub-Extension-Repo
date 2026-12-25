@@ -25,6 +25,7 @@ var G = {
  "ch_url": "a[href^='/read/']@href || a:contains(在线阅读)@href",
  "ch_list": "ul.chapter-list li a",
  "d_title": "h1 || meta[property=og:title]@content || title",
+ "d_author": "a[href*='/zuozhe/']",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "content": "#view_content_txt, div.view_content"

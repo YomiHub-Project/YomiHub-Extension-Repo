@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Dưa Hấu",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://www.zuanqianyi.com",
     "description": "Dưa Hấu — YomiHub Extension Repo",
     "locale": "zh-CN",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

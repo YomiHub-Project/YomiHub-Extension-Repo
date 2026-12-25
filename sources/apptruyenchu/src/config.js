@@ -17,6 +17,8 @@ var G = {
  "link": ":self@href",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
+ "d_author": "a[href*='/tac-gia/']",
+ "d_genres": "dd a[href*='/the-loai/']",
  "d_desc": "meta[name=description]@content",
  "ch_list": "a[href*=chuong], a[href*=chap], a[href*=tap-], a[href*=episode]",
  "ch_action": {

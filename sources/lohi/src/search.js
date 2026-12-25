@@ -1,4 +1,4 @@
 load('config.js');
-load('lib_common.js');
-load('lib_generic.js');
-function execute(key, page) { return X.search(key, page); }
+function execute(key, page) {
+  return Response.error('ĐĂNG NHẬP: ' + BASE_URL + ' (Next.js SPA) yêu cầu đăng nhập — API api.lohi2.com/novel trả HTTP 403 authentication_required.');
+}

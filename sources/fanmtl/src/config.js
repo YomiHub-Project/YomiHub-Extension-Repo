@@ -9,10 +9,6 @@ var G = {
   "url": "/e/search/index.php",
   "body": "show=title&tempid=1&tbname=news&keyboard={q}"
  },
- "search_post": {
-  "url": "/e/search/index.php",
-  "body": "show=title&tempid=1&tbname=news&keyboard={q}"
- },
  "s_item": ".novel-item",
  "s_title": "h4 || a@title || img@alt",
  "s_link": "a@href",
