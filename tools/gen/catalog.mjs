@@ -10,6 +10,8 @@ const catalog = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) 
 const { makeEngineFor } = await import(pathToFileURL(path.join(GEN, '_runtime.mjs')).href);
 const ids = fs.readdirSync(GEN).filter(f => f.endsWith('.scripts.js')).map(f => f.slice(0, -11)).filter(i => !only || only.has(i)).sort();
 const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+// menu entries that share the genre links' address on some sites
+const MENU = /^(?:trang chủ|home|đăng (?:nhập|ký|xuất)|login|register|thể loại|genres?|categor(?:y|ies)|tất cả|all|xem thêm|xem tất cả|more|view all|tìm kiếm|search|lịch sử|history|theo dõi|liên hệ|contact|giới thiệu|about|menu|#|\d+)$/i;
 const timed = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 async function read(id) {
   const mod = await import(pathToFileURL(path.join(GEN, 'test', id + '.mjs')).href);
@@ -20,7 +22,7 @@ async function read(id) {
     const seen = {}, g = [];
     for (const x of await timed(eng.genres(), 40000)) {
       const title = clean(x.title || x.name), input = String(x.input || '');
-      if (!title || title.length > 40 || !input || !eng.has(eng.scriptFile(x.script || 'search')) || seen[title.toLowerCase()]) continue;
+      if (!title || title.length > 40 || MENU.test(title) || !input || !eng.has(eng.scriptFile(x.script || 'search')) || seen[title.toLowerCase()]) continue;
       seen[title.toLowerCase()] = 1; g.push({ title, input, script: x.script || 'search.js' });
     }
     if (g.length) e.genres = g;

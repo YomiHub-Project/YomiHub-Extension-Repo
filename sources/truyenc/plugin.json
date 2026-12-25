@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "browse": "browse.js",
     "search": "search.js",
     "detail": "detail.js",
