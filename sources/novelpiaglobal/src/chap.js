@@ -31,8 +31,5 @@ function execute(url) {
     } catch (e) {}
   }
 
-  return Response.success(
-    '<p><i>🔒 Chương này yêu cầu tài khoản trả phí trên Novelpia Global. Đăng nhập tại ' + BASE_URL + ' để đọc tiếp.</i></p>',
-    'Chương ' + episode_no
-  );
+  return Response.error('ĐĂNG NHẬP: Chương ' + episode_no + ' yêu cầu tài khoản trả phí trên Novelpia Global. Mở nguồn bằng WebView trong ứng dụng và đăng nhập để đọc.');
 }
