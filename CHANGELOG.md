@@ -28,6 +28,8 @@
 - Có cho cả 9 ứng dụng: Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader, vBook, LeechText và Aidoku.
 - Anime47 khi đăng nhập và Sonako chưa được thử trong ứng dụng.
 - Dailymotion chưa phát được (máy chủ trả lỗi 403).
+- Mangayomi 0.9.97 trên Galaxy Note9 phát phim có tiếng nhưng hình đen, kể cả với video ngoài kho này. YomiHub phát cùng phim bình thường.
+- Đo mạng thật 25/12/2026: 127/197 nguồn đạt (0.1.3: 124/197). Phần còn lại chủ yếu do trang ngừng hoạt động, đòi đăng nhập, có Cloudflare/CAPTCHA hoặc bị chặn mạng.
 
 ---
 

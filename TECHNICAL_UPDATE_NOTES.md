@@ -52,6 +52,12 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Tỉ lệ phim phát được từ kho công khai (tập mới nhất, đo trên máy 25/12): Phimmoi 28/30, AVSub 20/20, GuPhim 20/24, Anime47 chưa đăng nhập 18/27, HHPanda 6/20.
 - Aidoku chỉ chạy mô phỏng, không thử trên iOS.
 
+**Kiểm thử cuối (25/12/2026, mã đóng băng)**
+- Mạng thật trên máy chủ dự án: **127/197** (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115); 124 đạt lượt đầu, HiHiPhim, LuotTruyen, Lofter đạt khi thử lại. Đầu ngày 117/197. HHPanda tính không đạt vì bài thử lấy tập mới nhất; Dailymotion tính đạt vì có danh sách và tập nhưng chưa phát được.
+- 197 APK, 111,9 MB (Anime 45, Manga 37, Novel 115); chữ ký trùng khoá 0.1.3, versionCode đều cao hơn. Trên Note9 cài đè NguonC (Aniyomi) và TruyenGG (Nekoyomi) từ 0.1.3, phát và đọc được.
+- Note9: YomiHub đạt (Phimmoi, AVSub, GuPhim, PhimMoiHD, HHPanda tập 1; phát tiếp chỗ cũ; Short Video TikTok), vBook đạt (Truyện Full, Truyện QQ), LNReader đạt (Truyện Full).
+- **Lỗi đã biết, Mangayomi 0.9.97 trên Note9:** phim có tiếng nhưng hình đen. Luồng HLS mẫu công khai không thuộc kho cũng đen, YomiHub phát cùng phim có hình, nên không phải do kho.
+
 **Công cụ:** Node.js, Git, `gh api`, Claude in Chrome (Cốc Cốc), Google Antigravity, adb + Galaxy Note9 (Android 10), Gradle/Android SDK, Rust 1.97.0 (Aidoku), Google Sheets.
 
 ## Trạng thái hiện tại
