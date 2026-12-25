@@ -205,7 +205,7 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
   - Bổ sung `C.cleanAds(docOrHtml)` trong `lib/lib_common.js` (loại banner, popup, overlay, iframe quảng cáo không kích hoạt anti-adblock), lọc ảnh rác trong `pages()` và iframe quảng cáo trong `track()`, củng cố `C.cleanDevTools` và `C.sniff`.
 - **Chuyển kho chính thức sang tổ chức `YomiHub-Project/YomiHub-Extension-Repo`:**
   - Cập nhật toàn bộ URL `raw.githubusercontent.com`, GitHub Releases, và cấu hình `publish.ps1` / `build-all.mjs` / `aniyomi-index.mjs`.
-- **Kiểm thử mạng thật / Live tests (2026-12-25):** **127/197 PASS (64.5%)** (Phim 30/45 · Truyện tranh 29/37 · Tiểu thuyết 68/115); mô phỏng Aidoku đạt **99/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
+- **Kiểm thử mạng thật / Live tests (2026-12-25):** **127/197 PASS (64.5%)** (Phim 30/45 · Truyện tranh 29/37 · Tiểu thuyết 68/115); mô phỏng Aidoku đạt **97/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
 
 ---
 

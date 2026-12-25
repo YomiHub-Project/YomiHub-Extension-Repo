@@ -1,4 +1,4 @@
-# YomiHub Extension Repo — v0.1.4 (chưa phát hành)
+# YomiHub Extension Repo — v0.1.4 (25/12/2026)
 
 ## Điểm mới
 - **Phim phát bằng trình phát của ứng dụng, không qua WebView:** khi trình phát của trang được bảo vệ, tiện ích tìm đúng phim, đúng phần, đúng tập ở các kho phim công khai (KKPhim, VSMOV, AnimeAPI). Có cho Phimmoi, GuPhim, HHPanda, Anime47 và AVSub. Phim không có ở kho công khai thì báo rõ, không mở nhầm phim khác.
