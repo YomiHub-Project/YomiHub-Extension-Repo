@@ -67,6 +67,12 @@ function execute(key, page) {
   var doc = res.html('gbk');
   var out = [], seen = {};
 
+  var bodyText = String(doc.text() || '');
+  var errM = /错误原因[:：]\s*([^\n\r]+?)(?:\s*请\s*返\s*回|$)/.exec(bodyText);
+  if (/出现错误/.test(String(doc.select('title').text() || '')) || errM) {
+    return Response.error(errM ? errM[1].trim() : 'Tìm kiếm lỗi trên zuanqianyi.com (cần tối thiểu 2 chữ Hán / 4 byte GBK)');
+  }
+
   if (/articleinfo\.php/i.test(res.url || '') || doc.select('h3.book_name').size() > 0) {
     var title = String(X.pick(doc, G.d_title) || '').trim();
     if (title) {
