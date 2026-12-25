@@ -3,6 +3,7 @@ load('lib_common.js');
 load('lib_generic.js');
 
 function execute(key, page) {
+  if (C.isUrl(key)) return X.search(key, page); // mục thể loại, quốc gia
   if (C.page(page) > 1) return Response.success([]);
   var d = C.json(BASE_URL + '/api/v1/search?q=' + C.enc(String(key || '').trim()));
   var list = d.data || d.items || d.results || d.movies || d, out = [];

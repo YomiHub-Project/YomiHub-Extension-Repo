@@ -1,6 +1,7 @@
 var BASE_URL = "https://e-hentai.org";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
+ "urlNext": "#unext[href]",
  "tabs": {
   "Mới cập nhật": "/[?page={p}]"
  },

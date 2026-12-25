@@ -2,7 +2,7 @@
   "metadata": {
     "name": "MimiHentai - Mimimoe",
     "author": "Kiritokmn",
-    "version": 10,
+    "version": 11,
     "source": "https://mimihentai.moe",
     "description": "MimiHentai - Mimimoe — YomiHub Extension Repo",
     "locale": "vi",
@@ -12,7 +12,6 @@
   },
   "script": {
     "home": "home.js",
-    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

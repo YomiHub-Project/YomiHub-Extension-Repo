@@ -1,6 +1,7 @@
 var BASE_URL = "https://www.sudugu520.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
+ "genre": "div.menu ul.clear a[href]",
  "tabs": {
   "首页": "/",
   "排行榜": "/paihang/[{p}.html]",

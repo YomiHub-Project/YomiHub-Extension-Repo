@@ -8,10 +8,8 @@
     "mtc": "metruyencv.xyz không phân giải",
     "truyencv": "metruyencv.com đóng cửa (\"Tạm biệt!\")",
     "phim4k": "tên miền chết; phim4k.net là trang cờ bạc",
-    "phimmoi": "mọi tên miền chết; tên miền mặc định chỉ còn trang demo",
-    "phimmoihd": "tên miền chết (ENOTFOUND / 530)",
     "phimnhua": "Cloudflare 530 (máy chủ gốc ngừng)",
-    "showbox": "pixnet.cc không phân giải",
+    "showbox": "0.1.4 (25/12/2026): pixnet.cc nay chuyển hướng sang rophimz.org.uk (một trang RoPhim khác, không phải ShowBox)",
     "soixamfanqie": "api.langge.cf không phân giải",
     "truyenmoikk": "tên miền chết",
     "truyenchu": "truyenchu.net trả HTTP 503 Service Temporarily Unavailable",
@@ -27,12 +25,10 @@
     "nettruyen": "nettruyen.com.vn không phân giải (NXDOMAIN) và máy chủ cũ dùng khoá TLS cũ (DH key too small)",
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
-    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN",
-    "animehay": "0.1.3 (16/12/2026): nguồn mới. Hai giới hạn chồng nhau: (1) nhà mạng VN chặn animehay.ac theo SNI (curl/Node 000; Cốc Cốc qua được nhờ ECH); (2) CDN video kkphimplayer chặn IP ngoài VN (\"Vui lòng sử dụng mạng trong nước\", thấy khi bật WARP toàn máy). → YomiHub: bật VPN/Tor CHO TIỆN ÍCH (trang qua VPN, video phát thẳng IP VN); Aniyomi/Mangayomi: chạy khi nhà mạng không chặn animehay.ac, KHÔNG bật VPN toàn máy. Miền phụ: animehay.tv lỗi, animehay.vip ngừng, các TLD khác không phân giải. Bộ chọn kiểm trên trang thật (Claude in Chrome) + Aniyomi/Note9 qua WARP: danh sách/chi tiết OK."
+    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN"
   },
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
-    "damconuong": "0.1.1: trang truyện/ảnh chương chỉ cho thành viên — đăng nhập trong WebView của app (danh sách/tìm kiếm công khai)",
     "doctruyentranhbl": "chương truyện chỉ mở khi đăng nhập Google (WP Manga Images Protection) — đăng nhập trong WebView",
     "tiemtruyenchu": "trang demo riêng tư (Tiệm Truyện Chữ (Demo) — kychitoge.pages.dev), không đọc công khai",
     "po18": "trang www.po18.tw đang tạm ngưng bảo trì hệ thống (thông báo POPO 02/12/2026); không kiểm tra được chương công khai",
@@ -52,7 +48,6 @@
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",
     "xfree": "Cloudflare 403 (Just a moment...) ở toàn bộ trang chủ, /api/* và sitemap.xml; không có JSON API công khai",
     "hhtqhayvip": "hhtqhay.vip bị Cloudflare 403 ở trang chủ và admin-ajax.php; mirror hhtq.sh dùng trình phát streamfree.vip mã hoá bytecode + nonce như hhpanda",
-    "guphim": "guphim.asia chuyển hướng sang guphim.gay; trình phát streamvsmov.com mã hoá segment /v-stream/ bằng STREAM_SECRET_KEY",
     "weibo": "m.weibo.cn chuyển hướng Sina Visitor System (visitor.passport.weibo.cn), API weibo.com/ajax/* trả 403 Forbidden",
     "wodeshucheng5": "mọi tên miền (wodeshucheng5.com, wodeshucheng.com/.net) chuyển hướng GoEdge WAF image CAPTCHA (/WAF/VERIFY/CAPTCHA)",
     "idejian": "www.idejian.com và m.idejian.com trả HTTP 202 anti-bot JS challenge (Tencent Chaos VM / probe.js)",
@@ -76,7 +71,11 @@
     "novelnext": "novelnext.me danh sách/tìm kiếm/chi tiết/mục lục chạy bình thường, trang chương bị Cloudflare 403 — mở trong WebView",
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
     "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView",
-    "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView"
+    "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView",
+    "guphim": "0.1.4 (25/12/2026): guphimz.com đã chuyển sang guphim.cfd; danh sách, tìm kiếm, thể loại, tập đọc được; trang mã hoá đường dẫn luồng nên xem bằng WebView",
+    "phimmoi": "0.1.4 (25/12/2026): phimmois.sh đã chuyển sang phimmoiw.co; danh sách, tìm kiếm, thể loại, tập đọc được; trang mã hoá đường dẫn luồng (encrypted_url) nên xem bằng WebView",
+    "allin1": "0.1.4 (25/12/2026): trang đòi xác minh JavaScript/cookie khi đọc chương; đọc bằng WebView",
+    "blbattu": "0.1.4 (25/12/2026): ảnh chương được mã hoá (InitMangaEncryptedChapter); xem bằng WebView"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",

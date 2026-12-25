@@ -529,7 +529,7 @@ export class VBookEngine {
     try { if (this.has('genre')) list = (await this.run('genre')).data || []; } catch (e) { this.host.log && this.host.log('genre: ' + e.message); }
     list = list.filter(g => g && !MINOR_TAG.test(str(g.title || g.name)));
     if (list.length) { this.cache.genres = list; return list; }
-    return this.meta.genres || []; // 0.1.4: list saved at build time (data/catalog.json)
+    return (this.meta.genres || []).filter(g => !MINOR_TAG.test(str(g.title || g.name))); // 0.1.4: list saved at build time (data/catalog.json)
   }
   // 0.1.4: the genre a filter value names (its link or its title). The list packed at build time answers without network.
   async findGenre(v) {

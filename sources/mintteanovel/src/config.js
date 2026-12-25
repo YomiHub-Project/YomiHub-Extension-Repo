@@ -1,6 +1,7 @@
 var BASE_URL = "https://mintteanovel.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
+ "urlSingle": true,
  "tabs": {
   "Mới cập nhật": "/[?page={p}]"
  },

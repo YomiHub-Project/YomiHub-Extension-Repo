@@ -7,7 +7,7 @@ var G = {
  "search": "/[page/{p}/]?s={q}&post_type=manga",
  "ch_list": "#chapterGrid a",
  "ch_reverse": true,
- "item": "ul.ranking-list > li.ranking-item",
+ "item": "ul.ranking-list > li.ranking-item, .category-grid-card-wrap",
  "link": "a@href",
  "title": "[class*=title]",
  "cover": "img@img",

@@ -10,12 +10,12 @@ try {
 // Danh sách, tìm kiếm, tập đọc được. Luồng phát nằm trong "encrypted_url" của trang nhúng (mã hoá) nên tiện ích không giải.
 var G = {
  "tabs": {
-  "Phim mới": "/danh-sach[?page={p}]",
-  "Phim bộ": "/danh-sach/phim-bo[?page={p}]",
-  "Phim lẻ": "/danh-sach/phim-le[?page={p}]"
+  "Phim mới": "/danh-sach[/{p}]",
+  "Phim bộ": "/danh-sach/phim-bo[/{p}]",
+  "Phim lẻ": "/danh-sach/phim-le[/{p}]"
  },
- "search": "/search?q={q}[&page={p}]",
- "item": "div.grid div.group > a[title][href^='/phim/']",
+ "search": "/search[/{p}]?q={q}",
+ "item": "a[title][href^='/phim/']",
  "title": ":self@title",
  "link": ":self@href",
  "cover": "img@img",
