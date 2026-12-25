@@ -2,11 +2,11 @@
   "metadata": {
     "name": "GuPhim",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://guphimz.com",
     "description": "GuPhim — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "guphimz\\.com",
+    "regexp": "guphimz?\\.(com|cfd)",
     "type": "video",
     "nsfw": false
   },
@@ -23,8 +23,12 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://guphimz.com",
+      "default": "https://guphim.cfd",
+      "moved": {
+        "https://guphimz.com": "https://guphim.cfd"
+      },
       "values": [
+        "https://guphim.cfd",
         "https://guphimz.com"
       ],
       "mode": "input",
@@ -32,7 +36,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://guphimz.com) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://guphim.cfd) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

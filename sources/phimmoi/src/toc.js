@@ -2,46 +2,18 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 
-function pmExtractEps(doc) {
-  var out = [];
-  var seen = {};
-  var epLinks = doc.select('.donphuongdocma .ep-range a.ep-item, .donphuongdocma .ep-range a');
-  for (var i = 0; i < epLinks.size(); i++) {
-    var el = epLinks.get(i);
-    var href = el.attr('href');
-    if (!href || href.indexOf('/xem-phim/') === -1) continue;
-    var full = C.fix(href);
-    if (seen[full]) continue;
-    seen[full] = true;
-    var epText = (el.select('.ep-name').text() || el.select('.ssli-order').text() || el.text() || '').replace(/\s+/g, ' ').trim();
-    var name = /^\d+(\.\d+)?$/.test(epText) ? ('Tập ' + epText) : (epText || ('Tập ' + (i + 1)));
-    out.push({ name: name, url: full });
-  }
-  return out;
-}
-
+// Trang phim có dữ liệu "episodes":[{"id","server","name","slug","type"}] cho mọi tập, mọi server.
 function execute(url) {
-  var res = fetchWithDomainFallback(url);
-  var doc = res.html();
-  var chapters = pmExtractEps(doc);
-
-  // Detail page only links to sample watch URLs; load the first watch page for the full episode list.
-  if (!chapters.length) {
-    var watchA = doc.select('a[href*="/xem-phim/"]').first();
-    if (watchA) {
-      var watchUrl = C.fix(watchA.attr('href'));
-      try {
-        var wRes = fetchWithDomainFallback(watchUrl);
-        chapters = pmExtractEps(wRes.html());
-      } catch (e) {}
-      if (!chapters.length) {
-        chapters.push({ name: 'Xem Phim', url: watchUrl });
-      }
-    }
+  var page = url.replace(/[?#].*$/, ''), t = String(C.get(page).text() || '').replace(/\\"/g, '"');
+  var re = /\{"id":(\d+),"movie_id":\d+,"server":"([^"]*)","name":"([^"]*)","slug":"([^"]*)"/g, m, out = [], seen = {};
+  while ((m = re.exec(t))) {
+    if (seen[m[1]]) continue;
+    seen[m[1]] = 1;
+    out.push({ name: '[' + m[2] + '] ' + m[3], url: page.replace(/\/+$/, '') + '/' + m[4] + '#' + m[1], sv: m[2] });
   }
-
-  return Response.success(chapters.length ? chapters : [{
-    name: 'Xem Phim',
-    url: url
-  }]);
+  // xếp theo server (trang trộn các server theo từng tập)
+  var order = [], by = {}, list = [];
+  out.forEach(function (x) { if (!by[x.sv]) { by[x.sv] = []; order.push(x.sv); } by[x.sv].push({ name: x.name, url: x.url }); });
+  order.forEach(function (s) { list = list.concat(by[s]); });
+  return list.length ? Response.success(list) : Response.error('Phimmoi: phim này chưa có tập nào.');
 }

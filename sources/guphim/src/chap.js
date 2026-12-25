@@ -1,4 +1,1 @@
-load('config.js');
-load('lib_common.js');
-load('lib_generic.js');
-function execute(url) { return X.servers(url); }
+function execute(url) { return Response.error('GuPhim mã hoá luồng phát nên app không lấy được video. Mở tập này bằng WebView để xem.'); }

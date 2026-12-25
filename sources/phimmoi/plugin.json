@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Phimmoi",
     "author": "Kiritokmn",
-    "version": 13,
+    "version": 14,
     "source": "https://phimmoii.run",
     "description": "Phimmoi — YomiHub Extension Repo (Nguồn hay đổi tên miền/bị chặn mạng, hãy bật VPN/Tor khi cần)",
     "locale": "vi",
-    "regexp": "(phimmoii|phimmoi|messiahelartista)",
+    "regexp": "(phimmoii|phimmoi|messiahelartista)|phimmoiw\\.co",
     "type": "video",
     "nsfw": false
   },
@@ -16,30 +16,32 @@
     "detail": "detail.js",
     "toc": "toc.js",
     "chap": "chap.js",
-    "track": "track.js"
+    "track": "track.js",
+    "genre": "genre.js"
   },
   "config": {
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://phimmoic.ws",
+      "default": "https://phimmoiw.co",
       "moved": {
-        "https://phimmoii.run": "https://phimmoic.ws",
-        "https://phimmoii.beer": "https://phimmoic.ws",
-        "https://phimmoii.bid": "https://phimmoic.ws",
-        "https://phimmoii.mom": "https://phimmoic.ws"
+        "https://phimmoii.run": "https://phimmoiw.co",
+        "https://phimmoii.beer": "https://phimmoiw.co",
+        "https://phimmoii.bid": "https://phimmoiw.co",
+        "https://phimmoii.mom": "https://phimmoiw.co",
+        "https://phimmoic.ws": "https://phimmoiw.co",
+        "https://phimmoic.vc": "https://phimmoiw.co",
+        "https://phimmois.sh": "https://phimmoiw.co"
       },
       "values": [
-        "https://phimmoic.ws",
-        "https://phimmoic.vc",
-        "https://phimmois.sh"
+        "https://phimmoiw.co"
       ],
       "mode": "select",
       "format": "text"
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoic.ws) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoiw.co) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"
