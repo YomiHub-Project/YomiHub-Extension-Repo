@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Kho Truyện Chữ",
     "author": "ivanzzz (Kiritokmn repack)",
-    "version": 8,
+    "version": 9,
     "source": "https://khotruyenchu.fun/",
     "regexp": "(www\\.)?khotruyenchu\\.(fun|vn|me)\\/.*",
     "description": "Đọc truyện trên Kho Truyện Chữ (khotruyenchu.fun) — gốc: ivanzzz (Ivan1hai/ext)",

@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Vivu Truyện",
     "author": "kychi (Kiritokmn repack)",
-    "version": 8,
+    "version": 9,
     "source": "https://vivutruyen.net/",
     "regexp": "(?:www\\.)?vivutruyen\\.net/[^/]+/?$",
     "description": "Trang đọc truyện online - vivutruyen — gốc: kychi (kychitoge-vbook-ext)",
