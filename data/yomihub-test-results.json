@@ -34,7 +34,7 @@
   "detail": "Đấu trường âm nhạc: Thriller",
   "eps": 1,
   "videos": 1,
-  "v0": "https://a.kvp1202.com/20261222/IkCXkbcP/index.m3u8",
+  "v0": "https://a.kvp1202.com",
   "ok": true,
   "ms": 334
  },
@@ -46,7 +46,7 @@
   "detail": "Phản Bội",
   "eps": 4,
   "videos": 2,
-  "v0": "https://a.kvp1202.com/20261223/OVH2K6Tk/index.m3u8",
+  "v0": "https://a.kvp1202.com",
   "ok": true,
   "ms": 12851
  },
@@ -58,7 +58,7 @@
   "detail": "Kungfu Nữ Túc (Đội Bóng Nữ Kung Fu)",
   "eps": 1,
   "videos": 1,
-  "v0": "https://v7.kkphimplayer7.com/20260712/VyM0LcAY/index.m3u8",
+  "v0": "https://v7.kkphimplayer7.com",
   "ok": true,
   "ms": 23168
  },
@@ -70,7 +70,7 @@
   "detail": "Demons' Crest",
   "eps": 9,
   "videos": 2,
-  "v0": "https://a.kvp1202.com/20261215/vD8cljeu/index.m3u8",
+  "v0": "https://a.kvp1202.com",
   "ok": true,
   "ms": 7310
  },
@@ -82,7 +82,7 @@
   "detail": "VTV1",
   "eps": 1,
   "videos": 3,
-  "v0": "https://vtvgolive-vtv02.vtvdigital.vn/J0sKzXCN5Q92tQsVZkHswg/1798263606/hls/vtv/live/vtv1/",
+  "v0": "https://vtvgolive-vtv02.vtvdigital.vn",
   "ok": true,
   "ms": 375
  },
@@ -94,7 +94,7 @@
   "detail": "SON TUNG M-TP | SUPERCAR | OFFICIAL MUSI",
   "eps": 1,
   "videos": 6,
-  "v0": "https://rr2---sn-8qj-i2ier.googlevideo.com/videoplayback?expire=1798227607&ei=N3Iua_aaOLmr",
+  "v0": "https://rr2---sn-8qj-i2ier.googlevideo.com",
   "ok": true,
   "ms": 2091
  },
@@ -114,7 +114,7 @@
   "detail": "fuck me",
   "eps": 1,
   "videos": 1,
-  "v0": "https://vz-5d293dac-178.b-cdn.net/bcdn_token=O090XwUz-bdUQf8t1DS3g9Bloyxavcgf-u_1uRAzHkQ&t",
+  "v0": "https://vz-5d293dac-178.b-cdn.net",
   "ok": true,
   "ms": 2191
  },
@@ -126,7 +126,7 @@
   "detail": "Lỡ cho bạn thân làm tình vì ế lâu năm..",
   "eps": 1,
   "videos": 3,
-  "v0": "https://hihisex.men/wp-content/uploads/2025/11/auto_thumb_1763920793_cho-cau-ban-than-thu-",
+  "v0": "https://hihisex.men",
   "ok": true,
   "ms": 319
  },
@@ -162,7 +162,7 @@
   "detail": "Suzanna Joy – Solo Action, Short Hair",
   "eps": 1,
   "videos": 1,
-  "v0": "https://fapreel.com/ig/4333.mp4?v=1790745433",
+  "v0": "https://fapreel.com",
   "ok": true,
   "ms": 2459
  },
@@ -174,7 +174,7 @@
   "detail": "Phim sex Nhật Bản kỷ niệm ngày thành lập",
   "eps": 1,
   "videos": 1,
-  "v0": "https://bkdomain115.com/viet-nam/SONE-563/output.m3u8?cdn=tt",
+  "v0": "https://bkdomain115.com",
   "ok": true,
   "ms": 691
  },
@@ -186,7 +186,7 @@
   "detail": "Khủng Bố Trên Không Vietsub Thuyết Minh",
   "eps": 5,
   "videos": 1,
-  "v0": "https://s4.phim1280.tv/20250216/8kphTNY6/index.m3u8",
+  "v0": "https://s4.phim1280.tv",
   "ok": true,
   "ms": 8812
  },
@@ -198,7 +198,7 @@
   "detail": "Trúng Số Độc Đắc Vẫn Phải Đi Làm",
   "eps": 10,
   "videos": 1,
-  "v0": "https://v7.kkphimplayer261206.com/20260910/PFfoGuvp/index.m3u8",
+  "v0": "https://v7.kkphimplayer261206.com",
   "ok": true,
   "ms": 8680
  },
@@ -210,7 +210,7 @@
   "detail": "Chuyện Tình Thế Chiến",
   "eps": 1,
   "videos": 2,
-  "v0": "https://s2.phim1280.tv/20240115/nXEnjdtk/index.m3u8",
+  "v0": "https://s2.phim1280.tv",
   "ok": true,
   "ms": 2838
  },
@@ -218,7 +218,7 @@
   "id": 920260021,
   "asset": "vfilm.js",
   "name": "Vfilm",
-  "err": "KẾT NỐI: không tới được http://vfilm.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
+  "err": "KẾT NỐI: không tới được https://vfilm.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
   "ok": false,
   "ms": 10488
  },
@@ -257,7 +257,7 @@
   "detail": "Phát sóng trực tiếp Nassaji Mazandaran v",
   "eps": 1,
   "videos": 1,
-  "v0": "https://live2.vortexstreamnodecdn.com/livecdn/channel-12.m3u8?auth_key=3000001798206072-0-",
+  "v0": "https://live2.vortexstreamnodecdn.com",
   "ok": true,
   "ms": 12599
  },
@@ -269,7 +269,7 @@
   "detail": "Siêu Nhân Ex-Aid",
   "eps": 45,
   "videos": 1,
-  "v0": "https://s1.phim1280.tv/20240108/mN9xFakW/index.m3u8",
+  "v0": "https://s1.phim1280.tv",
   "ok": true,
   "ms": 2644
  },
@@ -281,7 +281,7 @@
   "detail": "Cuồng Si",
   "eps": 2,
   "videos": 1,
-  "v0": "https://embed10.streamc.xyz/eyJ0IjoiZXlKMGVYQWlPaUp3YkdGNWJHbHpkQ0lzSW1GMVpDSTZJbWgwZEhCek",
+  "v0": "https://embed10.streamc.xyz",
   "ok": true,
   "ms": 43784
  },
@@ -293,7 +293,7 @@
   "detail": "Anh Hùng Thiết Quyền",
   "eps": 60,
   "videos": 4,
-  "v0": "https://s3.phim1280.tv/20240517/F4rjfDRk/index.m3u8",
+  "v0": "https://s3.phim1280.tv",
   "ok": true,
   "ms": 3319
  },
@@ -305,7 +305,7 @@
   "detail": "Dexter: Hồi Sinh - Phần 2",
   "eps": 4,
   "videos": 1,
-  "v0": "https://v8.streamvsmov.com/stream/d893725b-60ee-4f93-a1bd-8e2246562f4f/master.m3u8",
+  "v0": "https://v8.streamvsmov.com",
   "ok": true,
   "ms": 986
  }
