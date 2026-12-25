@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Đọc Truyện Tranh BL",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://truyentranhbl.com",
     "description": "Đọc Truyện Tranh BL — YomiHub Extension Repo",
     "locale": "vi",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Góc Truyện Tranh",
     "author": "Kiritokmn",
-    "version": 11,
+    "version": 12,
     "source": "https://goctruyentranhvui41.com",
     "description": "Góc Truyện Tranh — YomiHub Extension Repo",
     "locale": "vi",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

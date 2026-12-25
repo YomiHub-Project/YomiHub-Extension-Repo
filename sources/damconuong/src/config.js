@@ -11,7 +11,9 @@ var G = {
   "Top tuần": "/tim-kiem?sort=-views_week[&page={p}]",
   "Xem nhiều nhất": "/tim-kiem?sort=-views[&page={p}]"
  },
- "search": "/tim-kiem?keyword={q}[&page={p}]",
+ "search": "/tim-kiem?filter%5Bname%5D={q}[&page={p}]",
+ "genrePage": "/tim-kiem",
+ "genre": "a[href*='/the-loai/']",
  "item": ".manga-vertical",
  "title": "h3 a || h3 || img@alt",
  "cover": "img.cover@img || img@img",

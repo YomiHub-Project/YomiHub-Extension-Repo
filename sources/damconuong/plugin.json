@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Dâm Cô Nương",
     "author": "Kiritokmn",
-    "version": 9,
+    "version": 10,
     "source": "https://damconuong.cafe",
     "description": "Dâm Cô Nương — Kiritokmn Extension Repo",
     "locale": "vi",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",
