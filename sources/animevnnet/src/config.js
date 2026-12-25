@@ -62,3 +62,6 @@ function fetchWithRetry(url, opt, retries) {
 
   throw new Error('Lỗi kết nối máy chủ AnimeVn (' + (lastErr ? lastErr.message : 'ConnectionAborted') + '). Đã thử lại ' + retries + ' lần thất bại.');
 }
+// 0.1.4: hiện lý do khi trang không trả danh sách nào
+var NO_LIST = "AnimeVn.Net đã ngừng hoạt động (trang báo \"the website has been stopped\"). Nhập tên miền mới trong Cài đặt nếu trang mở lại.";
+function orWhy(r) { return r && r.data && r.data.length ? r : Response.error(NO_LIST); }
