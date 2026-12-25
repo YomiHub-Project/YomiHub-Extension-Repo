@@ -15,6 +15,7 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { asyncify, ASYNC_HELPERS } from './asyncify.mjs';
 import { makeZip } from './zip.mjs';
+import { buildFilterSchema } from '../../runtime/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -362,6 +363,8 @@ for (const id of ids) {
       const doms = ((pj.config || {}).DOMAIN || {}).values || [md.source];
       const def = { id, name: md.name, lang, baseUrl: md.source, type: md.type, nsfw: !!md.nsfw, sourceId, domains: doms, short: !!reg.short, prefs: Object.entries(pj.config || {}).filter(([k]) => k !== 'DOMAIN').map(([k, o]) => ({ key: k, title: o.title || k, summary: o.subtitle || '', default: String(o.default ?? '') })) };
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'sources.json'), JSON.stringify([def]));
+      const cat = catalogOf(id);
+      fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'filters.json'), JSON.stringify(buildFilterSchema({ type: md.type }, cat.tabs, cat.genres)));
       // launcher icon = the source's own logo (256x256); sources without one fall back to the module's default icon
       fs.mkdirSync(path.join(gdir, 'res', 'mipmap-xxxhdpi'), { recursive: true });
       fs.copyFileSync(hasIcon ? path.join(dir, 'icon.png') : path.join(ANDROID, mod, 'default_icon.png'), path.join(gdir, 'res', 'mipmap-xxxhdpi', 'ic_launcher.png'));

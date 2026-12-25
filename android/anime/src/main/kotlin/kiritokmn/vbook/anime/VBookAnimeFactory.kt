@@ -58,7 +58,6 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     override val baseUrl: String get() = listOf("DOMAIN_CUSTOM", "DOMAIN").firstNotNullOfOrNull { k -> preferences.getString(k, null)?.trim()?.takeIf { it.startsWith("http://") || it.startsWith("https://") } }?.trimEnd('/') ?: def.baseUrl
 
     private val rt by lazy { VBookRuntime(Assets::read, def, client, preferences) }
-    private var filterDefs: List<JSONObject>? = null
 
     override fun headersBuilder(): Headers.Builder = super.headersBuilder().add("Referer", "$baseUrl/")
 
@@ -76,21 +75,15 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     override fun fetchSearchAnime(page: Int, query: String, filters: AnimeFilterList): Observable<AnimesPage> =
         Observable.fromCallable { page(rt.callObject("search", query, page, serializeFilters(filters))) }
 
-    private fun loadFilterDefs(): List<JSONObject> {
-        filterDefs?.let { return it }
-        return try {
-            val res = rt.callObject("filters").getJSONArray("result")
-            (0 until res.length()).map { res.getJSONObject(it) }.also { filterDefs = it }
-        } catch (e: Exception) {
-            emptyList()
-        }
+    // 0.1.4: read from the package. Apps ask for the filters on the UI thread, which must not wait for a running script.
+    private val filterDefs: List<JSONObject> by lazy {
+        val a = JSONArray(Assets.read("vb/filters.json"))
+        (0 until a.length()).map { a.getJSONObject(it) }
     }
 
     override fun getFilterList(): AnimeFilterList {
-        val defs = loadFilterDefs()
-        if (defs.isEmpty()) return AnimeFilterList(emptyList())
         val list = mutableListOf<AnimeFilter<*>>()
-        for (d in defs) {
+        for (d in filterDefs) {
             val id = d.getString("id")
             val title = d.getString("title")
             val type = d.getString("type")
