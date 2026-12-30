@@ -8,13 +8,13 @@ Những điều cần biết để hiểu dự án mà không phải đọc hế
 - Tên cũ là *Kiritokmn Extension Repo*, đổi từ bản 0.1.0 (26/11/2026). Ghi chú cũ còn dùng tên này.
 - Danh sách nguồn do chủ dự án quản lý trong bảng *Project Extension Repo*, sheet *Extension Repo Main*.
 
-## Số liệu bản 0.1.5 (30/12/2026)
+## Số liệu bản 0.1.6 (30/12/2026)
 | Mục | Số |
 |---|---|
 | Nguồn | 197: Phim 45, Truyện tranh 37, Tiểu thuyết 115 |
-| Đạt trên mạng thật | 126/197: Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115 |
-| Aidoku | 152 gói (không có Phim), mô phỏng đạt 92/152 |
-| Trạng thái trong `data/status.json` | ngừng 16, bị chặn 7, cần đăng nhập 11, có bảo vệ 41, dùng API 5 |
+| Đạt trên mạng thật | 125/197: Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115 |
+| Aidoku | 152 gói (không có Phim), mô phỏng đạt 97/152 |
+| Trạng thái trong `data/status.json` | ngừng 16, bị chặn 8, cần đăng nhập 11, có bảo vệ 41, dùng API 5 |
 
 Số đạt thay đổi theo ngày vì phụ thuộc trang web và nhà mạng. So hai bản thì phải đo cùng ngày.
 
@@ -29,9 +29,10 @@ Số đạt thay đổi theo ngày vì phụ thuộc trang web và nhà mạng. 
 ## Nguồn cần để ý
 - **AVSub (`avsubanimevietsub`)**: `animevietsub.zone` trả 403 cho máy PC nhưng có lúc cho điện thoại vào. Vì vậy có hai đường đọc: trang thật và danh sách phim công khai. Phải thử cả hai. *Dark Summoner to Dekiteiru* hiện đủ 12 tập nhưng chưa phát được trong ứng dụng.
 - **Anime47**: đòi đăng nhập; phim được ghép từ kho công khai.
-- **RoPhim**: `www.rophim.net`, bị nhà mạng chặn.
+- **RoPhim**: `rophim3.homes` vào được từ mạng Việt Nam; `www.rophim.net` bị nhà mạng chặn.
 - **LOFTER**: tên và logo là LOFTER nhưng nguồn đang đọc `www.sudugu520.com`.
 - **Dailymotion**: có danh sách, video chưa phát được.
+- **YouTube**: phần lớn video không phát được trong ứng dụng vì YouTube chỉ cho tải từng đoạn nhỏ.
 
 ## Điều không được đổi tuỳ tiện
 ID nguồn, `locale`, tên gói APK và khoá ký. Đổi một trong các mục này làm người dùng mất liên kết với thư viện, bị APK trùng hoặc phải gỡ cài lại.
@@ -42,4 +43,4 @@ ID nguồn, `locale`, tên gói APK và khoá ký. Đổi một trong các mục
 - **Kho phim công khai**: danh mục phim có luồng phát trực tiếp, dùng khi trình phát của trang không đọc được.
 - **Shorts**: nguồn video ngắn, hiện ở mục riêng trên YomiHub.
 
-Cập nhật: 30/12/2026 (bản 0.1.5).
+Cập nhật: 30/12/2026 (bản 0.1.6).

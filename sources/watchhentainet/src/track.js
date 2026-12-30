@@ -67,6 +67,18 @@ function execute(data) {
     : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 
   try {
+    if (/\/player-alt\//i.test(rawUrl)) {
+      var aDirect = whFromAlt(rawUrl, BASE_URL + '/', ua);
+      if (aDirect) return aDirect;
+      return Response.error('Server 2 (Alt) không trả luồng phát');
+    }
+    if (/\/player\//i.test(rawUrl)) {
+      var pDirect = X.track(rawUrl, 1, BASE_URL + '/');
+      if (pDirect && pDirect.code === 0 && pDirect.data && pDirect.data.data) {
+        if (whCheckStream(pDirect.data.data, rawUrl, ua)) return pDirect;
+      }
+      return Response.error('Server 1 không trả luồng phát');
+    }
     var epRes = C.get(rawUrl, { headers: { 'Referer': BASE_URL + '/', 'User-Agent': ua } });
     var epHtml = epRes ? (epRes.text() || '') : '';
     var doc = Html.parse(epHtml, rawUrl);

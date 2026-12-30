@@ -1,4 +1,4 @@
-var BASE_URL = "https://www.rophim.net";
+var BASE_URL = "https://rophim3.homes";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");
@@ -9,16 +9,21 @@ try {
 // 0.1.5 (30/12/2026): tên miền mới www.rophim.net dùng giao diện khác (Next.js: sw-item, /phim/<slug>, /xem-phim/<slug>); các tên miền cũ
 // trong danh sách vẫn dùng giao diện rp-card.
 var RP_NET = /^https?:\/\/(?:www\.)?rophim\.net$/i.test(BASE_URL);
+// 0.1.6 (30/12/2026): rophim.mobile nay chuyển hướng sang rophim3.homes (giao diện rp-card, mạng Việt Nam vào được, có luồng .m3u8);
+// danh sách tập là các nút không có link, trang xem vẫn mở theo địa chỉ /xem-<slug>-<máy chủ>-tap-<n>.html.
+var RP_GENRES = 'hanh-dong:Hành Động|tinh-cam:Tình Cảm|hai-huoc:Hài Hước|co-trang:Cổ Trang|tam-ly:Tâm Lý|hinh-su:Hình Sự|chinh-kich:Chính Kịch|vien-tuong:Viễn Tưởng|kinh-di:Kinh Dị|bi-an:Bí Ẩn|phieu-luu:Phiêu Lưu|gia-dinh:Gia Đình|hoc-duong:Học Đường|vo-thuat:Võ Thuật|chien-tranh:Chiến Tranh|khoa-hoc:Khoa Học|than-thoai:Thần Thoại|lich-su:Lịch Sử|am-nhac:Âm Nhạc|the-thao:Thể Thao|tre-em:Trẻ Em|tai-lieu:Tài Liệu|ky-ao:Kỳ Ảo|chinh-tri:Chính Trị|phim-ngan:Phim Ngắn|han-quoc:Hàn Quốc|trung-quoc:Trung Quốc|nhat-ban:Nhật Bản|thai-lan:Thái Lan|viet-nam:Việt Nam|hong-kong:Hồng Kông|dai-loan:Đài Loan|au-my:Âu Mỹ|an-do:Ấn Độ';
 // 0.1.4 (24/12/2026): www.rophim.info chuyển hướng sang rophim.mobile; các tên miền cũ bị nhà mạng Việt Nam chặn.
 // 0.1.1 (04/12/2026): rophim789.com chuyển hướng sang www.rophim.info (giao diện mới rp-card / rp-ep-item);
 // trang xem tập chứa sẵn luồng .m3u8 (ArtPlayer) → X.track bóc luồng, phát trực tiếp bằng trình phát của app.
 var G = {
  "tabs": {
-  "Kho phim mới": "/kho-phim-moi/[page/{p}/]",
-  "Phim Rổ Phim": "/rophim/[page/{p}/]",
-  "Hoạt hình": "/hoat-hinh/[page/{p}/]",
-  "PhimMoi": "/phimmoi/[page/{p}/]",
-  "MotPhim": "/motphim/[page/{p}/]"
+  "Kho phim mới": "/kho-phim-moi/[?page={p}]",
+  "Phim bộ": "/phim-bo-moi/[?page={p}]",
+  "Phim lẻ": "/phim-le-moi/[?page={p}]",
+  "Chiếu rạp": "/phim-chieu-rap/[?page={p}]",
+  "Hoạt hình": "/hoat-hinh/[?page={p}]",
+  "TV Shows": "/tv-shows/[?page={p}]",
+  "Thuyết minh": "/phim-thuyet-minh/[?page={p}]"
  },
  "search": "/tim-kiem/?q={q}[&page={p}]",
  "item": "article.rp-card",
@@ -29,6 +34,7 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@src",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
+ "d_genres": "a.rp-tag-topic",
  "ch_list": "a.rp-ep-item",
  "ch_fallback_single": "Xem phim"
 };
@@ -70,6 +76,22 @@ function rpEpNo(s) {
   var m = /(?:tap|tập|ep)[\s_-]*0*(\d+)/i.exec(String(s || '')) || /^\s*0*(\d+)\s*$/.exec(String(s || ''));
   return m ? m[1] : '';
 }
+// 0.1.6: tập là nút bấm (không có link); mỗi máy chủ một rp-ep-panel, trang xem mở theo số thứ tự máy chủ và số tập.
+function rpButtons(page) {
+  var slug = (/\/phim-([^\/?#]+)\.html/i.exec(page) || [])[1], out = [], seen = {};
+  if (!slug) return out;
+  var panels = C.html(page, G.req).select('.rp-ep-panel');
+  for (var i = 0; i < panels.size(); i++) {
+    var els = panels.get(i).select('button.rp-ep-item');
+    for (var j = 0; j < els.size(); j++) {
+      var name = String(els.get(j).text() || '').replace(/^[^0-9A-Za-zÀ-ỹ]+/, '').trim(), no = rpEpNo(name) || (/full/i.test(name) ? 'full' : '');
+      if (!no || seen[no]) continue;
+      seen[no] = 1;
+      out.push({ name: name, url: BASE_URL + '/xem-' + slug + '-' + i + '-tap-' + no + '.html', host: BASE_URL });
+    }
+  }
+  return out;
+}
 // Link tập hiện nay của một tập lưu theo kiểu cũ: dò theo số tập trong trang phim. Phim lẻ: tập duy nhất.
 function rpEpisode(url) {
   var o = rpOldLink(url);
@@ -80,7 +102,9 @@ function rpEpisode(url) {
     if (!href) continue;
     if (!want || (rpEpNo(els.get(i).text()) || rpEpNo(href.replace(/[?#].*$/, ''))) === want) return X.rel(href, page);
   }
-  if (els.size()) throw new Error('RoPhim không còn tập ' + o.ep + ' của phim này');
+  var btns = rpButtons(page);
+  for (i = 0; i < btns.length; i++) if (!want || rpEpNo(btns[i].name) === want) return btns[i].url;
+  if (els.size() || btns.length) throw new Error('RoPhim không còn tập ' + o.ep + ' của phim này');
   return page;
 }
 

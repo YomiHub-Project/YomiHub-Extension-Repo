@@ -5,7 +5,7 @@ function execute(url) {
         body:`${nurl}`
     }).json()
     if($.code == 200) return Response.success($.data.content.trim().replace(/\r\n/g,'<br>'))
-    if($.code == 316) return Response.success($.msg)
+    if($.code == 316) return Response.error(String($.msg || 'Không tải được nội dung chương'))
     if($.msg == "VIP章节请先登录。") {
         let res = fetch(`https://wap.faloo.com/${url.replace('https://b.faloo.com/','').replace("id=","").replace("&n=","_")}.html`).text()
         let $1 = Html.parse(res)
@@ -16,5 +16,5 @@ function execute(url) {
         let imageurl = eval(code)
         return Response.success(`<img src="${imageurl}" />`)
     }     
-    return Response.success($)
+    return Response.error(String(($ && $.msg) || 'Không tải được nội dung chương'))
 }

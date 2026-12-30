@@ -3,8 +3,19 @@ try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
   "tabs": {
     "Mới cập nhật": "/",
-    "Miễn phí": "/ebooks/?price=0"
+    "Miễn phí": "q:免费",
+    "Ngôn tình": "q:言情",
+    "Trinh thám": "q:悬疑",
+    "Khoa viễn": "q:科幻"
   },
+  "genres": [
+    { "title": "Tiểu thuyết", "input": "q:小说" },
+    { "title": "Ngôn tình", "input": "q:言情" },
+    { "title": "Trinh thám / Huyền nghi", "input": "q:悬疑" },
+    { "title": "Khoa học viễn tưởng", "input": "q:科幻" },
+    { "title": "Lịch sử", "input": "q:历史" },
+    { "title": "Miễn phí", "input": "q:免费" }
+  ],
   "search": "/j/search?q={q}",
   "ch_list": "a[href*='/reader/ebook/'], a[href*='/reader/chapter/']",
   "item": "li.works",

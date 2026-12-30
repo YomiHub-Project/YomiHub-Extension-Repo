@@ -7,11 +7,14 @@ function execute(url, page) {
     if (response.ok) {
         let doc = response.html();
         let novelList = [];
-        let next = doc.select(".pagination > li.active + li").last().text();
+        let nextEl = doc.select(".pagination > li.active + li").last();
+        let next = nextEl ? nextEl.text() : "";
         doc.select(".list-truyen div[itemscope]").forEach(e => {
+            let linkEl = e.select(".truyen-title > a").first();
+            if (!linkEl) return;
             novelList.push({
-                name: e.select(".truyen-title > a").text(),
-                link: e.select(".truyen-title > a").first().attr("href"),
+                name: linkEl.text(),
+                link: linkEl.attr("href"),
                 description: e.select(".author").text(),
                 cover: e.select("img.cover").attr("src") || e.select("[data-image]").attr("data-image"),
                 host: BASE_URL,

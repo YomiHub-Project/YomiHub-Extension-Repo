@@ -7,7 +7,7 @@ var G = {
  "search": "/search?q={q}",
  "ch_list": "div.support-article a",
  "item": "div.post-feed-item",
- "link": "h3 a@href || a[href*=/p/]@href",
+ "link": "h3 a[href*=/p/]@href || a[href*=/p/]@href",
  "title": "h3",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",

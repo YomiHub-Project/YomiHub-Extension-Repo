@@ -2,6 +2,15 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 
+function blUnesc(u) {
+  return String(u || '')
+    .replace(/\\u0026/g, '&')
+    .replace(/\\\//g, '/')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .trim();
+}
+
 function blUnpack(code) {
   var m = /eval\(function\(p,a,c,k,e,[dr]\)\{[\s\S]*?\}\('([\s\S]*?)',(\d+),(\d+),'([^']*)'\.split\('\|'\)/.exec(code);
   if (!m) return '';
@@ -17,6 +26,21 @@ function blUnpack(code) {
 function blOrigin(u) {
   var m = /^https?:\/\/[^/?#]+/i.exec(String(u || ''));
   return m ? m[0] : BASE_URL;
+}
+
+function blNative(url, referer, ua, forceMime) {
+  var isMp4 = /\.mp4(?:[?#]|$)/i.test(url) || /vkuser\.net\//i.test(url);
+  var mime = forceMime || (isMp4 ? 'video/mp4' : 'application/x-mpegURL');
+  return Response.success({
+    type: 'native',
+    data: url,
+    mimeType: mime,
+    headers: {
+      'Referer': referer || (BASE_URL + '/'),
+      'Origin': blOrigin(referer || BASE_URL),
+      'User-Agent': ua
+    }
+  });
 }
 
 function blFromSsplay(embedUrl, ua) {
@@ -37,32 +61,44 @@ function blFromSsplay(embedUrl, ua) {
       var file = sm[1];
       if (file.indexOf('//') === 0) file = 'https:' + file;
       else if (file.indexOf('http') !== 0) file = emOrigin + (file.charAt(0) === '/' ? '' : '/') + file;
-      return Response.success({
-        type: 'native',
-        data: file,
-        mimeType: /\.mp4(?:[?#]|$)/i.test(file) ? 'video/mp4' : 'application/x-mpegURL',
-        headers: {
-          'Referer': embedUrl,
-          'Origin': emOrigin,
-          'User-Agent': ua
-        }
-      });
+      return blNative(file, embedUrl, ua);
     }
     var m3 = X.sniff(dec);
-    if (m3) {
-      return Response.success({
-        type: 'native',
-        data: m3,
-        mimeType: /\.mp4(?:[?#]|$)/i.test(m3) ? 'video/mp4' : 'application/x-mpegURL',
-        headers: { 'Referer': embedUrl, 'Origin': emOrigin, 'User-Agent': ua }
-      });
-    }
+    if (m3) return blNative(m3, embedUrl, ua);
   }
   return null;
 }
 
+function blFromRumble(embedUrl, ua) {
+  var r = C.get(embedUrl, { headers: { 'Referer': BASE_URL + '/', 'User-Agent': ua } });
+  var html = blUnesc(r ? (r.text() || '') : '');
+  var mp4 = /https?:\/\/[^"'\s]*rumble\.cloud\/video\/[^"'\s]*\.mp4[^"'\s]*/i.exec(html);
+  if (mp4 && mp4[0]) return blNative(mp4[0], embedUrl, ua);
+  var hls = /https?:\/\/[^"'\s]*rumble\.cloud\/video\/[^"'\s]*(?:chunklist|playlist)\.m3u8[^"'\s]*/i.exec(html);
+  if (hls && hls[0]) return blNative(hls[0], embedUrl, ua);
+  return Response.error('BLVietsub: server Rumble không trả luồng video công khai.');
+}
+
+function blFromOkRu(embedUrl, ua) {
+  var r = C.get(embedUrl, { headers: { 'Referer': BASE_URL + '/', 'User-Agent': ua } });
+  var html = r ? (r.text() || '') : '';
+  var optM = /data-options="([^"]+)"/.exec(html);
+  if (!optM || !optM[1]) return Response.error('BLVietsub: server OK.ru không trả dữ liệu phát.');
+  var dec = blUnesc(optM[1]);
+  var hlsM = /"hlsManifestUrl"\s*:\s*"([^"]+)"/.exec(dec);
+  if (hlsM && hlsM[1]) return blNative(blUnesc(hlsM[1]), embedUrl, ua, 'application/x-mpegURL');
+  var rank = { full: 6, hd: 5, sd: 4, low: 3, lowest: 2, mobile: 1 };
+  var best = null, bestScore = -1, re = /"name":"([^"]+)","url":"([^"]+)"/g, m;
+  while ((m = re.exec(dec))) {
+    var sc = rank[String(m[1]).toLowerCase()] || 0;
+    if (sc > bestScore && /^https?:\/\//i.test(m[2])) { bestScore = sc; best = m[2]; }
+  }
+  if (best) return blNative(blUnesc(best), embedUrl, ua, 'video/mp4');
+  return Response.error('BLVietsub: video trên OK.ru không khả dụng hoặc cần đăng nhập.');
+}
+
 function execute(data) {
-  var target = String(data || '').trim();
+  var target = blUnesc(data);
   if (!target) return Response.error('Không có URL tập phim');
   var ua = (typeof UserAgent !== 'undefined' && UserAgent.chrome) ? UserAgent.chrome() : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 
@@ -70,25 +106,34 @@ function execute(data) {
     if (/ssplay\.top\//i.test(target)) {
       var ssRes = blFromSsplay(target, ua);
       if (ssRes) return ssRes;
+      return Response.error('BLVietsub: không trích xuất được luồng từ ssplay.top.');
+    }
+    if (/rumble\.com\//i.test(target)) return blFromRumble(target, ua);
+    if (/ok\.ru\//i.test(target)) return blFromOkRu(target, ua);
+    if (/vkvideo\.ru\/|vk\.com\//i.test(target)) {
+      return Response.error('BLVietsub: server VK yêu cầu đăng nhập để phát video.');
+    }
+    if (/abyssplayer\.com\/|hydrax/i.test(target)) {
+      return Response.error('BLVietsub: server HX (AbyssPlayer) được bảo vệ, vui lòng chọn server khác.');
+    }
+    if (/video\.blvietsub\.[^/]+\//i.test(target)) {
+      return Response.error('BLVietsub: server VN yêu cầu mở tập phim trên web để tạo phiên xem.');
     }
 
     if (/\/xem-phim\//i.test(target)) {
       var r = C.get(target, G.req);
-      var html = r ? (r.text() || '') : '';
-      var unesc = html.replace(/\\"/g, '"');
-      var epM = /"episode":\{[^}]*"link":"([^"]+)"[^}]*\}/.exec(unesc);
-      if (epM && epM[1]) {
-        var embedUrl = epM[1];
-        if (/ssplay\.top\//i.test(embedUrl)) {
-          var ssRes2 = blFromSsplay(embedUrl, ua);
-          if (ssRes2) return ssRes2;
-        }
-        return X.track(embedUrl, 1, target);
-      }
+      var html = (r ? (r.text() || '') : '').replace(/\\"/g, '"');
+      var epM = /"episode":\{[^}]*"link":"([^"]+)"[^}]*\}/.exec(html);
+      if (epM && epM[1]) return execute(epM[1]);
     }
   } catch (e) {
     if (/CLOUDFLARE:|ĐĂNG NHẬP:/i.test(String(e && e.message))) throw e;
+    return Response.error('BLVietsub: ' + String(e && e.message || e));
   }
 
-  return X.track(target);
+  var res = X.track(target);
+  if (res && res.code === 0 && res.data && res.data.type === 'webview') {
+    return Response.error('BLVietsub: server này không hỗ trợ phát trực tiếp trong ứng dụng, vui lòng chọn server khác.');
+  }
+  return res;
 }

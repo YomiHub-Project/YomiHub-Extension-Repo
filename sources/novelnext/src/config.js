@@ -10,7 +10,7 @@ var G = {
   "search": "/search?keyword={q}[&page={p}]",
   "genrePage": "/",
   "genre": "ul.dropdown-menu a[href*='/genre/'], a[href*='/genre/']",
-  "item": ".col-novel-main .list-novel .row, .list-novel .row",
+  "item": ".col-novel-main .list-novel .row",
   "title": "h3.novel-title a || h3 a || h3 || a@title || img@alt",
   "link": "h3.novel-title a@href || h3 a@href || a@href",
   "cover": "img@img",

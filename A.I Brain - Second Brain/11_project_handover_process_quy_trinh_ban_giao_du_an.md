@@ -25,6 +25,13 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D06. Trạng thái 30/12/2026 — v0.1.6 (Claude điều phối, Antigravity `/swarm`)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6
+- Số liệu: mạng thật 125/197 (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115); 0.1.5 đo lại cùng ngày 124/197. Aidoku mô phỏng 97/152; Mangayomi trên PC 124/125; kiểm thử mã 29/29 tệp. Ảnh và video: `tests/test app/0.1.6/`.
+- RoPhim nay dùng `rophim3.homes`, không cần VPN.
+- **Chưa xong:** YouTube (phần lớn video), Dailymotion và *Dark Summoner to Dekiteiru* (AVSub) chưa phát được; CBHentai, SayHentai, Sonako, xFree và tìm kiếm TikTok bị Cloudflare chặn; IReader, LeechText, Aidoku chưa thử trên máy thật.
+- **Chủ dự án cần làm:** chọn lại thư mục tải trong Aniyomi và YomiHub trên Note 9.
+
 ## D05. Trạng thái 30/12/2026 — v0.1.5 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity `/swarm`)
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.5 — 11/11 tệp, SHA-256 khớp với bản trên máy. Tệp hiện tại dựng từ `ff686a2d`.
 - Số liệu: mạng thật 126/197 (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115); Aidoku mô phỏng 92/152; Mangayomi trên PC 122/126; bài kiểm thử mã 42/42. Ảnh và video: `tests/test app/0.1.5/`.

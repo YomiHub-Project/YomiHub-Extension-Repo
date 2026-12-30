@@ -7,7 +7,7 @@ var G = {
  },
  "search": "/?f_cats=0&f_search={q}",
  "item": "table.itg.gltc > tr",
- "title": "[class*=name] a",
+ "title": ".glink || [class*=name] a",
  "link": "[class*=name] a@href",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",

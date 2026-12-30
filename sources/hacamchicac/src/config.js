@@ -4,7 +4,7 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/moi-cap-nhat/[page/{p}/]"
  },
- "search": "/?s={q}&post_type=manga",
+ "search": "/[page/{p}/]?s={q}&post_type=manga",
  "item": "div.manga-item-grid",
  "title": "h3 || a.uk-link-heading || img@alt",
  "link": "a@href",
@@ -12,6 +12,7 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
+ "d_genres": "a[href*='/genre/']",
  "cover": "img@img",
  "pages": "#chapter-content img",
  "ch_name": "h3",

@@ -4,7 +4,7 @@ var G = {
  "tabs": {
   "Mới cập nhật": "/truyen/[page/{p}/]"
  },
- "search": "/?s={q}&post_type=manga",
+ "search": "/[page/{p}/]?s={q}&post_type=manga",
  "item": "div.manga-item-grid",
  "title": "a.uk-link-heading || img@alt",
  "link": "a.uk-link-heading@href || a@href",

@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 function hcStreamc(embedUrl) {
   var m = /^(https?:\/\/[^\/]+)/i.exec(embedUrl);
@@ -25,7 +26,11 @@ function hcStreamc(embedUrl) {
       bootstrap_format: 'json'
     })
   });
-  if (!r || !r.ok) return null;
+  if (!r) return null;
+  if (r.status === 403 && /native_unsupported/i.test(String(r.text() || ''))) {
+    return Response.error('Trình phát embed streamc.xyz chỉ nhận trình duyệt (native_unsupported)');
+  }
+  if (!r.ok) return null;
   var json = null;
   try { json = r.json(); } catch (e) { return null; }
   var playlist = json && json.preissued && json.preissued.playlist;
@@ -49,6 +54,8 @@ function hcStreamc(embedUrl) {
 function execute(data) {
   var url = String(data || '').trim();
   if (!url) return Response.error('Link trống');
+  var pub = PUB.track(url);
+  if (pub) return pub;
   if (/streamc\.xyz\/embed/i.test(url)) {
     var sc = hcStreamc(url);
     if (sc) return sc;

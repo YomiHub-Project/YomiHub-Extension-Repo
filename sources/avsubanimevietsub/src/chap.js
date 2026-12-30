@@ -12,6 +12,7 @@ function direct(hash, id) {
     return /^https?:\/\/[^?#]+\.(m3u8|mp4)([?#]|$)/i.test(l || '') ? l : '';
   } catch (e) { return ''; }
 }
+function filmOf(slug) { return apiData('movie/' + slug).movie; }
 function execute(url) {
   var nc = ncSlug(url), tap = /[?&]tap=([^&#]*)/.exec(url);
   if (nc) {
@@ -24,7 +25,7 @@ function execute(url) {
     if (got.length || PUB.down) return PUB.reply(got);
     return Response.error('AVSub: tập này chưa có trên kho phim phát được trong ứng dụng. Trang đã có tập, hãy mở bằng WebView để xem, hoặc thử lại sau vài ngày.');
   }
-  if (!isSite(url)) return X.servers(url);
+  if (!isSite(url)) return Response.success(PUB.film('avs_recent', 'AnimeVietsub', url));
   var path = pathOf(url), doc = siteDoc(path), els = doc.select('a[data-hash]'), cur = null;
   for (var i = 0; i < els.size() && !cur; i++) if (pathOf(els.get(i).attr('href')) === path) cur = els.get(i);
   if (!cur) return Response.error(PUB.MISSING);

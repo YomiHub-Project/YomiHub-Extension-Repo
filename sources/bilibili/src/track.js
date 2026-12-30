@@ -43,6 +43,9 @@ function execute(data) {
     var vr = videos[v] && videos[v].video_resource;
     if (vr && vr.url) {
       var qLabel = (videos[v].stream_info && videos[v].stream_info.desc_words) || qMap[vr.quality] || (vr.quality + 'P');
+      var codecStr = String(vr.codecs || '');
+      var codecTag = /^avc/i.test(codecStr) ? 'AVC' : (/^(?:hev|hvc)/i.test(codecStr) ? 'HEVC' : (/^av01/i.test(codecStr) ? 'AV1' : ''));
+      if (codecTag) qLabel = qLabel + ' (' + codecTag + ')';
       var tr = {
         type: 'native',
         data: vr.url,

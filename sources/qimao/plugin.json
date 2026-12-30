@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Qimao (七猫文化)",
     "author": "Nhocconsr (Kiritokmn repack)",
-    "version": 12,
+    "version": 13,
     "source": "https://www.wtzw.com",
     "regexp": "(www\\.)?(qimao\\.com/shuku/\\d+/?|wtzw\\.com/(?:book|chapter)/.*)|(api-bc\\.wtzw\\.com/.*)",
     "description": "Qimao — gốc: Nhocconsr (lethituyen/vbooks-extension)",
@@ -18,5 +18,18 @@
     "toc": "toc.js",
     "chap": "chap.js",
     "genre": "genre.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://www.wtzw.com",
+      "values": [
+        "https://www.wtzw.com",
+        "https://www.qimao.com"
+      ],
+      "mode": "select",
+      "format": "single"
+    }
   }
 }

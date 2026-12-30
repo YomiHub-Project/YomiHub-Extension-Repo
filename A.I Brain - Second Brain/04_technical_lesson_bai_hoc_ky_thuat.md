@@ -135,3 +135,14 @@
 - **Danh sách mục và thể loại được đóng sẵn trong `data/catalog.json`.** Đổi `home.js`, `genre.js` hoặc `tabs` thì phải chạy `node tools/gen/catalog.mjs --only …` rồi dựng lại; nếu không, bộ lọc trong ứng dụng vẫn hiện danh sách cũ.
 - **Thể loại có thể không ghi `script`** (lõi mặc định dùng `search`). Lọc theo `input`, đừng lọc theo `script`.
 - `X.pick` hỗ trợ `||`, nhưng `item` và `ch_list` là CSS thuần, dùng dấu phẩy.
+
+## Bổ sung 0.1.6 (30/12/2026)
+- **PC đọc được m3u8 (HTTP 200) chưa có nghĩa là ứng dụng phát được.** PhimTV "Server Gốc" quay vòng mãi trong Aniyomi. Xếp máy chủ đã thấy phát được lên đầu, máy chủ nghi ngờ xuống cuối.
+- **Host bất đồng bộ không chờ hàm được truyền giữa các hàm.** Trong `lib/` phải gọi thẳng hàm có tên, đừng nhận callback.
+- **Đóng gói:** script của một nguồn dùng chung phần đầu (`tools/build/share.mjs`). Thêm thư viện vào `lib/` không còn nhân kích thước lên theo số script.
+- **Kho phim công khai** (`PUB` trong `lib/lib_public.js`): hỏi cả 3 kho, nối sau máy chủ của trang, bỏ luồng trùng. Phải khớp đúng phần và đúng tập, không khớp thì bỏ.
+- **So tên phim với kho phải có giới hạn thời gian.** Tên phổ biến ("Naruto") từng làm AVSub tìm mất 18–27 giây.
+- **YouTube chỉ cho tải từng đoạn nhỏ.** `bytes=0-1023` trả 206 nhưng `bytes=0-` trả 403, nên trình phát quay vòng. Phép thử luồng phải hỏi cả tệp như trình phát thật.
+- **Kết quả thử có thể chứa IP mạng nhà** (`ip=` trong link googlevideo). Che trước khi commit.
+- **Trang vừa có phim vừa có bài báo** (NextPhim): lọc theo đường dẫn phim, không trả bài báo khi không có phim.
+- **Nhà mạng chặn theo tên máy chủ trong TLS.** Trình duyệt dùng HTTP/3 nên vào được, ứng dụng dùng TCP thì không. Thử tên miền bằng Node hoặc trên máy thật.

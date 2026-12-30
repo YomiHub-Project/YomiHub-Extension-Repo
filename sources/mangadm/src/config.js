@@ -16,7 +16,7 @@ var G = {
   "cover": ""
  },
  "genre": "nav a[href*='mangadm.me/202']",
- "item": ".wp-block-gallery figure.wp-block-image, figure.wp-block-image:has(figcaption)",
+ "item": ".wp-block-gallery figure.wp-block-image, figure.wp-block-image:has(figcaption), li.blocks-gallery-item > figure",
  "title": "figcaption || img@alt",
  "link": "a@href",
  "d_title": "h1 || meta[property=og:title]@content",

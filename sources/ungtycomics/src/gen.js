@@ -1,6 +1,7 @@
 load('config.js');
 function execute(url, page) {
     if (!page) page = "1";
+    if (/^\/truyen-hot\/?$/i.test(url) && Number(page) > 1) return Response.success([], null);
     //let BASE_URL = "https://ungtycomicsnay.com";
     const newUrl = BASE_URL + url + "?page=" + page;
     const response = fetch(newUrl);
@@ -39,6 +40,7 @@ function execute(url, page) {
             });
         }
 
+        if (/^\/truyen-hot\/?$/i.test(url)) nextPage = null;
         return Response.success(data, nextPage)
     }
     return Response.error("Kiểm tra lại?")

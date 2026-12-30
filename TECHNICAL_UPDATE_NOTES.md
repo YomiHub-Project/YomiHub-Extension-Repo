@@ -6,6 +6,55 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.6 (30/12/2026, Claude điều phối + Google Antigravity `/swarm`)
+
+**Nguồn việc:** sheet *Project Extension Repo* (Feature Check trỏ sang Update), sheet *Project GitHub*, Issues #2–#5, phần dở của 0.1.5 và 14 trang chủ dự án nêu. Yêu cầu bổ sung của chủ dự án: **mọi nguồn Phim phải nhận đủ luồng phát và máy chủ của từng tập.** GitHub Copilot hết token lúc 16:05 trước khi sửa được nguồn nào; phần việc chuyển cho Antigravity.
+
+**Tệp hạ tầng đã đổi**
+- `lib/lib_public.js`: `PUB.servers` hỏi cả 3 kho (KKPhim, AnimeAPI, VSMOV) thay vì dừng ở kho đầu tiên có phim, rồi bỏ luồng trùng. `PUB.add(out, names, episode, all, opt)` nối máy chủ công khai vào sau máy chủ của trang và không bao giờ làm hỏng kết quả sẵn có. `PUB.recent`, `PUB.film` nhớ phim vừa mở để trang tập biết tên phim; `PUB.film` gọi thẳng hàm `filmOf` của nguồn vì host bất đồng bộ không chờ hàm truyền vào.
+- `tools/build/share.mjs` (mới), `tools/build/build-all.mjs`: các script của một nguồn cùng nạp `config.js` và thư viện giống nhau, trước đây mỗi script chép lại một lần. Nay phần đầu giống nhau chỉ ghi một lần (`__shared`), phần riêng nằm trong `switch`. Script nào định nghĩa lại tên mà phần chung dùng thì giữ bản riêng. Áp dụng cho Mangayomi, YomiHub, LNReader, IReader, Aidoku và APK (Rhino). Kiểm bằng `test/share-scripts.test.mjs`.
+- `tools/docs/gen-readme.mjs`: bỏ số 196 viết cứng.
+- `data/sources.json`, `data/status.json`, `data/catalog.json`: tên miền, trạng thái, danh sách mục và thể loại đọc lại ngày 30/12.
+- Mọi nguồn tăng đúng 1 phiên bản so với 0.1.5 (`_work/v016/bump.mjs`), vì `lib/` và cách đóng gói đổi.
+
+**Nguồn Claude sửa**
+- `rophim`: mặc định `rophim3.homes`. Trang này dựng danh sách tập bằng nút, trang xem có dạng `/xem-<slug>-0-tap-N.html`; `config.js`, `toc.js`, `chap.js`, `genre.js` đọc theo đó. Bảng `moved` giữ lịch sử từ các tên miền cũ.
+- `avsubanimevietsub`, `animehay`: trang tập gộp máy chủ của trang với máy chủ công khai của đúng phim, đúng phần, đúng tập.
+- `motphim`, `hhpanda`: thêm máy chủ công khai. `pornhub`: sửa mục Shorts và tìm kiếm.
+- `phimtv`, `nextphim`, `xemphimgi`, `hotphim`, `phimmoihd`, `haychill`: nối máy chủ công khai sau máy chủ của trang.
+- Biểu tượng: `alicesw`, `jjwxcrepoduongden`, `jjwxctangiang`, `piaotia`, `vietnamthuquan`, `webtruyendich`, `xoilac`.
+
+**Nguồn Antigravity sửa (46), Claude đọc lại diff và chỉnh 3 chỗ** (`haychill`, `blvietsub`, `75zwcom`)
+- Tiểu thuyết (21): khotruyenchu, 75zwcom, faloo, douban, 52shukubyquocbao, truyenfull, truyenfulln, truyendichain, truyenzhihutonghop, apptruyenchu, shinigamilnteam, monkeyd, viblo, mangadm, novelphoenix, novelnext, syosetur18, xbanxiarepoduongden, sweetastes, quanwenyuedu, qimao.
+- Phim (11): bilibili, vtvgo, hotphim, haychill, xoilac, phimmoihd, blvietsub, hongqua, luphim, watchhentainet, fapreel.
+- Truyện tranh (14): cbunucomic, cosplaytele, destinteam, ehentai, goctruyentranh, hacamchicac, luottruyen, manhwabuddy, nettruyenviet, tvkh, ungtycomics, moetruyen, dualeotruyen, blbattu.
+
+Danh sách tệp và dòng đổi: `git diff --stat v0.1.5..v0.1.6 -- sources lib runtime hosts tools`.
+
+**Lỗi gặp khi làm và cách xử lý**
+- `shareScripts` đệ quy vô hạn khi hai script giống hệt nhau (5 nguồn): trả về ngay bản đã ghi.
+- `PUB.film` nhận hàm `load` truyền vào thì chỉ ra 1 máy chủ, vì host không chờ hàm truyền giữa các hàm. Gọi thẳng hàm có tên.
+- Nhà mạng chặn theo tên máy chủ trong kết nối TLS (`www.rophim.net`, `motphimchill1.com` chập chờn); trình duyệt vào được qua HTTP/3 nên thử bằng trình duyệt không nói lên app có vào được hay không.
+- AVSub tìm tên phổ biến mất 18–27 giây vì so từng tên với kho phim: `sources/avsubanimevietsub/src/search.js` nay có giới hạn thời gian và bỏ tên trùng ("Naruto" 18,7 → 2,7 giây).
+- PhimTV "Server Gốc" quay vòng mãi trong Aniyomi trên Note 9 dù PC đọc được m3u8 (HTTP 200): `sources/phimtv/src/chap.js` đưa máy chủ này xuống cuối. Bài học: HTTP 200 trên PC chưa đủ để nói luồng phát được.
+- NextPhim trả cả bài báo khi không có phim trùng tên: `sources/nextphim/src/search.js` chỉ giữ link `/phim/`. Trang chủ yếu có trailer YouTube của phim chưa chiếu: `chap.js` bỏ luồng hình và tiếng tách rời vì trình phát quay vòng mãi, thay bằng thông báo rõ.
+- YouTube (client IOS) trả 206 cho `Range: bytes=0-1023` nhưng 403 cho `bytes=0-` hoặc không có Range với phần lớn video, nên phép thử cũ báo đạt trong khi Aniyomi quay vòng. `tools/test/streamprobe.mjs` nay hỏi thêm `bytes=0-` như trình phát thật.
+- `data/test-results.json` chứa địa chỉ IP mạng nhà trong link googlevideo (`ip=`): đã che trước khi đẩy. Phải tìm `ip=` trước mỗi lần commit kết quả thử.
+- Python trên Windows ghi tệp bằng cp1252 làm `search.js` rỗng khi gặp chữ Việt: luôn đặt `PYTHONUTF8=1`, `encoding='utf8'`.
+
+**Kiểm thử (30/12/2026, mạng tại Việt Nam)**
+- `node tools/test/run-tests.mjs --conc 8 --stream --dns 1.1.1.1,8.8.8.8`: **125/197** (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115); 0.1.5 đo lại cùng ngày 124/197, không có nguồn nào hỏng thêm. Nguồn sửa sau lượt đó được chạy lại riêng kèm `--vbook`: đạt.
+- `test/*.test.mjs` 29/29 tệp; `test/make_icons_test.py` đạt; `category-check` đạt; `mgtest` 124/125 (julycomic không có chương); `aidoku-sim --all` 97/152.
+- Máy chủ phát của 45 nguồn Phim: AVSub 17/17 luồng, Anime47 4/4 luồng với phim có trong kho công khai, AnimeHay 10/10, Xôi Lạc 5/5, BLVietsub 12/29.
+- Note 9 (Android 10): Aniyomi phát AVSub, AnimeHay, RoPhim, PhimTV, XemPhimGi, BLVietsub, LuPhim, HHPanda, Xôi Lạc, MotPhim, HotPhim; đổi máy chủ và xem tiếp được. Nekoyomi đọc TruyenQQ, Valvrareteam. Mangayomi đọc TruyenQQ, phát AnimeHay. Ảnh, video: `tests/test app/0.1.6/`.
+
+**Chưa làm được**
+- YouTube: phần lớn video không phát được trong ứng dụng (xem trên). Dailymotion: máy chủ video trả 403. Dark Summoner trên AVSub: chưa có luồng phát được trong ứng dụng.
+- CBHentai, SayHentai, Sonako, xFree, tìm kiếm TikTok: trang đòi xác minh Cloudflare, không vượt. Anime47: phần lớn phim cần đăng nhập.
+- MotPhim lúc vào được lúc không do nhà mạng.
+- IReader, LeechText và Aidoku chưa thử trên máy thật ở bản này.
+
+
 ## 0.1.5 (30/12/2026, Claude điều phối + Google Antigravity `/swarm`)
 
 **Nguồn việc:** sheet *Project Extension Repo* (mục Update, Feature Check, Extension Repo Main, Filter Extension), 2 nhật ký YomiHub của chủ dự án, phần dở của 0.1.4. GitHub Copilot không sửa nguồn nào: app đòi duyệt từng lệnh nên không chạy tự động được.
@@ -121,10 +170,10 @@ Danh sách tệp và dòng đổi: `git diff --stat v0.1.4..v0.1.5 -- sources so
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Phiên bản | **0.1.5** (30/12/2026, Release [v0.1.5](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.5)) — trước đó 0.1.4 (25/12/2026), 0.1.3 (16/12/2026), 0.1.2 (13–14/12/2026), 0.1.1 (04–05/12/2026), 0.1.0 (26/11/2026, kho đổi tên `YomiHub-Project/YomiHub-Extension-Repo`), 0.0.9 (23/11/2026), 0.0.8 (23/11/2026), 0.0.7 (18/11/2026), 0.0.6 (16/11/2026), 0.0.5 (13/11/2026), 0.0.4 (13/11/2026), 0.0.3 (08/11/2026), 0.0.2 (08/11/2026), 0.0.1 (04/11/2026) |
+| Phiên bản | **0.1.6** (30/12/2026, Release [v0.1.6](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6)) — trước đó 0.1.5 (30/12/2026), 0.1.4 (25/12/2026), 0.1.3 (16/12/2026), 0.1.2 (13–14/12/2026), 0.1.1 (04–05/12/2026), 0.1.0 (26/11/2026, kho đổi tên `YomiHub-Project/YomiHub-Extension-Repo`), 0.0.9 (23/11/2026), 0.0.8 (23/11/2026), 0.0.7 (18/11/2026), 0.0.6 (16/11/2026), 0.0.5 (13/11/2026), 0.0.4 (13/11/2026), 0.0.3 (08/11/2026), 0.0.2 (08/11/2026), 0.0.1 (04/11/2026) |
 | Số nguồn | 197 (Phim 45 · Truyện tranh 37 · Tiểu thuyết 115; 0.1.3 thêm AnimeHay) lấy từ `Project Extension Repo.xlsx` → sheet *Extension Repo Main* |
 | Ứng dụng hỗ trợ | Aniyomi (45 APK Anime), Nekoyomi (37 APK Manga + 115 APK Novel kế thừa ABI `NovelSource`, tổng 197 APK; tách riêng 3 kho độc lập `anime/`, `manga/`, `novel/`), Mangayomi, YomiHub (chỉ mục tổng hợp & tách mục `anime.json`, `manga.json`, `novel.json`; YomiHub Samsung TV `anime_index.json` 39 nguồn), LNReader, IReader (115 plugin JS ES5), vBook, LeechText, YomiHub-vBook (197 zip vBook), **Aidoku** (152 gói `.aix` WASM, `BRIDGE_REV = 8` từ 0.1.2, hỗ trợ bộ lọc và xem truyện/tiểu thuyết). Đồng bộ bộ lọc **Filter Extension 10 mục** chuẩn trên tất cả ứng dụng. |
-| Kết quả kiểm thử | **0.1.5: 126/197 PASS** (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115), Aidoku mô phỏng 92/152, bản Mangayomi trên PC 122/126. **0.1.4: 127/197 PASS** (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115), Aidoku mô phỏng 97/152, bản Mangayomi trên PC 125/127. 0.1.3: **124/197 PASS** mạng thật (`test-results.json`, 16/12/2026 12:17, `--stream --dns 1.1.1.1,8.8.8.8`): **Phim 24/45**, **Truyện tranh 29/37**, **Tiểu thuyết 71/115** (0.1.2: 127/196). Aidoku mô phỏng **99/152** (gói dựng lại trên cloud 152/152); `yhtest` **14/29**; `mgtest` **121/124**; `category-check` **OK**; `filter-extension` 9/9; `domain-switch` OK. Dựng cuối 16/12: 197 APK 109,5 MB (Anime 45 · Manga 37 · Novel 115). Note9 (16/12): Aniyomi AnimeHay/AVSub phát ✅, Anime47 cần đăng nhập; Nekoyomi VinaHentai lọc ✅ — xem mục 0.1.3. Số cũ: xem các mục tương ứng |
+| Kết quả kiểm thử | **0.1.6: 125/197 PASS** (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115), Aidoku mô phỏng 97/152, bản Mangayomi trên PC 124/125. **0.1.5: 126/197 PASS** (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115), Aidoku mô phỏng 92/152, bản Mangayomi trên PC 122/126. **0.1.4: 127/197 PASS** (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115), Aidoku mô phỏng 97/152, bản Mangayomi trên PC 125/127. 0.1.3: **124/197 PASS** mạng thật (`test-results.json`, 16/12/2026 12:17, `--stream --dns 1.1.1.1,8.8.8.8`): **Phim 24/45**, **Truyện tranh 29/37**, **Tiểu thuyết 71/115** (0.1.2: 127/196). Aidoku mô phỏng **99/152** (gói dựng lại trên cloud 152/152); `yhtest` **14/29**; `mgtest` **121/124**; `category-check` **OK**; `filter-extension` 9/9; `domain-switch` OK. Dựng cuối 16/12: 197 APK 109,5 MB (Anime 45 · Manga 37 · Novel 115). Note9 (16/12): Aniyomi AnimeHay/AVSub phát ✅, Anime47 cần đăng nhập; Nekoyomi VinaHentai lọc ✅ — xem mục 0.1.3. Số cũ: xem các mục tương ứng |
 
 ## Kiến trúc (0.0.1)
 

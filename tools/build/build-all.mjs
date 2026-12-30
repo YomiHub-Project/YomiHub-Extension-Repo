@@ -14,6 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { asyncify, ASYNC_HELPERS } from './asyncify.mjs';
+import { shareScripts } from './share.mjs';
 import { makeZip } from './zip.mjs';
 import { buildFilterSchema } from '../../runtime/engine.js';
 
@@ -203,11 +204,15 @@ function generateScriptsModule(id, pj, dir, reg = {}) {
     if (/load\(\s*['"]crypto\.js['"]\s*\)/.test(fs.readFileSync(p, 'utf8')) || /CryptoJS/.test(code.split(LIB_GENERIC_SRC).join(''))) needCrypto = true;
     let out;
     try { out = asyncify(code); } catch (e) { throw new Error(`${id}/${file}: parse error ${e.message}`); }
-    const cfgDecl = cfgKeys.map(k => `var ${k} = __cfg(${JSON.stringify(k)});`).join('\n');
-    // env names are parameters of an outer function and the script body runs in its own inner scope,
-    // so scripts may redeclare/override globals (e.g. `var Response = ...`, `fetch = ...`) like in Rhino.
-    parts.push(`${JSON.stringify(key)}: async function (__env, __cfg) {\nreturn (async function (${ENV_NAMES.join(', ')}) {\n${cfgDecl}\nreturn await (async function () {\n${out}\nreturn typeof execute === 'function' ? execute : undefined;\n})();\n})(${ENV_NAMES.map(n => '__env.' + n).join(', ')});\n}`);
+    parts.push({ key, code: out });
   }
+  const cfgDecl = cfgKeys.map(k => `var ${k} = __cfg(${JSON.stringify(k)});`).join('\n');
+  // env names are parameters of an outer function and the script body runs in its own inner scope,
+  // so scripts may redeclare/override globals (e.g. `var Response = ...`, `fetch = ...`) like in Rhino.
+  const wrap = (body, extra = '') => `async function (__env, __cfg${extra}) {\nreturn (async function (${ENV_NAMES.join(', ')}) {\n${cfgDecl}\nreturn await (async function () {\n${body}\n})();\n})(${ENV_NAMES.map(n => '__env.' + n).join(', ')});\n}`;
+  const sh = shareScripts(parts);
+  const entries = [...sh.keys.map(k => `${JSON.stringify(k)}: function (e, c) { return __shared(e, c, ${JSON.stringify(k)}); }`), ...sh.alone.map(s => `${JSON.stringify(s.key)}: ${wrap(s.code)}`)];
+  const sharedDecl = sh.shared ? `const __shared = ${wrap(sh.shared, ', __key')};\n` : '';
   const md = pj.metadata;
   const META = {
     id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version,
@@ -215,7 +220,7 @@ function generateScriptsModule(id, pj, dir, reg = {}) {
     short: !!reg.short, shorts: !!reg.short,
     lnId: 'kiritokmn.' + id, lnIcon: '', lnVersion: '1.4.' + md.version, ...catalogOf(id),
   };
-  return `${needCrypto ? "import CryptoJS from 'crypto-js';\nglobalThis.CryptoJS = CryptoJS;\n" : ''}${ASYNC_HELPERS}\nexport const META = ${JSON.stringify(META)};\nexport const SCRIPTS = {\n${parts.join(',\n')}\n};\n`;
+  return `${needCrypto ? "import CryptoJS from 'crypto-js';\nglobalThis.CryptoJS = CryptoJS;\n" : ''}${ASYNC_HELPERS}\nexport const META = ${JSON.stringify(META)};\n${sharedDecl}export const SCRIPTS = {\n${entries.join(',\n')}\n};\n`;
 }
 
 // 0.0.6 size optimisation: runtime/dom.js always serialises with { decodeEntities: false }, so the 23 KB
@@ -252,12 +257,15 @@ function rhinoSourceFile(id, pj, dir) {
   const parts = [];
   for (const [key, file] of Object.entries(scriptEntries(pj, dir))) {
     const code = inlineLoads(fs.readFileSync(path.join(dir, 'src', file), 'utf8'), path.join(dir, 'src'));
-    const cfg = cfgKeys.map(k => `var ${k} = __cfg(${JSON.stringify(k)});`).join(' ');
-    parts.push(`${JSON.stringify(key)}: function (__env, __cfg) {\nreturn (function (${ENV_NAMES.join(', ')}) {\n${cfg}\nreturn (function () {\n${code}\nreturn typeof execute === 'function' ? execute : undefined;\n})();\n})(${ENV_NAMES.map(n => '__env.' + n).join(', ')});\n}`);
+    parts.push({ key, code });
   }
+  const cfg = cfgKeys.map(k => `var ${k} = __cfg(${JSON.stringify(k)});`).join(' ');
+  const wrap = (body, extra = '') => `function (__env, __cfg${extra}) {\nreturn (function (${ENV_NAMES.join(', ')}) {\n${cfg}\nreturn (function () {\n${body}\n})();\n})(${ENV_NAMES.map(n => '__env.' + n).join(', ')});\n}`;
+  const sh = shareScripts(parts, true);
+  const entries = [...sh.keys.map(k => `${JSON.stringify(k)}: function (e, c) { return __shared(e, c, ${JSON.stringify(k)}); }`), ...sh.alone.map(s => `${JSON.stringify(s.key)}: ${wrap(s.code)}`)];
   const md = pj.metadata;
   const META = { id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version, config: pj.config || {}, configDefaults: Object.fromEntries(cfgKeys.map(k => [k, String((pj.config[k] || {}).default ?? '')])), ...catalogOf(id) };
-  return `__register({ META: ${JSON.stringify(META)}, SCRIPTS: {\n${parts.join(',\n')}\n} });\n`;
+  return `(function () {\n${sh.shared ? `var __shared = ${wrap(sh.shared, ', __key')};\n` : ''}__register({ META: ${JSON.stringify(META)}, SCRIPTS: {\n${entries.join(',\n')}\n} });\n})();\n`;
 }
 const ANDROID = path.join(ROOT, 'android');
 // 0.0.5: one extension APK per source (own package / label / icon) so Aniyomi / Nekoyomi / Mihon can tell them apart.

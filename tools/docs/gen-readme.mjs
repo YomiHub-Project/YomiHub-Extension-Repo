@@ -397,10 +397,10 @@ YomiHub-Extension-Repo/
 npm install
 node test/domain-switch.test.mjs
 node test/filter-extension.test.mjs
-npm run build                                            # Biên dịch 196 nguồn -> repo/ & android/*/gen/
+npm run build                                            # Biên dịch ${src.length} nguồn -> repo/ & android/*/gen/
 node tools/test/run-tests.mjs --stream --dns 1.1.1.1,8.8.8.8 --conc 6
 node tools/test/aidoku-sim.mjs --all --conc 6
-powershell android/build_apks.ps1                        # Dựng & ký 196 APK (Anime + Manga + Novel)
+powershell android/build_apks.ps1                        # Dựng & ký ${src.length} APK (Anime + Manga + Novel)
 node tools/build/make-output.mjs                         # Đóng gói Output/
 node tools/docs/gen-readme.mjs                           # Sinh README.md
 \`\`\`

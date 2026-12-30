@@ -46,7 +46,14 @@ export async function probeStream(s, f1 = globalThis.fetch, f2 = h2fetch) {
     let r = await get(s.url, !hls); res.status = r.status; res.ct = r.ct; res.bytes = r.buf.length; res.via = via;
     let text = r.buf.slice(0, 2 << 20).toString('utf8');
     if (!good(r.status)) { res.error = 'HTTP ' + r.status + ' ' + res.target; return res; }
-    if (!isM3u8(text)) { if (hls) res.error = 'not an HLS playlist: ' + text.slice(0, 60).replace(/\s+/g, ' '); else res.ok = r.buf.length > 0; return res; }
+    if (!isM3u8(text)) { if (hls) res.error = 'not an HLS playlist: ' + text.slice(0, 60).replace(/\s+/g, ' '); else res.ok = r.buf.length > 0;
+      // 0.1.6: players ask for the whole file. YouTube answers small ranges but refuses "bytes=0-", so the player spins forever.
+      if (res.ok && via === 'h1' && !dataUri(s.url)) {
+        const ac = new AbortController();
+        const w = await f1(s.url, { headers: Object.assign({}, hdr, { Range: 'bytes=0-' }), signal: ac.signal }); res.status = w.status; ac.abort();
+        if (!good(w.status)) { res.ok = false; res.error = 'whole file HTTP ' + w.status + ' ' + res.target; }
+      }
+      return res; }
     res.kind = 'hls'; let base = r.url;
     const uris = t => t.split(/\r?\n/).map(l => l.trim()).filter(l => l && l[0] !== '#');
     const abs = (b, u) => { try { return /^data:/.test(b) ? new URL(u).href : new URL(u, b).href; } catch { return null; } };

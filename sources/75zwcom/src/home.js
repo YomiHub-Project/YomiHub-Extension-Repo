@@ -1,4 +1,8 @@
 load('config.js');
-load('lib_common.js');
-load('lib_generic.js');
-function execute() { var t = []; for (var k in G.tabs) t.push({ title: k, input: k, script: "browse.js" }); return Response.success(t); }
+function execute() {
+  var out = [];
+  for (var i = 0; i < TABS.length; i++) {
+    out.push({ title: TABS[i].title, input: TABS[i].input, script: "browse.js" });
+  }
+  return Response.success(out);
+}

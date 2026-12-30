@@ -1,4 +1,4 @@
-var BASE_URL = "https://xoilacvcl.tv";
+var BASE_URL = "https://xoilacxdd.tv";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");

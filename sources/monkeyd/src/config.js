@@ -17,7 +17,7 @@ var G = {
  "d_title": "h1 || span[itemprop=name] || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
  "d_desc": "meta[name=description]@content",
- "ch_list": ".episode-title a, a[href*='/chuong-']",
+ "ch_list": ".episode-title a",
  "ch_reverse": true,
  "genre": "a[href*='/the-loai/']"
 };

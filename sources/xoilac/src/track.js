@@ -49,6 +49,12 @@ function execute(data) {
   if (!rawUrl) return Response.error('Không có URL trận đấu');
   if (/\.(m3u8|mp4)(\?|$)/i.test(rawUrl)) return X.nativeTrack(rawUrl, BASE_URL + '/', IOS_UA);
 
+  if (/\/ajax\/chanel\//i.test(rawUrl)) {
+    var direct = tryChannel(rawUrl, BASE_URL + '/');
+    if (direct) return Response.success(direct);
+    return Response.error('Luồng phát trực tiếp này hiện không khả dụng, vui lòng chọn server khác');
+  }
+
   var r = C.get(rawUrl, {
     headers: {
       'User-Agent': IOS_UA,

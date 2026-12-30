@@ -16,6 +16,10 @@ function execute(key, page) {
       var r3 = X.search(words.slice(0, 3).join(' '), page);
       if (r3 && r3.code === 0 && r3.data && r3.data.length) return r3;
     }
+    if (words.length >= 2 && words[0].length >= 3) {
+      var r4 = X.search(words[0], page);
+      if (r4 && r4.code === 0 && r4.data && r4.data.length) return r4;
+    }
   }
   return res;
 }

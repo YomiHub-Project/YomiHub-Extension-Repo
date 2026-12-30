@@ -46,7 +46,7 @@ function execute(data) {
 
   if (!candidates.length) return Response.error('Kênh hiện không có luồng phát');
 
-  var streamUrl = '';
+  var tracks = [];
   for (var i = 0; i < candidates.length; i++) {
     try {
       var chk = fetch(candidates[i], {
@@ -57,23 +57,34 @@ function execute(data) {
         }
       });
       if (chk && chk.ok && (chk.text() || '').indexOf('#EXTM3U') >= 0) {
-        streamUrl = candidates[i];
-        break;
+        tracks.push({
+          type: 'native',
+          data: candidates[i],
+          quality: tracks.length === 0 ? 'Trực tiếp HLS' : ('Trực tiếp HLS (CDN ' + (tracks.length + 1) + ')'),
+          host: BASE_URL,
+          mimeType: 'application/x-mpegURL',
+          headers: {
+            'User-Agent': VTV.UA,
+            'Referer': BASE_URL + '/',
+            'Origin': BASE_URL
+          }
+        });
       }
     } catch (e) {}
   }
-  if (!streamUrl) streamUrl = candidates[0];
-
-  return Response.success({
-    type: 'native',
-    data: streamUrl,
-    quality: 'Trực tiếp HLS',
-    host: BASE_URL,
-    mimeType: 'application/x-mpegURL',
-    headers: {
-      'User-Agent': VTV.UA,
-      'Referer': BASE_URL + '/',
-      'Origin': BASE_URL
-    }
-  });
+  if (!tracks.length) {
+    return Response.success({
+      type: 'native',
+      data: candidates[0],
+      quality: 'Trực tiếp HLS',
+      host: BASE_URL,
+      mimeType: 'application/x-mpegURL',
+      headers: {
+        'User-Agent': VTV.UA,
+        'Referer': BASE_URL + '/',
+        'Origin': BASE_URL
+      }
+    });
+  }
+  return Response.success(tracks.length === 1 ? tracks[0] : tracks);
 }

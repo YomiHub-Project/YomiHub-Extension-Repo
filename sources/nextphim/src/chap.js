@@ -1,5 +1,6 @@
 load('config.js');
 load('lib_common.js');
+load('lib_public.js');
 
 function execute(url) {
   var slug = "", ep = "Full", yt = "";
@@ -46,6 +47,16 @@ function execute(url) {
     }
   }
 
+  // 0.1.6: các kho phim công khai còn lại, đứng trước trailer
+  try {
+    if (/^https?:/.test(s)) {
+      var doc = C.html(s.split('#')[0]), t1 = doc.select('h1').first(), og = doc.select('meta[property=og:title]').first();
+      var y = og ? (/\s((?:19|20)\d\d)\s*\|/.exec(og.attr('content')) || [])[1] : 0;
+      var more = PUB.servers([t1 ? t1.text() : ''], ep, { year: y });
+      for (var q0 = 0; q0 < more.length; q0++) if (!out.some(function (x) { return x.data.indexOf(more[q0].data) >= 0; })) out.push(more[q0]);
+    }
+  } catch (e) {}
+
   if (yt) {
     var p = NP.ytPlayer(yt);
     var sd = (p && p.streamingData) || {};
@@ -63,28 +74,11 @@ function execute(url) {
         data: JSON.stringify({ yt: true, v: fmts[fi].url })
       });
     }
-    var ad = (sd.adaptiveFormats || []).filter(function (f) { return f && f.url; });
-    var audio = ad.filter(function (f) { return /^audio\/mp4/.test(f.mimeType); })
-      .sort(function (a, b) { return (b.bitrate || 0) - (a.bitrate || 0); })[0];
-    if (audio) {
-      var seenQ = {};
-      var vlist = ad.filter(function (f) { return /^video\/mp4/.test(f.mimeType) && /avc1/.test(f.mimeType) && (f.height || 0) <= 1080; })
-        .sort(function (a, b) { return (b.height || 0) - (a.height || 0) || (b.bitrate || 0) - (a.bitrate || 0); });
-      for (var vi = 0; vi < vlist.length; vi++) {
-        var vf = vlist[vi];
-        var q = vf.qualityLabel || (vf.height + "p");
-        if (seenQ[q]) continue;
-        seenQ[q] = 1;
-        out.push({
-          title: "Trailer (YouTube " + q + ")",
-          data: JSON.stringify({ yt: true, v: vf.url, a: audio.url })
-        });
-      }
-    }
+    // luồng hình và tiếng tách rời: từ 12/2026 YouTube chỉ cho tải từng đoạn nhỏ nên trình phát của ứng dụng quay vòng mãi
   }
 
   if (!out.length) {
-    return Response.error("NextPhim: phim này chưa có trailer hoặc nguồn phát.");
+    return Response.error(yt ? "NextPhim: trang chỉ có trailer YouTube cho phim này, và các kho phim công khai chưa có phim để phát trong ứng dụng." : "NextPhim: phim này chưa có trailer hoặc nguồn phát.");
   }
   return Response.success(out);
 }

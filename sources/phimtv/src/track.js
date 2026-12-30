@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 function ptvTrim(s) { return String(s || '').replace(/^\s+|\s+$/g, ''); }
 function ptvOrigin(u) {
@@ -16,6 +17,9 @@ function ptvVar(html, name) {
 function execute(data) {
   var epUrl = ptvTrim(data);
   if (!epUrl) return Response.error('Không có URL tập phim');
+  var pub = PUB.track(epUrl);
+  if (pub) return pub;
+  if (/^https?:\/\/[^?#]+\.m3u8/i.test(epUrl)) return X.track(epUrl); // máy chủ của kho phim công khai
   if (epUrl.indexOf('http') !== 0) {
     epUrl = BASE_URL + (epUrl.indexOf('/') === 0 ? '' : '/') + epUrl;
   }

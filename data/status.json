@@ -25,7 +25,8 @@
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN",
-    "rophim": "30/12/2026: tên miền mới www.rophim.net (chủ dự án gửi). Mạng Việt Nam đang thử chặn kết nối thường tới trang (trình duyệt vào được qua HTTP/3) nên app cần VPN. Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng tập"
+    "rophim": "30/12/2026: mặc định rophim3.homes (rophim.mobile chuyển hướng về đây) vào được từ mạng Việt Nam, có luồng .m3u8 và phát được. www.rophim.net bị nhà mạng chặn kết nối thường (trình duyệt vào được); muốn dùng tên miền đó cần VPN",
+    "motphim": "30/12/2026: nhà mạng Việt Nam chặn motphimchill1.com lúc được lúc không; không vào được thì thử lại hoặc bật VPN. Rổ Phim (rophim3.homes) có kho phim tương tự"
   },
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
@@ -57,7 +58,7 @@
     "minotruyen": "minotruyenv6.xyz / api.cloudkk-v2.xyz mã hoá nội dung chương tiểu thuyết trong ảnh PNG 69x69 (renderFromImage)",
     "quykiep": "30/12/2026: danh sách /truyen còn hiện nhưng trang truyện trả 404",
     "truyenh": "truyenh.top: danh sách/mục lục chạy bình thường, trang chương bị Cloudflare Turnstile (403) — mở chương bằng WebView",
-    "sonako": "sonako.fandom.com bị Cloudflare 403 JS challenge",
+    "sonako": "30/12/2026: sonako.fandom.com đòi xác minh Cloudflare lần đầu; mở nguồn bằng WebView, qua bước kiểm tra rồi tải lại",
     "luvevaland": "luvevalandn2.co bị Cloudflare 403 — mở trong WebView",
     "mimimoe": "mimihentai.moe bị Cloudflare 403 — mở trong WebView",
     "myreadingmanga": "myreadingmanga.info bị Cloudflare 403 Verification Required — mở trong WebView",
@@ -71,7 +72,6 @@
     "sayhentai": "30/12/2026: trang thỉnh thoảng đòi xác minh Cloudflare; đã đọc được chương trong YomiHub trên Note 9. Nếu báo CLOUDFLARE thì mở WebView một lần rồi tải lại",
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
     "khotruyenchu": "30/12/2026: khotruyenchu.fun chặn kết nối từ tiện ích bằng trang \"Đang kiểm tra trình duyệt\" (403); mở bằng WebView",
-    "75zwcom": "30/12/2026: các tên miền 75zw/75biquge không kết nối được (lỗi máy chủ hoặc không phân giải)",
     "guphim": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 24 phim: 20 phát được)",
     "phimmoi": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 30 phim: 28 phát được)",
     "allin1": "0.1.4 (25/12/2026): trang đòi xác minh JavaScript/cookie khi đọc chương; đọc bằng WebView",
@@ -81,7 +81,8 @@
     "sobqg": "tìm kiếm đòi GeeTest CAPTCHA; danh sách, mục lục và đọc chương chạy bình thường",
     "piaotianapp": "tìm kiếm và một số chương mới bị Cloudflare 403; danh sách, mục lục và chương cũ chạy bình thường",
     "nguonc": "30/12/2026: trình phát riêng của trang chỉ nhận trình duyệt (native_unsupported). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng tập",
-    "moyuemacduyet": "khách chỉ đọc được 5 chương mỗi ngày trên một IP; đọc thêm cần tài khoản"
+    "moyuemacduyet": "khách chỉ đọc được 5 chương mỗi ngày trên một IP; đọc thêm cần tài khoản",
+    "haychill": "30/12/2026: trình phát streamc.xyz chỉ nhận trình duyệt. Phim lẻ có .m3u8 trực tiếp và phim có trên kho phim công khai thì phát được"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",

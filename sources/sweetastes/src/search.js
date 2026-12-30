@@ -10,7 +10,12 @@ function execute(key, page) {
         var scid = (/scid=(\d+)/.exec(u) || [])[1] || '0';
         var d = C.json(BASE_URL + '/api/book/list', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Referer': BASE_URL + '/library',
+                'Origin': BASE_URL,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
             body: 'pi=' + p + '&ps=20&tagid=' + C.enc(tid) + '&serial=-1&pcateid=' + cid + '&cateid=' + scid + '&sort=0&isvip=-1&sex=0&audio=0'
         });
         var arr = (d && d.data) || [];

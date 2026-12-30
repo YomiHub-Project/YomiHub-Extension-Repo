@@ -7,8 +7,8 @@ var G = {
     "All Novels": "/genre-all/sort-new/status-all/all-novel[?page={p}]"
   },
   "search": "/search?keyword={q}[&page={p}]",
-  "item": "ul.novel-list > li.novel-item",
-  "title": "h4.novel-title",
+  "item": "ul.novel-list > li.novel-item, ul.rank-novels > li",
+  "title": "h4.novel-title || h2.title a || h2.title",
   "link": "a[href*='/novel/']@href",
   "cover": "img@img",
   "d_title": "h1.novel-title || h1",
@@ -23,5 +23,6 @@ var G = {
   "ch_list": "ul.chapter-list li a",
   "content": "#content",
   "c_title": "#content h4 || h1",
-  "genre": ".categories a[href*='/genre-'], a[href*='/genre-']"
+  "genrePage": "/genre-all/sort-new/status-all/all-novel",
+  "genre": "ul.action-list a[href*='/genre-']"
 };

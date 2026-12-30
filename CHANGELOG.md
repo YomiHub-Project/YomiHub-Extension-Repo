@@ -1,3 +1,35 @@
+# YomiHub Extension Repo — v0.1.6 (30/12/2026)
+
+## Điểm mới
+- **Nhiều máy chủ hơn cho mỗi tập phim:** tiện ích hỏi cùng lúc các kho phim công khai (KKPhim, VSMOV, AnimeAPI), bỏ luồng trùng và liệt kê đủ máy chủ của tập. Có cho AVSub, AnimeHay, RoPhim, Phimmoi, GuPhim, HHPanda, Anime47, MotPhim, PhimTV, NextPhim, XemPhimGi, HotPhim, PhimMoiHD, HayChill.
+- **Tiện ích nhẹ hơn:** phần thư viện chung chỉ đóng gói một lần trong mỗi tiện ích. Bộ 197 APK giảm từ 112,4 MB còn 104,0 MB, gói LNReader nhỏ đi khoảng 40%, một plugin tiểu thuyết thường giảm từ 417 KB còn 210 KB.
+- **Mục và thể loại đọc lại từ trang:** AVSub có 10 mục ở trang chủ, RoPhim 7 mục và 33 thể loại, Hồng Quả 29 thể loại, FapReel 16, NovelPhoenix 64, Shinigami LN 36; thêm mục cho 75zw, 52shuku, Douban, MoeTruyen.
+
+## Tên miền
+- **RoPhim:** chuyển sang `rophim3.homes`, mở được từ mạng Việt Nam không cần VPN. Lịch sử xem từ các tên miền cũ được giữ; `www.rophim.net` vẫn có trong danh sách chọn.
+- **Phimmoi:** thêm `phimmoiw.org.uk`. **Xôi Lạc:** `xoilacxdd.tv`. **75zw:** `75zw.org`. **HayChill:** thêm `phimhaychillb.top`.
+
+## Sửa lỗi nguồn
+- **RoPhim:** đọc theo trang mới, phim có trong kho phim công khai phát được trong ứng dụng, có phim tới 6 máy chủ. Phim không có trong kho thì báo rõ.
+- **AVSub, AnimeHay:** tập có nhiều máy chủ để đổi khi một máy chủ chậm. AVSub tìm kiếm nhanh hơn: "Naruto" từ 18,7 giây còn 2,7 giây.
+- **MotPhim:** tập có luồng phát trong trình phát của ứng dụng.
+- **PhimTV:** không còn quay vòng ở máy chủ đầu tiên. **NextPhim:** kết quả tìm kiếm chỉ còn phim, không lẫn bài báo; phim mới có trailer thì báo rõ, không quay vòng.
+- **Phim:** WatchHentai thêm máy chủ dự phòng; PhimMoiHD phát được phim lẻ; HayChill phát được phim có luồng trực tiếp; VTV Go, Bilibili, LuPhim, BLVietsub, Xôi Lạc, Hồng Quả, FapReel, Pornhub Shorts sửa phần đọc luồng hoặc tìm kiếm.
+- **Truyện tranh:** Cbunu, Cosplaytele, Destin Team, E-Hentai, Góc Truyện Tranh, Hắc Ám Chi Các, Lượt Truyện, ManhwaBuddy, NetTruyenViet, TVKH, UngTyComics sửa danh sách, chi tiết hoặc thể loại.
+- **Tiểu thuyết:** 75zw đọc lại được; Faloo, Douban, 52shuku, Truyện Full, Truyện Dịch AI, MonkeyD, Viblo, MangaDM, NovelPhoenix, NovelNext, Syosetu R18, xbanxia, Sweetastes, Quanwen, Qimao và một số nguồn khác sửa danh sách, tìm kiếm hoặc thể loại.
+- **Báo lỗi rõ hơn:** Dưa Leo Truyện, MoeTruyen, BL Bất Tử nói đúng vì sao chương chỉ đọc được trong WebView.
+
+## Biểu tượng
+- Thay 7 biểu tượng cũ, mờ hoặc chỉ có chữ cái bằng logo hiện tại của trang: Alicesw, JJWXC (2 nguồn), Piaotia, Việt Nam Thư Quán, Web Truyện Dịch, Xôi Lạc.
+
+## Lưu ý
+- 125/197 nguồn qua đủ bước thử trên mạng thật tại Việt Nam ngày 30/12/2026 (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115). Các nguồn còn lại phần lớn đòi đăng nhập, đòi xác minh Cloudflare, bị nhà mạng chặn hoặc trang đã ngừng; trạng thái từng nguồn có trong README.
+- **YouTube:** nhiều video không phát được trong ứng dụng vì YouTube chỉ cho tải từng đoạn nhỏ. **Dailymotion** có danh sách nhưng video chưa phát được. **Dark Summoner to Dekiteiru** trên AVSub có đủ danh sách tập nhưng chưa phát được.
+- **Anime47** chỉ phát được phim có trong kho phim công khai; phim khác cần đăng nhập trên trang.
+- Gói Aidoku mới thử giả lập trên máy tính: 97/152 đạt.
+
+---
+
 # YomiHub Extension Repo — v0.1.5 (30/12/2026)
 
 ## Điểm mới

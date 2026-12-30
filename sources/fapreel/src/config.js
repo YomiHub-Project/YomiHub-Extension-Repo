@@ -9,11 +9,11 @@ try {
 var G = {
   "tabs": {
     "Shorts": "/",
-    "Reels": "/reels",
-    "Blowjob": "/reels/blowjob",
-    "MILF": "/reels/milf",
-    "POV": "/reels/pov",
-    "Teen 18+": "/reels/teen-18"
+    "Reels": "/reels[?page={p}]",
+    "Blowjob": "/reels/blowjob[?page={p}]",
+    "MILF": "/reels/milf[?page={p}]",
+    "POV": "/reels/pov[?page={p}]",
+    "Teen 18+": "/reels/teen-18[?page={p}]"
   },
   "search": "/reels/{q}",
   "item": "article.reel",

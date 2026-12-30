@@ -2,11 +2,11 @@ var BASE_URL = "https://wduiwg.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "免費日榜": "/api/book/RankList?pi={p}&ps=20&type=3",
-  "免費總榜": "/api/book/RankList?pi={p}&ps=20&type=5",
-  "每日上新": "/api/book/RankList?pi={p}&ps=20&type=1",
   "收藏榜": "/api/book/RankList?pi={p}&ps=20&type=0",
-  "今日點擊榜": "/api/book/RankList?pi={p}&ps=20&type=7"
+  "付費VIP上新榜": "/api/book/RankList?pi={p}&ps=20&type=2",
+  "付費VIP閱讀榜": "/api/book/RankList?pi={p}&ps=20&type=6",
+  "最新更新": "/api/book/list?sort=1",
+  "人氣排序": "/api/book/list?sort=3"
  },
  "search": "/search?query={q}&pi={p}",
  "s_item": "article.search-book-item",

@@ -2,8 +2,8 @@
   "metadata": {
     "name": "Rổ Phim",
     "author": "Kiritokmn",
-    "version": 13,
-    "source": "https://www.rophim.net",
+    "version": 14,
+    "source": "https://rophim3.homes",
     "description": "Rổ Phim — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "rophim",
@@ -23,15 +23,16 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://www.rophim.net",
+      "default": "https://rophim3.homes",
       "moved": {
-        "https://www.rophim.info": "https://www.rophim.net",
-        "https://rophim.mobile": "https://www.rophim.net",
-        "https://www.rophimhd.com": "https://www.rophim.net",
-        "https://www.rophimx.vip": "https://www.rophim.net",
-        "https://www.rophim.dev": "https://www.rophim.net"
+        "https://www.rophim.info": "https://rophim3.homes",
+        "https://rophim.mobile": "https://rophim3.homes",
+        "https://www.rophimhd.com": "https://rophim3.homes",
+        "https://www.rophimx.vip": "https://rophim3.homes",
+        "https://www.rophim.dev": "https://rophim3.homes"
       },
       "values": [
+        "https://rophim3.homes",
         "https://www.rophim.net",
         "https://rophim.mobile",
         "https://www.rophim.info",

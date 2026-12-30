@@ -11,8 +11,10 @@ function execute(key, page) {
   var items = X.items(doc, 's_');
   if (!items.length) {
     var base = BASE_URL.replace(/\/+$/, '');
-    var location = doc.location ? doc.location() : String(X.pick(doc, 'link[rel=canonical]@href || meta[property="og:url"]@content') || ''); // vBook: no location()
-    var path = location.indexOf(base + '/') === 0 ? location.slice(base.length) : '';
+    var rawLoc = doc.location ? doc.location() : String(X.pick(doc, 'link[rel=canonical]@href || meta[property="og:url"]@content') || '');
+    var normLoc = rawLoc.replace(/^http:\/\//i, 'https://');
+    var normBase = base.replace(/^http:\/\//i, 'https://');
+    var path = normLoc.indexOf(normBase + '/') === 0 ? normLoc.slice(normBase.length) : '';
     var name = X.pick(doc, G.d_title);
     if (/^\/books\/\d+\.html\/?$/.test(path) && name) {
       items.push({

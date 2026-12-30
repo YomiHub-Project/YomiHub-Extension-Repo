@@ -3,16 +3,29 @@ load('lib_common.js');
 load('lib_generic.js');
 function execute(input, page) {
     var p = C.page(page);
-    var pat = (G.tabs && G.tabs[input]) || input || '/api/book/RankList?pi={p}&ps=20&type=3';
+    var pat = (G.tabs && G.tabs[input]) || input || '/api/book/RankList?pi={p}&ps=20&type=0';
+    var sortM = /[?&]sort=(\d+)/.exec(pat);
     var typeM = /[?&]type=(\d+)/.exec(pat);
+    var hdrs = {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'Referer': BASE_URL + '/rank',
+        'Origin': BASE_URL,
+        'X-Requested-With': 'XMLHttpRequest'
+    };
     var arr = [];
     var total = 0;
     try {
-        var d = C.json(BASE_URL + '/api/book/RankList', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-            body: 'pi=' + p + '&ps=20&type=' + (typeM ? typeM[1] : '3')
-        });
+        var d = sortM
+            ? C.json(BASE_URL + '/api/book/list', {
+                method: 'POST',
+                headers: hdrs,
+                body: 'pi=' + p + '&ps=20&tagid=&serial=-1&pcateid=0&cateid=0&sort=' + sortM[1] + '&isvip=-1&sex=0&audio=0'
+            })
+            : C.json(BASE_URL + '/api/book/RankList', {
+                method: 'POST',
+                headers: hdrs,
+                body: 'pi=' + p + '&ps=20&type=' + (typeM ? typeM[1] : '0')
+            });
         arr = (d && d.data) || [];
         total = Number((d && d.total) || 0);
     } catch (e) {}

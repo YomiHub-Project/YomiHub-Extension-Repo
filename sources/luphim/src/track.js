@@ -40,6 +40,28 @@ function execute(data) {
     var emHtml = emRes ? (emRes.text() || '') : '';
     var embedOrigin = luphimOrigin(embedUrl);
 
+    // /embed3rd embeds <iframe id="embedIframe" src="https://cdn.../streaming3rd?..."> directly without /geturl
+    var innerIfM = /<iframe[^>]+id=["']embedIframe["'][^>]+src=["']([^"']+)["']/i.exec(emHtml)
+      || /<iframe[^>]+src=["']([^"']*streaming[^"']*)["']/i.exec(emHtml);
+    if (innerIfM && innerIfM[1]) {
+      var innerUrl = luphimDecodeEntities(innerIfM[1]);
+      if (innerUrl.indexOf('//') === 0) innerUrl = 'https:' + innerUrl;
+      if (innerUrl.indexOf('http') !== 0) innerUrl = embedOrigin + (innerUrl.charAt(0) === '/' ? '' : '/') + innerUrl;
+      var innerRes = C.get(innerUrl, { headers: { 'Referer': embedOrigin + '/', 'User-Agent': ua } });
+      var innerHtml = innerRes ? (innerRes.text() || '') : '';
+      var m3 = X.sniff(innerHtml);
+      if (m3) {
+        var iOrigin = luphimOrigin(innerUrl);
+        return Response.success({
+          type: 'native',
+          data: m3,
+          mimeType: /\.mp4(?:[?#]|$)/i.test(m3) ? 'video/mp4' : 'application/x-mpegURL',
+          headers: { 'Referer': iOrigin + '/', 'Origin': iOrigin, 'User-Agent': ua }
+        });
+      }
+      return X.track(innerUrl, 1, embedUrl);
+    }
+
     var videoId = luphimVar(emHtml, 'videoId');
     if (!videoId) {
       var idM = /[?&]id=([a-zA-Z0-9_-]+)/.exec(embedUrl);

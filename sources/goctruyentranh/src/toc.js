@@ -40,8 +40,9 @@ function execute(url) {
           var nm = '#' + ch.numberChapter;
           if (ch.name && ch.name !== 'N/A') nm += ' ' + String(ch.name).trim();
           else if (ch.stringUpdateTime) nm += ' ' + String(ch.stringUpdateTime).trim();
-          if (ch.type && ch.type !== 'NORMAL') nm += ' 🔒';
-          list.push({ name: nm, url: chUrl, host: BASE_URL });
+          var locked = !!(ch.type && ch.type !== 'NORMAL');
+          if (locked) nm += ' 🔒';
+          list.push({ name: nm, url: chUrl, pay: locked, host: BASE_URL });
         }
         if (list.length) return Response.success(list);
       }

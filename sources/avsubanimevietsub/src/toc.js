@@ -74,6 +74,7 @@ function execute(url) {
     if (at[key] === undefined) { at[key] = out.length; out.push({ name: (srv ? '[' + srv + '] ' : '') + name, url: link }); }
     else if (isDirectStream(link) && !isDirectStream(out[at[key]].url)) out[at[key]].url = link;
   }
+  PUB.recent('avs_recent', slug);
   out = ncMore(m, out);
   return out.length ? Response.success(out) : Response.error('AVSub: phim này chưa có tập nào.');
 }

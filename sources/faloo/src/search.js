@@ -47,30 +47,38 @@ function encGbk(str) {
   return out;
 }
 function fetchSearch(q, p) {
-  var url = 'https://b.faloo.com/l/0/' + p + '.html?t=1&k=' + encGbk(q);
+  var url = 'https://wap.faloo.com/search_' + p + '_1.html?t=1&k=' + encGbk(q);
   var res = fetch(url);
   if (!res || !res.ok) return { data: [], next: '' };
   var doc = res.html('gbk');
-  var el = doc.select('#BookContent .TwoBox02_02');
+  var el = doc.select('ul.novelList > li');
   var data = [];
+  var seen = {};
   for (var i = 0; i < el.size(); i++) {
     var e = el.get(i);
-    var a = e.select('h1 a').first();
+    var a = e.select('.bl_r1_tit a, a[href*=".html"]').first();
     if (!a) continue;
-    var blink = a.attr('href');
-    if (blink && blink.indexOf('//') === 0) blink = 'https:' + blink;
-    var img = e.select('img').first();
+    var blink = String(a.attr('href') || '').trim();
+    if (!blink || !/\/\d+\.html/i.test(blink)) continue;
+    if (blink.indexOf('//') === 0) blink = 'https:' + blink;
+    else if (blink.charAt(0) === '/') blink = 'https://wap.faloo.com' + blink;
+    blink = blink.replace('//wap.faloo.com/', '//b.faloo.com/');
+    if (seen[blink]) continue;
+    seen[blink] = true;
+    var img = e.select('img.cover, img').first();
+    var cover = img ? String(img.attr('data-original') || img.attr('src') || '').trim() : '';
+    if (cover.indexOf('//') === 0) cover = 'https:' + cover;
+    var descEl = e.select('.bl_r1_into a, .bl_r1_into').first();
     data.push({
-      name: a.text().trim(),
+      name: (a.attr('title') || a.text() || '').trim(),
       link: blink,
-      cover: img ? (img.attr('data-original') || img.attr('src')) : '',
-      description: e.select('.TwoBox02_09 a').text(),
+      cover: cover,
+      description: descEl ? descEl.text().replace(/\s+/g, ' ').trim() : '',
       host: 'https://b.faloo.com'
     });
   }
-  var nextEl = doc.select('.pageliste_body span + a').first();
-  var next = nextEl ? String(parseInt(p, 10) + 1) : '';
-  return { data: data, next: data.length ? next : '' };
+  var next = data.length >= 10 ? String(parseInt(p, 10) + 1) : '';
+  return { data: data, next: next };
 }
 function execute(key, page) {
   var p = parseInt(page || '1', 10) || 1;

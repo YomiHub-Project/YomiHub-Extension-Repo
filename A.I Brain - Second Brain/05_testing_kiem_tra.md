@@ -102,3 +102,9 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - **Không chạy phép thử khi `build-all` còn đang chạy:** `.build/` và `repo/` bị xoá rồi ghi lại dần, kết quả sẽ sai. Chờ dòng `built 197/197 sources`.
 - Chạy nhiều lượt liên tiếp có thể bị CDN chặn tạm (Faloo trả 302 kèm `Ws-Action: cc`). Đó không phải lỗi của nguồn.
 - Trên YomiHub, nút Quay lại trong trình phát có thể đưa về màn hình chính. Đóng hẳn ứng dụng rồi mở lại trước bước tiếp theo.
+
+## Bổ sung 0.1.6 (30/12/2026)
+- Mở thẳng tìm kiếm của một nguồn: Aniyomi `am start -a eu.kanade.tachiyomi.ANIMESEARCH --es query '…' --es filter <gói tiện ích>`; Nekoyomi dùng `eu.kanade.tachiyomi.SEARCH` với `DeepLinkMangaActivity`. Truyện chữ trong Nekoyomi phải mở từ Duyệt → Novel sources.
+- Thử gói Mangayomi chưa đẩy: đổi `id` và tên nguồn trong kho thử. Để nguyên `id` thì app gắn nguồn đang cài của chủ dự án sang kho thử. Thử xong gỡ nguồn, gỡ kho ở More → Settings → Browse.
+- Điều khiển điện thoại bằng adb: đọc lại màn hình trước mỗi lần chạm. Chạm theo toạ độ nhớ sẵn từng mở nhầm hộp gỡ nguồn của chủ dự án (đã bấm Cancel) và mở nhầm máy ảnh.
+- Chỉ quay màn hình khi đã ở trong app, và xem khung hình rải đều trước khi đưa lên kho công khai.

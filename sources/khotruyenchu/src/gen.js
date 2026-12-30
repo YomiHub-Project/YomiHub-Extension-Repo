@@ -6,10 +6,10 @@ function execute(url, page) {
   var path = String(url || "/");
   var full = ktcFix(path);
   if (p > 1) {
-    full = full.replace(/\/+$/, "") + "/page/" + p + "/";
+    full = full + (full.indexOf("?") >= 0 ? "&" : "?") + "paged=" + p;
   }
   var doc = ktcDoc(full);
   var items = ktcParseCards(doc);
-  var nextEl = doc.select("a.next.page-numbers, a[href*='/page/" + (p + 1) + "/']").first();
+  var nextEl = doc.select("a.next.page-numbers, a[href*='paged=" + (p + 1) + "'], a[href*='/page/" + (p + 1) + "/']").first();
   return Response.success(items, (nextEl && items.length > 0) ? String(p + 1) : null);
 }

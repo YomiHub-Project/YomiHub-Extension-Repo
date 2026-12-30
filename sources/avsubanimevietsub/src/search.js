@@ -54,23 +54,27 @@ function variants(name) {
 function apiFind(q, p) { try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
 
 // Trang chặn ứng dụng: phim hoạt hình cùng tên trong danh sách công khai của NguonC mà kho phát được chưa có.
-function ncItems(q, have) {
-  var l = ncSearch(cleanQuery(q) || q), out = [];
+// 0.1.6: mỗi phim phải hỏi thêm vài tên khác, nên giới hạn thời gian; kho phát được đã có kết quả thì chỉ bổ sung nhanh.
+function ncItems(q, have, found) {
+  var stop = Date.now() + (found ? 3000 : 12000), l = ncSearch(cleanQuery(q) || q), out = [];
   if (!l.length && cleanQuery(q.split(/[:：]/)[0]) !== cleanQuery(q)) l = ncSearch(cleanQuery(q.split(/[:：]/)[0]));
-  for (var i = 0; i < l.length && i < 6 && out.length < 4; i++) {
+  for (var i = 0; i < l.length && i < 6 && out.length < 4 && Date.now() < stop; i++) {
     var a = nameKey(l[i].name), b = nameKey(l[i].origin_name);
     if ((a && have[a]) || (b && have[b])) continue;
     var f = ncFilm(l[i].slug);
     if (!f || !f.anime) continue;
     // cùng phim nhưng kho phát được đặt tên khác ("Shinja Zero…" = "Full Clearing Another World…"): dùng mục của kho đó
-    var ask = variants(f.origin_name).concat(variants(f.name)), same = null;
-    for (var n = 0; n < ask.length && n < 8 && !same; n++) {
+    var ask = variants(f.origin_name), more = variants(f.name), same = null;
+    for (var j = 0; j < more.length; j++) if (ask.indexOf(more[j]) === -1) ask.push(more[j]);
+    for (var n = 0; n < ask.length && n < 8 && !same && Date.now() < stop; n++) {
       var r = apiFind(ask[n], 1);
       for (var k = 0; r && k < r.list.length && !same; k++) {
         var ka = nameKey(r.list[k].name), kb = nameKey(r.list[k].origin_name);
         if ((ka && (ka === a || ka === b)) || (kb && (kb === a || kb === b))) same = r.list[k];
       }
     }
+    // hết giờ mà chưa đối chiếu xong: bỏ qua để không hiện một phim hai lần
+    if (!same && n < ask.length && n < 8 && found) break;
     if (a) have[a] = 1;
     if (b) have[b] = 1;
     out.push(same ? movieItem(same) : { name: f.name, link: NC_URL + '/phim/' + f.slug, cover: f.cover, description: [f.origin_name, f.progress].filter(function (x) { return x; }).join(' • '), host: BASE_URL });
@@ -93,7 +97,7 @@ function execute(q, page) {
     siteItems(doc).forEach(function (x) { var nk = nameKey(x.name); if (!nk || !have[nk]) items.push(x); });
     more = more || doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0;
   } catch (e) { blocked = String((e && e.message) || e); }
-  if (blocked && p === 1) items = items.concat(ncItems(key, have));
+  if (blocked && p === 1) items = items.concat(ncItems(key, have, items.length > 0));
   if (items.length || p > 1) return Response.success(items, C.next(more && items.length > 0, p));
   var tries = variants(key);
   for (i = 0; i < tries.length; i++) if ((r = apiFind(tries[i], 1))) return Response.success(r.list.map(movieItem));

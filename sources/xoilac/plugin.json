@@ -2,8 +2,8 @@
   "metadata": {
     "name": "Xôi Lạc",
     "author": "Kiritokmn",
-    "version": 12,
-    "source": "https://xoilacvcl.tv",
+    "version": 13,
+    "source": "https://xoilacxdd.tv",
     "description": "Xôi Lạc — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "xoilac.*",
@@ -22,16 +22,17 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://xoilacvcl.tv",
+      "default": "https://xoilacxdd.tv",
       "values": [
-        "https://xoilacvcl.tv",
-        "https://xoilac86xa.cc",
-        "https://xoilac365.tv",
+        "https://xoilacxdd.tv",
         "https://xoilac86.tv",
         "https://xoilac79.tv",
         "https://xoilacxxi.cc",
         "https://xoilacvb.cc",
-        "https://xoilac32.org"
+        "https://xoilac32.org",
+        "https://xoilacvcl.tv",
+        "https://xoilac86xa.cc",
+        "https://xoilac365.tv"
       ],
       "mode": "select",
       "format": "single"

@@ -2,7 +2,8 @@ var BASE_URL = "https://manhwabuddy.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/[?page={p}]",
+  "Hoàn thành": "/completed/[?page={p}]"
  },
  "search": "/search/?s={q}[&page={p}]",
  "item": ".latest-left",

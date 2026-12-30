@@ -12,7 +12,7 @@ function execute(key, page) {
   var all = NP.parseCards(NP.getHtml(url), p);
   if (all && all.code === 0 && all.data && all.data.length) {
     var movies = all.data.filter(function (it) { return it && it.link && it.link.indexOf("/phim/") !== -1; });
-    if (movies.length) return Response.success(movies, all.next);
+    return Response.success(movies, all.next); // bài viết, đánh giá không phải phim nên không đưa vào kết quả
   }
   return all;
 }

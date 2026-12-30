@@ -9,23 +9,13 @@ function execute() {
     },
     {
       input: "/24-hours",
-      title: "Top View 1 Day",
+      title: "Popular Cosplay",
       script: "top-view.js",
     },
     {
-      input: "/3-day",
-      title: "Top View 3 Day",
-      script: "top-view.js",
-    },
-    {
-      input: "/7-day",
-      title: "Top View 7 Day",
-      script: "top-view.js",
-    },
-    {
-      input: "/15-day",
-      title: "Top View 15 Day",
-      script: "top-view.js",
+      input: "/category/cosplay-ero/",
+      title: "Cosplay Ero",
+      script: "gen.js",
     },
   ]);
 }

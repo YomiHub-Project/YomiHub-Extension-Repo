@@ -204,3 +204,8 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Chủ dự án nhắc kiểm icon: so 197 icon với logo trang (lấy được 152 trang), sửa 51 icon, tăng phiên bản 51 nguồn, thay tệp Release 0.1.5 lần nữa. Các trang chết, bị chặn hoặc đòi xác minh giữ icon cũ.
 - AVSub v18 (chủ dự án báo thiếu 3 phim): trang chặn máy PC bằng mã 403 nhưng `search.js` lại trả danh sách rỗng, nên lỗi bị che. Nay báo lỗi rõ và lấy thêm danh sách phim, tập từ NguonC. Trên Note 9 trang lại vào được, lộ thêm hai lỗi PC không thấy: Nia Liston xếp tập theo nhóm dịch, Dark Summoner trang mới có 7/12 tập. Bài học: nguồn có hai đường đọc thì phải thử cả PC lẫn máy thật, và kéo tải lại vì Aniyomi giữ danh sách cũ. Còn lại: Dark Summoner chưa có luồng phát trong ứng dụng.
 - 14:00 chủ dự án yêu cầu cập nhật A.I Brain trên GitHub. Viết nội dung cho 13–18 (trước đó là tệp trống), thêm vào mục lục 00, bổ sung lịch sử phát hành 03, trạng thái D05 ở 11, sửa số liệu cũ ở 01. Từ nay phải đọc 00 → 18.
+## 30/12/2026 — bản 0.1.6 (Claude điều phối + Google Antigravity `/swarm`)
+- Antigravity sửa 46 nguồn trong 4 đợt và kiểm máy chủ phát của 45 nguồn Phim ở đợt 5. Copilot hết hạn mức trước khi sửa được nguồn nào.
+- Claude mở 14 trang bằng Claude in Chrome, đổi tên miền RoPhim, nối máy chủ công khai cho các nguồn Phim, giảm kích thước gói, tăng tốc tìm kiếm AVSub, thay 7 icon.
+- Thử trên Note 9 lộ hai lỗi mà PC không thấy: PhimTV quay vòng, NextPhim trả bài báo. Đã sửa cả hai.
+- Lượt cuối 125/197.

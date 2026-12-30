@@ -26,7 +26,7 @@ const context = {
 };
 const run = (script, url) => {
   requests = [];
-  vm.runInNewContext(['../sources/rophim/src/config.js', '../lib/lib_common.js', '../lib/lib_generic.js', `../sources/rophim/src/${script}.js`].map(read).join('\n'), context);
+  vm.runInNewContext(['../sources/rophim/src/config.js', '../lib/lib_common.js', '../lib/lib_generic.js', '../lib/lib_public.js', `../sources/rophim/src/${script}.js`].map(read).join('\n'), context);
   return context.execute(url);
 };
 
@@ -61,7 +61,7 @@ context.fetch = url => {
   return { ok: true, status: 200, html: () => parseHtml(body, url), text: () => body };
 };
 for (const from of [B + g1, B + '/xem-duo-2-tap-1.html?server=Vietsub+%231']) {
-  assert.deepEqual(Array.from(run('chap', from).data, s => ({ ...s })), [{ title: 'Vietsub', data: B + g1 }, { title: 'Vietsub #1', data: embed }], from);
+  assert.deepEqual(Array.from(run('chap', from).data, s => ({ ...s })), [{ title: 'Vietsub', data: B + g1 }], from); // 0.1.6: trình phát nhúng không phát được trong ứng dụng nên không liệt kê
 }
 context.fetch = serve;
 // 0.1.5: www.rophim.net (sw-item cards, episodes in the watch page's JSON, playback from public directories).

@@ -190,18 +190,8 @@ function execute() {
       script: "gen.js",
     },
     {
-      input: "/category/video-cosplay/",
-      title: "Video Cosplay",
-      script: "gen.js",
-    },
-    {
       input: "/category/cosplay-ero/",
       title: "Cosplay Ero",
-      script: "gen.js",
-    },
-    {
-      input: "/category/nude/",
-      title: "Cosplay Nude",
       script: "gen.js",
     },
   ];

@@ -24,9 +24,9 @@ var G = {
  "ch_reverse": true,
  "pages": "div.page-chapter img",
  "genre": "a[href*='/tim-truyen/']",
- "s_item": "div.item > figure > div.image",
- "s_title": "a@title",
- "s_link": "a@href",
+ "s_item": "div.items div.item",
+ "s_title": "figcaption h3 a || h3",
+ "s_link": "figcaption h3 a@href || a@href",
  "s_cover": "img@img",
  "genrePage": "/tim-truyen"
 };

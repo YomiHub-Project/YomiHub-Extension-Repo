@@ -2,7 +2,7 @@
   "metadata": {
     "name": "douban",
     "author": "Kiritokmn",
-    "version": 12,
+    "version": 13,
     "source": "https://read.douban.com",
     "description": "douban — YomiHub Extension Repo",
     "locale": "zh-CN",
@@ -12,6 +12,7 @@
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",

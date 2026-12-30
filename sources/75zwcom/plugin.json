@@ -2,16 +2,17 @@
   "metadata": {
     "name": "75zwcom",
     "author": "Kiritokmn",
-    "version": 14,
-    "source": "https://m.75biquge.com",
+    "version": 15,
+    "source": "https://www.75zw.org",
     "description": "75zwcom — YomiHub Extension Repo",
     "locale": "zh-CN",
-    "regexp": "m\\.75biquge\\.com",
+    "regexp": "(?:www\\.|m\\.)?75zw\\.org|m\\.75biquge\\.com|m\\.qiwubiquge\\.com",
     "type": "novel",
     "nsfw": false
   },
   "script": {
     "home": "home.js",
+    "genre": "genre.js",
     "search": "search.js",
     "detail": "detail.js",
     "toc": "toc.js",
@@ -21,8 +22,9 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://m.75biquge.com",
+      "default": "https://www.75zw.org",
       "values": [
+        "https://www.75zw.org",
         "https://m.75biquge.com",
         "https://m.qiwubiquge.com"
       ],

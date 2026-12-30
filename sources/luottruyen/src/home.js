@@ -3,9 +3,9 @@ load("config.js");
 function execute() {
     if (isNetSite()) {
         return Response.success([
-            { title: "Truyện Hot",      input: BASE_URL + "/truyen-hot/",  script: "gen.js" },
-            { title: "Mới Cập Nhật",    input: BASE_URL + "/truyen-moi/",  script: "gen.js" },
-            { title: "Truyện Full",     input: BASE_URL + "/truyen-full/", script: "gen.js" }
+            { title: "Truyện Hot",      input: BASE_URL + "/truyen-hot",  script: "gen.js" },
+            { title: "Mới Cập Nhật",    input: BASE_URL + "/truyen-moi",  script: "gen.js" },
+            { title: "Truyện Full",     input: BASE_URL + "/truyen-full", script: "gen.js" }
         ]);
     }
     return Response.success([

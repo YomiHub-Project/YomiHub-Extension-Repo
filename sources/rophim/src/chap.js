@@ -18,6 +18,20 @@ function rpTabs(doc, url, out) {
   }
   return first.concat(out);
 }
+// 0.1.6: thêm máy chủ của kho phim công khai cho cùng phim, cùng tập. Trình phát nhúng streamc.xyz không phát được trong ứng dụng.
+function rpPublic(url, out) {
+  try {
+    var slug = rnSlug(url), no = rnEp(url).replace(/^tap-/, ''), page = BASE_URL + '/phim-' + slug + '.html', doc = C.html(page, G.req);
+    var names = [X.pick(doc, 'h1')].concat(X.pick(doc, '.rp-detail-alias').split(/\s*,\s+/)), all = [], els = doc.select('.rp-ep-item');
+    for (var i = 0; i < els.size(); i++) all.push(els.get(i).text());
+    var opt = PUB.span(all), tags = doc.select('.rp-tag-classic');
+    for (var j = 0; j < tags.size() && !opt.year; j++) if (/^\s*(?:19|20)\d{2}\s*$/.test(tags.get(j).text())) opt.year = PUB.year(tags.get(j).text());
+    var pub = PUB.servers(names, no ? 'Tập ' + no : 'Full', opt);
+    out = out.concat(pub);
+  } catch (e) {}
+  // chỉ còn trình phát nhúng thì báo rõ lý do
+  return PUB.reply(out.filter(function (s) { return !/streamc\.xyz\/embed/i.test(s.data); }));
+}
 
 // Trình phát a.rophim.net cấp luồng bằng mã riêng của trang: phát cùng phim, cùng tập từ thư mục phim công khai.
 function rnChap(url) {
@@ -65,12 +79,12 @@ function execute(url) {
           }
         } catch (e) {}
       }
-      return Response.success(rpTabs(doc, url, out));
+      return rpPublic(url, rpTabs(doc, url, out));
     }
     var em = doc.select('#rpEmbedStage iframe[src]').first();
     if (em && em.attr('src')) {
       var on = doc.select('a.rp-srv-btn.is-active').first();
-      return Response.success(rpTabs(doc, url, [{ title: (on && on.attr('data-srv-name')) || 'Server Embed', data: C.fix(em.attr('src')) }]));
+      return rpPublic(url, rpTabs(doc, url, [{ title: (on && on.attr('data-srv-name')) || 'Server Embed', data: C.fix(em.attr('src')) }]));
     }
   } catch (e) {}
   return X.servers(url);

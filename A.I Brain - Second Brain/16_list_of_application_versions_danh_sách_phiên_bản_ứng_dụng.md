@@ -36,12 +36,13 @@ Ngày theo giờ Việt Nam. Commit là commit mà nhãn phiên bản trỏ tớ
 | 0.1.2 | 14/12/2026 | `2bf0b477` | 196 | 127 |
 | 0.1.3 | 16/12/2026 | `4176b071` | 197 | 124 |
 | 0.1.4 | 25/12/2026 | `17d902eb` | 197 | 127 (đo lại 30/12: 124) |
-| **0.1.5** | 30/12/2026 | `efe7f9d3` | 197 | 126 |
+| 0.1.5 | 30/12/2026 | `efe7f9d3` | 197 | 126 (đo lại cuối ngày: 124) |
+| **0.1.6** | 30/12/2026 | xem thẻ `v0.1.6` | 197 | 125 |
 
 ## C. Số phiên bản bên trong
-| Mục | Giá trị ở 0.1.5 | Khi nào tăng |
+| Mục | Giá trị ở 0.1.6 | Khi nào tăng |
 |---|---|---|
-| `package.json` | 0.1.5 | Mỗi lần phát hành |
+| `package.json` | 0.1.6 | Mỗi lần phát hành |
 | `version` trong `sources/<id>/plugin.json` | riêng từng nguồn | Mỗi lần sửa nguồn; sửa `lib/`, `runtime/` thì tăng mọi nguồn dùng chung |
 | `APK_REV` (`tools/build/build-all.mjs`) | 4 | Khi đổi phần chung của APK. `versionCode` = 1000 × `APK_REV` + phiên bản nguồn |
 | `BRIDGE_REV` (`tools/build/aidoku-build.mjs`) | 10 | Khi đổi cầu nối hoặc máy chạy Aidoku |

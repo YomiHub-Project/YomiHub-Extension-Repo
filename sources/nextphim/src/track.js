@@ -1,9 +1,12 @@
 load('config.js');
 load('lib_common.js');
+load('lib_public.js');
 
 function execute(data) {
   var s = String(data || "").trim();
   if (!s) return Response.error("Link phát trống");
+  var pub = PUB.track(s);
+  if (pub) return pub;
   if (s.charAt(0) === "{") {
     var o = JSON.parse(s);
     if (o.yt) {

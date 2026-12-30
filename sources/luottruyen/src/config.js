@@ -34,7 +34,8 @@ function resolveUrl(url) {
 function fetchRetry(url) {
     var res = fetch(url, FETCH_OPTIONS);
     if (!res) return res;
-    if (!res.ok && !(res.status >= 400 && res.status < 500)) {
+    if (!res.ok && (res.status === 429 || res.status >= 500 || res.status === 0)) {
+        try { sleep(600); } catch (e) {}
         res = fetch(url, FETCH_OPTIONS);
     }
     return res;

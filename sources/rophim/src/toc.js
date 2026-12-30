@@ -14,6 +14,8 @@ function rnToc(slug) {
 }
 function execute(url) {
   if (RP_NET && rnSlug(url)) return rnToc(rnSlug(url));
+  var btns = rpButtons(rpMovie(url));
+  if (btns.length) return Response.success(btns);
   var res = X.toc(rpMovie(url));
   try {
     var seen = {};
