@@ -139,7 +139,7 @@ class DefaultExtension extends MProvider {
     // a data: stream without one is dropped when another server has a normal URL.
     const playable = list.map(v => ((/^data:/i.test(v.url) && v.original) ? Object.assign({}, v, { url: v.original }) : v));
     const normal = playable.filter(v => !/^data:/i.test(v.url));
-    return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: v.url, quality: v.quality, headers: v.headers, subtitles: v.subtitles, audios: v.audios || [] }));
+    return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: vbSaveHint(v), quality: v.quality, headers: v.headers, subtitles: (v.subtitles || []).map(vbSubText), audios: v.audios || [] }));
   }
   async getHtmlContent(name, url) { const c = await this.__eng().content(url); return c.html; }
   async cleanHtmlContent(html) { return html; }
@@ -203,4 +203,22 @@ class DefaultExtension extends MProvider {
     if (m.itemType === 0) prefs.push({ key: 'READER_FIX', listPreference: { title: 'Sửa lỗi không hiện ảnh (Android 10 trở xuống)', summary: '%s', valueIndex: 0, entries: ['Tự động', 'Luôn bật (không phóng to được ở chế độ lật trang)', 'Tắt'], entryValues: ['auto', 'on', 'off'] } });
     return prefs;
   }
+}
+
+// 0.1.6.1: the download button only accepts a link that ends in .m3u8 or .mp4 and looks at originalUrl for it, which the player
+// does not use. A playlist with a token after its name, or without a name, is marked here so that it can be saved.
+function vbSaveHint(v) {
+  return /mpegurl/i.test(v.mimeType || '') && !/\.m3u8$/i.test(v.url) ? v.url.replace(/#.*$/, '') + '#.m3u8' : v.url;
+}
+
+// 0.1.6.1: this player takes a subtitle as a link or as its text, not as a data: link
+function vbSubText(t) {
+  const m = /^data:text\/vtt;base64,(.*)$/.exec(t.file || '');
+  if (!m) return t;
+  const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', b = [];
+  for (let i = 0; i + 3 < m[1].length; i += 4) {
+    const v = [0, 1, 2, 3].map(k => c.indexOf(m[1][i + k])), n = (v[0] << 18) | (v[1] << 12) | (Math.max(v[2], 0) << 6) | Math.max(v[3], 0);
+    b.push(n >> 16 & 255); if (v[2] >= 0) b.push(n >> 8 & 255); if (v[3] >= 0) b.push(n & 255);
+  }
+  return { file: decodeURIComponent(b.map(x => '%' + (x < 16 ? '0' : '') + x.toString(16)).join('')), label: t.label };
 }

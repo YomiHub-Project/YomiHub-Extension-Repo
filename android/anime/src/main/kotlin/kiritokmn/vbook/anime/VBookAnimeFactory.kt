@@ -198,7 +198,13 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
         }
     } catch (e: Exception) { url }
 
-    override fun getAnimeUrl(anime: SAnime): String = anime.url
+    // 0.1.6.1: a film taken from a public directory has no page of its own on the site (404), so the WebView button opens the
+    // site's search for its original name; the user then watches there with the site's own player.
+    override fun getAnimeUrl(anime: SAnime): String {
+        if (def.webSearch.isEmpty() || Regex("/phim/[^/]+-a\\d+(/|$)").containsMatchIn(anime.url)) return anime.url
+        val q = Regex("(?m)^Tên gốc: (.+)$").find(anime.description.orEmpty())?.groupValues?.get(1)?.trim() ?: anime.title
+        return def.webSearch.replace("{q}", java.net.URLEncoder.encode(q, "UTF-8"))
+    }
     override fun getEpisodeUrl(episode: SEpisode): String = episode.url
 
     override fun setupPreferenceScreen(screen: PreferenceScreen) {

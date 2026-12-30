@@ -108,3 +108,11 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Thử gói Mangayomi chưa đẩy: đổi `id` và tên nguồn trong kho thử. Để nguyên `id` thì app gắn nguồn đang cài của chủ dự án sang kho thử. Thử xong gỡ nguồn, gỡ kho ở More → Settings → Browse.
 - Điều khiển điện thoại bằng adb: đọc lại màn hình trước mỗi lần chạm. Chạm theo toạ độ nhớ sẵn từng mở nhầm hộp gỡ nguồn của chủ dự án (đã bấm Cancel) và mở nhầm máy ảnh.
 - Chỉ quay màn hình khi đã ở trong app, và xem khung hình rải đều trước khi đưa lên kho công khai.
+
+## Bổ sung 0.1.6.1 (30/12/2026)
+- Máy chủ thử cho Mangayomi/YomiHub phải gửi `Content-Type: text/plain; charset=utf-8` như GitHub. Thiếu `charset`, Mangayomi đọc tệp thành Latin-1: chữ Việt trong mã hỏng, nguồn vẫn chạy nhưng sai (AVSub hiện 8/12 tập).
+- Sau khi cập nhật nguồn, trang phim trong Mangayomi vẫn là dữ liệu cũ. Kéo xuống để tải lại rồi mới kết luận.
+- Bản chính thức phải có số phiên bản cao hơn bản trong kho thử, nếu không máy của chủ dự án kẹt ở bản thử.
+- Đếm phiên bản: khi chỉ `hosts/*.tail.js` hoặc `tools/build` đổi thì phiên bản nguồn không tự tăng. Phải tăng `MG_FILM_REV`, `MG_REV` hoặc `VB_REV`.
+- Thử nguồn Phim trên vBook cần bản vBook có trình phát video. Bản 1.1.57 không có.
+- Tệp tải về phải kiểm bằng ffmpeg (có dòng Audio) và mở khi tắt mạng, không chỉ nhìn dấu tích.

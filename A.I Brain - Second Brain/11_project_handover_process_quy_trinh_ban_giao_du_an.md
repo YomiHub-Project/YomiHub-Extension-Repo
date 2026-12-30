@@ -25,6 +25,15 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D07. Trạng thái 30/12/2026 — v0.1.6.1 (Claude)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6.1
+- Mạng thật 123/197 (Phim 28/45, Truyện tranh 28/37, Tiểu thuyết 67/115); 59/59 kiểm thử mã.
+- Tồn đọng:
+  - WebView chỉ là tạm thời (chủ dự án): bản sau phải tìm cách phát và tải trong ứng dụng cho các tập chưa có luồng (Shinja Zero 9 và 12, Dark Machine 8–11, Dark Summoner), không quảng cáo.
+  - Thử nguồn Phim trên vBook bản có trình phát video; thử Aidoku trên iOS và Samsung TV.
+  - Phimmoi: `messiahelartista.com` mở được nhưng giao diện mới, cần bộ đọc riêng.
+  - YouTube: video ghi sẵn bị chặn sau phần đầu.
+
 ## D06. Trạng thái 30/12/2026 — v0.1.6 (Claude điều phối, Antigravity `/swarm`)
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6
 - Số liệu: mạng thật 125/197 (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115); 0.1.5 đo lại cùng ngày 124/197. Aidoku mô phỏng 97/152; Mangayomi trên PC 124/125; kiểm thử mã 29/29 tệp. Ảnh và video: `tests/test app/0.1.6/`.

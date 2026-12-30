@@ -1,3 +1,4 @@
+import { vbookDetail, vbookLib, vbookTrack } from './vbook-detail.mjs';
 import { fileURLToPath } from 'node:url';
 // Build every source in /sources into all repo formats:
 //   repo/plugin.json              vBook / LeechText / YomiHub (vBook tab)
@@ -273,7 +274,8 @@ const ANDROID = path.join(ROOT, 'android');
 // (android/shared, android/*/src/main/kotlin, runtime/engine.js, runtime/rhino-prelude.js, lib/*) so every APK gets an update.
 const APK_REV = 4; // 0.1.4: packed tabs/genres, status filter; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
 const MG_REV = 1; // same idea for the comic files of Mangayomi/YomiHub: bump when only hosts/mangayomi.tail.js changes (0.1.5: Android 10 reader fix)
-const VB_REV = 1; // vBook/LeechText package version = plugin version + VB_REV. Bump when only lib/* code used by vBook changes (0.1.5: el.is/ownText fix)
+const MG_FILM_REV = 1; // film files of Mangayomi/YomiHub (0.1.6.1: download button accepts HLS links without .m3u8)
+const VB_REV = 2; // vBook/LeechText package version = plugin version + VB_REV. Bump when only lib/* code used by vBook changes (0.1.5: el.is/ownText fix; 0.1.6.1: genres as objects, films declared as video)
 const APK_LANG = { vi: 'vi', 'zh-CN': 'zh', zh: 'zh', en: 'en', ja: 'ja', all: 'all', global: 'all' };
 const APK_MODS = {
   anime: { pkg: 'eu.kanade.tachiyomi.animeextension', label: 'Aniyomi: ', ver: c => '14.' + c },
@@ -324,8 +326,8 @@ for (const id of ids) {
     md.locale = ({ vi_VN: 'vi', 'vi-VN': 'vi', zh_CN: 'zh-CN', zh: 'zh-CN', en_US: 'en', 'en-US': 'en', ja_JP: 'ja' })[md.locale] || md.locale;
     const srcFiles = fs.readdirSync(path.join(dir, 'src'));
     let allCode = '';
-    for (const f of srcFiles) { const c = fs.readFileSync(path.join(dir, 'src', f), 'utf8'); allCode += c; files.push({ name: 'src/' + f, data: c }); }
-    for (const lib of usedLibs(allCode, path.join(dir, 'src'))) files.push({ name: 'src/' + lib, data: fs.readFileSync(path.join(LIB_DIR, lib), 'utf8') });
+    for (const f of srcFiles) { const c = fs.readFileSync(path.join(dir, 'src', f), 'utf8'); allCode += c; files.push({ name: 'src/' + f, data: f === 'detail.js' ? vbookDetail(c, md.type === 'video') : f === 'track.js' ? vbookTrack(c) : c }); }
+    for (const lib of usedLibs(allCode, path.join(dir, 'src'))) files.push({ name: 'src/' + lib, data: vbookLib(lib, fs.readFileSync(path.join(LIB_DIR, lib), 'utf8'), md.type === 'video') });
     files.push({ name: 'icon.png', data: fs.readFileSync(fs.existsSync(path.join(dir, 'icon.png')) ? path.join(dir, 'icon.png') : path.join(ROOT, 'data/brand/repo-icon.png')) });
     fs.writeFileSync(path.join(OUT, 'vbook', id + '.zip'), makeZip(files));
     vbookIndex.push({ name: md.name, author: md.author, path: `${BASE}/repo/vbook/${id}.zip`, version: md.version + VB_REV, source: md.source, icon, description: md.description, type: md.type, locale: VB_LOCALE[md.locale] || md.locale, nsfw: !!md.nsfw });
@@ -336,7 +338,7 @@ for (const id of ids) {
     { const r = await esbuild.build({ entryPoints: [genFile], bundle: true, write: false, format: 'esm', platform: 'neutral', target: 'es2022', nodePaths: [path.join(ROOT, 'node_modules'), path.join(ROOT, '_work/deps/node_modules'), path.join(ROOT, '../_work/deps/node_modules')], mainFields: ['module', 'main'], logLevel: 'silent' });
       fs.mkdirSync(path.join(GEN, 'test'), { recursive: true }); fs.writeFileSync(path.join(GEN, 'test', id + '.mjs'), r.outputFiles[0].text + '\n' + TEST_RUNNER_TAIL); }
     // ---- Mangayomi / YomiHub
-    const ver = `0.5.${md.version + (md.type === 'comic' ? MG_REV : 0)}`; // 0.1.x: pure-JS URL resolver; 0.2.x: image Referer; 0.3.x: lazy fallback; 0.4.x: Shorts flag; 0.5.x: stable URLs (resume/history keep across domains) + GET cache
+    const ver = `0.5.${md.version + (md.type === 'comic' ? MG_REV : md.type === 'video' ? MG_FILM_REV : 0)}`; // 0.1.x: pure-JS URL resolver; 0.2.x: image Referer; 0.3.x: lazy fallback; 0.4.x: Shorts flag; 0.5.x: stable URLs (resume/history keep across domains) + GET cache
     const mgMeta = { name: md.name, lang: md.locale === 'all' ? 'all' : md.locale, id: hash31('kiritokmn:' + id), baseUrl: md.source, apiUrl: '', iconUrl: icon, typeSource: 'single', itemType: ITEM_TYPE[md.type], isNsfw: !!md.nsfw, version: ver, dateFormat: '', dateFormatLocale: '', pkgPath: `repo/mangayomi/${id}.js`, shorts: !!reg.short, hasShorts: !!reg.short };
     const core = await bundle('entry.js', genFile, 'iife', { globalName: '__VB', target: 'es2020' });
     let mg = core;
@@ -374,7 +376,7 @@ for (const id of ids) {
       fs.mkdirSync(path.join(gdir, 'assets', 'vb', 'src'), { recursive: true });
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'src', id + '.js'), rhinoSourceFile(id, pj, dir));
       const doms = ((pj.config || {}).DOMAIN || {}).values || [md.source];
-      const def = { id, name: md.name, lang, baseUrl: md.source, type: md.type, nsfw: !!md.nsfw, sourceId, domains: doms, short: !!reg.short, prefs: Object.entries(pj.config || {}).filter(([k]) => k !== 'DOMAIN').map(([k, o]) => ({ key: k, title: o.title || k, summary: o.subtitle || '', default: String(o.default ?? '') })) };
+      const def = { id, name: md.name, lang, baseUrl: md.source, type: md.type, nsfw: !!md.nsfw, sourceId, domains: doms, short: !!reg.short, webSearch: md.webSearch, prefs: Object.entries(pj.config || {}).filter(([k]) => k !== 'DOMAIN').map(([k, o]) => ({ key: k, title: o.title || k, summary: o.subtitle || '', default: String(o.default ?? '') })) };
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'sources.json'), JSON.stringify([def]));
       const cat = catalogOf(id);
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'filters.json'), JSON.stringify(buildFilterSchema({ type: md.type }, cat.tabs, cat.genres)));

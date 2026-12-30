@@ -2,12 +2,13 @@
   "metadata": {
     "name": "AVSub – AnimeVietsub",
     "author": "Kiritokmn",
-    "version": 19,
+    "version": 20,
     "source": "https://animevsub.co.uk",
     "description": "AVSub – AnimeVietsub — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "animevietsub\\.",
     "type": "video",
+    "webSearch": "https://animevietsub.zone/tim-kiem/{q}/",
     "nsfw": false
   },
   "script": {

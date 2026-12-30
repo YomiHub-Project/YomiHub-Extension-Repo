@@ -23,7 +23,7 @@ function execute(url) {
     o.anime = true;
     var got = PUB.servers([f.name, f.origin_name], tap ? decodeURIComponent(tap[1]) : 'Full', o);
     if (got.length || PUB.down) return PUB.reply(got);
-    return Response.error('AVSub: tập này chưa có trên kho phim phát được trong ứng dụng. Trang đã có tập, hãy mở bằng WebView để xem, hoặc thử lại sau vài ngày.');
+    return Response.error('AVSub: tập này chưa có luồng phát được trong ứng dụng. Hãy quay lại trang phim, bấm nút WebView để xem trên trang AnimeVietsub, hoặc thử lại sau vài ngày.');
   }
   if (!isSite(url)) return Response.success(PUB.film('avs_recent', 'AnimeVietsub', url));
   var path = pathOf(url), doc = siteDoc(path), els = doc.select('a[data-hash]'), cur = null;

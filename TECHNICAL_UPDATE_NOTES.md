@@ -6,6 +6,44 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.6.1 (30/12/2026, Claude)
+
+**Nguồn việc:** chủ dự án yêu cầu vá các tập AVSub báo "chưa có luồng trong ứng dụng", không ẩn tập, phát trong trình phát của ứng dụng, tải về xem offline được ở mọi ứng dụng.
+
+**Tệp đã đổi**
+- `lib/lib_public.js`: thêm BiliBili (`biliFind`, `biliTrack`, `biliSub`, `biliPick`, `biliGet`) sau KKPhim, AnimeAPI, VSMOV. `biliGet` thử tối đa 3 lần khi mất mạng hoặc lỗi 5xx, không hỏi lại lỗi 4xx (412 là hỏi quá nhiều). `biliPick` bỏ xuống cuối bản đăng nghi ghi sai số tập. `biliTrack` thêm bản 360p gộp hình và tiếng (`playurl?platform=html5`) để YomiHub tải được tệp có tiếng.
+- `sources/avsubanimevietsub`: `toc.js` liệt kê mọi tập, `chap.js` báo lỗi rõ, `webSearch` trong `plugin.json`.
+- `sources/rophim`, `guphim`: báo cho kho phim công khai biết phim là hoạt hình/anime (`opt.anime`). `hihiphim`: `track.js` mở được máy chủ của kho công khai.
+- `hosts/mangayomi.tail.js`: `vbSaveHint` thêm `#.m3u8` vào `originalUrl`; `vbSubText` đọc phụ đề `data:`.
+- `android/shared/.../VBookRuntime.kt`, `android/anime/.../VBookAnimeFactory.kt`: `webSearch` (trang tìm kiếm khi mở WebView).
+- `tools/build/build-all.mjs`: `MG_FILM_REV` tăng phiên bản 45 nguồn Phim của Mangayomi/YomiHub khi chỉ `mangayomi.tail.js` đổi. `sources-yomihub/meta.json` 0.7.3 (0.7.2 chỉ dùng trong kho thử). `VB_REV` 2. 17 nguồn dùng `lib_public` tăng 1 phiên bản.
+- `tools/build/vbook-detail.mjs` (mới): chỉ sửa bản đóng gói cho vBook. `vbookDetail` đổi `genres` dạng chuỗi thành `{title, input, script}` và thêm `type: 'video'`, `format: 'series'` cho phim; `vbookLib` làm tương tự với `X.detail`; `vbookTrack` chỉ trả một luồng vì vBook không nhận danh sách. Mã trong `sources/` không đổi.
+- Kiểm thử mới: `test/lib-public-uploads.test.mjs`, `test/vbook-detail.test.mjs` (tổng 59, đạt hết).
+
+**Đã loại bỏ:** luồng YouTube (YouTube trả 403 sau vài MB đầu, không vượt lớp xác thực). Trình phát riêng của AVSub bị khoá bằng Cloudflare và mã ký, không vượt.
+
+**Kiểm thử trên ứng dụng thật (30/12/2026)**
+
+| Ứng dụng | Kết quả |
+|---|---|
+| Aniyomi, Note 9 (APK cuối 14.4020) | Shinja Zero 10 phát được; tập 11 tải 96,9 MB (720p, AAC, phụ đề), xem được khi tắt mạng |
+| Mangayomi 0.9.97, Note 9 | Nia Liston đủ 12 tập; tập 11 tải 47,6 MB (360p H.264, AAC), xem được khi tắt mạng, có phụ đề |
+| YomiHub 0.7.5, Windows | Nia Liston 10 phát 720p có phụ đề; tập 11 tải 47,6 MB, mở lại được (không tắt mạng máy khi thử) |
+| YomiHub 0.7.5, máy ảo Android 14 | Nia Liston 11 tải và xem được khi tắt mạng |
+| Nekoyomi, LNReader, Note 9 | Tải chương được |
+| vBook 1.1.57, Note 9 | Trang phim và mục lục 12 tập mở được sau khi sửa. APK không có màn hình hay thư viện phát video nên bấm vào tập ra trình đọc chữ |
+
+Chưa thử: vBook bản có trình phát video, Aidoku (cần iOS), Samsung TV. Mạng thật: 123/197 (Phim 28/45, Truyện tranh 28/37, Tiểu thuyết 67/115); các nguồn tụt so với 0.1.6 (ciyuanji, fikfap, gaumeoteam, jellycomics, novelnext) không bị sửa mã, lỗi phía trang hoặc mạng.
+
+**Rà theo sheet và Chrome:** không có tên miền nào cần đổi. `messiahelartista.com` (Phimmoi) mở được nhưng giao diện khác, bộ đọc hiện tại không dùng được.
+
+**Tồn đọng cho phiên bản sau**
+- **WebView chỉ là tạm thời** (chủ dự án, 30/12/2026): tìm cách phát và tải trong ứng dụng cho các tập còn thiếu luồng (Shinja Zero 9 và 12, Dark Machine 8–11, Dark Summoner), không quảng cáo.
+- Thử nguồn Phim trên vBook bản có trình phát video.
+- Bộ đọc cho giao diện mới của Phimmoi (`messiahelartista.com`).
+
+**Bài học khi thử:** máy chủ thử phải gửi `charset=utf-8`. Thiếu nó, Mangayomi đọc tệp nguồn thành Latin-1, chữ Việt trong mã hỏng và AVSub chỉ hiện 8/12 tập; GitHub gửi đúng nên người dùng không gặp.
+
 ## 0.1.6 (30/12/2026, Claude điều phối + Google Antigravity `/swarm`)
 
 **Nguồn việc:** sheet *Project Extension Repo* (Feature Check trỏ sang Update), sheet *Project GitHub*, Issues #2–#5, phần dở của 0.1.5 và 14 trang chủ dự án nêu. Yêu cầu bổ sung của chủ dự án: **mọi nguồn Phim phải nhận đủ luồng phát và máy chủ của từng tập.** GitHub Copilot hết token lúc 16:05 trước khi sửa được nguồn nào; phần việc chuyển cho Antigravity.

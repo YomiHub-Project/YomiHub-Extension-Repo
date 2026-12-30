@@ -43,15 +43,17 @@ function siteToc(url) {
   }
   return out.length ? Response.success(out) : Response.error('AVSub: phim này chưa có tập nào.');
 }
-// Tập NguonC đã có mà kho phát được chưa có: vẫn hiện đủ, ghi rõ là chưa phát được trong ứng dụng. Khi kho có thêm tập, chap.js tự phát.
+// Tập NguonC đã có mà danh sách này còn thiếu: luôn hiện đủ (yêu cầu 30/12/2026), không gắn nhãn. Không dò luồng ở đây để mở phim
+// nhanh và không gọi bilibili.tv hàng loạt; chap.js tìm luồng khi bấm vào tập, không có thì báo rõ chỗ xem.
 function ncMore(m, out) {
-  var k = PUB.keys([m.name, m.origin_name]), nos = {}, i, f = null, l = [];
+  var nos = {}, i, f, lost = [];
   for (i = 0; i < out.length; i++) nos[PUB.ep(out[i].name.replace(/^\[[^\]]*\]\s*/, ''))] = 1;
   if (nos[0] || nos[-1]) return out;
-  for (i = 0; i < k.ask.length && !l.length; i++) l = PUB.pick(k, ncSearch(PUB.query(k.ask[i])), PUB.year(m.year || m.publish_year), {});
-  if (l.length === 1) f = ncFilm(l[0].slug);
-  if (!f || !f.anime) return out;
-  for (i = 0; i < f.eps.length; i++) { var n = PUB.ep(f.eps[i]); if (n > 0 && !nos[n]) { nos[n] = 1; out.push({ name: 'Tập ' + (n < 10 ? '0' : '') + n + ' (chưa có luồng trong ứng dụng)', url: ncEpUrl(f.slug, f.eps[i]) }); } }
+  f = ncSame(m);
+  if (!f) return out;
+  for (i = 0; i < f.eps.length; i++) { var n = PUB.ep(f.eps[i]); if (n > 0 && !nos[n]) { nos[n] = 1; lost.push({ n: n, name: f.eps[i] }); } }
+  lost.sort(function (a, b) { return a.n - b.n; });
+  for (i = 0; i < lost.length; i++) out.push({ name: 'Tập ' + (lost[i].n < 10 ? '0' : '') + lost[i].n, url: ncEpUrl(f.slug, lost[i].name) });
   return out;
 }
 function ncToc(slug) {

@@ -33,6 +33,8 @@ data class SourceDef(
     val domains: List<String>,
     /** 0.0.4: extra settings from plugin.json "config" (key, title, summary, default), e.g. TikTok/Douyin API server. */
     val prefs: List<Array<String>> = emptyList(),
+    /** 0.1.6.1: page the WebView button opens when the item link comes from a public directory; "{q}" = film name. */
+    val webSearch: String = "",
 )
 
 fun loadSourceDefs(json: String): List<SourceDef> {
@@ -48,6 +50,7 @@ fun loadSourceDefs(json: String): List<SourceDef> {
             type = o.getString("type"),
             nsfw = o.optBoolean("nsfw"),
             sourceId = o.getLong("sourceId"),
+            webSearch = o.optString("webSearch"),
             domains = if (doms == null) emptyList() else (0 until doms.length()).map { doms.getString(it) },
             prefs = o.optJSONArray("prefs")?.let { a -> (0 until a.length()).map { j -> a.getJSONObject(j).let { p -> arrayOf(p.getString("key"), p.optString("title", p.getString("key")), p.optString("summary"), p.optString("default")) } } } ?: emptyList(),
         )

@@ -1,3 +1,27 @@
+# YomiHub Extension Repo — v0.1.6.1 (30/12/2026)
+
+## Điểm mới
+- **Tải phim về xem khi không có mạng:** tập lấy từ BiliBili tải được trong Aniyomi (720p, đủ hình, tiếng, phụ đề), Mangayomi và YomiHub (bản 360p có tiếng và phụ đề). Xem trực tiếp vẫn có tới 720p.
+- **AVSub có thêm luồng cho tập mới:** khi các kho phim công khai chưa có tập, tiện ích tìm thêm trên BiliBili bằng các tên khác của phim. Ví dụ: Nia Liston tập 9–12, Shinja Zero tập 10–11.
+
+## Sửa lỗi
+- **AVSub hiện đủ mọi tập**, không còn dòng "(chưa có luồng trong ứng dụng)" trong danh sách. Bấm vào tập chưa có luồng thì ứng dụng báo rõ lý do.
+- **Không còn báo nhầm "chưa có luồng"** khi mạng chập chờn: tiện ích thử lại, vẫn lỗi thì báo lỗi kết nối.
+- **Tránh mở nhầm tập** khi người đăng trên BiliBili ghi sai số tập.
+- **Mangayomi, YomiHub:** nút tải nhận cả luồng HLS có liên kết không kết thúc bằng `.m3u8` (đã sửa mã, chưa thử riêng trường hợp này trên máy).
+- **vBook:** AVSub và các nguồn trả thể loại dạng chữ không còn báo "cannot be converted to JSONObject" khi mở trang phim hoặc truyện. Nguồn Phim khai báo đúng kiểu video theo tài liệu vBook hiện hành.
+- **AVSub trong Aniyomi:** WebView mở được trang tìm phim của AVSub.
+
+## Lưu ý
+- Chỉ nguồn Phim thay đổi mã. Truyện tranh, tiểu thuyết và gói Aidoku giữ nguyên như 0.1.6; riêng gói vBook của cả 197 nguồn được đóng lại.
+- **Đã tải và xem khi tắt mạng:** Aniyomi và Mangayomi trên Galaxy Note 9, YomiHub trên máy ảo Android. YomiHub trên Windows đã tải và mở lại được tập phim. Tải chương đã thử ở Nekoyomi và LNReader.
+- **vBook 1.1.57 chưa có trình phát video** nên không xem hay tải phim được trong bản này. Bản vBook có trình phát video, Aidoku và Samsung TV chưa thử.
+- **Chưa có luồng mở:** Shinja Zero tập 9 và 12, Dark Machine tập 8–11, Dark Summoner to Dekiteiru. Tạm thời chỉ xem được qua WebView của trang, có quảng cáo của trang; việc thay WebView để dành cho phiên bản sau.
+- **YouTube:** video thường bị YouTube chặn sau phần đầu; buổi phát trực tiếp vẫn xem được.
+- **Kiểm thử mạng thật ngày 30/12/2026:** 123/197 nguồn đạt (Phim 28/45, Truyện tranh 28/37, Tiểu thuyết 67/115). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
+
+---
+
 # YomiHub Extension Repo — v0.1.6 (30/12/2026)
 
 ## Điểm mới

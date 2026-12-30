@@ -99,5 +99,12 @@ function ncFilm(slug) {
   }
   return f;
 }
+// cùng phim trong danh sách của NguonC, null khi không chắc chắn (cần lib_public.js)
+function ncSame(m) {
+  var k = PUB.keys([m.name, m.origin_name]), l = [], f = null;
+  for (var i = 0; i < k.ask.length && !l.length; i++) l = PUB.pick(k, ncSearch(PUB.query(k.ask[i])), PUB.year(m.year || m.publish_year), {});
+  if (l.length === 1) f = ncFilm(l[0].slug);
+  return f && f.anime ? f : null;
+}
 function ncEpUrl(slug, name) { return NC_URL + '/phim/' + slug + '?tap=' + encodeURIComponent(name); }
 function apiSlug(url) { return (/\/phim\/([^\/?#]+-\d{6,})/.exec(url) || [])[1] || ''; }

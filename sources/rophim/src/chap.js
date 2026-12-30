@@ -26,6 +26,8 @@ function rpPublic(url, out) {
     for (var i = 0; i < els.size(); i++) all.push(els.get(i).text());
     var opt = PUB.span(all), tags = doc.select('.rp-tag-classic');
     for (var j = 0; j < tags.size() && !opt.year; j++) if (/^\s*(?:19|20)\d{2}\s*$/.test(tags.get(j).text())) opt.year = PUB.year(tags.get(j).text());
+    var topic = doc.select('a.rp-tag-topic');
+    for (var g = 0; g < topic.size(); g++) if (/hoạt hình|anime/i.test(topic.get(g).text())) opt.anime = true;
     var pub = PUB.servers(names, no ? 'Tập ' + no : 'Full', opt);
     out = out.concat(pub);
   } catch (e) {}

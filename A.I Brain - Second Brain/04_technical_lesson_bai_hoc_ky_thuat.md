@@ -147,3 +147,17 @@
 - **Kết quả thử có thể chứa IP mạng nhà** (`ip=` trong link googlevideo). Che trước khi commit.
 - **Trang vừa có phim vừa có bài báo** (NextPhim): lọc theo đường dẫn phim, không trả bài báo khi không có phim.
 - **Nhà mạng chặn theo tên máy chủ trong TLS.** Trình duyệt dùng HTTP/3 nên vào được, ứng dụng dùng TCP thì không. Thử tên miền bằng Node hoặc trên máy thật.
+
+## Phát và tải phim trong ứng dụng (30/12/2026, sau 0.1.6)
+
+- **Thử luồng phải đọc cả giữa và cuối tệp.** YouTube (cách lấy luồng kiểu iOS) trả 206 cho vài MB đầu rồi 403 cho phần còn lại; chỉ thử `bytes=0-999` sẽ báo "chạy" nhầm. Nguồn YouTube có sẵn cũng bị: chỉ buổi trực tiếp phát được. Không vượt lớp xác thực này.
+- **Tệp hình tách tiếng (`.m4s`) và nút tải:** Aniyomi tự ghép hình, tiếng, phụ đề. YomiHub 0.7.5 chỉ lưu tệp hình nên phim tải về không có tiếng; Mangayomi chỉ nhận liên kết đuôi `.m3u8`/`.mp4` (xem `originalUrl`). BiliBili có bản 360p gộp sẵn ở `playurl?platform=html5`: thêm vào cuối danh sách để nút tải chọn đúng.
+- **`api.bilibili.tv`: lần hỏi địa chỉ đầu hay lỗi** (`unknown host`), hỏi lại thì được. Phải thử lại và báo lỗi mạng, đừng báo "chưa có luồng". Mã 412 là hỏi quá nhiều: không hỏi lại.
+- **Người đăng BiliBili ghi nhầm số tập:** Nia Liston có tệp "Tập 10" thật ra là tập 9 (người đó có 1–8, 10, thiếu 9). `PUB.biliPick` xếp loại này xuống cuối. Muốn chắc thì so ảnh cắt mỗi 90 giây giữa các người đăng.
+- **Aniyomi báo "Vị trí không hợp lệ" khi tải:** thư mục lưu chọn qua mục Tệp tải xuống (`…providers.downloads…/msd:`) không mở lại được. Chọn thư mục trong bộ nhớ máy ở Thêm > Dữ liệu và kho chứa.
+- **Note 9 mất adb giữa chừng** (Windows vẫn thấy máy, adb trống hoặc `offline`): cần rút cắm lại cáp.
+
+## vBook: kiểu dữ liệu bắt buộc (0.1.6.1, 30/12/2026)
+- Mọi phần tử của mảng trong `detail()` phải là đối tượng. `genres` dạng chuỗi làm hỏng cả trang ("cannot be converted to JSONObject"). Bộ chạy riêng của kho nhận cả hai dạng nên kiểm thử trên PC không thấy lỗi.
+- Phim cần `type: 'video'` và `format: 'series'` trong `detail()`; `track()` trả một đối tượng, không trả danh sách.
+- `tools/build/vbook-detail.mjs` tự đổi khi đóng gói, không cần sửa từng nguồn.

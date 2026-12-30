@@ -12,6 +12,8 @@ function execute(url) {
   // trang không có ô năm; năm nhắc trong lời giới thiệu chỉ dùng để loại phim trùng tên
   opt = PUB.span(all);
   opt.years = PUB.years(doc.select('#mvHead').text());
+  var tags = doc.select("main a[href^='/danh-muc-the-loai/']");
+  for (i = 0; i < tags.size(); i++) if (/hoạt hình|anime/i.test(tags.get(i).text())) opt.anime = true;
   var out = PUB.servers(names, m ? 'tap ' + m[1] : 0, opt);
   return PUB.reply(out);
 }

@@ -209,3 +209,9 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Claude mở 14 trang bằng Claude in Chrome, đổi tên miền RoPhim, nối máy chủ công khai cho các nguồn Phim, giảm kích thước gói, tăng tốc tìm kiếm AVSub, thay 7 icon.
 - Thử trên Note 9 lộ hai lỗi mà PC không thấy: PhimTV quay vòng, NextPhim trả bài báo. Đã sửa cả hai.
 - Lượt cuối 125/197.
+
+## 30/12/2026 — bản 0.1.6.1 (Claude)
+- Chủ dự án báo AVSub thiếu luồng ở các tập mới, yêu cầu không ẩn tập, phát trong ứng dụng và tải về được ở mọi ứng dụng. Thêm luồng BiliBili vào `lib/lib_public.js`.
+- Thử trên máy thật lộ ba lỗi mà PC không thấy: YomiHub tải phim không có tiếng, vBook không mở được trang phim, vBook coi phim là truyện chữ. Đã sửa cả ba; phần phim trên vBook chưa phát thử được vì bản 1.1.57 không có trình phát.
+- Rà lại sheet và các trang bằng Claude in Chrome: không có tên miền nào cần đổi, nên không có việc sửa nguồn để chia cho Antigravity và Copilot.
+- Lượt cuối 123/197.
