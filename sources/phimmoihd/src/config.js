@@ -11,8 +11,6 @@ try {
 var G = {
  "tabs": {
   "Phim lẻ": "/phim-le[?page={p}]",
-  "Phim bộ": "/phim-bo[?page={p}]",
-  "Chiếu rạp": "/phim-chieu-rap[?page={p}]",
   "Thịnh hành": "/phim-thinh-hanh[?page={p}]"
  },
  "search": "/tim-kiem?q={q}[&page={p}]",

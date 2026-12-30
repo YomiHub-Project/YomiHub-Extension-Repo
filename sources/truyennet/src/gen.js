@@ -68,5 +68,5 @@ function execute(url, page) {
         return Response.success(novelList, next);
     }
 
-    return null;
+    return Response.error("Không tải được danh sách thể loại (HTTP " + (response ? response.status : 0) + ")");
 }

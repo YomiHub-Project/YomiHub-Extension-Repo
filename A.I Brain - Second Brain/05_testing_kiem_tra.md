@@ -93,3 +93,9 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - **(0.1.4)** Trước khi thử nguồn vừa gộp phải dựng lại: lần thử đầu của đợt 2 chạy trên bản dựng cũ nên không tính. Số liệu do tác nhân khác báo phải đo lại trước khi ghi.
 - **(0.1.4)** `run-tests` từng tính đạt nhầm khi chương chỉ trả câu thông báo ngắn "mở bằng WebView" (allin1, stvappvi ở 0.1.3). Chương quá ngắn phải đọc lại nội dung trước khi tính đạt.
 - **(0.1.4)** Aniyomi trên Note9 chưa có quyền cài tiện ích từ trong app: chủ dự án cấp ở Duyệt > Anime Extensions, tác nhân không tự cấp.
+
+## Bổ sung 0.1.5 (30/12/2026)
+- `node tools/test/tabs-check.mjs id1,id2 --conc 8`: mở từng mục, trang 2 và 2 thể loại đầu; báo mục trống, trùng, lỗi. `run-tests` chỉ thử mục đầu tiên nên không thấy các lỗi này.
+- **Không chạy phép thử khi `build-all` còn đang chạy:** `.build/` và `repo/` bị xoá rồi ghi lại dần, kết quả sẽ sai. Chờ dòng `built 197/197 sources`.
+- Chạy nhiều lượt liên tiếp có thể bị CDN chặn tạm (Faloo trả 302 kèm `Ws-Action: cc`). Đó không phải lỗi của nguồn.
+- Trên YomiHub, nút Quay lại trong trình phát có thể đưa về màn hình chính. Đóng hẳn ứng dụng rồi mở lại trước bước tiếp theo.

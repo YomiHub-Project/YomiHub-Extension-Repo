@@ -255,7 +255,7 @@ const md = `# YomiHub Extension Repo
 - **Phát video trong app (0.0.9)**: Khi nguồn cung cấp luồng \`m3u8\`/\`mp4\` tương thích, ứng dụng có thể phát bằng trình phát nội bộ; khả năng phát tùy nguồn.
 - **Chặn quảng cáo & Bảo vệ runtime (0.0.9)**: Tích hợp \`C.cleanAds\` (Tampermonkey Adblock rules), \`C.cleanDevTools\` và \`C.sniff\` (chuẩn Tiyo / StreamSniper) trong \`lib/lib_common.js\`.
 - **Tùy biến tên miền & Giữ nguyên tiến độ xem**: Cho phép chọn gương hoặc nhập \`DOMAIN_CUSTOM\` trên mọi app mà không làm mất thư viện, lịch sử hay mốc **Resume A Video** (\`canon()\`/\`decanon()\`).
-- **Biểu tượng riêng 256×256 & Kiểm thử mạng thật**: 196/196 nguồn có logo PNG 256×256 riêng biệt và được kiểm thử tự động trước khi phát hành.
+- **Biểu tượng riêng 256×256 & Kiểm thử mạng thật**: ${src.length}/${src.length} nguồn có logo PNG 256×256 riêng biệt và được kiểm thử tự động trước khi phát hành.
 
 **EN:** The repository provides separate Anime, Manga and Novel indexes, configurable domains, filter controls and source-specific icons. Native playback and progress preservation depend on the source, app and available stream; recorded test results can become outdated.
 
@@ -375,7 +375,7 @@ ${catalogRows}${yh.md}
 
 \`\`\`
 YomiHub-Extension-Repo/
-├── sources/<id>/             # 196 nguồn chuẩn vBook (plugin.json + src/*.js) [NƠI DUY NHẤT SỬA NGUỒN]
+├── sources/<id>/             # ${src.length} nguồn chuẩn vBook (plugin.json + src/*.js) [NƠI DUY NHẤT SỬA NGUỒN]
 ├── sources-yomihub/          # Tiện ích website chuyển từ YomiHub 0.5.3
 ├── lib/                      # Thư viện dùng chung (lib_common.js, lib_generic.js, lib_madara.js, ...)
 ├── runtime/                  # Engine (engine.js, dom.js, vbook.js, url.js, rhino-prelude.js)

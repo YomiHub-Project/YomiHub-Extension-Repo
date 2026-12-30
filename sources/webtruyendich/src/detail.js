@@ -18,7 +18,8 @@ function execute(url) {
     if (!author) author = "Đang cập nhật";
 
     var originalName = "";
-    var totalChapters = doc.select('.text-xl.font-bold').first().text().trim() + "";
+    var totalEl = doc.select('.text-xl.font-bold').first(); // 0.1.5: không phải truyện nào cũng có ô này
+    var totalChapters = totalEl ? totalEl.text().trim() + "" : "";
     var status = doc.select('.bg-green-100').text().trim() + "";
     if (!status) status = "Đang ra";
 

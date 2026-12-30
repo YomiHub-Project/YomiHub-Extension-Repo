@@ -2,16 +2,16 @@ var BASE_URL = "https://www.sudugu520.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "首页": "/",
-  "排行榜": "/paihang/[{p}.html]",
   "最新更新": "/zuixin/[{p}.html]",
+  "排行榜": "/paihang/[{p}.html]",
   "完结小说": "/wanjie/[{p}.html]",
   "玄幻小说": "/xuanhuan/[{p}.html]",
   "仙侠小说": "/xianxia/[{p}.html]",
   "都市小说": "/dushi/[{p}.html]",
   "历史小说": "/lishi/[{p}.html]",
   "科幻小说": "/kehuan/[{p}.html]",
-  "言情小说": "/yanqing/[{p}.html]"
+  "言情小说": "/yanqing/[{p}.html]",
+  "首页": "/"
  },
  "search": "/i/sor.aspx?key={q}",
  "item": "div.item, ul.list.top > li",

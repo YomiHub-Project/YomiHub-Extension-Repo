@@ -6,13 +6,13 @@ function execute(url, page) {
     const response = fetch(newUrl);
     if (response.ok) {
         const doc = response.html();
-        let els = doc.select('[class="pagination customer-pagination"] li');
+        let els = doc.select('.pagination li');
         let nextPage = null;
         let bool = false;
-        for (let i=0; i<els.size(); i++) {
+        for (let i = 0; i < els.size(); i++) {
             let el = els.get(i);
-            let ss = el.text().trim()
-            if (ss && bool) {
+            let ss = el.text().trim();
+            if (ss && bool && /^\d+$/.test(ss)) {
                 nextPage = ss;
                 break;
             }
@@ -23,9 +23,11 @@ function execute(url, page) {
         let nameHtml = doc.select('[class="row list-comics"] .content-title');
         let descriptionHtml = doc.select('[class="row list-comics"] .chapter-item');
         let imageHtml = doc.select('[class="row list-comics"] .content-image');
-        for (let i=0; i<nameHtml.size(); i++) {
+        for (let i = 0; i < nameHtml.size(); i++) {
             let name = nameHtml.get(i).text().trim();
-            let cover = imageHtml.get(i).select("img").attr("data-src");
+            let imgEl = imageHtml.get(i).select("img").first();
+            let cover = imgEl ? (imgEl.attr("data-src") || imgEl.attr("src") || "") : "";
+            if (cover && cover.startsWith("/")) cover = BASE_URL + cover;
             let link = nameHtml.get(i).select("a").attr("href");
             let description = descriptionHtml.get(i).select("a").text().trim() + " · " + descriptionHtml.get(i).select("span").last().text().trim();
             data.push({

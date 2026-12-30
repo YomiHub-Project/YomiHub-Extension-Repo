@@ -10,10 +10,11 @@ try {
 // mã hoá nên tiện ích không giải.
 var G = {
  "tabs": {
-  "Phim bộ": "/danh-muc/phim-bo[?page={p}]",
-  "Phim lẻ": "/danh-muc/phim-le[?page={p}]"
+  "Phim bộ": "/danh-muc/phim-bo[?p={p}]",
+  "Phim lẻ": "/danh-muc/phim-le[?p={p}]",
+  "Phim mới": "/danh-muc/phim-moi[?p={p}]"
  },
- "search": "/tu-khoa/{q}[?page={p}]",
+ "search": "/tu-khoa/{q}[?p={p}]",
  "item": "div.card[data-qv-href]",
  "title": ":self@data-qv-name",
  "link": ":self@data-qv-href",
@@ -21,6 +22,7 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content",
  "d_desc": "meta[property=og:description]@content",
+ "d_genres": "main a[href^='/danh-muc-the-loai/']",
  "genre": "a[href^='/danh-muc-the-loai/'], a[href^='/the-loai/'], a[href^='/danh-muc-quoc-gia/']",
  "genrePage": "/"
 };

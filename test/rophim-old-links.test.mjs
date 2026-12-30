@@ -15,6 +15,7 @@ const pages = {
 const watch = '<div id="rpArtPlayer" data-server="VIP" data-m3u8="https://cdn.example/a.m3u8"></div>';
 let requests = [];
 const context = {
+  DOMAIN: B, // bố cục rp-card của các tên miền cũ
   load() {},
   fetch(url) {
     requests.push(url);
@@ -63,4 +64,26 @@ for (const from of [B + g1, B + '/xem-duo-2-tap-1.html?server=Vietsub+%231']) {
   assert.deepEqual(Array.from(run('chap', from).data, s => ({ ...s })), [{ title: 'Vietsub', data: B + g1 }, { title: 'Vietsub #1', data: embed }], from);
 }
 context.fetch = serve;
+// 0.1.5: www.rophim.net (sw-item cards, episodes in the watch page's JSON, playback from public directories).
+const N = 'https://www.rophim.net';
+const ep = (n, slug, server) => `{\\"id\\":1,\\"raw_episode_id\\":2,\\"name\\":\\"${n}\\",\\"slug\\":\\"${slug}\\",\\"server\\":\\"${server}\\",\\"order_index\\":1}`;
+const site = {
+  [N + '/phim-le']: `<div class="sw-item"><a class="v-thumbnail" href="/phim/bat-tien"><img alt="Bát Tiên!" data-fallback-src="https://img.example/a.jpg" src="/images/placeholder.webp"></a><h4 class="item-title"><a href="/phim/bat-tien">Bát Tiên!</a></h4><h4 class="alias-title"><a href="/phim/bat-tien">All Wishes</a></h4></div>`,
+  [N + '/phim/duo']: '<meta property="og:title" content="Duo"><meta name="keywords" content="Duo,The Duo,phim Duo,xem phim Duo">',
+  [N + '/xem-phim/duo']: `<script>self.__next_f.push([1,"{\\"publish_year\\":2024,\\"episode\\":{\\"name\\":\\"Tập 2\\",\\"slug\\":\\"tap-2\\",\\"server\\":\\"Vietsub\\"},\\"episodes\\":[${[ep('Tập 1', 'tap-1', 'Vietsub'), ep('Tập 1', 'tap-1', 'Thuyết Minh'), ep('Tập 2', 'tap-2', 'Vietsub')].join(',')}]}"])</script>`,
+};
+context.DOMAIN = N;
+context.fetch = url => ({ ok: !!site[url], status: site[url] ? 200 : 404, html: () => parseHtml(site[url] || '', url), text: () => site[url] || '' });
+context.asked = null;
+assert.deepEqual({ ...run('browse', 'Phim lẻ').data[0] }, { name: 'Bát Tiên!', link: N + '/phim/bat-tien', cover: 'https://img.example/a.jpg', description: 'All Wishes', host: N });
+for (const link of [N + '/phim/duo', B + '/phim-duo.html', 'https://www.rophimhd.com/phim/duo']) {
+  assert.equal(run('detail', link).data.name, 'Duo', link);
+  assert.deepEqual(Array.from(run('toc', link).data, e => e.url), [N + '/xem-phim/duo?ep=tap-1', N + '/xem-phim/duo?ep=tap-2'], link);
+}
+for (const link of [N + '/xem-phim/duo?ep=tap-2', B + '/xem-duo-3-tap-2.html?server=a', 'duo|tap-02']) {
+  vm.runInNewContext(['../sources/rophim/src/config.js', '../lib/lib_common.js', '../lib/lib_generic.js', '../lib/lib_public.js', '../sources/rophim/src/chap.js'].map(read).join('\n')
+    + '\nPUB.servers = function (names, ep, opt) { asked = [names.join("/"), ep, opt.year].join(" "); return [{ title: "KKPhim", data: "https://x.example/a.m3u8" }]; };', context);
+  assert.equal(context.execute(link).data.length, 1, link);
+  assert.equal(context.asked, 'Duo/The Duo Tập 2 2024', link);
+}
 console.log('RoPhim old links: OK');

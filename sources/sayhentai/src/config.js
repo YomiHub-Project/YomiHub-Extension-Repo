@@ -40,6 +40,8 @@ function fetchRetry(url) {
     if (!res.ok && !(res.status >= 400 && res.status < 500)) {
         res = fetch(target, FETCH_OPTIONS);
     }
+    // 0.1.5: báo rõ khi bị Cloudflare chặn, để ứng dụng mở được bước xác minh thay vì hiện trang trống
+    if (res && !res.ok && (res.status === 403 || res.status === 503) && /cf_chl_|Just a moment|cf-turnstile/i.test(String(res.text() || '').slice(0, 20000))) throw new Error('CLOUDFLARE: trang ' + HOST + ' yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.');
     return res;
 }
 

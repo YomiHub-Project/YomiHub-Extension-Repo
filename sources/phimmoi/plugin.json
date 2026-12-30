@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Phimmoi",
     "author": "Kiritokmn",
-    "version": 13,
-    "source": "https://phimmoii.run",
+    "version": 14,
+    "source": "https://phimmoiw.org.uk",
     "description": "Phimmoi — YomiHub Extension Repo (Nguồn hay đổi tên miền/bị chặn mạng, hãy bật VPN/Tor khi cần)",
     "locale": "vi",
-    "regexp": "(phimmoii|phimmoi|messiahelartista)|phimmoiw\\.co",
+    "regexp": "(phimmoii|phimmoi|messiahelartista)|phimmoiw\\.(co|org\\.uk)",
     "type": "video",
     "nsfw": false
   },
@@ -23,17 +23,19 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://phimmoiw.co",
+      "default": "https://phimmoiw.org.uk",
       "moved": {
-        "https://phimmoii.run": "https://phimmoiw.co",
-        "https://phimmoii.beer": "https://phimmoiw.co",
-        "https://phimmoii.bid": "https://phimmoiw.co",
-        "https://phimmoii.mom": "https://phimmoiw.co",
-        "https://phimmoic.ws": "https://phimmoiw.co",
-        "https://phimmoic.vc": "https://phimmoiw.co",
-        "https://phimmois.sh": "https://phimmoiw.co"
+        "https://phimmoii.run": "https://phimmoiw.org.uk",
+        "https://phimmoii.beer": "https://phimmoiw.org.uk",
+        "https://phimmoii.bid": "https://phimmoiw.org.uk",
+        "https://phimmoii.mom": "https://phimmoiw.org.uk",
+        "https://phimmoic.ws": "https://phimmoiw.org.uk",
+        "https://phimmoic.vc": "https://phimmoiw.org.uk",
+        "https://phimmois.sh": "https://phimmoiw.org.uk",
+        "https://phimmoiw.co": "https://phimmoiw.org.uk"
       },
       "values": [
+        "https://phimmoiw.org.uk",
         "https://phimmoiw.co"
       ],
       "mode": "select",
@@ -41,7 +43,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoiw.co) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phimmoiw.org.uk) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

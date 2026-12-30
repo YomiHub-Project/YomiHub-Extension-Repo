@@ -12,6 +12,7 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || .comic-img img@img",
  "d_desc": "meta[name=description]@content",
+ "d_genres": ".tags a[href*='/the-loai/']",
  "ch_list": ".chapter-table tbody tr td a, a[href*=chuong], a[href*=chap]",
  "ch_reverse": true,
  "pages": ".content-chapter img, .reading-content img, .chapter-content img",

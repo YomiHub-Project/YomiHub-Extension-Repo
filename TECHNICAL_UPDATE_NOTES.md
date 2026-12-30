@@ -6,6 +6,46 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.5 (30/12/2026, Claude điều phối + Google Antigravity `/swarm`)
+
+**Nguồn việc:** sheet *Project Extension Repo* (mục Update, Feature Check, Extension Repo Main, Filter Extension), 2 nhật ký YomiHub của chủ dự án, phần dở của 0.1.4. GitHub Copilot không sửa nguồn nào: app đòi duyệt từng lệnh nên không chạy tự động được.
+
+**Tệp hạ tầng đã đổi**
+- `runtime/engine.js` `list()`: nhớ danh sách trang 1 của mỗi mục; trang sau trả lại đúng danh sách đó thì coi là hết. `genres()`: chỉ nhận mục có `input`, vì YouTube, TikTok, Douyin trả video chứ không trả thể loại.
+- `runtime/engine.js` tự đổi tên miền: tên miền dự phòng chỉ được nhớ khi trả mã 200–399, có hạn 12 giờ (`AUTO_BASE_MS`). Trước đây mã 404 của trang khác giao diện vẫn được nhớ vĩnh viễn (thấy ở MotPhim: `motphimchill1.com` → `motchill.one`).
+- `lib/lib_generic.js`: `listPage` chỉ đoán trang sau khi mẫu địa chỉ có `{p}`; `X.toc` ghép `ch_url` tương đối theo trang truyện (`X.rel`).
+- `lib/lib_common.js`: `C.cf` chỉ nhận dấu hiệu trang xác minh thật; bỏ `challenge-platform`, vì trang nào đi qua Cloudflare cũng có chuỗi này. HTTP 429 báo "QUÁ NHANH".
+- `lib/lib_madara.js`: `M.toc` bỏ chương trùng liên kết.
+- `tools/build/aidoku-build.mjs`: `BRIDGE_REV = 10`. Mọi nguồn tăng đúng 1 phiên bản vì máy chạy chung đổi.
+- `tools/test/tabs-check.mjs` (mới): mở từng mục, trang 2 và 2 thể loại đầu của mỗi nguồn.
+- `data/sources.json`, `data/status.json`, `data/catalog.json`: tên miền mới, ghi chú trạng thái 30/12, danh sách mục và thể loại.
+
+**Nguồn Claude sửa:** rophim (giao diện mới của `www.rophim.net`, bảng `moved` giữ lịch sử), phimmoi, sexviettop, motphim (đổi tên miền), nguonc, hotphim, luphim (phát qua kho phim công khai, mục và thể loại), twitch (tìm bằng `searchUsers` + `searchStreams`, lọc `broadcasterLanguages`), dailymotion (`sort=trending` không dùng được cùng `channel`), cbhentai, sayhentai, hangtruyenchu, ijjjxsxzw, valvrareteam (máy chủ bỏ qua tham số `status`, lọc trong tiện ích), webtruyendich.
+
+**Nguồn Antigravity sửa, Claude kiểm lại**
+- Tiểu thuyết (22): novelnext, quanwenyuedu, khotruyenchu, moyuemacduyet, po18, tutienpro, fanmtl, kakuyomu, lnkuro, tinhlinh, truyennet, webtruyenchu, 8book, deqixs, douban, jjwxcrepoduongden, jjwxctangiang, lofter, qimao, shubenshu, xbanxiarepoduongden, xsw.
+- Truyện tranh (22): truyenqq, truyenqqc, doctruyentranhbl, moetruyen, dualeotruyen, cbunucomic, cosplaytele, ehentai, goctruyentranh, jellycomics, manhwabuddy, misskon, navyteamcomic, nettruyen18, nettruyenviet, nettruyenz, thegioitruyen, truyengg, ungtycomics, vinahentai, webtoonscan, weebcentral.
+- Phim (17): animevnnet, hhpanda, iqiyi, bilibili, blvietsub, fapreel, fikfap, guphim, haychill, hentaivietsubcom, hihiphim, hongqua, phimmoihd, phimtv, tiktok, watchhentainet, xemphimgi.
+
+Danh sách tệp và dòng đổi: `git diff --stat v0.1.4..v0.1.5 -- sources sources-yomihub lib runtime hosts tools`.
+
+**Công cụ:** Node 24 (`build-all`, `run-tests`, `search-check`, `tabs-check`, `category-check`, `aidoku-sim`), Gradle và Android SDK 35/36, adb, Claude in Chrome (rà 14 trang), Google Antigravity.
+
+**Kết quả ngày 30/12/2026**
+- `run-tests` toàn kho, bản dựng cuối: **126/197** (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115). Nguồn trượt ở lượt đầu do mạng được thử lại một lần. Nền 0.1.4 đo sáng cùng ngày: 124/197. Thêm được quanwenyuedu; mất rophim và motphim (mạng chặn).
+- Kiểm thử tự động: 33/33. Tự đổi tên miền: 10/10. `category-check`: đúng mục ở mọi ứng dụng.
+- `mgtest` (bản Mangayomi/YomiHub trên PC): 122/126; 4 nguồn trượt là abcbiquge, xianqihaotian (máy chủ 503), mattreading (mất kết nối), julycomic (truyện mới nhất chưa có chương).
+- `yhtest` (nguồn viết tay của YomiHub): 14/20; trượt Sonako, RoPhim, AnimeVN, Tik.Porn, Kwiky, xFree vì bị chặn hoặc trang ngừng.
+- `aidoku-sim`: 92/152 (0.1.4: 97/152). Chạy cùng lúc với phép thử khác nên có nguồn bị giới hạn lượt gọi (429, 503).
+- 197 APK dựng trong 260 giây, 112,2 MB, cùng khoá ký với 0.1.4, `versionCode` đều tăng. 152 gói Aidoku dựng lại toàn bộ trên Windows (Rust stable, `x86_64-pc-windows-gnu`, cargo 179 giây).
+
+**Chưa làm được**
+- RoPhim: mạng nhà chặn kết nối; qua Tor thì máy chủ trả 503. Chỉ kiểm được bằng Claude in Chrome và dữ liệu mẫu.
+- Dailymotion: danh sách chạy, video quay vòng mãi trong YomiHub.
+- alicesw, allin1, truyenh, webtruyendich, mintteanovel, stvappvi, ixdzs8: trang đòi xác minh hoặc đăng nhập khi đọc chương; không vượt.
+- faloo: CDN tạm chặn máy thử vì gọi nhiều (`Ws-Action: cc`); 0.1.4 đạt, mã không đổi. truyentranhdammyy: máy chủ `meomeoteam.site` không trả lời.
+
+
 ## 0.1.4 (24–25/12/2026, đi cùng YomiHub 0.7.4)
 
 - RoPhim (`sources/rophim`, v11): thêm `https://rophim.mobile` làm `DOMAIN.default`; `metadata.source` giữ `www.rophim.info` để link tập đã lưu không đổi. Đo trên máy ở Việt Nam: tên miền cũ nối TCP được nhưng TLS treo; `rophim.mobile` 200 sau 0,5 giây, trang tập có `#rpArtPlayer`.
@@ -67,10 +107,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Phiên bản | **0.1.4** (25/12/2026, Release [v0.1.4](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.4)) — trước đó 0.1.3 (16/12/2026), 0.1.2 (13–14/12/2026), 0.1.1 (04–05/12/2026), 0.1.0 (26/11/2026, kho đổi tên `YomiHub-Project/YomiHub-Extension-Repo`), 0.0.9 (23/11/2026), 0.0.8 (23/11/2026), 0.0.7 (18/11/2026), 0.0.6 (16/11/2026), 0.0.5 (13/11/2026), 0.0.4 (13/11/2026), 0.0.3 (08/11/2026), 0.0.2 (08/11/2026), 0.0.1 (04/11/2026) |
+| Phiên bản | **0.1.5** (30/12/2026, Release [v0.1.5](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.5)) — trước đó 0.1.4 (25/12/2026), 0.1.3 (16/12/2026), 0.1.2 (13–14/12/2026), 0.1.1 (04–05/12/2026), 0.1.0 (26/11/2026, kho đổi tên `YomiHub-Project/YomiHub-Extension-Repo`), 0.0.9 (23/11/2026), 0.0.8 (23/11/2026), 0.0.7 (18/11/2026), 0.0.6 (16/11/2026), 0.0.5 (13/11/2026), 0.0.4 (13/11/2026), 0.0.3 (08/11/2026), 0.0.2 (08/11/2026), 0.0.1 (04/11/2026) |
 | Số nguồn | 197 (Phim 45 · Truyện tranh 37 · Tiểu thuyết 115; 0.1.3 thêm AnimeHay) lấy từ `Project Extension Repo.xlsx` → sheet *Extension Repo Main* |
 | Ứng dụng hỗ trợ | Aniyomi (45 APK Anime), Nekoyomi (37 APK Manga + 115 APK Novel kế thừa ABI `NovelSource`, tổng 197 APK; tách riêng 3 kho độc lập `anime/`, `manga/`, `novel/`), Mangayomi, YomiHub (chỉ mục tổng hợp & tách mục `anime.json`, `manga.json`, `novel.json`; YomiHub Samsung TV `anime_index.json` 39 nguồn), LNReader, IReader (115 plugin JS ES5), vBook, LeechText, YomiHub-vBook (197 zip vBook), **Aidoku** (152 gói `.aix` WASM, `BRIDGE_REV = 8` từ 0.1.2, hỗ trợ bộ lọc và xem truyện/tiểu thuyết). Đồng bộ bộ lọc **Filter Extension 10 mục** chuẩn trên tất cả ứng dụng. |
-| Kết quả kiểm thử | **0.1.4: 127/197 PASS** (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115), Aidoku mô phỏng 97/152, bản Mangayomi trên PC 125/127. 0.1.3: **124/197 PASS** mạng thật (`test-results.json`, 16/12/2026 12:17, `--stream --dns 1.1.1.1,8.8.8.8`): **Phim 24/45**, **Truyện tranh 29/37**, **Tiểu thuyết 71/115** (0.1.2: 127/196). Aidoku mô phỏng **99/152** (gói dựng lại trên cloud 152/152); `yhtest` **14/29**; `mgtest` **121/124**; `category-check` **OK**; `filter-extension` 9/9; `domain-switch` OK. Dựng cuối 16/12: 197 APK 109,5 MB (Anime 45 · Manga 37 · Novel 115). Note9 (16/12): Aniyomi AnimeHay/AVSub phát ✅, Anime47 cần đăng nhập; Nekoyomi VinaHentai lọc ✅ — xem mục 0.1.3. Số cũ: xem các mục tương ứng |
+| Kết quả kiểm thử | **0.1.5: 126/197 PASS** (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115), Aidoku mô phỏng 92/152, bản Mangayomi trên PC 122/126. **0.1.4: 127/197 PASS** (Phim 30/45, Truyện tranh 29/37, Tiểu thuyết 68/115), Aidoku mô phỏng 97/152, bản Mangayomi trên PC 125/127. 0.1.3: **124/197 PASS** mạng thật (`test-results.json`, 16/12/2026 12:17, `--stream --dns 1.1.1.1,8.8.8.8`): **Phim 24/45**, **Truyện tranh 29/37**, **Tiểu thuyết 71/115** (0.1.2: 127/196). Aidoku mô phỏng **99/152** (gói dựng lại trên cloud 152/152); `yhtest` **14/29**; `mgtest` **121/124**; `category-check` **OK**; `filter-extension` 9/9; `domain-switch` OK. Dựng cuối 16/12: 197 APK 109,5 MB (Anime 45 · Manga 37 · Novel 115). Note9 (16/12): Aniyomi AnimeHay/AVSub phát ✅, Anime47 cần đăng nhập; Nekoyomi VinaHentai lọc ✅ — xem mục 0.1.3. Số cũ: xem các mục tương ứng |
 
 ## Kiến trúc (0.0.1)
 

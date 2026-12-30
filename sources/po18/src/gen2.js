@@ -20,7 +20,11 @@ function execute(url, page) {
         {
             return Response.success(data);
         }
-        return Response.error("Bạn phải xác minh trên 18 tuổi/đăng nhập ở website này để có thể đọc.");
+        let bodyTxt = String(doc.text() || "");
+        if (/系統維護|系统维护|POPO公告/.test(bodyTxt)) {
+            return Response.error("ĐĂNG NHẬP: trang www.po18.tw đang tạm ngưng bảo trì hệ thống (POPO).");
+        }
+        return Response.error("ĐĂNG NHẬP: Bạn phải xác minh trên 18 tuổi/đăng nhập ở website này để có thể đọc.");
     }
     return null;
 }

@@ -87,7 +87,7 @@ function extractChapterHtml(doc) {
     var el = findChapterRoot(doc);
     if (!el) return "";
 
-    el.select("script, style, ins, noscript, iframe, button, a, .adsbygoogle, .code-block, .wp-block-buttons, .nav-links, .kuro-settings-wrapper, .blog-share, [class*='ads'], [id*='chapter-nav'], .r18-preview, .entry-header, .entry-meta, #vip-inline-gold-hyper, .vip-cta, .vip-shimmer, .vip-spark").remove();
+    el.select("script, style, ins, noscript, iframe, button, a, .adsbygoogle, .code-block, .wp-block-buttons, .nav-links, .kuro-settings-wrapper, .kuro-tts-wrapper, .kuro-app-cta, .kuro-featured-footer, .blog-share, [class*='ads'], [id*='chapter-nav'], .r18-preview, .entry-header, .entry-meta, #vip-inline-gold-hyper, .vip-cta, .vip-shimmer, .vip-spark").remove();
 
     var html = el.html();
     if (!hasReadableHtml(html)) html = buildParagraphHtml(el);

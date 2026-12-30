@@ -9,7 +9,7 @@ try {
 var G = {
   "tabs": {
     "Shorts": "/",
-    "Trending": "/trendingreels",
+    "Reels": "/reels",
     "Blowjob": "/reels/blowjob",
     "MILF": "/reels/milf",
     "POV": "/reels/pov",

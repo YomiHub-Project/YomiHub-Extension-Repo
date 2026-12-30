@@ -6,12 +6,12 @@
    "listings": 10,
    "popular": 124,
    "title": "万相之王",
-   "chapters": 1849,
+   "chapters": 1851,
    "textLen": 5502
   },
   "type": "novel",
   "requests": 4,
-  "ms": 781
+  "ms": 1296
  },
  {
   "id": "101kks",
@@ -21,7 +21,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://101kks.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 506
+  "ms": 752
  },
  {
   "id": "101minc",
@@ -31,7 +31,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://www.101minc.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 349
+  "ms": 765
  },
  {
   "id": "52shukubyquocbao",
@@ -39,13 +39,13 @@
   "steps": {
    "listings": 1,
    "popular": 25,
-   "title": "玩家为所欲为怎么了",
-   "chapters": 34,
-   "textLen": 3116
+   "title": "合欢宗师兄他又争又抢",
+   "chapters": 92,
+   "textLen": 3154
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1202
+  "ms": 1394
  },
  {
   "id": "69shuba",
@@ -55,7 +55,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 421
+  "ms": 920
  },
  {
   "id": "69shurepoduongden",
@@ -65,7 +65,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://www.69shuba.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 462
+  "ms": 875
  },
  {
   "id": "75zwcom",
@@ -75,35 +75,34 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://m.75biquge.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 2765
+  "ms": 4346
  },
  {
   "id": "8book",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 42,
-   "title": "天海仙途",
-   "chapters": 1816,
-   "textLen": 2720
+   "listings": 5,
+   "popular": 30,
+   "title": "問鼎仙途",
+   "chapters": 4636,
+   "textLen": 2529
   },
   "type": "novel",
   "requests": 4,
-  "ms": 2383
+  "ms": 5728
  },
  {
   "id": "abcbiquge",
-  "ok": true,
+  "ok": false,
   "steps": {
    "listings": 1,
    "popular": 6,
    "title": "万相之王",
-   "chapters": 200,
-   "textLen": 185
+   "chapters": 200
   },
   "type": "novel",
-  "requests": 14,
-  "ms": 4906
+  "error": "HTTP 503 http://m.abcbiquge.com/wapbook-147321-188269576/",
+  "ms": 6071
  },
  {
   "id": "alicesw",
@@ -111,25 +110,25 @@
   "steps": {
    "listings": 5,
    "popular": 20,
-   "title": "小屁孩趁我不在，给我偷家了！？——我出门去取钱交房租，慈祥温柔的爆乳旗袍奶奶居然被房东家熊孩子的巨根打桩成精液母畜！",
-   "chapters": 3
+   "title": "女大学生的沉沦",
+   "chapters": 39
   },
   "type": "novel",
   "error": "chap: BẢO VỆ: alicesw.com trả HTTP 403 (READER_TICKET_REQUIRED — yêu cầu mở trang bằng trình duyệt). Đọc chương trong WebView.",
-  "ms": 2502
+  "ms": 2340
  },
  {
   "id": "allin1",
   "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 58,
-   "title": "Cẩu tại võ hiệp trò chơi tu tiên",
-   "chapters": 60
+   "popular": 61,
+   "title": "Hội ngân sách, nhưng mà toàn viên tai nạn tính thế giới Chat group",
+   "chapters": 34
   },
   "type": "novel",
   "error": "chap: XÁC MINH: Trang Sáng Tác Việt (http://14.225.254.182) yêu cầu xác minh JavaScript/cookie chống bot (mã 7). Không vượt bảo vệ; mở chương bằng WebView trong ứng dụng.",
-  "ms": 454
+  "ms": 536
  },
  {
   "id": "apptruyenchu",
@@ -137,13 +136,13 @@
   "steps": {
    "listings": 8,
    "popular": 20,
-   "title": "Ta Là Hiệu Trưởng, Nghe Học Sinh Góp Ý Thì Sao?",
-   "chapters": 693,
-   "textLen": 7575
+   "title": "Phản Thanh: Ta Dựa Vào Toàn Diện Chiến Tranh Bạo Binh",
+   "chapters": 1247,
+   "textLen": 8283
   },
   "type": "novel",
   "requests": 22,
-  "ms": 3032
+  "ms": 2976
  },
  {
   "id": "banlong",
@@ -151,13 +150,13 @@
   "steps": {
    "listings": 7,
    "popular": 50,
-   "title": "Bất Nhượng Giang Sơn",
-   "chapters": 676,
-   "textLen": 15116
+   "title": "Hiệp Hội Lập Trình Thực Tại",
+   "chapters": 317,
+   "textLen": 16648
   },
   "type": "novel",
-  "requests": 17,
-  "ms": 3577
+  "requests": 10,
+  "ms": 4139
  },
  {
   "id": "blbattu",
@@ -166,11 +165,11 @@
    "listings": 1,
    "popular": 24,
    "title": "Tình Anh Em Keo Sơn",
-   "chapters": 7
+   "chapters": 8
   },
   "type": "comic",
   "error": "chap: MÃ HOÁ: BL Bất Tử mã hoá nội dung chương (InitMangaEncryptedChapter). Mở chương bằng WebView trong ứng dụng để xem.",
-  "ms": 1994
+  "ms": 2424
  },
  {
   "id": "boylovebattu",
@@ -180,7 +179,7 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://boylovebattu.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 660
+  "ms": 551
  },
  {
   "id": "cbhentai",
@@ -190,7 +189,7 @@
   },
   "type": "comic",
   "error": "CLOUDFLARE: Trang HentaiCube đang bật Cloudflare bảo vệ (HTTP 403 'Just a moment...'). Hãy mở WebView trong YomiHub để vượt qua xác minh.",
-  "ms": 289
+  "ms": 260
  },
  {
   "id": "cbunucomic",
@@ -198,27 +197,24 @@
   "steps": {
    "listings": 1,
    "popular": 40,
-   "title": "Tình Yêu Thời Thơ Ấu",
-   "chapters": 15,
-   "pages": 60
+   "title": "Một Mũi Tên Trúng Ba Con Nhạn",
+   "chapters": 8,
+   "pages": 65
   },
   "type": "comic",
   "requests": 3,
-  "ms": 670
+  "ms": 988
  },
  {
   "id": "ciyuanji",
-  "ok": true,
+  "ok": false,
   "steps": {
    "listings": 6,
-   "popular": 10,
-   "title": "咒回：憧憬成为不朽之神",
-   "chapters": 141,
-   "textLen": 5651
+   "popular": 0
   },
   "type": "novel",
-  "requests": 3,
-  "ms": 13442
+  "error": "empty list",
+  "ms": 2820
  },
  {
   "id": "cosplaytele",
@@ -226,13 +222,13 @@
   "steps": {
    "listings": 5,
    "popular": 12,
-   "title": "Tiny Asa アサ (tiny.asababy) cosplay Lynae – Wuthering Waves “59 photos and 1 video”",
+   "title": "Byoru (ビョル) cosplay Ren Yamashiro – Mato Seihei no Slave “73 photos and 24 videos”",
    "chapters": 1,
-   "pages": 59
+   "pages": 73
   },
   "type": "comic",
   "requests": 2,
-  "ms": 1817
+  "ms": 2075
  },
  {
   "id": "czbooksrepoduongden",
@@ -242,7 +238,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://czbooks.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 230
+  "ms": 554
  },
  {
   "id": "damconuong",
@@ -250,27 +246,27 @@
   "steps": {
    "listings": 5,
    "popular": 30,
-   "title": "Ham muốn của nhà khỉ",
-   "chapters": 2,
-   "pages": 39
+   "title": "Khu Vườn Bí Mật",
+   "chapters": 4,
+   "pages": 17
   },
   "type": "comic",
   "requests": 3,
-  "ms": 1706
+  "ms": 1716
  },
  {
   "id": "deqixs",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 11,
-   "title": "没钱修什么仙？",
-   "chapters": 999,
-   "textLen": 6437
+   "listings": 8,
+   "popular": 10,
+   "title": "修仙界唯一出马仙",
+   "chapters": 499,
+   "textLen": 2696
   },
   "type": "novel",
-  "requests": 14,
-  "ms": 2546
+  "requests": 7,
+  "ms": 1756
  },
  {
   "id": "destinteam",
@@ -279,12 +275,12 @@
    "listings": 1,
    "popular": 28,
    "title": "Nhật Ký Tác Nghiệp Của Bồn Cầu Đại Đội 2",
-   "chapters": 3,
+   "chapters": 4,
    "pages": 11
   },
   "type": "comic",
   "requests": 3,
-  "ms": 2313
+  "ms": 2109
  },
  {
   "id": "doctruyentranhbl",
@@ -292,12 +288,12 @@
   "steps": {
    "listings": 4,
    "popular": 30,
-   "title": "Dạ Ký – Dạ Họa Tập",
-   "chapters": 144
+   "title": "Cậu Chọn Ai",
+   "chapters": 6
   },
   "type": "comic",
-  "error": "Trang https://truyentranhbl.com chỉ cho đọc khi đã đăng nhập (Google). Mở chương bằng WebView trong ứng dụng, đăng nhập rồi tải lại.",
-  "ms": 2073
+  "error": "ĐĂNG NHẬP: Trang https://truyentranhbl.com chỉ cho đọc khi đã đăng nhập (Google). Mở chương bằng WebView trong ứng dụng, đăng nhập rồi tải lại.",
+  "ms": 1806
  },
  {
   "id": "douban",
@@ -305,13 +301,13 @@
   "steps": {
    "listings": 2,
    "popular": 40,
-   "title": "甲乙丙丁",
-   "chapters": 121,
-   "textLen": 808
+   "title": "雍正之大义觉迷",
+   "chapters": 38,
+   "textLen": 809
   },
   "type": "novel",
   "requests": 4,
-  "ms": 3663
+  "ms": 4492
  },
  {
   "id": "duahau",
@@ -325,20 +321,20 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1508
+  "ms": 2726
  },
  {
   "id": "dualeotruyen",
   "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 29,
-   "title": "Thuần Phục Alpha",
+   "popular": 23,
+   "title": "Phụ hoàng của ta",
    "chapters": 0
   },
   "type": "comic",
   "error": "no chapters",
-  "ms": 1625
+  "ms": 572
  },
  {
   "id": "ehentai",
@@ -346,13 +342,13 @@
   "steps": {
    "listings": 1,
    "popular": 25,
-   "title": "[MOONSTONE Cherry] Homerarete Nobiru SR Shoujo-tachi 2 [Full CG & Character Sprites](part2)",
-   "chapters": 12,
+   "title": "[TOPGUN (Puripuri JET)] DAIKON 6 (Kaijou Genteibon) (Kimetsu no Yaiba) [Digital]",
+   "chapters": 2,
    "pages": 20
   },
   "type": "comic",
   "requests": 22,
-  "ms": 6471
+  "ms": 6599
  },
  {
   "id": "faloo",
@@ -366,21 +362,21 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1529
+  "ms": 2103
  },
  {
   "id": "fanmtl",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 56,
-   "title": "Pirates: Building a Pirate Family.",
-   "chapters": 1942,
-   "textLen": 7573
+   "listings": 2,
+   "popular": 30,
+   "title": "Dragon Ball: Reborn as Krillin, One Punch to Crush Saiyans",
+   "chapters": 128,
+   "textLen": 7335
   },
   "type": "novel",
-  "requests": 22,
-  "ms": 10957
+  "requests": 4,
+  "ms": 2216
  },
  {
   "id": "gaumeoteam",
@@ -389,12 +385,12 @@
    "listings": 4,
    "popular": 12,
    "title": "Deflower Me If You Can Novel",
-   "chapters": 230,
+   "chapters": 229,
    "textLen": 8271
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1426
+  "ms": 1841
  },
  {
   "id": "gioitruyen",
@@ -402,27 +398,27 @@
   "steps": {
    "listings": 2,
    "popular": 20,
-   "title": "Tôi Làm BOSS Trong Thế Giới Game Kinh Dị",
-   "chapters": 159,
-   "textLen": 2290
+   "title": "Sinh Tồn Trong Trò Chơi Tang Thi",
+   "chapters": 782,
+   "textLen": 4338
   },
   "type": "novel",
-  "requests": 6,
-  "ms": 1787
+  "requests": 12,
+  "ms": 3261
  },
  {
   "id": "goctruyentranh",
   "ok": true,
   "steps": {
-   "listings": 1,
+   "listings": 2,
    "popular": 30,
-   "title": "Giáo Sư Thiên Tài Muốn Cuộc Sống Nhẹ Nhàng [Tới Chương 32]",
-   "chapters": 32,
-   "pages": 121
+   "title": "Mèo Mập Béo Bự [Tới Chương 433] - Goc Truyen Tranh",
+   "chapters": 433,
+   "pages": 48
   },
   "type": "comic",
   "requests": 5,
-  "ms": 1388
+  "ms": 1694
  },
  {
   "id": "gongzicp",
@@ -436,17 +432,13 @@
  },
  {
   "id": "hacamchicac",
-  "ok": true,
+  "ok": false,
   "steps": {
-   "listings": 1,
-   "popular": 24,
-   "title": "Đến Bên Em Lúc Bình Minh (To You AT Dawn)",
-   "chapters": 25,
-   "pages": 10
+   "listings": 1
   },
   "type": "comic",
-  "requests": 5,
-  "ms": 3548
+  "error": "KẾT NỐI: không tới được https://haccbl.xyz. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
+  "ms": 25171
  },
  {
   "id": "hamelnsyosetuorg",
@@ -456,21 +448,21 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://syosetu.org yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 290
+  "ms": 367
  },
  {
   "id": "hangtruyenchu",
   "ok": true,
   "steps": {
    "listings": 1,
-   "popular": 24,
-   "title": "Trọng Sinh 2009: Bắt Đầu Khóa Lại Tài Phú Cửa Hàng",
-   "chapters": 545,
-   "textLen": 8759
+   "popular": 28,
+   "title": "Ta Tu Có Thể Là Giả Tiên",
+   "chapters": 750,
+   "textLen": 12786
   },
   "type": "novel",
   "requests": 3,
-  "ms": 7445
+  "ms": 1148
  },
  {
   "id": "hentaivn",
@@ -478,13 +470,13 @@
   "steps": {
    "listings": 3,
    "popular": 40,
-   "title": "Khi tôi thua bạn của em gái và bị giở trò",
-   "chapters": 1,
-   "pages": 28
+   "title": "Terminator",
+   "chapters": 8,
+   "pages": 25
   },
   "type": "comic",
   "requests": 3,
-  "ms": 587
+  "ms": 762
  },
  {
   "id": "html5qqcom",
@@ -498,17 +490,18 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1291
+  "ms": 3933
  },
  {
   "id": "idejian",
   "ok": false,
   "steps": {
-   "listings": 1
+   "listings": 1,
+   "popular": 0
   },
   "type": "novel",
-  "error": "CLOUDFLARE: trang https://www.idejian.com bật kiểm tra chống bot (HTTP 202). Mở nguồn bằng WebView trong ứng dụng.",
-  "ms": 1866
+  "error": "empty list",
+  "ms": 16237
  },
  {
   "id": "ijjjxsxzw",
@@ -516,13 +509,13 @@
   "steps": {
    "listings": 6,
    "popular": 106,
-   "title": "综艺小白和三栖巨腕",
-   "chapters": 95,
-   "textLen": 220
+   "title": "喵小姐的忠犬",
+   "chapters": 57,
+   "textLen": 3812
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1480
+  "ms": 2124
  },
  {
   "id": "ixdzs8",
@@ -531,11 +524,11 @@
    "listings": 1,
    "popular": 20,
    "title": "封总，太太想跟你离婚很久了",
-   "chapters": 794
+   "chapters": 799
   },
   "type": "novel",
   "error": "chap: CHALLENGE: trang chương https://ixdzs8.com yêu cầu chạy JavaScript kiểm tra trình duyệt (\"Loading...\"). Đọc chương bằng WebView trong ứng dụng.",
-  "ms": 969
+  "ms": 951
  },
  {
   "id": "jellycomics",
@@ -545,11 +538,11 @@
    "popular": 24,
    "title": "Tuyển Tập Trôn Có Lài",
    "chapters": 173,
-   "pages": 6
+   "pages": 5
   },
   "type": "comic",
   "requests": 3,
-  "ms": 3208
+  "ms": 3060
  },
  {
   "id": "jjwxcrepoduongden",
@@ -563,7 +556,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1994
+  "ms": 998
  },
  {
   "id": "jjwxctangiang",
@@ -577,46 +570,47 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 2076
+  "ms": 641
  },
  {
   "id": "julycomic",
-  "ok": true,
+  "ok": false,
   "steps": {
    "listings": 3,
    "popular": 20,
-   "title": "Mồi Nhử",
-   "chapters": 1,
-   "pages": 12
+   "title": "Họa Ngục Sư",
+   "chapters": 0
   },
   "type": "comic",
-  "requests": 4,
-  "ms": 1104
+  "error": "no chapters",
+  "ms": 1006
  },
  {
   "id": "kakuyomu",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 56,
-   "title": "「母親と行くなら、竜は一頭も貸さんぞ」七歳のわたしはお母様を選びました　～お父様の飛竜が百頭、ついてきました～",
-   "chapters": 10,
-   "textLen": 2447
+   "listings": 2,
+   "popular": 30,
+   "title": "超イケメン王子様のはずの俺のモテモテ学園生活が絶望の渦に呑まれてるのは、全部このバカウサギのせいである「1話完結型の超・超・超爆笑ストーリー」！",
+   "chapters": 7,
+   "textLen": 1495
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1546
+  "ms": 1551
  },
  {
   "id": "khotruyenchu",
   "ok": false,
   "steps": {
    "listings": 5,
-   "popular": 47
+   "popular": 47,
+   "title": "Để Tiên Môn Vĩ Đại Trở Lại",
+   "chapters": 50
   },
   "type": "novel",
-  "error": "HTTP 403 https://khotruyenchu.fun/truyen/de-tien-mon-vi-dai-tro-lai/",
-  "ms": 2070
+  "error": "CLOUDFLARE: trang https://khotruyenchu.fun yêu cầu kiểm tra trình duyệt (HTTP 403). Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
+  "ms": 2013
  },
  {
   "id": "lacatruyen",
@@ -626,7 +620,7 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://lacatruyen.homes. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 21351
+  "ms": 15369
  },
  {
   "id": "langgee",
@@ -635,8 +629,8 @@
    "listings": 1
   },
   "type": "novel",
-  "error": "HTTP 526 https://v5.langge.uk/",
-  "ms": 308
+  "error": "HTTP 502 https://v5.langge.uk/",
+  "ms": 540
  },
  {
   "id": "lnhakovnhako",
@@ -644,13 +638,13 @@
   "steps": {
    "listings": 5,
    "popular": 42,
-   "title": "Các Nữ Anh Hùng Bị Tôi Đánh Bại Dần Trở Nên Ám Ảnh",
-   "chapters": 21,
-   "textLen": 81
+   "title": "Sắp thi đại học, hệ thống ly hôn nghịch tập tới rồi",
+   "chapters": 800,
+   "textLen": 7017
   },
   "type": "novel",
   "requests": 3,
-  "ms": 923
+  "ms": 1450
  },
  {
   "id": "lnkuro",
@@ -658,27 +652,27 @@
   "steps": {
    "listings": 3,
    "popular": 24,
-   "title": "Khách Sạn Chúng Tôi Vẫn Mở Cửa Bình Thường",
-   "chapters": 300,
-   "textLen": 20398
+   "title": "Bị Hiểu Nhầm Là Cao Thủ Đeo Mặt Nạ",
+   "chapters": 142,
+   "textLen": 35782
   },
   "type": "novel",
   "requests": 3,
-  "ms": 973
+  "ms": 1497
  },
  {
   "id": "lofter",
   "ok": true,
   "steps": {
    "listings": 10,
-   "popular": 23,
-   "title": "没钱修什么仙？",
-   "chapters": 1099,
-   "textLen": 1834
+   "popular": 10,
+   "title": "人在美洲，从保安到使命召唤",
+   "chapters": 295,
+   "textLen": 1085
   },
   "type": "novel",
-  "requests": 4,
-  "ms": 3113
+  "requests": 3,
+  "ms": 5930
  },
  {
   "id": "lohi",
@@ -688,7 +682,7 @@
   },
   "type": "novel",
   "error": "browse: ĐĂNG NHẬP: https://lohi2.com (Next.js SPA) yêu cầu đăng nhập — API api.lohi2.com/novel trả HTTP 403 authentication_required.",
-  "ms": 18
+  "ms": 17
  },
  {
   "id": "loppytoon",
@@ -698,7 +692,7 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://loppytoon.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 299
+  "ms": 300
  },
  {
   "id": "luottruyen",
@@ -706,13 +700,13 @@
   "steps": {
    "listings": 3,
    "popular": 20,
-   "title": "Taidana Akuhazukashime Kizoku Ni Tensei Shita Ore, Scenario Wo Bukkowashitara Kikaku Gai No Maryoku De Saikyou Ni Natta",
-   "chapters": 29,
-   "pages": 56
+   "title": "Merry Psycho",
+   "chapters": 165,
+   "pages": 48
   },
   "type": "comic",
   "requests": 3,
-  "ms": 1598
+  "ms": 5013
  },
  {
   "id": "luvevaland",
@@ -721,8 +715,8 @@
    "listings": 3
   },
   "type": "novel",
-  "error": "CLOUDFLARE: trang https://luvevalandn2.co yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 382
+  "error": "HTTP 403 https://luvevalandn2.co/danh-sach/moi-dang",
+  "ms": 1973
  },
  {
   "id": "mangadex",
@@ -736,7 +730,7 @@
   },
   "type": "comic",
   "requests": 4,
-  "ms": 872
+  "ms": 2989
  },
  {
   "id": "mangadm",
@@ -750,7 +744,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 890
+  "ms": 5603
  },
  {
   "id": "manhwabuddy",
@@ -758,27 +752,24 @@
   "steps": {
    "listings": 1,
    "popular": 24,
-   "title": "Wireless Onahole Raw",
-   "chapters": 139,
-   "pages": 59
+   "title": "I’m a Vampire",
+   "chapters": 57,
+   "pages": 18
   },
   "type": "comic",
   "requests": 3,
-  "ms": 2276
+  "ms": 5034
  },
  {
   "id": "mattreadingtranslations",
-  "ok": true,
+  "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 8,
-   "title": "I Became the Tyrant of a Defense Game",
-   "chapters": 885,
-   "textLen": 10281
+   "popular": 8
   },
   "type": "novel",
-  "requests": 91,
-  "ms": 6673
+  "error": "KẾT NỐI: không tới được https://mattreadingtranslations.com. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
+  "ms": 28772
  },
  {
   "id": "medoctruyen",
@@ -786,13 +777,13 @@
   "steps": {
    "listings": 3,
    "popular": 20,
-   "title": "Ràng Buộc Quốc Gia, Tôi Giao Nộp Giới Tu Tiên",
-   "chapters": 1000,
-   "textLen": 588
+   "title": "Ta Là Hậu Duệ Trung Liệt, Đoạt Ngôi Của Ngươi Thì Đã Sao?",
+   "chapters": 991,
+   "textLen": 530
   },
   "type": "novel",
   "requests": 13,
-  "ms": 2501
+  "ms": 5460
  },
  {
   "id": "metruyenchu",
@@ -801,12 +792,12 @@
    "listings": 3,
    "popular": 20,
    "title": "Con Rể Quyền Quý (FULL)",
-   "chapters": 1400,
+   "chapters": 1700,
    "textLen": 8712
   },
   "type": "novel",
-  "requests": 16,
-  "ms": 54796
+  "requests": 19,
+  "ms": 50986
  },
  {
   "id": "metruyencv",
@@ -816,7 +807,7 @@
   },
   "type": "novel",
   "error": "book: empty result",
-  "ms": 10508
+  "ms": 5676
  },
  {
   "id": "mimimoe",
@@ -826,7 +817,7 @@
   },
   "type": "comic",
   "error": "CLOUDFLARE: trang https://mimihentai.moe yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 269
+  "ms": 1295
  },
  {
   "id": "minotruyen",
@@ -836,20 +827,20 @@
   },
   "type": "novel",
   "error": "browse: BẢO VỆ: https://minotruyenv6.xyz là Next.js SPA mã hoá nội dung chương thành ảnh PNG 69×69 (không giải mã). Không hỗ trợ đọc tự động.",
-  "ms": 22
+  "ms": 524
  },
  {
   "id": "mintteanovel",
   "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 35,
-   "title": "Topaz Của Hoàng Đế",
+   "popular": 38,
+   "title": "Cậu Bị Điên À?",
    "chapters": 28
   },
   "type": "novel",
   "error": "chap: ĐĂNG NHẬP: Chương này bị khoá trên mintteanovel.com. Vui lòng mở nguồn bằng WebView trong ứng dụng, đăng nhập rồi tải lại.",
-  "ms": 1161
+  "ms": 1149
  },
  {
   "id": "misskon",
@@ -857,26 +848,26 @@
   "steps": {
    "listings": 1,
    "popular": 20,
-   "title": "Yeha (예하): First Night (272 photos + 2 videos)",
+   "title": "Yeha (예하): 🫧 Bubble 🫧 (137 photos + 5 videos)",
    "chapters": 1,
-   "pages": 23
+   "pages": 36
   },
   "type": "comic",
-  "requests": 3,
-  "ms": 1956
+  "requests": 4,
+  "ms": 4269
  },
  {
   "id": "moetruyen",
   "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 80,
-   "title": "Khúc nhạc hân hoan",
-   "chapters": 10
+   "popular": 83,
+   "title": "Cuộc Chiến Sành Ăn - Gourmet Glutton",
+   "chapters": 14
   },
   "type": "comic",
-  "error": "CLOUDFLARE: MoeTruyen bảo vệ ảnh chương bằng canvas mã hoá (page-access). Mở chương bằng WebView trong ứng dụng để xem.",
-  "ms": 957
+  "error": "BẢO VỆ: MoeTruyen bảo vệ ảnh chương bằng canvas mã hoá (page-access). Mở chương bằng WebView trong ứng dụng để xem.",
+  "ms": 2720
  },
  {
   "id": "monkeyd",
@@ -884,13 +875,13 @@
   "steps": {
    "listings": 2,
    "popular": 24,
-   "title": "TUYẾT Ở DƯƠNG QUAN",
-   "chapters": 17,
-   "textLen": 8093
+   "title": "Thanh Xuân Dừng Lại Ở Mùa Đông Ấy",
+   "chapters": 7,
+   "textLen": 5563
   },
   "type": "novel",
   "requests": 3,
-  "ms": 807
+  "ms": 2900
  },
  {
   "id": "mottruyen",
@@ -898,27 +889,23 @@
   "steps": {
    "listings": 9,
    "popular": 20,
-   "title": "Nồi Sắt Hầm Thiên Kiếp",
-   "chapters": 47,
-   "textLen": 11538
+   "title": "Toàn Giới Giải Trí Đều Nghe Thấy Tiếng Lòng Phát Điên Của Tôi",
+   "chapters": 246,
+   "textLen": 3622
   },
   "type": "novel",
   "requests": 4,
-  "ms": 4962
+  "ms": 5328
  },
  {
   "id": "moyuemacduyet",
-  "ok": true,
+  "ok": false,
   "steps": {
-   "listings": 7,
-   "popular": 24,
-   "title": "天渊",
-   "chapters": 3166,
-   "textLen": 3050
+   "listings": 7
   },
   "type": "novel",
-  "requests": 4,
-  "ms": 18952
+  "error": "KẾT NỐI: không tới được https://moyue.app. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
+  "ms": 10971
  },
  {
   "id": "mtc",
@@ -928,7 +915,7 @@
   },
   "type": "novel",
   "error": "book: empty result",
-  "ms": 22529
+  "ms": 13695
  },
  {
   "id": "myreadingmanga",
@@ -938,7 +925,7 @@
   },
   "type": "comic",
   "error": "CLOUDFLARE: trang https://myreadingmanga.info yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 167
+  "ms": 569
  },
  {
   "id": "navyteamcomic",
@@ -946,13 +933,13 @@
   "steps": {
    "listings": 4,
    "popular": 30,
-   "title": "Lời Nói Dối Màu Xanh",
-   "chapters": 26,
-   "pages": 9
+   "title": "New Turn",
+   "chapters": 5,
+   "pages": 13
   },
   "type": "comic",
   "requests": 3,
-  "ms": 1201
+  "ms": 1796
  },
  {
   "id": "navyteamnovel",
@@ -960,13 +947,13 @@
   "steps": {
    "listings": 1,
    "popular": 30,
-   "title": "Omega Của Anh Em Công Tước",
-   "chapters": 5,
-   "textLen": 18192
+   "title": "Không Có Thiên Đường",
+   "chapters": 25,
+   "textLen": 16822
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1125
+  "ms": 1881
  },
  {
   "id": "nettruyen",
@@ -976,7 +963,7 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://nettruyen.com.vn. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 164
+  "ms": 175
  },
  {
   "id": "nettruyen18",
@@ -984,13 +971,13 @@
   "steps": {
    "listings": 4,
    "popular": 36,
-   "title": "MỘT ĐÊM BỆNH KIỀU ĐỘT NHIÊN",
-   "chapters": 150,
-   "pages": 75
+   "title": "Làm Nông Trong Tòa Tháp Thử Thách",
+   "chapters": 71,
+   "pages": 190
   },
   "type": "comic",
   "requests": 4,
-  "ms": 1286
+  "ms": 1867
  },
  {
   "id": "nettruyenviet",
@@ -998,27 +985,27 @@
   "steps": {
    "listings": 4,
    "popular": 36,
-   "title": "Tôi Cứ Ngỡ Mình Là Nhân Vật Chính",
-   "chapters": 96,
-   "pages": 104
+   "title": "Làm Nông Trong Tòa Tháp Thử Thách",
+   "chapters": 85,
+   "pages": 190
   },
   "type": "comic",
   "requests": 4,
-  "ms": 1257
+  "ms": 2226
  },
  {
   "id": "nettruyenz",
   "ok": true,
   "steps": {
-   "listings": 4,
+   "listings": 5,
    "popular": 36,
-   "title": "MỘT ĐÊM BỆNH KIỀU ĐỘT NHIÊN",
-   "chapters": 150,
-   "pages": 75
+   "title": "Làm Nông Trong Tòa Tháp Thử Thách",
+   "chapters": 25,
+   "pages": 190
   },
   "type": "comic",
   "requests": 4,
-  "ms": 668
+  "ms": 1367
  },
  {
   "id": "novelfullnet",
@@ -1028,20 +1015,21 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://novelfull.net yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 409
+  "ms": 728
  },
  {
   "id": "novelnext",
-  "ok": false,
+  "ok": true,
   "steps": {
    "listings": 4,
-   "popular": 23,
-   "title": "Conquest of Taboo and Debauchery",
-   "chapters": 211
+   "popular": 29,
+   "title": "Call of the Heroes of Chaos in Another World",
+   "chapters": 2734,
+   "textLen": 8663
   },
   "type": "novel",
-  "error": "CLOUDFLARE: trang https://novelnext.me yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 925
+  "requests": 3,
+  "ms": 1493
  },
  {
   "id": "novelphoenix",
@@ -1049,13 +1037,13 @@
   "steps": {
    "listings": 3,
    "popular": 20,
-   "title": "One Punch Man: Living Next Door to Saitama",
+   "title": "In One Piece As Garp’s Father",
    "chapters": 100,
-   "textLen": 7938
+   "textLen": 7983
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1621
+  "ms": 2302
  },
  {
   "id": "novelpiaglobal",
@@ -1063,13 +1051,13 @@
   "steps": {
    "listings": 1,
    "popular": 200,
-   "title": "I Dumped the Heroine",
-   "chapters": 97,
-   "textLen": 9020
+   "title": "The Romcom’s Comic Relief Is Surprisingly Popular",
+   "chapters": 100,
+   "textLen": 10752
   },
   "type": "novel",
   "requests": 8,
-  "ms": 4875
+  "ms": 5425
  },
  {
   "id": "piaotia",
@@ -1083,7 +1071,7 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1500
+  "ms": 2086
  },
  {
   "id": "piaotianapp",
@@ -1091,13 +1079,13 @@
   "steps": {
    "listings": 1,
    "popular": 30,
-   "title": "龍王令",
-   "chapters": 7496,
-   "textLen": 13845
+   "title": "全民：拒絕轉職SSS級亡靈天災，獻祭成神",
+   "chapters": 2382,
+   "textLen": 19460
   },
   "type": "novel",
   "requests": 17,
-  "ms": 2335
+  "ms": 3724
  },
  {
   "id": "po18",
@@ -1106,8 +1094,8 @@
    "listings": 2
   },
   "type": "novel",
-  "error": "gen2: Bạn phải xác minh trên 18 tuổi/đăng nhập ở website này để có thể đọc.",
-  "ms": 888
+  "error": "gen2: ĐĂNG NHẬP: trang www.po18.tw đang tạm ngưng bảo trì hệ thống (POPO).",
+  "ms": 576
  },
  {
   "id": "po18sm",
@@ -1121,13 +1109,13 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 3785
+  "ms": 3754
  },
  {
   "id": "qimao",
   "ok": true,
   "steps": {
-   "listings": 4,
+   "listings": 5,
    "popular": 15,
    "title": "我的少年班",
    "chapters": 211,
@@ -1135,7 +1123,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 6316
+  "ms": 8606
  },
  {
   "id": "qmbook",
@@ -1144,12 +1132,12 @@
    "listings": 10,
    "popular": 150,
    "title": "万相之王",
-   "chapters": 1849,
+   "chapters": 1851,
    "textLen": 5502
   },
   "type": "novel",
   "requests": 4,
-  "ms": 1052
+  "ms": 1495
  },
  {
   "id": "quanben",
@@ -1163,17 +1151,21 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 7678
+  "ms": 5277
  },
  {
   "id": "quanwenyuedu",
-  "ok": false,
+  "ok": true,
   "steps": {
-   "listings": 1
+   "listings": 12,
+   "popular": 24,
+   "title": "傲世丹神",
+   "chapters": 3799,
+   "textLen": 3304
   },
   "type": "novel",
-  "error": "KẾT NỐI: không tới được https://www.quanwenyuedu.io. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 6073
+  "requests": 4,
+  "ms": 7761
  },
  {
   "id": "quykiep",
@@ -1183,7 +1175,7 @@
   },
   "type": "novel",
   "error": "gen: BẢO VỆ: quykiep.com đã đổi cấu trúc sang danh mục sách/truyện tranh (/sach/, /truyen-tranh/); các đường dẫn truyện chữ (/truyen-dich-ds, /the-loai, /api/book-search) đều trả HTTP 404.",
-  "ms": 16
+  "ms": 87
  },
  {
   "id": "roadsteam",
@@ -1191,13 +1183,13 @@
   "steps": {
    "listings": 4,
    "popular": 10,
-   "title": "VẬN MAY NHẤT ĐỜI",
-   "chapters": 76,
-   "pages": 13
+   "title": "SINH MÈO CON CHO TÔI ĐI",
+   "chapters": 47,
+   "pages": 34
   },
   "type": "comic",
   "requests": 3,
-  "ms": 1675
+  "ms": 2380
  },
  {
   "id": "sayhentai",
@@ -1207,7 +1199,7 @@
   },
   "type": "comic",
   "error": "CLOUDFLARE: trang https://sayhentai.cx yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 187
+  "ms": 309
  },
  {
   "id": "shinigamilnteam",
@@ -1221,21 +1213,21 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1992
+  "ms": 2214
  },
  {
   "id": "shubenshu",
   "ok": true,
   "steps": {
    "listings": 11,
-   "popular": 70,
-   "title": "夜无疆",
-   "chapters": 894,
-   "textLen": 1264
+   "popular": 41,
+   "title": "两界：苟在武道乱世证果位",
+   "chapters": 104,
+   "textLen": 1474
   },
   "type": "novel",
   "requests": 4,
-  "ms": 3556
+  "ms": 3662
  },
  {
   "id": "sitruyencv",
@@ -1245,11 +1237,11 @@
    "popular": 20,
    "title": "Đăng TikTok Tiên Giới, Lão Tổ Thánh Địa Phá Phòng [Dịch]",
    "chapters": 3832,
-   "textLen": 4286
+   "textLen": 4292
   },
   "type": "novel",
   "requests": 42,
-  "ms": 11994
+  "ms": 8289
  },
  {
   "id": "snapd",
@@ -1258,12 +1250,12 @@
    "listings": 10,
    "popular": 124,
    "title": "万相之王",
-   "chapters": 1849,
+   "chapters": 1851,
    "textLen": 5502
   },
   "type": "novel",
   "requests": 4,
-  "ms": 424
+  "ms": 452
  },
  {
   "id": "sobqg",
@@ -1277,7 +1269,7 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 991
+  "ms": 993
  },
  {
   "id": "sohu",
@@ -1285,13 +1277,13 @@
   "steps": {
    "listings": 1,
    "popular": 133,
-   "title": "疑遭霸凌跳楼女员工同事发声",
+   "title": "明年，冰箱、电视、手机、燃油车等退出国补",
    "chapters": 1,
-   "textLen": 522
+   "textLen": 452
   },
   "type": "novel",
   "requests": 2,
-  "ms": 1413
+  "ms": 1073
  },
  {
   "id": "soixamfanqie",
@@ -1301,7 +1293,7 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://api.langge.cf. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 411
+  "ms": 190
  },
  {
   "id": "sonako",
@@ -1311,20 +1303,20 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://sonako.fandom.com yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 287
+  "ms": 251
  },
  {
   "id": "stvappvi",
   "ok": false,
   "steps": {
    "listings": 1,
-   "popular": 58,
-   "title": "Cẩu tại võ hiệp trò chơi tu tiên",
-   "chapters": 60
+   "popular": 61,
+   "title": "Hội ngân sách, nhưng mà toàn viên tai nạn tính thế giới Chat group",
+   "chapters": 34
   },
   "type": "novel",
   "error": "chap: XÁC MINH: Trang Sáng Tác Việt (https://sangtacviet.com) yêu cầu xác minh JavaScript/cookie chống bot (mã 7). Không vượt bảo vệ; mở chương bằng WebView trong ứng dụng.",
-  "ms": 670
+  "ms": 699
  },
  {
   "id": "sudugu",
@@ -1332,13 +1324,13 @@
   "steps": {
    "listings": 10,
    "popular": 10,
-   "title": "我的女友是收容物",
-   "chapters": 149,
-   "textLen": 998
+   "title": "这个美食家以时间为食",
+   "chapters": 401,
+   "textLen": 864
   },
   "type": "novel",
   "requests": 3,
-  "ms": 2282
+  "ms": 3447
  },
  {
   "id": "sweetastes",
@@ -1348,11 +1340,11 @@
    "popular": 19,
    "title": "于青萍之末",
    "chapters": 6,
-   "textLen": 1920
+   "textLen": 1886
   },
   "type": "novel",
   "requests": 6,
-  "ms": 1645
+  "ms": 2017
  },
  {
   "id": "syosetu",
@@ -1360,13 +1352,13 @@
   "steps": {
    "listings": 3,
    "popular": 50,
-   "title": "ハズレの花嫁と笑われたので、番契約を断りました。",
+   "title": "「お母様を泣かせないで！」と叫んだ幼子令嬢は、王国で一番恐ろしいお祖父様を味方につけました。",
    "chapters": 1,
-   "textLen": 6354
+   "textLen": 9458
   },
   "type": "novel",
   "requests": 2,
-  "ms": 1813
+  "ms": 3274
  },
  {
   "id": "syosetur18",
@@ -1374,13 +1366,13 @@
   "steps": {
    "listings": 3,
    "popular": 300,
-   "title": "業界を追放された元AD、借金１千万円で同人AVメーカーを幼馴染と立ち上げる〜社長 兼 男優として、訳あり美女たちと業界の頂点へ成り上がる〜（エッチなイラストあり）",
-   "chapters": 4,
-   "textLen": 4985
+   "title": "幼馴染みで世界級トップモデルのじっとりマゾ美少女と、世界規模の超人気トップアイドルの隠れマゾ美少女を、凡庸なあなたがラッキーから手に入れて両方ハメ潰してお嫁さんにしちゃうだけの話",
+   "chapters": 3,
+   "textLen": 26916
   },
   "type": "novel",
   "requests": 3,
-  "ms": 2853
+  "ms": 3751
  },
  {
   "id": "taonovel",
@@ -1390,21 +1382,21 @@
   },
   "type": "novel",
   "error": "browse: API: máy chủ https://tybook.taoyuewenhua.net yêu cầu app id/token (errcode 202: Empty app id), không đọc công khai được.",
-  "ms": 20
+  "ms": 22
  },
  {
   "id": "thegioitruyen",
   "ok": true,
   "steps": {
    "listings": 1,
-   "popular": 75,
-   "title": "Võng Du: Ta Có Thể Tiến Hóa Tất Cả (Bản Mới)",
-   "chapters": 46,
-   "pages": 65
+   "popular": 28,
+   "title": "Phải Lòng Oan Gia",
+   "chapters": 73,
+   "pages": 55
   },
   "type": "comic",
   "requests": 3,
-  "ms": 3093
+  "ms": 2230
  },
  {
   "id": "tiemtruyenchu",
@@ -1414,21 +1406,21 @@
   },
   "type": "novel",
   "error": "gen: ĐĂNG NHẬP: tiemtruyenchu.cloud chuyển hướng sang /login (trang riêng tư, không đọc công khai được). Bản cũ chỉ là trang demo kychitoge.pages.dev.",
-  "ms": 18
+  "ms": 74
  },
  {
   "id": "tinhlinh",
   "ok": true,
   "steps": {
    "listings": 1,
-   "popular": 11,
+   "popular": 24,
    "title": "Thỉnh nam xứng hưởng thụ nhân sinh [ xuyên nhanh ]",
    "chapters": 972,
    "textLen": 12129
   },
   "type": "novel",
   "requests": 3,
-  "ms": 2020
+  "ms": 7586
  },
  {
   "id": "truyenc",
@@ -1442,7 +1434,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 734
+  "ms": 391
  },
  {
   "id": "truyenchu",
@@ -1452,7 +1444,7 @@
   },
   "type": "novel",
   "error": "homecontent: Không tải được trang https://truyenchu.net/truyen/",
-  "ms": 835
+  "ms": 1038
  },
  {
   "id": "truyencv",
@@ -1463,7 +1455,7 @@
   },
   "type": "novel",
   "error": "empty list",
-  "ms": 3202
+  "ms": 2887
  },
  {
   "id": "truyencvio",
@@ -1471,13 +1463,13 @@
   "steps": {
    "listings": 2,
    "popular": 26,
-   "title": "Củi Mục Ta, Đột Nhiên Có Ức Vạn Năm Tu Vi",
-   "chapters": 730,
-   "textLen": 8066
+   "title": "Vừa Thành Trữ Quân, Phế Thái Tử Nghịch Tập Hệ Thống Cái Gì Quỷ",
+   "chapters": 451,
+   "textLen": 9226
   },
   "type": "novel",
-  "requests": 21,
-  "ms": 3030
+  "requests": 16,
+  "ms": 2579
  },
  {
   "id": "truyendichai",
@@ -1486,12 +1478,12 @@
    "listings": 6,
    "popular": 20,
    "title": "Tụ Bảo Tiên Bồn",
-   "chapters": 2498,
+   "chapters": 2510,
    "textLen": 8475
   },
   "type": "novel",
-  "requests": 52,
-  "ms": 8853
+  "requests": 53,
+  "ms": 12978
  },
  {
   "id": "truyendichain",
@@ -1505,7 +1497,7 @@
   },
   "type": "novel",
   "requests": 4,
-  "ms": 2977
+  "ms": 18912
  },
  {
   "id": "truyenfull",
@@ -1513,13 +1505,13 @@
   "steps": {
    "listings": 15,
    "popular": 27,
-   "title": "Năm Đại Hạn Gian Nan, Bé Gái Có Không Gian Nuôi Sống Cả Gia Tộc",
-   "chapters": 216,
-   "textLen": 8781
+   "title": "Chưa Kịp Đón Gió Đông - Bát Nguyệt Vu Hạ",
+   "chapters": 135,
+   "textLen": 20308
   },
   "type": "novel",
-  "requests": 8,
-  "ms": 2019
+  "requests": 6,
+  "ms": 2420
  },
  {
   "id": "truyenfulln",
@@ -1527,27 +1519,27 @@
   "steps": {
    "listings": 15,
    "popular": 27,
-   "title": "Năm Đại Hạn Gian Nan, Bé Gái Có Không Gian Nuôi Sống Cả Gia Tộc",
-   "chapters": 216,
-   "textLen": 8781
+   "title": "Chưa Kịp Đón Gió Đông - Bát Nguyệt Vu Hạ",
+   "chapters": 135,
+   "textLen": 20308
   },
   "type": "novel",
-  "requests": 8,
-  "ms": 1818
+  "requests": 6,
+  "ms": 1600
  },
  {
   "id": "truyengg",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 92,
-   "title": "Onepunch Man - Anh Hùng Saitama",
-   "chapters": 452,
-   "pages": 21
+   "listings": 2,
+   "popular": 42,
+   "title": "Làm Nông Trong Tòa Tháp Thử Thách",
+   "chapters": 90,
+   "pages": 90
   },
   "type": "comic",
   "requests": 3,
-  "ms": 2055
+  "ms": 3668
  },
  {
   "id": "truyenh",
@@ -1555,12 +1547,12 @@
   "steps": {
    "listings": 1,
    "popular": 30,
-   "title": "ta hiền thê lương mẫu",
-   "chapters": 13
+   "title": "hồn xuyên ngân Pháp Vương , thay đổi MVP vận mệnh tiếp đó chinh phục quần phương",
+   "chapters": 28
   },
   "type": "novel",
   "error": "chap: CLOUDFLARE: Trang TruyenH yêu cầu xác minh Turnstile. Mở chương bằng WebView trong ứng dụng để tiếp tục đọc.",
-  "ms": 1771
+  "ms": 1927
  },
  {
   "id": "truyenmoi",
@@ -1568,13 +1560,13 @@
   "steps": {
    "listings": 5,
    "popular": 21,
-   "title": "Người Dấu Yêu",
+   "title": "Thập Niên 70: Xuyên Thành Chị Gái Phúc Đoàn",
    "chapters": 21,
-   "textLen": 4272
+   "textLen": 3339
   },
   "type": "novel",
   "requests": 3,
-  "ms": 699
+  "ms": 1040
  },
  {
   "id": "truyenmoikk",
@@ -1588,17 +1580,16 @@
  },
  {
   "id": "truyennet",
-  "ok": true,
+  "ok": false,
   "steps": {
    "listings": 3,
-   "popular": 20,
-   "title": "Biện Kinh Có Một Nữ Tác Giả",
-   "chapters": 332,
-   "textLen": 2939
+   "popular": 29,
+   "title": "Đạo Giới Thiên Hạ (FULL)",
+   "chapters": 1100
   },
   "type": "novel",
-  "requests": 6,
-  "ms": 1825
+  "error": "chap: Không tải được nội dung chương (HTTP 429) tại https://truyennet.org/dao-gioi-thien-ha-full/chuong-01-f51TP0J_V2Ao",
+  "ms": 15971
  },
  {
   "id": "truyenqq",
@@ -1607,26 +1598,26 @@
    "listings": 8,
    "popular": 42,
    "title": "Võ Luyện Đỉnh Phong",
-   "chapters": 3898,
+   "chapters": 3883,
    "pages": 17
   },
   "type": "comic",
   "requests": 3,
-  "ms": 3601
+  "ms": 5599
  },
  {
   "id": "truyenqqc",
   "ok": true,
   "steps": {
-   "listings": 1,
+   "listings": 3,
    "popular": 20,
-   "title": "Nữ Thần Tạo Vương",
-   "chapters": 15,
-   "pages": 33
+   "title": "Danshi Koukousei, Otome Game No Akuyaku Reijou Ni Tensei Suru.",
+   "chapters": 4,
+   "pages": 26
   },
   "type": "comic",
   "requests": 3,
-  "ms": 1302
+  "ms": 1183
  },
  {
   "id": "truyentranhdammyy",
@@ -1634,13 +1625,13 @@
   "steps": {
    "listings": 4,
    "popular": 12,
-   "title": "Cả Vũ Trụ Đều Muốn Dính Lấy Tôi",
-   "chapters": 31,
-   "pages": 8
+   "title": "Tinh Vệ",
+   "chapters": 79,
+   "pages": 4
   },
   "type": "comic",
   "requests": 5,
-  "ms": 3177
+  "ms": 8928
  },
  {
   "id": "truyenzhihutonghop",
@@ -1654,7 +1645,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 2221
+  "ms": 4951
  },
  {
   "id": "tutienpro",
@@ -1666,8 +1657,8 @@
    "chapters": 13
   },
   "type": "novel",
-  "error": "chap: Chương này bị khoá trên tutien.pro (cần đăng nhập / mở khoá bằng vé).",
-  "ms": 1649
+  "error": "chap: ĐĂNG NHẬP: Chương này bị khoá trên tutien.pro (cần đăng nhập / mở khoá bằng vé).",
+  "ms": 1157
  },
  {
   "id": "tvkh",
@@ -1681,7 +1672,7 @@
   },
   "type": "comic",
   "requests": 4,
-  "ms": 1441
+  "ms": 7579
  },
  {
   "id": "ungtycomics",
@@ -1689,13 +1680,13 @@
   "steps": {
    "listings": 4,
    "popular": 36,
-   "title": "Tử Thần Phiêu Nguyệt",
-   "chapters": 150,
-   "pages": 34
+   "title": "Nhân Tiện Thì, Đi Ăn Ở Nhà Hàng Trung Hoa Có Tính Là Đi Hẹn Hò Không Ta?",
+   "chapters": 1,
+   "pages": 8
   },
   "type": "comic",
   "requests": 4,
-  "ms": 2277
+  "ms": 6944
  },
  {
   "id": "uukanshu",
@@ -1705,7 +1696,7 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://uukanshu.cc yêu cầu xác minh. Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.",
-  "ms": 327
+  "ms": 981
  },
  {
   "id": "valvrareteam",
@@ -1713,13 +1704,13 @@
   "steps": {
    "listings": 3,
    "popular": 20,
-   "title": "The Mortal",
-   "chapters": 12,
-   "textLen": 1769
+   "title": "Trọng Sinh Tu Tiên Đời Thường",
+   "chapters": 403,
+   "textLen": 9851
   },
   "type": "novel",
   "requests": 3,
-  "ms": 7334
+  "ms": 9151
  },
  {
   "id": "viblo",
@@ -1733,7 +1724,7 @@
   },
   "type": "novel",
   "requests": 2,
-  "ms": 1311
+  "ms": 9744
  },
  {
   "id": "vietnamthuquan",
@@ -1743,21 +1734,21 @@
   },
   "type": "novel",
   "error": "KẾT NỐI: không tới được https://vnthuquan.org. Kiểm tra mạng hoặc DNS, hoặc đổi tên miền trong cài đặt nguồn. (HTTP 0)",
-  "ms": 10769
+  "ms": 1712
  },
  {
   "id": "vinahentai",
   "ok": true,
   "steps": {
    "listings": 1,
-   "popular": 45,
-   "title": "Tôi phải thụ thai em gái để rời khỏi hòn đảo này",
-   "chapters": 3,
+   "popular": 40,
+   "title": "Terminator",
+   "chapters": 8,
    "pages": 3
   },
   "type": "comic",
   "requests": 3,
-  "ms": 710
+  "ms": 8637
  },
  {
   "id": "vipbachngocsach",
@@ -1767,7 +1758,7 @@
   },
   "type": "novel",
   "error": "source: KẾT NỐI: Không kết nối được máy chủ BNSVIP (https://be-app-vip.com, HTTP 0) — máy chủ/tên miền hiện ngừng hoạt động.",
-  "ms": 459
+  "ms": 2157
  },
  {
   "id": "vivutruyencom",
@@ -1781,7 +1772,7 @@
   },
   "type": "novel",
   "requests": 3,
-  "ms": 1312
+  "ms": 8370
  },
  {
   "id": "wattpad",
@@ -1791,7 +1782,7 @@
   },
   "type": "novel",
   "error": "homecontent: KẾT NỐI: không tới được wattpad.com (bị chặn tại Việt Nam — cần bật VPN rồi thử lại).",
-  "ms": 21913
+  "ms": 25515
  },
  {
   "id": "webtoonscan",
@@ -1799,13 +1790,13 @@
   "steps": {
    "listings": 3,
    "popular": 18,
-   "title": "My Dad’s Friend, Who I Thought Was a Gentleman Raw",
-   "chapters": 25,
-   "pages": 42
+   "title": "[MOTION] The Delinquent Girl (Uncensored)",
+   "chapters": 42,
+   "pages": 56
   },
   "type": "comic",
   "requests": 4,
-  "ms": 2169
+  "ms": 7771
  },
  {
   "id": "webtruyenchu",
@@ -1814,12 +1805,12 @@
    "listings": 2,
    "popular": 24,
    "title": "Tiên Toái Hư Không",
-   "chapters": 56,
-   "textLen": 13195
+   "chapters": 1370,
+   "textLen": 8659
   },
   "type": "novel",
-  "requests": 3,
-  "ms": 1878
+  "requests": 10,
+  "ms": 9269
  },
  {
   "id": "webtruyendich",
@@ -1829,21 +1820,21 @@
   },
   "type": "novel",
   "error": "gen: KẾT NỐI: không tới được https://webtruyendich.com (HTTP 0). Có thể bị chặn mạng/tên miền không phản hồi.",
-  "ms": 10329
+  "ms": 708
  },
  {
   "id": "weebcentral",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 44,
-   "title": "Kingdom",
-   "chapters": 902,
-   "pages": 58
+   "listings": 2,
+   "popular": 32,
+   "title": "I Am the Fated Villain",
+   "chapters": 380,
+   "pages": 53
   },
   "type": "comic",
   "requests": 4,
-  "ms": 2437
+  "ms": 6189
  },
  {
   "id": "weibo",
@@ -1853,7 +1844,7 @@
   },
   "type": "novel",
   "error": "ĐĂNG NHẬP: trang https://m.weibo.cn yêu cầu xác minh khách truy cập / đăng nhập Sina Weibo. Mở nguồn bằng WebView trong ứng dụng.",
-  "ms": 2095
+  "ms": 3660
  },
  {
   "id": "wikidich",
@@ -1861,13 +1852,13 @@
   "steps": {
    "listings": 2,
    "popular": 47,
-   "title": "Mạt thế bạo lực huấn dưỡng thủ tục / Mạt thế ác độc tiểu cẩu bị cưỡng chế ái / Chó điên một nhe răng, túng cẩu liền dọa khóc",
-   "chapters": 326,
-   "textLen": 10011
+   "title": "Xuyên thành ác độc nữ xứng, ta chỉ cầu chết độn về nhà",
+   "chapters": 161,
+   "textLen": 7939
   },
   "type": "novel",
-  "requests": 7,
-  "ms": 1376
+  "requests": 5,
+  "ms": 5359
  },
  {
   "id": "wodeshucheng5",
@@ -1877,21 +1868,21 @@
   },
   "type": "novel",
   "error": "CLOUDFLARE: trang https://www.wodeshucheng5.com yêu cầu xác minh CAPTCHA. Mở nguồn bằng WebView trong ứng dụng, hoàn tất xác minh rồi tải lại.",
-  "ms": 4489
+  "ms": 4410
  },
  {
   "id": "xbanxiarepoduongden",
   "ok": true,
   "steps": {
-   "listings": 1,
-   "popular": 6,
-   "title": "嫁給殘疾皇子後",
-   "chapters": 165,
-   "textLen": 1071
+   "listings": 7,
+   "popular": 30,
+   "title": "荒年亂世：別人啃樹皮我天天吃肉",
+   "chapters": 204,
+   "textLen": 2870
   },
   "type": "novel",
   "requests": 3,
-  "ms": 5708
+  "ms": 3321
  },
  {
   "id": "xianqihaotiamiapp",
@@ -1900,12 +1891,12 @@
    "listings": 9,
    "popular": 30,
    "title": "叶辰孙怡夏若雪",
-   "chapters": 13031,
+   "chapters": 13035,
    "textLen": 3128
   },
   "type": "novel",
   "requests": 3,
-  "ms": 12971
+  "ms": 14775
  },
  {
   "id": "xsw",
@@ -1914,12 +1905,12 @@
    "listings": 5,
    "popular": 12,
    "title": "鬥破蒼穹",
-   "chapters": 500,
+   "chapters": 1663,
    "textLen": 2849
   },
   "type": "novel",
-  "requests": 4,
-  "ms": 3125
+  "requests": 7,
+  "ms": 6963
  },
  {
   "id": "xtruyen",
@@ -1927,13 +1918,13 @@
   "steps": {
    "listings": 4,
    "popular": 20,
-   "title": "Mang Giá",
-   "chapters": 30,
-   "textLen": 2084
+   "title": "Phẫn Nộ Tháo Quân Phục, Phó Hoàng Đồ; Bạo Quân Không Chống Đỡ Nổi",
+   "chapters": 287,
+   "textLen": 2128
   },
   "type": "novel",
   "requests": 3,
-  "ms": 874
+  "ms": 1311
  },
  {
   "id": "ypshuobinhluansach",
@@ -1943,6 +1934,6 @@
   },
   "type": "novel",
   "error": "browse: BẢO VỆ: https://www.ypshuo.com (阅评说) là trang đánh giá/xếp hạng sách, không lưu nội dung chương truyện.",
-  "ms": 21
+  "ms": 276
  }
 ]

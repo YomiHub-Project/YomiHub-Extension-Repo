@@ -387,6 +387,7 @@ const STATUS_TAB = {
   hiatus: /tạm\s*(?:ngưng|dừng)|hiatus/i,
 };
 
+const AUTO_BASE_MS = 12 * 3600 * 1000;
 export class VBookEngine {
   constructor(opts) {
     const meta = opts.meta, scripts = opts.scripts, host = opts.host;
@@ -400,7 +401,7 @@ export class VBookEngine {
     // 0.1.0 — automatic mirror fallback (all 9 apps): when a request to the selected domain fails at the network level
     // (DNS, connect timeout, blocked = HTTP 0) or with a Cloudflare 52x / 502-504, the same path is tried on the other
     // known mirrors (plugin.json DOMAIN.values + Excel domains). The first mirror that answers becomes the session's
-    // domain (remembered per source until the user picks another domain), so dead domains no longer break a source.
+    // domain (remembered per source for 12 hours or until the user picks another domain), so dead domains no longer break a source.
     { const env = this.env, f = env.fetch, self = this;
       if (typeof f === 'function' && !f.__kiriAuto) {
         const bad = r => { if (!r || r.status == null) return false; const c = +r.status; return c === 0 || (c >= 520 && c <= 530) || c === 502 || c === 503 || c === 504; };
@@ -413,7 +414,9 @@ export class VBookEngine {
               if (i >= alts.length) return last;
               const a = alts[i++]; let rr;
               try { rr = (f.__raw || f).call(env, a.url, o); } catch (e) { return next(last); }
-              const fin = x => { if (!bad(x)) { self.setAutoBase(a.origin); return x; } return next(x); };
+              // 0.1.5: a mirror counts only when it serves this page. One with another layout answers 404 (or asks for a
+              // check with 403); keeping it broke the source until the settings were changed.
+              const fin = x => { if (x && +x.status >= 200 && +x.status < 400) { self.setAutoBase(a.origin); return x; } return next(last); };
               return rr && typeof rr.then === 'function' ? rr.then(fin, () => next(last)) : fin(rr);
             };
             return next(r);
@@ -448,13 +451,13 @@ export class VBookEngine {
   autoBase() {
     if (this._auto !== undefined) return this._auto;
     let a = null; try { const v = this.host.storageGet && this.host.storageGet('__autoBase__'); if (v) a = JSON.parse(v); } catch (e) { a = null; }
-    this._auto = a && a.from && a.to ? a : null; return this._auto;
+    this._auto = a && a.from && a.to && Date.now() - (+a.at || 0) < AUTO_BASE_MS ? a : null; return this._auto; // 0.1.5: after 12 hours the chosen domain is tried again
   }
   setAutoBase(origin) {
     const ok = v => { v = str(v).trim(); return /^https?:\/\/[^/?#\s]+/i.test(v) ? v : ''; };
     if (ok(this.host.config('DOMAIN_CUSTOM'))) return;
     const picked = this.pickedDomain();
-    this._auto = { from: picked, to: str(origin).replace(/\/+$/, '') };
+    this._auto = { from: picked, to: str(origin).replace(/\/+$/, ''), at: Date.now() };
     try { this.host.storageSet && this.host.storageSet('__autoBase__', JSON.stringify(this._auto)); } catch (e) { }
     try { this.host.log && this.host.log('[YomiHub Ext] ' + picked + ' lỗi mạng → tự chuyển sang ' + this._auto.to); } catch (e) { }
   }
@@ -527,7 +530,7 @@ export class VBookEngine {
     if (this.cache.genres) return this.cache.genres;
     let list = [];
     try { if (this.has('genre')) list = (await this.run('genre')).data || []; } catch (e) { this.host.log && this.host.log('genre: ' + e.message); }
-    list = list.filter(g => g && !MINOR_TAG.test(str(g.title || g.name)));
+    list = list.filter(g => g && g.input && !MINOR_TAG.test(str(g.title || g.name))); // 0.1.5: a genre has an input; items with only a link are videos (YouTube, TikTok, Douyin)
     if (list.length) { this.cache.genres = list; return list; }
     return (this.meta.genres || []).filter(g => !MINOR_TAG.test(str(g.title || g.name))); // 0.1.4: list saved at build time (data/catalog.json)
   }
@@ -559,6 +562,10 @@ export class VBookEngine {
       name: str(it.name).trim(), link: this.canon(abs(it.host || this.base + '/', it.link)), cover: abs(it.host || this.base + '/', it.cover),
       description: str(it.description), tag: str(it.tag),
     })).filter(it => it.name && it.link);
+    // 0.1.5: some sites answer page 2 with page 1 again: stop there instead of repeating the list forever
+    const fp = items.map(x => x.link).join('|');
+    if (page === 1) this.tokens[key + '|first'] = fp;
+    else if (fp && fp === this.tokens[key + '|first']) return { items: [], hasNext: false };
     return { items, hasNext: !!next && items.length > 0 };
   }
   async popular(page) {

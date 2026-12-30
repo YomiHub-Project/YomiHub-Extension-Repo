@@ -8,7 +8,9 @@ try {
 } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[page/{p}/]"
+  "Phim bộ": "/phim-bo/[page/{p}/]",
+  "Phim lẻ": "/phim-le/[page/{p}/]",
+  "Mới cập nhật": "/"
  },
  "search": "/?s={q}[&page={p}]",
  "item": ".movie-poster",

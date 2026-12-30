@@ -33,7 +33,7 @@ var TW = {
     input = String(input || 'live'); var a = TW.after(page);
     if (input.indexOf('game:') === 0) { var g = TW.q('query{game(name:' + TW.s(input.slice(5)) + '){streams(first:30' + a + ')' + TW.STREAM + '}}').game; return TW.streams(g && g.streams); }
     var l = input.indexOf('lang:') === 0 ? input.slice(5).toUpperCase().replace(/[^A-Z_]/g, '') : '';
-    return TW.streams(TW.q('query{streams(first:30' + (l ? ',languages:[' + l + ']' : '') + a + ')' + TW.STREAM + '}').streams);
+    return TW.streams(TW.q('query{streams(first:30' + (l ? ',options:{broadcasterLanguages:[' + l + ']}' : '') + a + ')' + TW.STREAM + '}').streams);
   },
   // usher (HLS) URL; the "p" cache buster is fixed so that recorded test runs can be replayed
   usher: function (path, tok) {

@@ -20,6 +20,7 @@ var G = {
  "d_desc": "div#novelintro || meta[name=Description]@content",
  "ch_list": "a[itemprop=url][href*=\"chapterid=\"]",
  "content": "div.noveltext",
+ "next": "a:contains(下一页), a:contains(下页)",
  "genrePage": "/bookbase_slave.php",
  "genre": "a[href*='bookbase_slave.php?booktype='], a[href*='bookbase_slave.php?endstr=']"
 };

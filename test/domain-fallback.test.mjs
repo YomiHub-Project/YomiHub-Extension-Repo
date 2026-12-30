@@ -44,4 +44,17 @@ let pass = 0;
   assert.equal(base({ DOMAIN: 'https://alt.example' }), 'https://alt.example');
   assert.equal(base({ DOMAIN_CUSTOM: 'https://old.example' }), 'https://old.example'); pass++;
 }
-console.log(`domain-fallback: ${pass}/8 PASS`);
+{ // 9. (0.1.5) a mirror with another layout (404) or a check page (403) is never kept; the first error is returned
+  const h = mkHost(); const req = h.request;
+  h.request = async q => /live|cf52x/.test(q.url) ? (h.calls.push(q.url), { status: /live/.test(q.url) ? 404 : 403, url: q.url, headers: {}, text: '' }) : req(q);
+  const e = new VBookEngine({ meta, scripts: {}, host: h });
+  const r = await e.env.fetch('https://dead1.example/kho-phim'); assert.equal(r.status, 0); assert.equal(e.base, 'https://dead1.example'); assert.equal(h.store.__autoBase__, undefined); pass++;
+}
+{ // 10. (0.1.5) a remembered mirror is dropped after 12 hours, and so is one saved by an older version (no time)
+  for (const at of [Date.now() - 13 * 3600e3, undefined]) {
+    const h = mkHost(); h.store.__autoBase__ = JSON.stringify({ from: 'https://dead1.example', to: 'https://live.example', at });
+    assert.equal(new VBookEngine({ meta, scripts: {}, host: h }).base, 'https://dead1.example');
+  }
+  pass++;
+}
+console.log(`domain-fallback: ${pass}/10 PASS`);

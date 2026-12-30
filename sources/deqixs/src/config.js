@@ -2,7 +2,14 @@ var BASE_URL = "https://www.deqixs.org";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
   "tabs": {
-    "Mới cập nhật": "/[?page={p}]"
+    "玄幻小说": "/sort/1/{p}.html",
+    "仙侠小说": "/sort/2/{p}.html",
+    "都市小说": "/sort/3/{p}.html",
+    "历史小说": "/sort/4/{p}.html",
+    "军事小说": "/sort/5/{p}.html",
+    "科幻小说": "/sort/6/{p}.html",
+    "言情小说": "/sort/7/{p}.html",
+    "Mới cập nhật": "/"
   },
   "search": "/modules/article/search.php?searchkey={q}",
   "item": ".item",

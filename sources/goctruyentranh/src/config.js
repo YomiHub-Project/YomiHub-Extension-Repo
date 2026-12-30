@@ -2,7 +2,8 @@ var BASE_URL = "https://goctruyentranhvui41.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/api/v2/search?searchValue=",
+  "Xem nhiều": "/api/v2/search?orders=viewCount"
  },
  "search": "/tim-kiem?keyword={q}[&page={p}]",
  "item": "div.card.ele-2 > a.card-block.card-flat",

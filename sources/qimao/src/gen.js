@@ -1,9 +1,12 @@
 function execute(url, page) {
     if (!page) page = '1';
-    var cat = '';
-    if (url === '1-a-a') cat = '&category=1';
-    else if (url === '0-a-a') cat = '&category=0';
-    var response = fetch('https://www.wtzw.com/shuku.html?p=' + page + cat);
+    var q = '';
+    if (url && url !== 'a-a-a') {
+        if (url.indexOf('=') >= 0) q = '&' + String(url).replace(/^[?&]+/, '');
+        else if (url === '1-a-a') q = '&category=1';
+        else if (url === '0-a-a') q = '&category=0';
+    }
+    var response = fetch('https://www.wtzw.com/shuku.html?p=' + page + q);
     if (response.ok) {
         var doc = response.html();
         var rows = doc.select('table tr');

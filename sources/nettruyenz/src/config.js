@@ -3,7 +3,8 @@ try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
   "Mới cập nhật": "/[?page={p}]",
-  "Tìm truyện": "/tim-truyen[?page={p}]",
+  "Top ngày": "/tim-truyen?sort=13[&page={p}]",
+  "Truyện mới": "/tim-truyen?sort=15[&page={p}]",
   "Đang tiến hành": "/tim-truyen?status=1[&page={p}]",
   "Hoàn thành": "/tim-truyen?status=2[&page={p}]"
  },

@@ -3,7 +3,7 @@ load('lib_common.js');
 load('lib_madara.js');
 
 function execute() {
-  var doc = C.html(BASE_URL + '/?s=&post_type=wp-manga');
+  var doc = C.html(BASE_URL + '/manhwa/');
   var els = doc.select('a[href*="/genre/"]');
   var out = [];
   var seen = {};

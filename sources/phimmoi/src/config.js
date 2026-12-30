@@ -1,4 +1,4 @@
-var BASE_URL = "https://phimmoiw.co";
+var BASE_URL = "https://phimmoiw.org.uk";
 try {
   if (typeof DOMAIN_CUSTOM !== 'undefined' && DOMAIN_CUSTOM && DOMAIN_CUSTOM.trim()) {
     BASE_URL = String(DOMAIN_CUSTOM).trim().replace(/\/+$/, "");

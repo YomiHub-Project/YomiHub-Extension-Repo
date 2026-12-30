@@ -8,10 +8,9 @@ try {
 } catch (e) {}
 var G = {
  "tabs": {
-  "Phim hay": "/phimhay[?page={p}]",
   "Phim bộ": "/phim-bo[?page={p}]",
   "Phim lẻ": "/phim-le[?page={p}]",
-  "Phim BL": "/the-loai/phim-bl[?page={p}]"
+  "Phim hay": "/phimhay"
  },
  "search": "/tim-kiem?q={q}[&page={p}]",
  "item": "div.sw-item",
@@ -22,5 +21,6 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@src",
  "d_desc": "meta[name=description]@content || meta[property=og:description]@content",
+ "d_genres": "a.tag-topic[href^='/the-loai/']",
  "ch_fallback_single": "Xem phim"
 };

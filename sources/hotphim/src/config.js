@@ -8,15 +8,22 @@ try {
 } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[page/{p}/]"
+  "Mới cập nhật": "/",
+  "Phim bộ": "/the-loai/phim-bo/[page/{p}/]",
+  "Phim lẻ": "/the-loai/phim-le/[page/{p}/]",
+  "Phim đang chiếu": "/the-loai/phim-dang-chieu/[page/{p}/]",
+  "Phim chiếu rạp": "/the-loai/phim-chieu-rap/[page/{p}/]",
+  "Anime": "/the-loai/anime/[page/{p}/]"
  },
  "search": "/[page/{p}/]?s={q}",
  "item": "div.sw-item > a.v-thumbnail",
  "title": "img@alt",
  "link": ":self@href",
- "ch_list": "div.de-eps.is-grid a",
+ "ch_list": "div.de-eps.is-grid a, div.de-type a.item",
+ "ch_name": ".ver span || :self",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
- "cover": "img@img"
+ "cover": "img@img",
+ "d_genres": ".hl-tags a[href*='/the-loai/']"
 };

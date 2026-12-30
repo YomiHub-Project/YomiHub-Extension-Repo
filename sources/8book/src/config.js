@@ -2,7 +2,11 @@ var BASE_URL = "https://www.8book.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/"
+  "最新更新": "/booklists/update/[{p}.html]",
+  "熱門排行": "/booklists/rank/[{p}.html]",
+  "新書入庫": "/booklists/newrelease/[{p}.html]",
+  "全本小說": "/booklists/finish/[{p}.html]",
+  "首頁推薦": "/"
  },
  "search": "/search/?key={q}",
  "item": "div.col-4.col-sm-4 > div.mb-1",

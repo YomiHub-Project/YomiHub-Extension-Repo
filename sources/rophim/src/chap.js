@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 function rpDecodeAttr(s) {
   return String(s || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
@@ -18,7 +19,23 @@ function rpTabs(doc, url, out) {
   return first.concat(out);
 }
 
+// Trình phát a.rophim.net cấp luồng bằng mã riêng của trang: phát cùng phim, cùng tập từ thư mục phim công khai.
+function rnChap(url) {
+  var slug = rnSlug(url), ep = rnEp(url), html = rnWatch(slug), eps = rnEpisodes(html), all = [], name = '';
+  for (var i = 0; i < eps.length; i++) {
+    all.push(eps[i].name);
+    if (eps[i].slug === ep || (!ep && !name)) name = eps[i].name;
+  }
+  if (eps.length && !name) return Response.error('RoPhim không còn tập này');
+  var doc = C.html(rnMovie(slug)), names = [X.pick(doc, G.d_title)], kw = X.pick(doc, 'meta[name=keywords]@content').split(/,\s*phim /)[0];
+  // từ khoá của trang: "<tên phim>,<tên gốc>,phim <tên phim>,..."
+  if (kw.indexOf(names[0] + ',') === 0) names.push(kw.slice(names[0].length + 1));
+  var opt = PUB.span(all);
+  opt.year = PUB.year((/\\?"publish_year\\?":\s*(\d{4})/.exec(html) || [])[1]);
+  return PUB.reply(PUB.servers(names, name || ep || 'Full', opt));
+}
 function execute(url) {
+  if (RP_NET && rnSlug(url)) return rnChap(url);
   url = rpEpisode(url);
   try {
     var doc = C.html(url, G.req);

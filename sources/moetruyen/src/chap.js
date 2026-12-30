@@ -7,7 +7,7 @@ function execute(url) {
   var r = C.check(C.get(C.fix(url), G.req), C.fix(url));
   var body = r.text() || '';
   if (/data-imgx-protected-canvas|\/page-access/i.test(body)) {
-    throw new Error('CLOUDFLARE: MoeTruyen bảo vệ ảnh chương bằng canvas mã hoá (page-access). Mở chương bằng WebView trong ứng dụng để xem.');
+    throw new Error('BẢO VỆ: MoeTruyen bảo vệ ảnh chương bằng canvas mã hoá (page-access). Mở chương bằng WebView trong ứng dụng để xem.');
   }
   return res;
 }

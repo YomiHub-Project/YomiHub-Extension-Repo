@@ -1,8 +1,9 @@
 function execute() {
     return Response.success([
-        { title: "最新", input: "a-a-a", script: "gen.js" },
-        { title: "女生原创", input: "1-a-a", script: "gen.js" },
-        { title: "男生原创", input: "0-a-a", script: "gen.js" },
-        { title: "出版图书", input: "2-a-a", script: "gen.js" }
+        { title: "全部", input: "", script: "gen.js" },
+        { title: "免费", input: "is_vip=0", script: "gen.js" },
+        { title: "已完结", input: "is_over=1", script: "gen.js" },
+        { title: "连载中", input: "is_over=0", script: "gen.js" },
+        { title: "50万以上", input: "words=3", script: "gen.js" }
     ]);
 }

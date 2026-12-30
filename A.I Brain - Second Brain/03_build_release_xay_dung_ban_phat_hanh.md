@@ -47,3 +47,6 @@ Dựng Aidoku trên máy đám mây: xem 06 (cách lấy thư viện chuẩn Rus
 | 0.1.4 | 25/12/2026 | `17d902e` | 11/11 (21:52), SHA-256 khớp |
 
 - **(0.1.4)** Phiên Claude trên cloud không được tạo Release (HTTP 403): gộp mã từ cloud, tạo Release từ máy chủ dự án. Nút gộp PR có thể báo lỗi 500 khi PR đổi rất nhiều tệp (PR #6: 2.439 tệp).
+
+## Dựng Aidoku ngay trên Windows (0.1.5, 30/12/2026)
+Không cần máy đám mây. Tải `rustup-init.exe` bản `x86_64-pc-windows-gnu` từ `static.rust-lang.org` (đối chiếu mã SHA-256), đặt `RUSTUP_HOME` và `CARGO_HOME` trong `_work/deps/rust`, cài với `--no-modify-path --profile minimal -t wasm32-unknown-unknown`, rồi `node tools/build/aidoku-build.mjs --jobs 8`. 152 gói mất khoảng 3 phút, không cần `AIDOKU_BUILD_STD`.

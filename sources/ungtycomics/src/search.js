@@ -4,7 +4,7 @@ function execute(key, page) {
     let response = fetch(BASE_URL + "/tim-truyen?keyword=" + encodeURIComponent(key || "") + "&page=" + page);
     if (response.ok) {
         const doc = response.html();
-        let els = doc.select('[class="pagination customer-pagination"] li');
+        let els = doc.select('.pagination li');
         let nextPage = null;
         let bool = false;
         for (let i = 0; i < els.size(); i++) {

@@ -78,5 +78,5 @@ function execute(key, page) {
     }
   } catch (e) {}
 
-  return Response.success([]);
+  return orWhy(Response.success([]));
 }

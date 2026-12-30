@@ -2,7 +2,8 @@ var BASE_URL = "https://kakuyomu.jp";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/recent_works[?page={p}]",
+  "Bảng xếp hạng": "/rankings/all/weekly[?page={p}]"
  },
  "search": "/search?q={q}[&page={p}]",
  "item": ".Heading_heading__lQ85n, h3.widget-workCard-title",

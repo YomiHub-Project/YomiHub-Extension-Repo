@@ -13,7 +13,7 @@ var G = {
   "title": "h2.bookname a",
   "link": "h2.bookname a@href",
   "desc": ".update",
-  "pageSize": 20,
+  "pageSize": 12,
   "d_title": "h1.booktitle",
   "d_cover": ".bookcover img@src",
   "d_author": ".booktag a.red",
@@ -25,6 +25,7 @@ var G = {
     "/chapter/$1.html"
   ],
   "ch_list": "#allchapter dd a",
+  "ch_next": "a:contains(下一頁)",
   "content": "#content",
   "c_title": "h1"
 };

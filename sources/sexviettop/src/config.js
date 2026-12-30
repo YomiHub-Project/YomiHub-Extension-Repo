@@ -1,4 +1,5 @@
 var BACKUP_DOMAINS = [
+  "https://sexvietchill.com", // 0.1.5: xemphimsexviet.com chuyển hướng về đây
   "https://xemphimsexviet.com", // 0.1.4: tên miền còn mở được đứng đầu, tránh chờ hết giờ
   "https://sexviet247.ink",
   "https://sexviettuyenchon.com",

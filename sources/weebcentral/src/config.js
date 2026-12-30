@@ -2,7 +2,8 @@ var BASE_URL = "https://weebcentral.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/"
+  "Mới cập nhật": "/search/data?text=&display_mode=Full+Display&order=Descending&official=Any&anime=Any&adult=Any&sort=Latest+Updates&limit=32&offset=0",
+  "Phổ biến": "/search/data?text=&display_mode=Full+Display&order=Descending&official=Any&anime=Any&adult=Any&sort=Popularity&limit=32&offset=0"
  },
  "search": "/search/data?text={q}&sort=Best+Match&order=Descending&official=Any&anime=Any&adult=Any&display_mode=Full+Display",
  "item": "article[data-tip], article.bg-base-300.flex",

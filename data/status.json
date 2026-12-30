@@ -15,7 +15,6 @@
     "truyenchu": "truyenchu.net trả HTTP 503 Service Temporarily Unavailable",
     "vipbachngocsach": "máy chủ ngắt kết nối (ECONNRESET)",
     "langgee": "HTTP 502",
-    "quanwenyuedu": "chứng chỉ SSL hết hạn",
     "animevnnet": "0.1.1 (04/12/2026): animevn.net hiện \"Sorry, the website has been stopped\" (kiểm bằng trình duyệt + domprobe)",
     "vfilm": "16/12/2026: vfilm.vn (http/https, www) không phản hồi cả từ Windows lẫn trình duyệt Cốc Cốc (HTTP 0 / trang lỗi) — giữ nguồn, đánh dấu ngừng"
   },
@@ -25,13 +24,14 @@
     "nettruyen": "nettruyen.com.vn không phân giải (NXDOMAIN) và máy chủ cũ dùng khoá TLS cũ (DH key too small)",
     "pornhub": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
     "tikporn": "nhà mạng Việt Nam chặn IP (kết nối hết giờ cả khi dùng DNS 1.1.1.1) – bật Tor/VPN trong app; mã nguồn không lỗi",
-    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN"
+    "vietnamthuquan": "vnthuquan.org và vietnamthuquan.eu bị nhà mạng Việt Nam chặn kết nối (:443 ECONNRESET/timeout dù dùng DNS 1.1.1.1) — cần VPN",
+    "rophim": "30/12/2026: tên miền mới www.rophim.net (chủ dự án gửi). Mạng Việt Nam đang thử chặn kết nối thường tới trang (trình duyệt vào được qua HTTP/3) nên app cần VPN. Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng tập"
   },
   "login": {
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
     "doctruyentranhbl": "chương truyện chỉ mở khi đăng nhập Google (WP Manga Images Protection) — đăng nhập trong WebView",
     "tiemtruyenchu": "tiemtruyenchu.cloud chuyển hướng sang trang đăng nhập, không đọc công khai được",
-    "po18": "trang www.po18.tw đang tạm ngưng bảo trì hệ thống (thông báo POPO 02/12/2026); không kiểm tra được chương công khai",
+    "po18": "30/12/2026: www.po18.tw vẫn bảo trì (thông báo POPO 24/12/2026), danh sách trả 404",
     "mintteanovel": "chương truyện (kể cả chương 1) bị khoá đăng nhập (.lock-card)",
     "lohi": "lohi2.com là Next.js SPA, API api.lohi2.com/novel trả 403 authentication_required",
     "douban": "đọc thử chương 1 (/reader/ebook/.../toc/1) và truyện ngắn/essay công khai (/reader/essay/) chạy không cần đăng nhập (PASS 5/5); chương sách trả phí (toc/2+) yêu cầu đăng nhập tài khoản Douban",
@@ -44,7 +44,7 @@
     "alicesw": "24/12/2026: danh sách, tìm kiếm, chi tiết, mục lục chạy; nội dung chương trả 403 READER_TICKET_REQUIRED (trang bắt mở bằng trình duyệt) — đọc trong WebView",
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
     "hhpanda": "0.1.4 (25/12/2026): trình phát streamfree.vip được bảo vệ (không vượt). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 20 phim, tập mới nhất: 6 phát được; các tập cũ nhiều hơn)",
-    "webtruyendich": "trang chương bị bảo vệ bởi Cloudflare Turnstile (403) — mở chương bằng WebView (webtruyendich.com hiện ENOTFOUND qua 1.1.1.1/8.8.8.8)",
+    "webtruyendich": "30/12/2026: mạng VN bị ngắt kết nối TLS (cần VPN); trang chương có Cloudflare Turnstile, mở bằng WebView",
     "ypshuobinhluansach": "ypshuo.com là trang đánh giá/review sách (liên kết sang qidian.com), không lưu nội dung chương",
     "freereels": "Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN",
     "xfree": "Cloudflare 403 (Just a moment...) ở toàn bộ trang chủ, /api/* và sitemap.xml; không có JSON API công khai",
@@ -55,7 +55,7 @@
     "69shuba": "69shuba.com/.cx bị Cloudflare 403 JS challenge (69shuba.tw Turnstile, 69shu.xyz ESA); tìm kiếm dùng Engine.newBrowser() chỉ chạy trên vBook",
     "69shurepoduongden": "trùng nguồn 69shuba.com, bị Cloudflare 403 JS challenge; tìm kiếm dùng Engine.newBrowser() chỉ chạy trên vBook",
     "minotruyen": "minotruyenv6.xyz / api.cloudkk-v2.xyz mã hoá nội dung chương tiểu thuyết trong ảnh PNG 69x69 (renderFromImage)",
-    "quykiep": "quykiep.com đã gỡ đường dẫn danh sách, thể loại và tìm kiếm truyện chữ (404)",
+    "quykiep": "30/12/2026: danh sách /truyen còn hiện nhưng trang truyện trả 404",
     "truyenh": "truyenh.top: danh sách/mục lục chạy bình thường, trang chương bị Cloudflare Turnstile (403) — mở chương bằng WebView",
     "sonako": "sonako.fandom.com bị Cloudflare 403 JS challenge",
     "luvevaland": "luvevalandn2.co bị Cloudflare 403 — mở trong WebView",
@@ -68,24 +68,26 @@
     "novelfullnet": "novelfull.net bị Cloudflare 403 Attention Required — mở trong WebView",
     "uukanshu": "uukanshu.cc bị Cloudflare 403 Attention Required — mở trong WebView",
     "cbhentai": "hentaicube.xyz / 2tencb.pro bị Cloudflare Turnstile (403) — mở trong WebView",
-    "sayhentai": "sayhentai.cx bị Cloudflare 403 JS challenge — mở trong WebView",
+    "sayhentai": "30/12/2026: trang thỉnh thoảng đòi xác minh Cloudflare; đã đọc được chương trong YomiHub trên Note 9. Nếu báo CLOUDFLARE thì mở WebView một lần rồi tải lại",
     "ixdzs8": "16/12/2026: trang chương trả \"Loading...\" kèm script chuyển hướng dùng cookie + thời gian (trang thử JS) — không thực thi/vượt; đọc chương qua WebView",
-    "khotruyenchu": "16/12/2026: khotruyenchu.vn trả 404 cho chương; miền theo Main sheet khotruyenchu.fun bị Cloudflare \"Just a moment...\" (403) — chỉ qua WebView",
-    "75zwcom": "16/12/2026: đọc/duyệt chạy; tìm kiếm gặp xác minh kéo trượt (滑动验证) → báo CAPTCHA, tìm qua WebView",
+    "khotruyenchu": "30/12/2026: khotruyenchu.fun chặn kết nối từ tiện ích bằng trang \"Đang kiểm tra trình duyệt\" (403); mở bằng WebView",
+    "75zwcom": "30/12/2026: các tên miền 75zw/75biquge không kết nối được (lỗi máy chủ hoặc không phân giải)",
     "guphim": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 24 phim: 20 phát được)",
     "phimmoi": "0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 30 phim: 28 phát được)",
     "allin1": "0.1.4 (25/12/2026): trang đòi xác minh JavaScript/cookie khi đọc chương; đọc bằng WebView",
     "blbattu": "0.1.4 (25/12/2026): ảnh chương được mã hoá (InitMangaEncryptedChapter); xem bằng WebView",
-    "dailymotion": "0.1.4 (25/12/2026): danh sách, tìm kiếm, chi tiết chạy; máy chủ luồng trả 403 cho trình phát ngoài trang nên chưa phát được",
+    "dailymotion": "30/12/2026: danh sách, tìm kiếm, chi tiết chạy trong YomiHub; máy chủ luồng từ chối trình phát ngoài trang nên chưa phát được",
     "stvappvi": "sangtacviet.com yêu cầu xác minh JavaScript/cookie để đọc chương (API trả mã 7); danh sách, tìm kiếm, mục lục chạy bình thường — mở chương bằng WebView",
     "sobqg": "tìm kiếm đòi GeeTest CAPTCHA; danh sách, mục lục và đọc chương chạy bình thường",
-    "piaotianapp": "tìm kiếm và một số chương mới bị Cloudflare 403; danh sách, mục lục và chương cũ chạy bình thường"
+    "piaotianapp": "tìm kiếm và một số chương mới bị Cloudflare 403; danh sách, mục lục và chương cũ chạy bình thường",
+    "nguonc": "30/12/2026: trình phát riêng của trang chỉ nhận trình duyệt (native_unsupported). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng tập",
+    "moyuemacduyet": "khách chỉ đọc được 5 chương mỗi ngày trên một IP; đọc thêm cần tài khoản"
   },
   "api": {
     "gongzicp": "Vue SPA; API /webapi/novel/* mã hoá AES nội dung + Alibaba NoCaptcha ncCheck (\"访问异常\")",
     "douyin": "danh sách chủ đề nóng chạy không cần máy chủ; xem video cần máy chủ Douyin_TikTok_Download_API tự dựng (đặt trong cài đặt nguồn)",
-    "iqiyi": "SPA — cần API, để bản sau",
-    "mgtv": "SPA — cần API, để bản sau",
+    "iqiyi": "30/12/2026: có danh sách công khai (pcw-api.iqiyi.com) nhưng luồng cần chữ ký/DRM; đối chiếu 10 phim mới với kho phim công khai chỉ khớp 2 nên chưa làm",
+    "mgtv": "30/12/2026: có danh sách công khai (pianku.api.mgtv.com) nhưng luồng cần chữ ký/DRM; đối chiếu 10 phim mới với kho phim công khai chỉ khớp một phần nên chưa làm",
     "taonovel": "máy chủ API di động (tybook.taoyuewenhua.net) yêu cầu app id/token (errcode 202: Empty app id)"
   }
 }

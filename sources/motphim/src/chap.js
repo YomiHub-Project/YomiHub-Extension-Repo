@@ -1,24 +1,33 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
-// 0.1.1: mỗi tập có nhiều server (/xem-phim/<phim>/tap-N-sv-K/), mỗi trang server chứa một iframe embed.
+load('lib_public.js');
+function mpServer(href) {
+  var m = /[?&]server=([^&#]+)/.exec(String(href || '').replace(/&#43;/g, '+').replace(/&amp;/g, '&'));
+  return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+}
 function execute(url) {
-    var out = [], seen = {};
-    var doc = C.html(url, G.req);
-    var add = function (d, title) {
-        var f = d.select('iframe[src], iframe[data-src]').first();
-        var s = f ? (f.attr('src') || f.attr('data-src')) : '';
-        if (s && !seen[s]) { seen[s] = 1; out.push({ title: title, data: C.fix(s) }); }
-    };
-    add(doc, 'Server 1');
-    var base = String(url).replace(/-sv-\d+\/?$/, '');
-    var links = doc.select('a[href*="/xem-phim/"]');
-    var n = 1;
-    for (var i = 0; i < links.size() && n < 4; i++) {
-        var h = C.fix(links.get(i).attr('href'));
-        if (h.replace(/-sv-\d+\/?$/, '') !== base || h.replace(/\/$/, '') === String(url).replace(/\/$/, '') || seen['p' + h]) continue;
-        seen['p' + h] = 1; n++;
-        try { add(C.html(h, G.req), 'Server ' + n); } catch (e) { }
-    }
-    return Response.success(out.length ? out : [{ title: 'Server', data: url }]);
+  var slug = mpSlug(url), ep = mpEp(url);
+  if (!slug) return X.servers(url);
+  // Link tập kiểu cũ và link phim lẻ: tìm link tập hiện nay trong trang phim.
+  var doc = C.html(mpMovie(url), G.req), els = doc.select(G.ch_list), out = [], seen = {}, all = [], closed = 0;
+  for (var i = 0; i < els.size(); i++) {
+    var href = C.fix(els.get(i).attr('href')), name = mpServer(href) || 'Máy chủ';
+    all.push(els.get(i).text());
+    if ((ep && mpEp(href) !== ep) || seen[name]) continue;
+    seen[name] = 1;
+    // trình phát của NguonC chỉ nhận trình duyệt
+    if (/NguonC/i.test(name)) { closed++; continue; }
+    out.push({ title: name, data: href });
+  }
+  if (!els.size()) return Response.error('Phim này chưa có tập nào để phát (mới có trailer)');
+  if (!out.length && closed) {
+    var names = [], h = doc.select('h1.mp-detail-title, h2.mp-detail-subtitle, .mp-detail-origin, .mp-detail-original');
+    for (i = 0; i < h.size() && i < 4; i++) names.push(h.get(i).text());
+    var opt = PUB.span(all), y = doc.select('.mp-detail-chips a[href*="/nam/"], a.mp-cloud-tag[href*="/nam/"]').first();
+    opt.year = y ? PUB.year((/(?:19|20)\d\d/.exec(y.attr('href')) || [])[0]) : 0;
+    return PUB.reply(PUB.servers(names, ep || 'Full', opt));
+  }
+  if (!out.length) return Response.error('MotPhim không còn tập này');
+  return Response.success(out);
 }

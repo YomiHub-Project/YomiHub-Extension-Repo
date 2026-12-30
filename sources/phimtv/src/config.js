@@ -21,6 +21,7 @@ var G = {
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
  "d_desc": "meta[name=description]@content",
+ "d_genres": "a[title^='Các phim thuộc thể loại ']",
  "cover": "img@img",
  "desc": ".ribbon",
  "ch_url": "a[href*=\"/xem-phim/\"]@href",

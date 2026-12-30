@@ -22,7 +22,7 @@ var G = {
  "d_title": "h1.entry-title || .movie-title || h1",
  "d_cover": ".movie-thumb img@img || meta[property=og:image]@content",
  "d_desc": ".entry-content@html || .film-content@html || meta[name=description]@content",
- "d_genres": ".post-category a, .halim-movie-genres a",
+ "d_genres": ".list_cate a, .post-category a, .halim-movie-genres a",
  "d_status": ".halim-movie-status || .status",
  "ch_list": ".halim-list-eps a, ul.halim-list-eps li a, .list-episode a, .halim-server a",
  "ch_url": "a.watch-movie@href || a.btn-see@href || a[href*=xem-phim]@href",

@@ -27,9 +27,16 @@ function execute(url) {
                     link = link.replace("qqtaku.com", "i125.truyenvua.com");
                 }
             }
+            var src = String(e.attr("src") || "").trim();
+            if (src.indexOf("//") === 0) src = "https:" + src;
+            if (link && link.indexOf("//") === 0) link = "https:" + link;
+            var primary = src;
+            if (!primary || primary.indexOf("data:image/") === 0 || !/^https?:\/\//i.test(primary)) {
+                primary = link || src;
+            }
             data.push({
-                link: e.attr("src"),
-                fallback: [link]
+                link: primary,
+                fallback: (link && link !== primary) ? [link] : []
             });
         }
         return Response.success(data);

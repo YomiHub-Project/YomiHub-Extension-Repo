@@ -2,7 +2,7 @@ var BASE_URL = "https://vinahentai.one";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/danh-sach[?page={p}]"
  },
  "search": "/tim-kiem?q={q}",
  "ch_list": "div.flex-wrap.justify-center a",

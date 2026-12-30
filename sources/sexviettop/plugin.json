@@ -2,11 +2,11 @@
   "metadata": {
     "name": "SexVietTop",
     "author": "Kiritokmn",
-    "version": 14,
-    "source": "https://sexviet247.ink",
+    "version": 15,
+    "source": "https://sexvietchill.com",
     "description": "SexVietTop — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "(sexviet247|xemphimsexviet|sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(ink|com|net)",
+    "regexp": "(sexvietchill|sexviet247|xemphimsexviet|sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(ink|com|net)",
     "type": "video",
     "nsfw": true
   },
@@ -22,11 +22,13 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://xemphimsexviet.com",
+      "default": "https://sexvietchill.com",
       "moved": {
-        "https://sexviet247.ink": "https://xemphimsexviet.com"
+        "https://sexviet247.ink": "https://sexvietchill.com",
+        "https://xemphimsexviet.com": "https://sexvietchill.com"
       },
       "values": [
+        "https://sexvietchill.com",
         "https://xemphimsexviet.com",
         "https://sexviet247.ink",
         "https://sexviettuyenchon.com",
@@ -40,7 +42,7 @@
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://sexviettuyenchon.com) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://sexvietchill.com) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"

@@ -15,7 +15,7 @@ var G = {
  "s_cover": ".post-thumbnail img@img || img@img",
  "ch_list": "div.entry a",
  "d_title": "h1 || meta[property=og:title]@content",
- "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
+ "d_cover": "meta[property=og:image]@content || .entry img@img || .single-post-thumb img@img",
  "d_desc": "meta[name=description]@content",
  "single": true,
  "pages": ".entry img",

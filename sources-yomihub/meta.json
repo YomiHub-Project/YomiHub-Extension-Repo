@@ -1,5 +1,5 @@
 {
- "version": "0.7.0",
+ "version": "0.7.1",
  "note": "Tiện ích YomiHub (định dạng Mangayomi JS, gồm _common.js). Chuyển từ bản tích hợp sẵn trong YomiHub 0.5.3. Cùng id với bản tích hợp cũ để bản đã cài nhận cập nhật từ repo. | 0.1.1 (04/12/2026): haychill/xoilac/motphim/damconuong dùng bản kho đã sửa (useRepo) — bản viết tay trỏ tên miền cũ (yhtest 14/29).",
  "sources": [
   {
@@ -59,7 +59,7 @@
    "id": 920260002,
    "name": "RoPhim",
    "asset": "rophim.js",
-   "baseUrl": "https://rophim.mobile",
+   "baseUrl": "https://www.rophim.net",
    "itemType": 1,
    "appVersion": "0.1.4",
    "nsfw": false,
@@ -217,12 +217,12 @@
    "id": 920260017,
    "name": "SexVietTop (18+)",
    "asset": "sexviettop.js",
-   "baseUrl": "https://sexviettuyenchon.com",
+   "baseUrl": "https://sexvietchill.com",
    "itemType": 1,
    "appVersion": "0.2.5",
    "nsfw": true,
    "lang": "vi",
-   "iconUrl": "https://sexviettuyenchon.com/favicon.ico",
+   "iconUrl": "https://sexvietchill.com/favicon.ico",
    "notes": "Phim sex Việt Nam, clip ngắn nóng bỏng. Có Short Video. Cần bật DNS hoặc VPN nếu bị nhà mạng chặn. — 0.1.2: dùng mã kho (bản viết tay trỏ tên miền cũ).",
    "shorts": true,
    "useRepo": "sexviettop"
@@ -353,13 +353,13 @@
    "id": 920260027,
    "name": "MotPhim",
    "asset": "motphim.js",
-   "baseUrl": "https://motchill.one",
+   "baseUrl": "https://motphimchill1.com",
    "itemType": 1,
    "appVersion": "0.3.8",
    "nsfw": false,
    "lang": "vi",
    "iconUrl": "https://motphimc.my/favicon.ico",
-   "notes": "Kho phim MotPhim / MotChill Vietsub. Tên miền dự phòng: motphim.website, motchill10.io.",
+   "notes": "Kho phim MotPhim / MotChill Vietsub. Tên miền hiện nay: motphimchill1.com.",
    "shorts": false,
    "useRepo": "motphim"
   },

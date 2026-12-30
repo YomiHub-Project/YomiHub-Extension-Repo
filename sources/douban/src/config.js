@@ -12,5 +12,6 @@ var G = {
   "title": "h2.title || .title",
   "cover": "img@img",
   "desc": ".abstract",
+  "next": "a.next, a:contains(下一页), a:contains(后页)",
   "content": "#article-static-content article"
 };

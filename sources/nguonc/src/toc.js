@@ -11,52 +11,16 @@ function execute(url) {
         var movie = resJson.movie || (resJson.data && resJson.data.movie);
         if (!movie) return Response.error("Không tìm thấy dữ liệu phim");
         
-        var episodesData = movie.episodes || []; 
-        var list = [];
-
-        var serversWithData = episodesData.filter(function(server) {
-            return server.items && Array.isArray(server.items) && server.items.some(function(item) {
-                return item.embed; // Chỉ quan tâm đến link embed
-            });
-        }).length;
-
-        var hasMultipleServers = serversWithData > 1;
-
-        if (Array.isArray(episodesData)) {
-            episodesData.forEach(function(server) {
-                var serverName = server.server_name || "Nguồn";
-                var epItems = [];
-
-                if (server.items && Array.isArray(server.items)) {
-                    server.items.forEach(function(item) {
-                        var streamUrl = item.embed; // Chỉ dùng link embed
-                        if (streamUrl) {
-                            var name = item.name || "";
-                            var epName = name;
-                            
-                            if (name && !isNaN(name) && name.toLowerCase().indexOf("tập") === -1) {
-                                epName = "Tập " + name;
-                            }
-
-                            epItems.push({
-                                name: epName,
-                                url: streamUrl,
-                                host: BASE_URL
-                            });
-                        }
-                    });
-                }
-
-                if (epItems.length > 0) {
-                    if (hasMultipleServers) {
-                        list.push({
-                            name: serverName,
-                            type: "section"
-                        });
-                    }
-                    list = list.concat(epItems);
-                }
-            });
+        // 0.1.5: mỗi tập một link (/phim/<slug>?tap=<tên tập>); máy chủ của tập do chap.js tìm.
+        var servers = movie.episodes || [], list = [], seen = {};
+        for (var i = 0; i < servers.length; i++) {
+            var items = servers[i].items || servers[i].server_data || [];
+            for (var k = 0; k < items.length; k++) {
+                var name = String(items[k].name || '').trim();
+                if (!name || seen[name.toLowerCase()]) continue;
+                seen[name.toLowerCase()] = 1;
+                list.push({ name: /^\d+(\.\d+)?$/.test(name) ? 'Tập ' + name : name, url: "https://phim.nguonc.com/phim/" + slug + '?tap=' + encodeURIComponent(name), host: BASE_URL });
+            }
         }
         return Response.success(list);
     }

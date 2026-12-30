@@ -68,7 +68,10 @@
   "urls": [
    "https://www.rophimhd.com/phimhay",
    "https://rophim9.online",
-   "https://www.rophim.soy"
+   "https://www.rophim.soy",
+   "https://www.rophim.net/tim-kiem",
+   "https://www.rophimx.vip/",
+   "https://www.rophim.dev/phimhay"
   ],
   "lang": "Tiếng Việt",
   "nsfw": false,
@@ -289,7 +292,8 @@
   "type": "movie",
   "name": "SexVietTop",
   "urls": [
-   "https://top1sexvn.com/"
+   "https://top1sexvn.com/",
+   "https://sexvietchill.com/"
   ],
   "lang": "Tiếng Việt",
   "nsfw": true,

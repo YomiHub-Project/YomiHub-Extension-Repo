@@ -9,10 +9,10 @@ function execute() {
             let title = e.text().trim();
             let href = e.attr("href");
             if (title && href && href !== "/the-loai" && href !== BASE_URL + "/the-loai") {
-                // Avoid duplicate genres
+                // Avoid duplicate genres by title or href
                 let exists = false;
                 for (var i = 0; i < genres.length; i++) {
-                    if (genres[i].title === title) {
+                    if (genres[i].title === title || genres[i].input === href) {
                         exists = true;
                         break;
                     }

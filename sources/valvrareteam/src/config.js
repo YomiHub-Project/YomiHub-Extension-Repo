@@ -32,7 +32,9 @@ function parseNovels(input, page) {
     var data = fetchJson(input + "&page=" + p);
     if (!data || !data.novels) return Response.success([], null);
     var items = [];
-    var novels = data.novels;
+    // 0.1.5: máy chủ bỏ qua tham số status, nên lọc ở đây (mỗi trang lấy 100 truyện)
+    var want = (/[?&]status=(\w+)/.exec(input) || [])[1];
+    var novels = want ? data.novels.filter(function (n) { return n.status === want; }) : data.novels;
     for (var i = 0; i < novels.length; i++) {
         var n = novels[i];
         var ch = n.chapters || [];

@@ -2,7 +2,8 @@ var BASE_URL = "https://www.fanmtl.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/list/all/all-newstime-{p0}.html",
+  "Xem nhiều": "/list/all/all-onclick-{p0}.html"
  },
  "search": "/tim-kiem?keyword={q}[&page={p}]",
  "search_post": {

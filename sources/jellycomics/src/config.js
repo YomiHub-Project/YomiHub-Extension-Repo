@@ -24,6 +24,6 @@ var G = {
   "d_desc": ".description-summary .summary__content@html || .summary__content@html || meta[name=description]@content",
   "ch_list": ".chapter-list .chapter-item a.chapter-link, li.wp-manga-chapter a",
   "ch_reverse": true,
-  "pages": ".reading-content img.manga-page, .page-break img, .reading-content img:not([src*='HEADER.webp'])",
+  "pages": ".reading-content img.manga-page, .page-break img, .reading-content img:not([src*='HEADER.webp']):not([src*='FOOTER.webp'])",
   "genre": "a[href*='/the-loai/']"
 };

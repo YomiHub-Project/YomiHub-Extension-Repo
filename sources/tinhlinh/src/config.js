@@ -2,7 +2,7 @@ var BASE_URL = "https://tinhlinh.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/tim-kiem[?page={p}]"
  },
  "search": "/tim-kiem?q={q}[&page={p}]",
  "item": "div.media.m-b-30 > div.media-left.m-r-15",

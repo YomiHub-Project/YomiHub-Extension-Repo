@@ -114,3 +114,11 @@
 - **(0.1.4) `node_modules` của worktree là liên kết tới `_work/deps`:** gỡ bằng PowerShell `[IO.Directory]::Delete($path, $false)`, không xoá đệ quy. Gọi `cmd rmdir` từ Git Bash bị sai dấu nháy.
 - **(0.1.4) `aidoku-build.mjs --no-build` làm trống `repo/aidoku`:** chạy xong phải `git restore repo/aidoku`.
 - **(0.1.4) Node trên Windows:** gọi `process.exit()` ngay sau `fetch` có thể lỗi assertion; đặt `process.exitCode` rồi để tiến trình tự kết thúc.
+
+## Bài học bản 0.1.5 (30/12/2026)
+- **Trang nào đi qua Cloudflare cũng có chuỗi `challenge-platform`.** Đừng dùng nó để nhận trang xác minh; chỉ dùng `cf_chl_`, `Just a moment`, `cf-turnstile`…
+- **Nhiều trang trả lại trang 1 khi hỏi trang 2.** Lõi nay tự dừng, nhưng vẫn phải tìm địa chỉ trang 2 thật của nguồn (LuPhim: số cuối của `/the-loai/hanh-dong-1` chính là số trang).
+- **Tham số lọc bị máy chủ bỏ qua thì không báo lỗi** (Valvrareteam `status`, Twitch `languages`, Dailymotion `channel` + `sort=trending`). Phải so nội dung hai mục với nhau, không chỉ xem có dữ liệu.
+- **Danh sách mục và thể loại được đóng sẵn trong `data/catalog.json`.** Đổi `home.js`, `genre.js` hoặc `tabs` thì phải chạy `node tools/gen/catalog.mjs --only …` rồi dựng lại; nếu không, bộ lọc trong ứng dụng vẫn hiện danh sách cũ.
+- **Thể loại có thể không ghi `script`** (lõi mặc định dùng `search`). Lọc theo `input`, đừng lọc theo `script`.
+- `X.pick` hỗ trợ `||`, nhưng `item` và `ch_list` là CSS thuần, dùng dấu phẩy.

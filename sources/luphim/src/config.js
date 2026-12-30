@@ -8,7 +8,12 @@ try {
 } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Phim mới": "/the-loai/phim-moi-{p}",
+  "Mới cập nhật": "/the-loai/phim-cap-nhat-{p}",
+  "Phim bộ": "/the-loai/phim-bo-{p}",
+  "Phim lẻ": "/the-loai/phim-le-{p}",
+  "Phim chiếu rạp": "/the-loai/phim-chieu-rap-{p}",
+  "Hoạt hình": "/the-loai/hoat-hinh-{p}"
  },
  "search": "/search?k={q}",
  "item": "div.sw-item",
@@ -19,5 +24,6 @@ var G = {
  "d_cover": "meta[property=og:image]@content || img@img",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "cover": "img@img",
+ "d_genres": ".hl-tags a[href*='/the-loai/']",
  "ch_url": "a[href*=\"/xem-phim/\"]@href"
 };

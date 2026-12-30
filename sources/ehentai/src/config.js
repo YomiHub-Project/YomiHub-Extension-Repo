@@ -3,7 +3,7 @@ try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "urlNext": "#unext[href]",
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/"
  },
  "search": "/?f_cats=0&f_search={q}",
  "item": "table.itg.gltc > tr",

@@ -1,7 +1,12 @@
 load('config.js');
+load('lib_common.js');
+load('lib_public.js');
 
 function execute(data) {
     if (!data) return Response.error("Link trống");
+
+    var pub = PUB.track(data);
+    if (pub) return pub;
 
     // Nếu đã là link stream direct .m3u8 hoặc .mp4
     if (data.indexOf(".m3u8") !== -1 || data.indexOf(".mp4") !== -1) {

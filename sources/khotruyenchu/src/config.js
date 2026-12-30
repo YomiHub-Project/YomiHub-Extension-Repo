@@ -8,8 +8,18 @@ function ktcFix(u) {
 
 function ktcDoc(url) {
   var u = ktcFix(url);
-  var r = C.check(C.get(u, { headers: { "Referer": BASE_URL + "/" } }), u);
-  return r.html();
+  var r = C.get(u, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Referer": BASE_URL + "/"
+    }
+  });
+  if (r && r.status === 403 && /Đang kiểm tra trình duyệt/i.test(String(r.text() || "").slice(0, 4000))) {
+    throw new Error("CLOUDFLARE: trang " + BASE_URL + " yêu cầu kiểm tra trình duyệt (HTTP 403). Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.");
+  }
+  return C.check(r, u).html();
 }
 
 function ktcParseCards(doc) {

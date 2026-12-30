@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 function rpDecodeAttr(s) {
   return String(s || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
@@ -58,6 +59,8 @@ function rpStreamc(embedUrl, ua) {
 function execute(data) {
   var raw = String(data || '').trim();
   if (!raw) return Response.error('Không có URL tập phim');
+  var pub = PUB.track(raw);
+  if (pub) return pub;
   var ua = (typeof UserAgent !== 'undefined' && UserAgent.chrome) ? UserAgent.chrome() : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 
   if (/\.(m3u8|mp4)(\?|$)/i.test(raw) || /\/api\/hls\//i.test(raw)) {

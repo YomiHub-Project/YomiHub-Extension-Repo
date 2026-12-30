@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+load('lib_public.js');
 
 function luphimTrim(s) { return String(s || '').replace(/^\s+|\s+$/g, ''); }
 function luphimDecodeEntities(u) { return String(u || '').replace(/&amp;/g, '&'); }
@@ -17,6 +18,9 @@ function luphimVar(html, name) {
 function execute(data) {
   var epUrl = luphimTrim(data);
   if (!epUrl) return Response.error('Không có URL tập phim');
+  var pub = PUB.track(epUrl);
+  if (pub) return pub;
+  if (/\.m3u8(?:[?#]|$)/i.test(epUrl)) return Response.success({ type: 'native', data: epUrl, mimeType: 'application/x-mpegURL', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' } });
   var ua = (typeof UserAgent !== 'undefined' && UserAgent.chrome)
     ? UserAgent.chrome()
     : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';

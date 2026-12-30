@@ -656,6 +656,7 @@ var STATUS_TAB = {
     ongoing: /đang\s*(?:tiến hành|ra|cập nhật|chiếu)|ongoing|连载|連載/i,
     hiatus: /tạm\s*(?:ngưng|dừng)|hiatus/i,
 };
+var AUTO_BASE_MS = 12 * 3600 * 1000;
 var VBookEngine = (function () {
     function VBookEngine(opts) {
         var meta = opts.meta, scripts = opts.scripts, host = opts.host;
@@ -694,10 +695,10 @@ var VBookEngine = (function () {
                             catch (e) {
                                 return next(last);
                             }
-                            var fin = function (x) { if (!bad_1(x)) {
+                            var fin = function (x) { if (x && +x.status >= 200 && +x.status < 400) {
                                 self_2.setAutoBase(a.origin);
                                 return x;
-                            } return next(x); };
+                            } return next(last); };
                             return rr && typeof rr.then === 'function' ? rr.then(fin, function () { return next(last); }) : fin(rr);
                         };
                         return next(r);
@@ -744,7 +745,7 @@ var VBookEngine = (function () {
         catch (e) {
             a = null;
         }
-        this._auto = a && a.from && a.to ? a : null;
+        this._auto = a && a.from && a.to && Date.now() - (+a.at || 0) < AUTO_BASE_MS ? a : null;
         return this._auto;
     };
     VBookEngine.prototype.setAutoBase = function (origin) {
@@ -752,7 +753,7 @@ var VBookEngine = (function () {
         if (ok(this.host.config('DOMAIN_CUSTOM')))
             return;
         var picked = this.pickedDomain();
-        this._auto = { from: picked, to: str(origin).replace(/\/+$/, '') };
+        this._auto = { from: picked, to: str(origin).replace(/\/+$/, ''), at: Date.now() };
         try {
             this.host.storageSet && this.host.storageSet('__autoBase__', JSON.stringify(this._auto));
         }
@@ -898,7 +899,7 @@ var VBookEngine = (function () {
         catch (e) {
             this.host.log && this.host.log('genre: ' + e.message);
         }
-        list = list.filter(function (g) { return g && !MINOR_TAG.test(str(g.title || g.name)); });
+        list = list.filter(function (g) { return g && g.input && !MINOR_TAG.test(str(g.title || g.name)); });
         if (list.length) {
             this.cache.genres = list;
             return list;
@@ -935,6 +936,11 @@ var VBookEngine = (function () {
             name: str(it.name).trim(), link: _this.canon(abs(it.host || _this.base + '/', it.link)), cover: abs(it.host || _this.base + '/', it.cover),
             description: str(it.description), tag: str(it.tag),
         }); }).filter(function (it) { return it.name && it.link; });
+        var fp = items.map(function (x) { return x.link; }).join('|');
+        if (page === 1)
+            this.tokens[key + '|first'] = fp;
+        else if (fp && fp === this.tokens[key + '|first'])
+            return { items: [], hasNext: false };
         return { items: items, hasNext: !!next && items.length > 0 };
     };
     VBookEngine.prototype.popular = function (page) {

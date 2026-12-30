@@ -141,7 +141,17 @@ SV.twVideo = function (url, needStream) {
   SV.twRemember([v]);
   return v;
 };
-SV.twPage = function (d, n) { var list = (d && d.videos) || []; SV.twRemember(list); return Response.success(list.map(SV.twItem), d && d.hasMore && list.length ? String(n + 1) : ''); };
+SV.twDedup = function (items) {
+  var out = [], seen = {};
+  for (var i = 0; i < items.length; i++) {
+    var lk = items[i] && items[i].link;
+    if (!lk || seen[lk]) continue;
+    seen[lk] = 1;
+    out.push(items[i]);
+  }
+  return out;
+};
+SV.twPage = function (d, n) { var list = (d && d.videos) || []; SV.twRemember(list); return Response.success(SV.twDedup(list.map(SV.twItem)), d && d.hasMore && list.length ? String(n + 1) : ''); };
 // hashtag name -> numeric id (kept forever: ids never change)
 SV.twTagId = function (name) {
   name = String(name || '').replace(/^#/, '').trim();
@@ -188,7 +198,7 @@ SV.ttList = function (input, page) {
   var ck = 'tw_feed_' + SV.region();
   try {
     d = SV.tw('/api/feed/list', { region: SV.region(), count: 20, _p: n > 1 ? n : '' });
-    if (d && d.length) { SV.twRemember(d); if (n === 1) SV.cset(ck, d.map(SV.twPack)); return Response.success(d.map(SV.twItem), n < 30 ? String(n + 1) : ''); }
+    if (d && d.length) { SV.twRemember(d); if (n === 1) SV.cset(ck, d.map(SV.twPack)); return Response.success(SV.twDedup(d.map(SV.twItem)), n < 30 ? String(n + 1) : ''); }
   } catch (e3) {
     if (e3.svCode === 'CF' || e3.svCode === 'BLOCKED' || e3.svCode === 'LIMIT') throw e3;
     var old = n === 1 ? SV.cget(ck, 12 * 3600000) : null;

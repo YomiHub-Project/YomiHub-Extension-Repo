@@ -1,3 +1,37 @@
+# YomiHub Extension Repo — v0.1.5 (30/12/2026)
+
+## Điểm mới
+- **Trang 2 không còn lặp trang 1:** nhiều trang web trả lại đúng danh sách cũ khi hỏi trang 2. Tiện ích nay nhận ra và dừng, ở cả 9 ứng dụng. Các nguồn có trang 2 thật (HotPhim, LuPhim, GuPhim, XemPhimGi, TruyenQQ.com.vn, GocTruyenTranh, E-Hentai, WeebCentral…) được sửa để sang trang đúng.
+- **Tự đổi tên miền an toàn hơn:** khi mất mạng, tiện ích chỉ chuyển sang tên miền dự phòng nào mở được đúng trang, và sau 12 giờ thử lại tên miền chính. Trước đây chập mạng một lần có thể làm nguồn hỏng cho tới khi đổi cài đặt.
+- **Thể loại ở trang chi tiết phim:** thêm cho HotPhim, LuPhim, BLVietsub, GuPhim, HayChill, HentaiVietsub.com, HHPanda, HiHiPhim, Hồng Quả, PhimTV, WatchHentai.
+- **Thêm mục ở trang chủ:** HotPhim và LuPhim có Phim bộ, Phim lẻ, Phim chiếu rạp, Anime/Hoạt hình; TruyenGG và TruyenQQ.com.vn có thêm mục.
+- **Thông báo lỗi đúng nguyên nhân:** không còn báo nhầm "Cloudflare" khi trang chỉ đang quá tải (429, 503). Trang đòi đăng nhập hoặc có bảo vệ được ghi rõ.
+- **Bộ kiểm tra mới** `tools/test/tabs-check.mjs`: mở từng mục, trang 2 và thể loại của mọi nguồn để tìm mục trống, mục trùng.
+
+## Tên miền mới
+- **RoPhim:** `www.rophim.net`, đọc theo giao diện mới của trang. Lịch sử xem từ tên miền cũ được giữ.
+- **Phimmoi:** `phimmoiw.org.uk`. **SexVietTop:** `sexvietchill.com`. **MotPhim:** `motphimchill1.com`.
+
+## Sửa lỗi nguồn
+- **Phim phát lại được bằng trình phát của ứng dụng:** NguonC, MotPhim, HotPhim, LuPhim.
+- **Twitch:** tìm kiếm chạy lại; mục Tiếng Việt chỉ còn kênh tiếng Việt; hết thông báo "Thiếu … tập".
+- **Dailymotion:** các mục Âm nhạc, Tin tức, Thể thao, Trò chơi và thể loại có video trở lại; bỏ mục luôn trống. Video vẫn chưa phát được.
+- **YouTube, TikTok, Douyin:** tên video không còn hiện thành thể loại trong bộ lọc.
+- **TruyenQQ:** bỏ chương trùng, thêm máy chủ ảnh dự phòng. **CBHentai:** đọc được trang tìm kiếm giao diện mới.
+- **Ảnh bìa:** HiHiPhim, UngTyComics, VinaHentai, E-Hentai, MissKon, Navy Team hiện đúng bìa.
+- **NetTruyen (3 nguồn):** bỏ các mục đã bị trang gỡ (404). **ManhwaBuddy, Navy Team:** thứ tự chương đúng.
+- **Tiểu thuyết:** Novel Next và Quanwen hoạt động lại; Web Truyện Chữ lấy đủ mục lục (trước chỉ 56/1370 chương); xsw không còn cắt ở 500 chương; Qimao đọc thể loại thật; Valvrareteam lọc đúng Đang tiến hành và Hoàn thành; LNKuro bỏ chữ của máy đọc khỏi nội dung.
+- **Hang Truyện Chữ, ijjjxsxzw:** đọc lại được.
+
+## Lưu ý
+- Đo mạng thật 30/12/2026: 126/197 nguồn đạt (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115); 0.1.4 đo sáng cùng ngày được 124/197. Phần còn lại chủ yếu do trang ngừng hoạt động, đòi đăng nhập, có Cloudflare/CAPTCHA hoặc bị chặn mạng.
+- MotPhim lúc mở được lúc không vì nhà mạng chặn từng lúc. HHPanda chỉ phát được tập đã có ở kho phim công khai.
+- Có cho cả 9 ứng dụng: Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader, vBook, LeechText và Aidoku. Bản Aidoku chỉ được kiểm bằng trình mô phỏng.
+- RoPhim bị một số nhà mạng Việt Nam chặn, cần VPN. CBHentai và Sonako đòi xác minh trong trình duyệt.
+- Cập nhật thẳng từ 0.1.4: tên gói APK, khoá ký và ID nguồn không đổi.
+
+---
+
 # YomiHub Extension Repo — v0.1.4 (25/12/2026)
 
 ## Điểm mới

@@ -6,12 +6,16 @@ function execute(url) {
     var doc = bypass(url, Http.get(url).html());
     if(doc) {
         var list = [];
+        var seen = {};
         var el = doc.select(".works-chapter-list a");
         for (var i = el.size() - 1; i >= 0; i--) {
             var e = el.get(i);
+            var href = String(e.attr("href") || "").trim();
+            if (!href || seen[href]) continue;
+            seen[href] = 1;
             list.push({
                 name: e.text(),
-                url: e.attr("href"),
+                url: href,
                 host: BASE_URL,
             });
         }

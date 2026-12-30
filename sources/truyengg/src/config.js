@@ -2,7 +2,8 @@ var BASE_URL = "https://truyenggvn.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[?page={p}]"
+  "Mới cập nhật": "/truyen-moi-cap-nhat[/trang-{p}.html]",
+  "Top ngày": "/top-ngay[/trang-{p}.html]"
  },
  "search_post": {
   "url": "/frontend/search/search",

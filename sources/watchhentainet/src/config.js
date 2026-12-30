@@ -8,7 +8,7 @@ try {
 } catch (e) {}
 var G = {
  "tabs": {
-  "Mới cập nhật": "/[page/{p}/]"
+  "Mới cập nhật": "/series/[page/{p}/]"
  },
  "search": "/?s={q}[&page={p}]",
  "item": "article.item.tvshows",
@@ -19,5 +19,6 @@ var G = {
  "iframe": "iframe#search_iframe, iframe[data-primary-player-url], iframe[src], iframe[data-src]",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || .thumb img@img || .poster img@img || img@img",
- "d_desc": "meta[name=description]@content"
+ "d_desc": "meta[name=description]@content",
+ "d_genres": ".sgeneros a[rel=tag]"
 };

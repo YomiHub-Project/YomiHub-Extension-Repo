@@ -2,17 +2,17 @@ var BASE_URL = "https://www.shubenshu.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
   "tabs": {
-    "Mới cập nhật": "/",
-    "Huyền huyễn": "/list_1/",
-    "Võ hiệp": "/list_2/",
-    "Đô thị": "/list_3/",
-    "Lịch sử": "/list_4/",
-    "Khoa huyễn": "/list_5/",
-    "Võng du": "/list_6/",
-    "Kinh dị": "/list_7/",
-    "Ngôn tình": "/list_8/",
-    "Đồng nhân": "/list_9/",
-    "Khác": "/list_10/"
+    "Huyền huyễn": "/list_1[_{p}]/",
+    "Võ hiệp": "/list_2[_{p}]/",
+    "Đô thị": "/list_3[_{p}]/",
+    "Lịch sử": "/list_4[_{p}]/",
+    "Khoa huyễn": "/list_5[_{p}]/",
+    "Võng du": "/list_6[_{p}]/",
+    "Kinh dị": "/list_7[_{p}]/",
+    "Ngôn tình": "/list_8[_{p}]/",
+    "Đồng nhân": "/list_9[_{p}]/",
+    "Khác": "/list_10[_{p}]/",
+    "Mới cập nhật": "/"
   },
   "search": "/e/search/",
   "genrePage": "/",

@@ -13,9 +13,10 @@ var G = {
     }
   },
   "tabs": {
-    "Mới cập nhật": "/[?page={p}]",
-    "Bảng xếp hạng": "/rank/hot-drama",
-    "Phân loại": "/category"
+    "真人剧": "/category/real-drama[?page={p}]",
+    "漫剧": "/category/comic-drama[?page={p}]",
+    "Mới cập nhật": "/",
+    "Bảng xếp hạng": "/rank/hot-drama"
   },
   "search": "/api/search/result?query={q}[&page={p}]",
   "ch_list": "a.pc-episode-cell-TUQIDr, a[href*=/player/]:not(.pc-hero-btn-play-pQT8cU)",

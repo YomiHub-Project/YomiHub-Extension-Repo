@@ -22,12 +22,17 @@ function execute(url) {
   collect(doc);
 
   var maxPage = 1;
+  var navEl = doc.select("nav.ct-pagination[data-max], .pagination[data-max]").first();
+  if (navEl) {
+    var dm = parseInt(navEl.attr("data-max") || "", 10);
+    if (dm > maxPage && dm < 1000) maxPage = dm;
+  }
   var pLinks = doc.select(".pagination a.page-numbers, nav a[href*='/page/']");
   for (var i = 0; i < pLinks.size(); i++) {
     var m = /\/page\/(\d+)\/?/.exec(pLinks.get(i).attr("href") || "");
     if (m) {
       var num = parseInt(m[1], 10);
-      if (num > maxPage) maxPage = num;
+      if (num > maxPage && num < 1000) maxPage = num;
     }
   }
   if (maxPage > 30) maxPage = 30;
