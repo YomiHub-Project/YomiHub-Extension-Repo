@@ -155,7 +155,7 @@
 - **`api.bilibili.tv`: lần hỏi địa chỉ đầu hay lỗi** (`unknown host`), hỏi lại thì được. Phải thử lại và báo lỗi mạng, đừng báo "chưa có luồng". Mã 412 là hỏi quá nhiều: không hỏi lại.
 - **Người đăng BiliBili ghi nhầm số tập:** Nia Liston có tệp "Tập 10" thật ra là tập 9 (người đó có 1–8, 10, thiếu 9). `PUB.biliPick` xếp loại này xuống cuối. Muốn chắc thì so ảnh cắt mỗi 90 giây giữa các người đăng.
 - **Aniyomi báo "Vị trí không hợp lệ" khi tải:** thư mục lưu chọn qua mục Tệp tải xuống (`…providers.downloads…/msd:`) không mở lại được. Chọn thư mục trong bộ nhớ máy ở Thêm > Dữ liệu và kho chứa.
-- **Note 9 mất adb giữa chừng** (Windows vẫn thấy máy, adb trống hoặc `offline`): cần rút cắm lại cáp.
+- **Note 9 mất adb giữa chừng** (Windows vẫn thấy máy, adb trống hoặc `offline`): nối lại liên tục cho tới khi được, theo mục "Mất kết nối ADB" ở `02_…`. Rút cắm lại cáp thường là cách nhanh nhất.
 
 ## vBook: kiểu dữ liệu bắt buộc (0.1.6.1, 30/12/2026)
 - Mọi phần tử của mảng trong `detail()` phải là đối tượng. `genres` dạng chuỗi làm hỏng cả trang ("cannot be converted to JSONObject"). Bộ chạy riêng của kho nhận cả hai dạng nên kiểm thử trên PC không thấy lỗi.

@@ -110,6 +110,7 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Chỉ quay màn hình khi đã ở trong app, và xem khung hình rải đều trước khi đưa lên kho công khai.
 
 ## Bổ sung 0.1.6.1 (30/12/2026)
+- Mất ADB khi đang thử: không bỏ bước thử, làm theo mục "Mất kết nối ADB" ở `02_…` cho tới khi nối được.
 - Máy chủ thử cho Mangayomi/YomiHub phải gửi `Content-Type: text/plain; charset=utf-8` như GitHub. Thiếu `charset`, Mangayomi đọc tệp thành Latin-1: chữ Việt trong mã hỏng, nguồn vẫn chạy nhưng sai (AVSub hiện 8/12 tập).
 - Sau khi cập nhật nguồn, trang phim trong Mangayomi vẫn là dữ liệu cũ. Kéo xuống để tải lại rồi mới kết luận.
 - Bản chính thức phải có số phiên bản cao hơn bản trong kho thử, nếu không máy của chủ dự án kẹt ở bản thử.

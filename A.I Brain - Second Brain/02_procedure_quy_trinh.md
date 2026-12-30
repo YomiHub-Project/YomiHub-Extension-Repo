@@ -23,3 +23,38 @@
 - Sửa nguồn chiếm nhiều thời gian nhất. Mỗi trang hỏng có lý do riêng (Cloudflare, đăng nhập, mã hoá trình phát, SPA). Đừng sa lầy: hết khoảng 20 phút mà chưa ra hướng thì ghi vào `data/status.json` và chuyển nguồn khác.
 - Gradle 81 APK: 412 giây lần đầu, 174–220 giây các lần sau. `adb install` 81 APK: 7–15 phút.
 - Nhiều tác nhân song song làm cạn hạn mức 5 giờ rất nhanh (xem 09).
+
+## Mất kết nối ADB: nối lại liên tục cho tới khi được
+
+Quy tắc của chủ dự án (30/12/2026): mất ADB giữa chừng thì **tự thử nối lại liên tục, chỉ dừng khi đã nối được**. Không bỏ bước thử trên máy thật, không ngồi chờ chủ dự án nhắn.
+
+1. **Xem tình trạng:** `adb devices -l`. Trống hoặc `offline` là mất kết nối; `unauthorized` thì phải bấm cho phép trên điện thoại. Trong PowerShell, `Get-PnpDevice -PresentOnly` có dòng *Android ADB Interface* nghĩa là cáp và driver còn nhận máy.
+2. **Thử nhanh một lượt**, sau mỗi bước chờ 10–15 giây rồi xem lại `adb devices`:
+   - `adb reconnect offline`, rồi `adb reconnect`.
+   - `adb kill-server`, rồi `adb start-server`. Chỉ làm khi không có thiết bị khác đang chạy thử (kể cả máy ảo), vì lệnh này ngắt tất cả.
+   - Đổi cách giao tiếp USB: đặt `ADB_LIBUSB=1` rồi khởi động lại dịch vụ; chưa được thì thử `ADB_LIBUSB=0`.
+3. **Chưa được thì chạy vòng lặp dưới đây ở nền.** Nó thử mỗi 15 giây, khoảng 2 phút lại làm mới dịch vụ ADB một lần, và chỉ thoát khi thiết bị về trạng thái `device`.
+4. **Báo chủ dự án một lần**, kèm ba cách làm nhanh trên điện thoại: rút cáp cắm lại; tắt rồi bật "Gỡ lỗi USB"; khởi động lại máy.
+5. **Trong lúc chờ, làm việc khác**: thử bằng YomiHub Windows hoặc máy ảo, build, viết tài liệu. Ghi dòng "đang nối lại ADB" trong danh sách tiến độ.
+6. **Nối được thì làm tiếp ngay:** đặt lại `adb reverse` (mất khi ngắt kết nối), chụp màn hình xem app đang ở đâu, rồi thử lại từ bước dở dang.
+7. **Xong phiên** thì dừng vòng lặp nếu nó còn chạy.
+
+```bash
+# Git Bash: bash noi-lai.sh <số máy>   (Note 9: 281038ac31217ece)
+ADB="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"; N="$1"; n=0
+[ -n "$N" ] || { echo "Thiếu số máy"; exit 2; }
+while :; do
+  L=$("$ADB" devices 2>/dev/null | tr -d '\r' | sed 1d)
+  echo "$L" | grep -qE "^$N[[:space:]]+device$" && { echo "$(date +%T) ĐÃ NỐI LẠI sau $n lần"; exit 0; }
+  n=$((n+1))
+  if [ $((n%8)) = 0 ]; then
+    # còn thiết bị khác đang dùng thì không khởi động lại dịch vụ
+    if echo "$L" | grep -v "^$N" | grep -q "device$"; then "$ADB" reconnect offline >/dev/null 2>&1
+    else "$ADB" kill-server; sleep 2; "$ADB" start-server >/dev/null 2>&1; fi
+  fi
+  [ $((n%40)) = 0 ] && echo "$(date +%T) lần $n: [$(echo $L)]"
+  sleep 15
+done
+```
+
+Lần đã gặp (Note 9, 30/12/2026): mất từ khoảng 19:45, mọi cách ở bước 2 đều chưa được, vòng lặp chạy từ 20:04 và máy nối lại lúc 20:08. Không rõ nhờ vòng lặp hay do cáp/điện thoại được thao tác. Khởi động lại cổng USB bằng `pnputil /restart-device` cần quyền quản trị.
