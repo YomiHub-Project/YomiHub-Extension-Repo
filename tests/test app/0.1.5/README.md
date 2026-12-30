@@ -47,6 +47,8 @@ Kết quả thử từng nguồn trên PC (126/197 đạt): [test-results.json](
 | [76_mangayomi_truyenqq_cuondoc.jpg](76_mangayomi_truyenqq_cuondoc.jpg) | Mangayomi | TruyenQQ | Đạt: cuộn dọc |
 | [80_mayao_avsub_nuttai.jpg](80_mayao_avsub_nuttai.jpg) | Aniyomi (máy ảo Android 14) | AVSub | Nút tải tập phim |
 | [81_mayao_avsub_offline.jpg](81_mayao_avsub_offline.jpg)<br>[81_mayao_avsub_offline.mp4](81_mayao_avsub_offline.mp4) | Aniyomi (máy ảo Android 14) | AVSub | Đạt: tải đủ 280 MB, tắt mạng vẫn phát |
+| [82_avsub_dark_summoner_12_tap.jpg](82_avsub_dark_summoner_12_tap.jpg) | Aniyomi | AVSub | Danh sách đủ 12 tập, ghi rõ tập chưa có luồng. Phim này chưa phát được trong ứng dụng |
+| [83_icon_motphim_nextphim.jpg](83_icon_motphim_nextphim.jpg) | Aniyomi | MotPhim, NextPhim | Đạt: icon đúng logo từng trang |
 
 ## Chưa thử được
 - Aidoku chỉ chạy giả lập trên PC (92/152 gói đạt), chưa thử trên iPhone.

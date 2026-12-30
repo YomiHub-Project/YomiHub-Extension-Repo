@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import pathlib
 import sys
 import unittest
@@ -38,6 +39,26 @@ class IconTests(unittest.TestCase):
         with patch('builtins.open') as open_file:
             self.assertIsNone(icons.pick({'got': [{'src': 'google256', 'file': 'logo'}]}, '.'))
             open_file.assert_not_called()
+
+    def test_every_source_icon_is_opaque_badged_and_not_shared(self):
+        # 0.1.5: transparent icons without a type badge, and MotPhim carrying the Phimmoi logo, had slipped through
+        import glob, json
+        same_site = [{'69shuba', '69shurepoduongden'}, {'jjwxcrepoduongden', 'jjwxctangiang'}, {'truyenfull', 'truyenfulln'},
+                     {'allin1', 'stvappvi'}, {'navyteamcomic', 'navyteamnovel'}, {'nettruyen18', 'nettruyenz'}]
+        seen = {}
+        for path in sorted(glob.glob(os.path.join(icons.ROOT, 'sources', '*', 'plugin.json'))):
+            sid = os.path.basename(os.path.dirname(path))
+            with open(path, encoding='utf-8') as f:
+                meta = json.load(f)['metadata']
+            image = Image.open(os.path.join(os.path.dirname(path), 'icon.png')).convert('RGBA')
+            with self.subTest(source=sid):
+                self.assertEqual(image.size, (256, 256))
+                self.assertEqual(image.getchannel('A').getextrema(), (255, 255))
+                want, got = icons.TYPE_COLOR[meta['type']], image.getpixel((220, 244))
+                self.assertLess(sum(abs(a - b) for a, b in zip(want, got)), 60, 'type badge')
+                art = image.crop((0, 0, 256, 180)).tobytes()
+                other = seen.setdefault(art, sid)
+                self.assertTrue(other == sid or {other, sid} in same_site, f'same icon as {other}')
 
 
 if __name__ == '__main__':

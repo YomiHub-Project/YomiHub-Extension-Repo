@@ -13,6 +13,17 @@ function direct(hash, id) {
   } catch (e) { return ''; }
 }
 function execute(url) {
+  var nc = ncSlug(url), tap = /[?&]tap=([^&#]*)/.exec(url);
+  if (nc) {
+    var f = ncFilm(nc);
+    if (!f) return Response.error('KẾT NỐI: danh sách phim công khai (NguonC) không trả lời. Thử lại sau ít phút.');
+    var o = PUB.span(f.eps);
+    o.year = PUB.year(f.year);
+    o.anime = true;
+    var got = PUB.servers([f.name, f.origin_name], tap ? decodeURIComponent(tap[1]) : 'Full', o);
+    if (got.length || PUB.down) return PUB.reply(got);
+    return Response.error('AVSub: tập này chưa có trên kho phim phát được trong ứng dụng. Trang đã có tập, hãy mở bằng WebView để xem, hoặc thử lại sau vài ngày.');
+  }
   if (!isSite(url)) return X.servers(url);
   var path = pathOf(url), doc = siteDoc(path), els = doc.select('a[data-hash]'), cur = null;
   for (var i = 0; i < els.size() && !cur; i++) if (pathOf(els.get(i).attr('href')) === path) cur = els.get(i);

@@ -29,6 +29,14 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 Danh sách tệp và dòng đổi: `git diff --stat v0.1.4..v0.1.5 -- sources sources-yomihub lib runtime hosts tools`.
 
+**AVSub v17–v18 (30/12, chủ dự án báo 3 phim không tìm thấy, thiếu tập):** `animevietsub.zone` có đủ phim nhưng trả 403 cho mọi thứ không phải trình duyệt; `search.js` nuốt lỗi này nên hiện trống. Kho phát được (KKPhim, AnimeAPI) mới có 8/12 tập của Shinja Zero và Nia Liston, không có Dark Summoner; VSMOV không có phim nào.
+- `config.js`: `ncSearch`, `ncFilm` đọc danh sách công khai của NguonC (chỉ tên phim và số tập; trình phát của NguonC không dùng được ngoài trình duyệt). `search.js` `ncItems`: chỉ chạy khi trang chặn, ghép về mục phát được nếu trùng tên. `toc.js` `ncMore`: thêm tập còn thiếu, tên có ghi "chưa có luồng trong ứng dụng". `chap.js`: tập đó tự phát khi kho phim công khai có.
+- Thử `one.mjs`: 3 phim đều ra 12 tập; tập 1 Shinja Zero, Nia Liston ra luồng M3U8 HTTP 200; Dark Summoner chưa phát được trong ứng dụng. Note 9 (Aniyomi) có lúc đọc thẳng được trang; v18 xếp lại thứ tự tập (`inOrder`, Nia Liston từng hiện tập 10–12 dưới tập 1) và bổ sung tập thiếu cho cả danh sách của trang.
+
+**Icon (30/12, chủ dự án nhắc kiểm):** tải logo hiện tại của 152/197 trang (curl, DNS 1.1.1.1), ghép cạnh icon tiện ích và xem bằng mắt. 45 trang còn lại chết, bị chặn hoặc đòi xác minh nên giữ icon cũ. Sửa 51 icon, tăng `version` 51 nguồn, thêm bài kiểm vào `test/make_icons_test.py` (icon đục, có nhãn loại, không trùng giữa hai trang): 5/5 đạt.
+- Lỗi thấy: `motphim` mang logo Phimmoi; 14 nguồn phim dùng chung hình mảnh ghép (`--brand` từ 16/12, trái phương án A); 10 icon nền trong suốt, thiếu nhãn loại; icon chữ cái dù trang có logo; logo cũ.
+- Nguồn: 52shukubyquocbao, allin1, stvappvi, apptruyenchu, blbattu, guphim, hacamchicac, hentaivn, khotruyenchu, mintteanovel, novelpiaglobal, quykiep, sweetastes, truyenfull, truyenfulln, truyenmoi, tutienpro, ungtycomics, webtruyenchu, xfree, sitruyencv, truyenc, hangtruyenchu, minotruyen, mottruyen, sexviettop, blvietsub, fapreel, freereels, hentaivietsubcom, hhpanda, hihiphim, hongqua, hotphim, kwiky, luphim, nextphim, vtvgo, watchhentainet, xemphimgi, bilibili, animehay, damconuong, lofter, luottruyen, motphim, nettruyenz, novelphoenix, rophim, webtoonscan, xsw.
+
 **Công cụ:** Node 24 (`build-all`, `run-tests`, `search-check`, `tabs-check`, `category-check`, `aidoku-sim`), Gradle và Android SDK 35/36, adb, Claude in Chrome (rà 14 trang), Google Antigravity.
 
 **Kết quả ngày 30/12/2026**

@@ -16,6 +16,11 @@ function siteDetail(url) {
   return Response.success({ name: one('h1.Title') || one('h1'), cover: img ? C.fix(img.attr('data-src') || img.attr('src') || '') : '', author: author, description: [one('.SubTitle'), one('.Description')].filter(function (x) { return x; }).join('\n\n'), detail: status, ongoing: /đang chiếu|cập nhật/i.test(status), genres: genres, url: url });
 }
 function execute(url) {
+  if (ncSlug(url)) {
+    var f = ncFilm(ncSlug(url));
+    if (!f) return Response.error('KẾT NỐI: danh sách phim công khai (NguonC) không trả lời. Thử lại sau ít phút.');
+    return Response.success({ name: f.name, cover: f.cover, author: '', description: [f.origin_name, f.content].filter(function (x) { return x; }).join('\n\n'), detail: f.progress ? 'Tiến độ: ' + f.progress : '', ongoing: !/hoàn tất|full/i.test(f.progress), genres: f.genres, url: url });
+  }
   if (isSite(url)) return siteDetail(url);
   var slug = apiSlug(url), m = slug ? apiData('movie/' + slug).movie : null;
   if (!m || !m.name) return Response.error('AVSub: không tìm thấy phim này. Hãy tìm lại theo tên.');

@@ -135,13 +135,13 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
-| [YomiHub-Extension-0.1.5-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aidoku.zip) | 24.10 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
-| [YomiHub-Extension-0.1.5-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aniyomi-apks.zip) | 26.01 MB | Gói ZIP 45 APK Anime cho Aniyomi / *45 Anime APKs for Aniyomi* |
+| [YomiHub-Extension-0.1.5-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aidoku.zip) | 24.38 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
+| [YomiHub-Extension-0.1.5-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aniyomi-apks.zip) | 26.02 MB | Gói ZIP 45 APK Anime cho Aniyomi / *45 Anime APKs for Aniyomi* |
 | [YomiHub-Extension-0.1.5-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-lnreader-ireader.zip) | 11.73 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.5-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-mangayomi-yomihub.zip) | 14.87 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
-| [YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip) | 63.95 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
-| [YomiHub-Extension-0.1.5-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-tachiyomi-apks.zip) | 20.81 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.5-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-vbook-leechtext.zip) | 4.68 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
+| [YomiHub-Extension-0.1.5-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-mangayomi-yomihub.zip) | 14.90 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
+| [YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip) | 64.11 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
+| [YomiHub-Extension-0.1.5-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-tachiyomi-apks.zip) | 20.84 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
+| [YomiHub-Extension-0.1.5-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-vbook-leechtext.zip) | 4.79 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
 | [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/index.json) | 134.8 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
 | [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/index.min.json) | 25.2 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
 | [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/plugin.json) | 95.6 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
@@ -176,6 +176,11 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **NetTruyen (3 nguồn):** bỏ các mục đã bị trang gỡ (404). **ManhwaBuddy, Navy Team:** thứ tự chương đúng.
 - **Tiểu thuyết:** Novel Next và Quanwen hoạt động lại; Web Truyện Chữ lấy đủ mục lục (trước chỉ 56/1370 chương); xsw không còn cắt ở 500 chương; Qimao đọc thể loại thật; Valvrareteam lọc đúng Đang tiến hành và Hoàn thành; LNKuro bỏ chữ của máy đọc khỏi nội dung.
 - **Hang Truyện Chữ, ijjjxsxzw:** đọc lại được.
+- **AVSub:** tìm ra phim mà kho phát được đặt tên khác hoặc chưa có, và hiện đủ số tập (Shinja Zero, Nia Liston, Dark Summoner: 12 tập). Tập chưa có luồng phát trong ứng dụng được ghi rõ. Khi trang chặn ứng dụng, tiện ích báo cần mở WebView thay vì hiện danh sách trống.
+- So icon của 197 tiện ích với logo hiện tại của từng trang, thay hoặc sửa 51 icon.
+- **MotPhim** không còn mang nhầm logo của Phimmoi. 14 nguồn phim từng dùng chung hình mảnh ghép (HHPanda, HotPhim, LuPhim, VTV Go…) nay hiện logo riêng của trang.
+- Nhiều nguồn chỉ có chữ cái (Kho Truyện Chữ, Truyện Full, Web Truyện Chữ, Bilibili, BL Bất Tử…) nay có logo thật; GuPhim, Si Truyện CV, TruyenC, Hang Truyện Chữ… theo logo mới của trang.
+- 10 icon nền trong suốt được sửa và thêm nhãn loại Phim, Truyện, Tiểu thuyết như các nguồn khác.
 - Đo mạng thật 30/12/2026: 126/197 nguồn đạt (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115); 0.1.4 đo sáng cùng ngày được 124/197. Phần còn lại chủ yếu do trang ngừng hoạt động, đòi đăng nhập, có Cloudflare/CAPTCHA hoặc bị chặn mạng.
 - MotPhim lúc mở được lúc không vì nhà mạng chặn từng lúc. HHPanda chỉ phát được tập đã có ở kho phim công khai.
 - Có cho cả 9 ứng dụng: Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, IReader, vBook, LeechText và Aidoku. Bản Aidoku chỉ được kiểm bằng trình mô phỏng.

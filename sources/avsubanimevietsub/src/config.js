@@ -65,4 +65,39 @@ function siteItems(doc) {
   }
   return out;
 }
+// 0.1.5: danh sách phim và số tập công khai của NguonC, dùng khi trang chặn ứng dụng (403) hoặc kho phát được còn thiếu tập.
+var NC_URL = 'https://phim.nguonc.com';
+function ncJson(path) {
+  for (var i = 0; i < 2; i++) {
+    if (i) sleep(1200);
+    try { var r = fetch(NC_URL + '/api/' + path, { headers: { 'Accept': 'application/json' } }); if (r && r.ok) return JSON.parse(r.text()); if (r && r.status === 404) return {}; } catch (e) {}
+  }
+  return {};
+}
+function ncSlug(url) { return (/^https:\/\/phim\.nguonc\.com\/phim\/([^\/?#]+)/.exec(url) || [])[1] || ''; }
+function ncSearch(q) {
+  var j = ncJson('films/search?keyword=' + encodeURIComponent(q) + '&page=1'), l = j.items || (j.data && j.data.items) || [], out = [];
+  for (var i = 0; i < l.length; i++) out.push({ name: l[i].name, origin_name: l[i].original_name || l[i].origin_name || '', slug: l[i].slug, year: l[i].year, cover: l[i].poster_url || l[i].thumb_url || '', progress: l[i].current_episode || '' });
+  return out;
+}
+// { name, origin_name, year, anime, genres, eps: ['1', '2'…] }; null khi không đọc được
+function ncFilm(slug) {
+  var j = ncJson('film/' + slug), m = j.movie || (j.data && j.data.movie), i, k;
+  if (!m) return null;
+  var f = { name: m.name, origin_name: m.original_name || m.origin_name || '', slug: slug, year: parseInt(m.year, 10) || 0, cover: m.poster_url || m.thumb_url || '', content: String(m.description || '').replace(/<[^>]+>/g, '').trim(), progress: m.current_episode || '', genres: [], anime: false, eps: [] }, cat = m.category || {}, seen = {}, sv = m.episodes || [];
+  for (var g in cat) {
+    var gn = String((cat[g].group || {}).name || ''), l = cat[g].list || [];
+    for (i = 0; i < l.length; i++) {
+      if (/thể loại/i.test(gn)) f.genres.push(l[i].name);
+      if (/hoạt hình|anime/i.test(l[i].name)) f.anime = true;
+      if (/năm/i.test(gn) && !f.year) f.year = parseInt(l[i].name, 10) || 0;
+    }
+  }
+  for (i = 0; i < sv.length; i++) {
+    var it = sv[i].items || sv[i].server_data || [];
+    for (k = 0; k < it.length; k++) { var n = String(it[k].name || '').trim(); if (n && !seen[n]) { seen[n] = 1; f.eps.push(n); } }
+  }
+  return f;
+}
+function ncEpUrl(slug, name) { return NC_URL + '/phim/' + slug + '?tap=' + encodeURIComponent(name); }
 function apiSlug(url) { return (/\/phim\/([^\/?#]+-\d{6,})/.exec(url) || [])[1] || ''; }

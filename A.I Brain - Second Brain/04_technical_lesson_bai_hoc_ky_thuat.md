@@ -55,6 +55,14 @@
 ## G. Logo
 - `_work/x/logofetch.mjs` (Windows) gom icon ứng viên → `tools/gen/make_icons.py` chọn ảnh lớn nhất, bỏ ảnh trống và ảnh trùng giữa host khác nhau (hamming ≤ 12 trên average-hash 12×12), tạo logo chữ nếu không còn ảnh. Xem lại bằng bảng ghép và thêm `FORCE_LETTER` cho logo rác. Không dùng dịch vụ favicon của Google làm biểu tượng chính.
 - Aidoku yêu cầu logo **không trong suốt**. Lưu PNG bảng màu 128 màu cho nhẹ.
+- **(0.1.5) Kiểm icon mỗi khi nguồn đổi tên miền:** tải logo hiện tại của trang, ghép cạnh `sources/<id>/icon.png` rồi xem bằng mắt; `python test/make_icons_test.py` tự bắt icon trong suốt, thiếu nhãn loại và trùng nhau giữa hai trang. MotPhim từng mang logo Phimmoi mà không ai thấy.
+- Icon nguồn dùng logo riêng của trang (phương án A chủ dự án chọn ở 0.1.0). Không dùng `--brand` cho icon nguồn: 14 nguồn từng thành cùng một hình mảnh ghép, khó phân biệt trong app.
+- Logo trắng trên nền trong suốt (HiHiPhim, LuPhim) biến mất trên nền trắng: đặt lên nền tối trước khi `compose`. Biểu tượng mặc định của bộ mã CMS (ngôi nhà và bút chì) không phải logo: giữ logo chữ.
+- Đổi icon phải tăng `version` của nguồn, dựng lại APK và chạy `tools/gen/aidoku_icons.py` trước `aidoku-build.mjs`, vì icon nằm trong APK và gói `.aix`.
+
+## G2. Tìm kiếm trống (0.1.5)
+- Đừng để `catch (e) {}` nuốt lỗi 403 trong `search`: người dùng thấy trống và tưởng nguồn thiếu phim. Không còn kết quả nào thì trả lỗi thật.
+- Một phim có thể mang tên romaji, tiếng Anh, tiếng Việt ở ba kho khác nhau. So bằng mọi tên trước khi kết luận là không có. Số tập phải so với trang gốc, không chỉ kiểm danh sách có trống hay không.
 
 ## H. Bài học kỹ thuật phiên bản 0.0.8
 - **Tách riêng chỉ mục repo Anime & Manga (`aniyomi-index.mjs`):** Aniyomi và Nekoyomi cần hai kho lưu trữ chuyên biệt (`repo/anime/index.min.json` cho 44 nguồn anime và `repo/manga/index.min.json` cho 37 nguồn manga). Việc này giải quyết triệt để lỗi hiển thị lẫn lộn anime trong danh sách truyện hoặc ngược lại khi dùng chung `repo/index.min.json`.

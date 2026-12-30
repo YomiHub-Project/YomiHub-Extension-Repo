@@ -53,9 +53,34 @@ function variants(name) {
 
 function apiFind(q, p) { try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
 
+// Trang chặn ứng dụng: phim hoạt hình cùng tên trong danh sách công khai của NguonC mà kho phát được chưa có.
+function ncItems(q, have) {
+  var l = ncSearch(cleanQuery(q) || q), out = [];
+  if (!l.length && cleanQuery(q.split(/[:：]/)[0]) !== cleanQuery(q)) l = ncSearch(cleanQuery(q.split(/[:：]/)[0]));
+  for (var i = 0; i < l.length && i < 6 && out.length < 4; i++) {
+    var a = nameKey(l[i].name), b = nameKey(l[i].origin_name);
+    if ((a && have[a]) || (b && have[b])) continue;
+    var f = ncFilm(l[i].slug);
+    if (!f || !f.anime) continue;
+    // cùng phim nhưng kho phát được đặt tên khác ("Shinja Zero…" = "Full Clearing Another World…"): dùng mục của kho đó
+    var ask = variants(f.origin_name).concat(variants(f.name)), same = null;
+    for (var n = 0; n < ask.length && n < 8 && !same; n++) {
+      var r = apiFind(ask[n], 1);
+      for (var k = 0; r && k < r.list.length && !same; k++) {
+        var ka = nameKey(r.list[k].name), kb = nameKey(r.list[k].origin_name);
+        if ((ka && (ka === a || ka === b)) || (kb && (kb === a || kb === b))) same = r.list[k];
+      }
+    }
+    if (a) have[a] = 1;
+    if (b) have[b] = 1;
+    out.push(same ? movieItem(same) : { name: f.name, link: NC_URL + '/phim/' + f.slug, cover: f.cover, description: [f.origin_name, f.progress].filter(function (x) { return x; }).join(' • '), host: BASE_URL });
+  }
+  return out;
+}
+
 // Phim phát được trong app (JSON công khai) xếp trước, rồi tới phim khác của trang; cả hai không có thì thử tên khác từ AniList.
 function execute(q, page) {
-  var p = C.page(page), key = String(q || '').trim(), r, i, k, items = [], more = false, have = {};
+  var p = C.page(page), key = String(q || '').trim(), r, i, k, items = [], more = false, have = {}, blocked = '';
   if (!key) return Response.success([]);
   r = apiFind(key, p);
   if (r) {
@@ -67,7 +92,8 @@ function execute(q, page) {
     var path = '/tim-kiem/' + encodeURIComponent(key.replace(/[\/?#%]+/g, ' ').trim()).replace(/%20/g, '+') + '/', doc = siteDoc(path + (p > 1 ? 'trang-' + p + '.html' : ''));
     siteItems(doc).forEach(function (x) { var nk = nameKey(x.name); if (!nk || !have[nk]) items.push(x); });
     more = more || doc.select('a[href*="trang-' + (p + 1) + '.html"]').size() > 0;
-  } catch (e) {}
+  } catch (e) { blocked = String((e && e.message) || e); }
+  if (blocked && p === 1) items = items.concat(ncItems(key, have));
   if (items.length || p > 1) return Response.success(items, C.next(more && items.length > 0, p));
   var tries = variants(key);
   for (i = 0; i < tries.length; i++) if ((r = apiFind(tries[i], 1))) return Response.success(r.list.map(movieItem));
@@ -76,5 +102,7 @@ function execute(q, page) {
     var v = variants(names[i]);
     for (k = 0; k < v.length; k++) if ((r = apiFind(v[k], 1))) return Response.success(r.list.map(movieItem));
   }
+  // không im lặng: trang có thể có phim này nhưng đang chặn ứng dụng
+  if (blocked) return Response.error(blocked);
   return Response.success([]);
 }

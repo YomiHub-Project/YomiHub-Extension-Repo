@@ -27,6 +27,13 @@
 - **NetTruyen (3 nguồn):** bỏ các mục đã bị trang gỡ (404). **ManhwaBuddy, Navy Team:** thứ tự chương đúng.
 - **Tiểu thuyết:** Novel Next và Quanwen hoạt động lại; Web Truyện Chữ lấy đủ mục lục (trước chỉ 56/1370 chương); xsw không còn cắt ở 500 chương; Qimao đọc thể loại thật; Valvrareteam lọc đúng Đang tiến hành và Hoàn thành; LNKuro bỏ chữ của máy đọc khỏi nội dung.
 - **Hang Truyện Chữ, ijjjxsxzw:** đọc lại được.
+- **AVSub:** tìm ra phim mà kho phát được đặt tên khác hoặc chưa có, và hiện đủ số tập (Shinja Zero, Nia Liston, Dark Summoner: 12 tập). Tập chưa có luồng phát trong ứng dụng được ghi rõ. Khi trang chặn ứng dụng, tiện ích báo cần mở WebView thay vì hiện danh sách trống.
+
+## Icon tiện ích
+- So icon của 197 tiện ích với logo hiện tại của từng trang, thay hoặc sửa 51 icon.
+- **MotPhim** không còn mang nhầm logo của Phimmoi. 14 nguồn phim từng dùng chung hình mảnh ghép (HHPanda, HotPhim, LuPhim, VTV Go…) nay hiện logo riêng của trang.
+- Nhiều nguồn chỉ có chữ cái (Kho Truyện Chữ, Truyện Full, Web Truyện Chữ, Bilibili, BL Bất Tử…) nay có logo thật; GuPhim, Si Truyện CV, TruyenC, Hang Truyện Chữ… theo logo mới của trang.
+- 10 icon nền trong suốt được sửa và thêm nhãn loại Phim, Truyện, Tiểu thuyết như các nguồn khác.
 
 ## Lưu ý
 - Đo mạng thật 30/12/2026: 126/197 nguồn đạt (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115); 0.1.4 đo sáng cùng ngày được 124/197. Phần còn lại chủ yếu do trang ngừng hoạt động, đòi đăng nhập, có Cloudflare/CAPTCHA hoặc bị chặn mạng.
