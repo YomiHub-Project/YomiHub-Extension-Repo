@@ -29,8 +29,13 @@ export function buildYomihubSources(root, base) {
   const entries = [];
   // 0.0.6: Short Video flag for YomiHub 0.5.7 (ShortsDetect reads additionalParams {"shorts": true})
   let shortIds = new Set(); try { shortIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data', 'sources.json'), 'utf8')).filter(r => r.short).map(r => r.id)); } catch (e) { }
+  const converted = new Set();   // 0.1.6: vBook-converted files shipped under an old YomiHub id (useRepo)
   for (const s of meta.sources) {
-    const rid = byHost[host(s.baseUrl)];
+    if (s.useRepo) {   // the address follows the repo source, else the same site is listed twice after a domain change
+      converted.add(`repo/mangayomi/${s.useRepo}.js`);
+      try { s.baseUrl = JSON.parse(fs.readFileSync(path.join(root, 'sources', s.useRepo, 'plugin.json'), 'utf8')).metadata.source.replace(/\/+$/, ''); } catch (e) { }
+    }
+    const rid = s.useRepo || byHost[host(s.baseUrl)];
     const isShort = !!(s.short || s.shorts || (rid && shortIds.has(rid)));
     if (rid && fs.existsSync(path.join(root, 'sources', rid, 'icon.png'))) s.iconUrl = `${base}/repo/icons/${rid}.png`;
     if (rid && (status.dead || {})[rid] && !/Ngừng hoạt động/.test(s.name)) { s.name += ' (Ngừng hoạt động)'; s.notes = '⛔ Ngừng hoạt động: ' + status.dead[rid]; }
@@ -55,8 +60,9 @@ export function buildYomihubSources(root, base) {
   let idx = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
   const ours = new Set(entries.map(e => e.itemType + '|' + host(e.baseUrl)));
   const ids = new Set(entries.map(e => e.id));
-  const dropped = idx.filter(e => !ids.has(e.id) && ours.has(e.itemType + '|' + host(e.baseUrl))).map(e => e.name);
-  idx = idx.filter(e => !ids.has(e.id) && !ours.has(e.itemType + '|' + host(e.baseUrl)));
+  const dup = e => ours.has(e.itemType + '|' + host(e.baseUrl)) || converted.has(e.pkgPath);
+  const dropped = idx.filter(e => !ids.has(e.id) && dup(e)).map(e => e.name);
+  idx = idx.filter(e => !ids.has(e.id) && !dup(e));
   idx.push(...entries);
   fs.writeFileSync(idxPath, JSON.stringify(idx));
   return { added: entries.length, dropped, total: idx.length };

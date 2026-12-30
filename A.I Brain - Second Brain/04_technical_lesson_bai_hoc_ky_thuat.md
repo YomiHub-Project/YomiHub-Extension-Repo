@@ -142,6 +142,7 @@
 - **Đóng gói:** script của một nguồn dùng chung phần đầu (`tools/build/share.mjs`). Thêm thư viện vào `lib/` không còn nhân kích thước lên theo số script.
 - **Kho phim công khai** (`PUB` trong `lib/lib_public.js`): hỏi cả 3 kho, nối sau máy chủ của trang, bỏ luồng trùng. Phải khớp đúng phần và đúng tập, không khớp thì bỏ.
 - **So tên phim với kho phải có giới hạn thời gian.** Tên phổ biến ("Naruto") từng làm AVSub tìm mất 18–27 giây.
+- **Đổi tên miền làm nguồn hiện hai lần** trong kho Mangayomi/YomiHub nếu `sources-yomihub/meta.json` còn địa chỉ cũ. Từ 0.1.6 bước build tự lấy địa chỉ của nguồn trong `sources/`; sau mỗi lần build vẫn nên tìm tên trùng trong `repo/index.json`.
 - **YouTube chỉ cho tải từng đoạn nhỏ.** `bytes=0-1023` trả 206 nhưng `bytes=0-` trả 403, nên trình phát quay vòng. Phép thử luồng phải hỏi cả tệp như trình phát thật.
 - **Kết quả thử có thể chứa IP mạng nhà** (`ip=` trong link googlevideo). Che trước khi commit.
 - **Trang vừa có phim vừa có bài báo** (NextPhim): lọc theo đường dẫn phim, không trả bài báo khi không có phim.

@@ -24,6 +24,7 @@
 
 ## Lưu ý
 - 125/197 nguồn qua đủ bước thử trên mạng thật tại Việt Nam ngày 30/12/2026 (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115). Các nguồn còn lại phần lớn đòi đăng nhập, đòi xác minh Cloudflare, bị nhà mạng chặn hoặc trang đã ngừng; trạng thái từng nguồn có trong README.
+- **MotPhim:** trang gốc chập chờn; khi trang ngắt kết nối thì danh sách không tải được.
 - **YouTube:** nhiều video không phát được trong ứng dụng vì YouTube chỉ cho tải từng đoạn nhỏ. **Dailymotion** có danh sách nhưng video chưa phát được. **Dark Summoner to Dekiteiru** trên AVSub có đủ danh sách tập nhưng chưa phát được.
 - **Anime47** chỉ phát được phim có trong kho phim công khai; phim khác cần đăng nhập trên trang.
 - Gói Aidoku mới thử giả lập trên máy tính: 97/152 đạt.

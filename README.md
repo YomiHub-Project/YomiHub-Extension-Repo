@@ -142,7 +142,7 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 | [YomiHub-Extension-0.1.6-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/YomiHub-Extension-0.1.6-nekoyomi-novel-apks.zip) | 60.05 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
 | [YomiHub-Extension-0.1.6-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/YomiHub-Extension-0.1.6-tachiyomi-apks.zip) | 19.36 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
 | [YomiHub-Extension-0.1.6-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/YomiHub-Extension-0.1.6-vbook-leechtext.zip) | 5.04 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
-| [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/index.json) | 136.1 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
+| [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/index.json) | 134.3 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
 | [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/index.min.json) | 25.2 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
 | [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/plugin.json) | 95.6 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
 | [plugins.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.6/plugins.min.json) | 41.4 KB | Chỉ mục kho LNReader / IReader / *LNReader & IReader plugin index* |
@@ -171,6 +171,7 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **Báo lỗi rõ hơn:** Dưa Leo Truyện, MoeTruyen, BL Bất Tử nói đúng vì sao chương chỉ đọc được trong WebView.
 - Thay 7 biểu tượng cũ, mờ hoặc chỉ có chữ cái bằng logo hiện tại của trang: Alicesw, JJWXC (2 nguồn), Piaotia, Việt Nam Thư Quán, Web Truyện Dịch, Xôi Lạc.
 - 125/197 nguồn qua đủ bước thử trên mạng thật tại Việt Nam ngày 30/12/2026 (Phim 26/45, Truyện tranh 29/37, Tiểu thuyết 70/115). Các nguồn còn lại phần lớn đòi đăng nhập, đòi xác minh Cloudflare, bị nhà mạng chặn hoặc trang đã ngừng; trạng thái từng nguồn có trong README.
+- **MotPhim:** trang gốc chập chờn; khi trang ngắt kết nối thì danh sách không tải được.
 - **YouTube:** nhiều video không phát được trong ứng dụng vì YouTube chỉ cho tải từng đoạn nhỏ. **Dailymotion** có danh sách nhưng video chưa phát được. **Dark Summoner to Dekiteiru** trên AVSub có đủ danh sách tập nhưng chưa phát được.
 - **Anime47** chỉ phát được phim có trong kho phim công khai; phim khác cần đăng nhập trên trang.
 - Gói Aidoku mới thử giả lập trên máy tính: 97/152 đạt.
