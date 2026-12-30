@@ -37,6 +37,8 @@ Chưa thử: vBook bản có trình phát video, Aidoku (cần iOS), Samsung TV.
 
 **Rà theo sheet và Chrome:** không có tên miền nào cần đổi. `messiahelartista.com` (Phimmoi) mở được nhưng giao diện khác, bộ đọc hiện tại không dùng được.
 
+**Phát hành:** commit `ce8f1a1e`, Release `v0.1.6.1` lúc 21:39, 11/11 tệp khớp SHA-256, liên kết trong README trả 200.
+
 **Tồn đọng cho phiên bản sau**
 - **WebView chỉ là tạm thời** (chủ dự án, 30/12/2026): tìm cách phát và tải trong ứng dụng cho các tập còn thiếu luồng (Shinja Zero 9 và 12, Dark Machine 8–11, Dark Summoner), không quảng cáo.
 - Thử nguồn Phim trên vBook bản có trình phát video.
