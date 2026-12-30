@@ -419,7 +419,7 @@ JavaScript vBook, Node.js, Rhino, jsoup và các adapter của từng ứng dụ
 
 ### Quy định đóng góp / Contribution Guidelines
 
-1. **Đọc tài liệu bắt buộc**: Đọc toàn bộ \`A.I Brain - Second Brain/\` (00 → 12), \`AGENTS.md\` và \`TECHNICAL_UPDATE_NOTES.md\` trước khi chỉnh sửa.
+1. **Đọc tài liệu bắt buộc**: Đọc toàn bộ \`A.I Brain - Second Brain/\` (00 → 18), \`AGENTS.md\` và \`TECHNICAL_UPDATE_NOTES.md\` trước khi chỉnh sửa.
 2. **Không sửa tay \`repo/\`**: \`repo/\` là đầu ra tự động của \`npm run build\`. Mọi thay đổi nguồn thực hiện trong \`sources/<id>/\`.
 3. **Tăng phiên bản**: Tăng \`version\` trong \`sources/<id>/plugin.json\` khi sửa nguồn; tăng \`package.json\` khi phát hành.
 4. **Không xóa nguồn chết**: Đánh dấu vào \`data/status.json\` → \`dead\` để giữ thư viện người dùng cũ.

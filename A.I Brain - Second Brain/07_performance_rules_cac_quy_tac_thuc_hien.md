@@ -32,7 +32,7 @@ Bổ sung cho `AGENTS.md`; khi hai nơi khác nhau thì làm theo quy tắc ch�
 19. Lời nhắn commit ghi đúng phiên bản Extension Repo; dòng `Claude-Session:` là của phiên hiện tại.
 
 ## Ghi chép & báo cáo
-20. Đọc toàn bộ Second Brain (00–12) + `AGENTS.md` + `TECHNICAL_UPDATE_NOTES.md` trước khi làm.
+20. Đọc toàn bộ Second Brain (00–18) + `AGENTS.md` + `TECHNICAL_UPDATE_NOTES.md` trước khi làm.
 21. Tóm tắt yêu cầu bằng tiếng Việt và xin xác nhận trước khi làm một bản mới.
 22. Sau mỗi đợt cập nhật ghi `TECHNICAL_UPDATE_NOTES.md` (hạng mục, lỗi, tệp/dòng sửa, công cụ, kết quả kiểm thử, ngày) — không xoá lịch sử thất bại.
 23. Báo cáo chủ dự án bằng tiếng Việt, ngắn; nói rõ việc chủ dự án phải tự làm (bấm runner, cắm điện thoại, xác nhận phát hành…).

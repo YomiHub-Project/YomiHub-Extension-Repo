@@ -1,6 +1,6 @@
 # 02 – Quy trình làm việc (một bản cập nhật)
 
-1. **Đọc**: thư mục này (00 → 12) → `AGENTS.md` → `TECHNICAL_UPDATE_NOTES.md`. Phần "Việc cần làm ở bản sau" của bản trước và mục D của `11_…` là việc tồn đọng phải làm tiếp.
+1. **Đọc**: thư mục này (00 → 18) → `AGENTS.md` → `TECHNICAL_UPDATE_NOTES.md`. Phần "Việc cần làm ở bản sau" của bản trước và mục D của `11_…` là việc tồn đọng phải làm tiếp.
 2. **Đọc Excel** chủ dự án gửi:
    - `Project Extension Repo.xlsx`: sheet *Feature Check* → *Update* → *Extension Repo Main* → *Tham Khảo*. *Feature Check* chỉ trỏ sang *Update*; yêu cầu thật nằm ở *Update*.
    - `Project GitHub.xlsx`: khoảng 700 dòng link mã nguồn tham khảo.

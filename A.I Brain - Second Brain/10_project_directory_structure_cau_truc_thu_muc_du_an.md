@@ -3,7 +3,7 @@
 ## Gốc: `D:\A.I Project\A.I Project - Extension Repo\Kiritokmn - Extension Repo` (Git: `YomiHub-Project/Kiritokmn---Extension-Repo`, nhánh `main`)
 | Đường dẫn | Nội dung |
 |---|---|
-| `A.I Brain - Second Brain/` | Kiến thức bắt buộc đọc (00–12) |
+| `A.I Brain - Second Brain/` | Kiến thức bắt buộc đọc (00–18) |
 | `AGENTS.md` | Quy định cho người/tác nhân (trỏ tới Second Brain) |
 | `TECHNICAL_UPDATE_NOTES.md` | Trạng thái hiện tại, kiến trúc, nhật ký chi tiết mọi phiên bản (bắt buộc đọc) |
 | `CHANGELOG.md` | Thay đổi theo phiên bản, viết cho người dùng |

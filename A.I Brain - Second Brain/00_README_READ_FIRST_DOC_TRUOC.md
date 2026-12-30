@@ -1,6 +1,6 @@
 # A.I Brain – Second Brain (Kiritokmn Extension Repo) — ĐỌC TRƯỚC
 
-**BẮT BUỘC:** mọi phiên làm việc (Claude, Antigravity/Gemini, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 12) **trước khi làm bất kỳ việc gì**: sửa nguồn, dựng, kiểm thử, phát hành hay trả lời về dự án. Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục "Trạng thái hiện tại", mục của bản mới nhất và phần "Việc cần làm ở bản sau").
+**BẮT BUỘC:** mọi phiên làm việc (Claude, Antigravity/Gemini, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 18) **trước khi làm bất kỳ việc gì**: sửa nguồn, dựng, kiểm thử, phát hành hay trả lời về dự án. Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục "Trạng thái hiện tại", mục của bản mới nhất và phần "Việc cần làm ở bản sau").
 Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** bên dưới, có ghi ngày.
 
 ## Thứ tự đọc
@@ -19,6 +19,12 @@ Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** b
 | `10_project_directory_structure_cau_truc_thu_muc_du_an.md` | Cây thư mục dự án, `_work/`, thư mục liên quan | Khi thêm/di chuyển thư mục |
 | `11_project_handover_process_quy_trinh_ban_giao_du_an.md` | Quy trình bàn giao + **trạng thái bàn giao hiện tại** | Cuối mỗi phiên, mỗi phiên bản |
 | `12_session log_nhat_ky_phien_lam_viec.md` | Nhật ký ngắn từng phiên | **Cuối mỗi phiên** (thêm mục mới ở cuối) |
+| `13_tool_and_application_features_tinh_nang_cong_cu_ung_dung.md` | Từng công cụ trong kho và phần mềm hỗ trợ làm được gì, giới hạn | Khi thêm hoặc đổi công cụ |
+| `14_project_knowledge_tri_thuc_du_an.md` | Dự án là gì, số liệu, vì sao nguồn hỏng, nguồn cần để ý, từ hay gặp | Mỗi phiên bản |
+| `15_office_rules_quy_tac_van_phong.md` | Quy tắc với bảng tính, tài liệu, báo cáo, tệp chung | Khi chủ dự án đặt quy tắc mới |
+| `16_list_of_application_versions_danh_sách_phiên_bản_ứng_dụng.md` | Phiên bản 9 ứng dụng đã thử, các bản của kho, số phiên bản bên trong | **Mỗi phiên bản** |
+| `17_readme_writing_guide_cach_viet_readme.md` | Cách viết và sinh `README.md` | Khi đổi `gen-readme.mjs` |
+| `18_application_features_tinh_nang_ung_dung.md` | Tính năng và giới hạn của từng ứng dụng | Khi ứng dụng ra bản mới hoặc gặp lỗi mới |
 
 ## Ghi nhớ nhanh
 - Nguồn chỉ sửa trong `sources/<id>/` (hoặc `data/specs.manual.json` + `tools/gen/gen_sources.py`). **Không sửa tay `repo/`**: đó là đầu ra của `npm run build`.
@@ -30,4 +36,4 @@ Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** b
 - Trạng thái mới nhất: xem `11_…` mục D.
 - **Luôn kiểm tra kỹ Anime47 và AVSub – AnimeVietsub mỗi bản** (quy tắc 29 trong 07).
 
-Lần tạo: 13/11/2026 (bản 0.0.4). Sắp xếp lại theo bộ 00–12: 18/11/2026 (sau bản 0.0.7).
+Lần tạo: 13/11/2026 (bản 0.0.4). Sắp xếp lại theo bộ 00–12: 18/11/2026 (sau bản 0.0.7). Thêm 13–18: 30/12/2026 (bản 0.1.5).

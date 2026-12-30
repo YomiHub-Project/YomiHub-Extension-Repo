@@ -11,19 +11,27 @@
 6. **Báo chủ dự án** (tiếng Việt): đang ở đâu, phiên sau bắt đầu từ đâu, việc chủ dự án cần làm (bật runner, cắm điện thoại, xác nhận phát hành…).
 
 ## B. Bàn giao một phiên bản (sau phát hành)
-- [ ] `package.json`, `version` nguồn đã tăng; `repo/` dựng lại; 81 APK; Aidoku 152 gói (nếu engine đổi).
+- [ ] `package.json`, `version` nguồn đã tăng; `repo/` dựng lại; 197 APK; Aidoku 152 gói (nếu engine đổi).
 - [ ] `run-tests` toàn bộ trên mạng thật, số đạt ghi vào notes + README.
 - [ ] Kiểm thiết bị có ảnh/video trong `_work/shots/v<ver>/`; cài đặt điện thoại đã trả lại.
-- [ ] GitHub: `main` local = remote; Release `v<ver>` đủ tệp (6 zip + 4 json); link trong README trả 200/302; cache jsDelivr đã xoá nếu cần.
+- [ ] GitHub: `main` local = remote; Release `v<ver>` đủ tệp (7 zip + 4 json); link trong README trả 200/302; cache jsDelivr đã xoá nếu cần.
 - [ ] `TECHNICAL_UPDATE_NOTES.md` (dòng "Trạng thái hiện tại" + bảng chi tiết + "Việc cần làm ở bản sau"), `CHANGELOG.md`, README.
 - [ ] Second Brain: bài học (04), kiểm thử (05), công cụ (06), quy tắc (07), điều phối (09), nhật ký (12), mục D dưới đây.
 - [ ] Báo cáo cuối: đã phát hành gì, kết quả kiểm, việc còn mở, việc chủ dự án cần tự làm.
 
 ## C. Nhận bàn giao (phiên/tác nhân mới)
-1. Đọc Second Brain 00 → 12, `AGENTS.md`, mục "Trạng thái hiện tại" + mục bản mới nhất của `TECHNICAL_UPDATE_NOTES.md`.
+1. Đọc Second Brain 00 → 18, `AGENTS.md`, mục "Trạng thái hiện tại" + mục bản mới nhất của `TECHNICAL_UPDATE_NOTES.md`.
 2. Đọc mục mới nhất của 12 và mục D dưới đây.
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
+
+## D05. Trạng thái 30/12/2026 — v0.1.5 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity `/swarm`)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.5 — 11/11 tệp, SHA-256 khớp với bản trên máy. Tệp hiện tại dựng từ `ff686a2d`.
+- Số liệu: mạng thật 126/197 (Phim 28/45, Truyện tranh 29/37, Tiểu thuyết 69/115); Aidoku mô phỏng 92/152; Mangayomi trên PC 122/126; bài kiểm thử mã 42/42. Ảnh và video: `tests/test app/0.1.5/`.
+- Sau phát hành đã sửa thêm: 51 icon; AVSub v18 (ra đủ phim, đủ tập, đúng thứ tự).
+- **Chưa xong:** *Dark Summoner to Dekiteiru* trên AVSub chưa phát được trong ứng dụng; Dailymotion chưa phát được; RoPhim cần thử qua VPN (chủ dự án chưa trả lời về việc bật WARP trên Note 9); IReader, LeechText, Aidoku chưa thử trên máy thật.
+- **Chủ dự án cần làm:** chọn lại thư mục tải trong Aniyomi và YomiHub trên Note 9.
+- 0.1.3 và 0.1.4 không có mục trạng thái riêng: xem 12 và `TECHNICAL_UPDATE_NOTES.md`.
 
 ## D04. Trạng thái 14/12/2026 00:20 — v0.1.2 ĐÃ PHÁT HÀNH (Claude điều phối, Antigravity app `/swarm` 3 đợt)
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.2 — 11/11 tệp; commit `3b506303` (bản dựng cuối) → `2bf0b477` (CHANGELOG); local = remote. Tài liệu (TECHNICAL_UPDATE_NOTES 0.1.2, Second Brain) commit sau phát hành.
