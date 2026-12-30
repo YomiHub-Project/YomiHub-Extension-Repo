@@ -200,3 +200,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Video quay màn hình bắt đầu ở màn hình chính lộ địa phương và ứng dụng ngân hàng. Bài học: mở app trước rồi mới quay, và xem từng khung trước khi đẩy lên kho công khai.
 - Việc tiếp: thử IReader, LeechText, Aidoku trên máy thật; Dailymotion còn quay vòng; RoPhim cần thử qua VPN.
 - Dọn máy: `DeleteDirectory(..., SendToRecycleBin)` vẫn xoá hẳn nếu thư mục có đường dẫn quá dài (`_work/agents` bị như vậy; khoá ký đã chép ra trước nên không mất). Bài học: nén thư mục sâu rồi mới chuyển vào Thùng rác. Bản sao khoá ký nay ở `_work/giu-khoa-ky-va-ghi-chu`.
+- RoPhim thử bằng Claude in Chrome (30/12): mạng nhà chặn TCP nhưng trình duyệt vào được qua HTTP/3, có lúc phải mở `https://rophim.net` (không `www`) trước. Dữ liệu tập của 8 phim thật chạy qua `toc`, `chap`, `track`: 11/11 tập ra luồng M3U8 HTTP 200 từ kho phim công khai (KKPhim, VSMOV). Chưa phát trong ứng dụng vì ứng dụng dùng TCP, cần VPN.
