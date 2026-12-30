@@ -199,3 +199,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Mangayomi 0.9.97 trên Android 10 hỏng ảnh truyện và phim đen hình là lỗi app. Ảnh: né được từ tiện ích. Phim: phải sửa `mpv.conf` trên máy. Kho gốc đã đóng, không có nơi báo lỗi.
 - Video quay màn hình bắt đầu ở màn hình chính lộ địa phương và ứng dụng ngân hàng. Bài học: mở app trước rồi mới quay, và xem từng khung trước khi đẩy lên kho công khai.
 - Việc tiếp: thử IReader, LeechText, Aidoku trên máy thật; Dailymotion còn quay vòng; RoPhim cần thử qua VPN.
+- Dọn máy: `DeleteDirectory(..., SendToRecycleBin)` vẫn xoá hẳn nếu thư mục có đường dẫn quá dài (`_work/agents` bị như vậy; khoá ký đã chép ra trước nên không mất). Bài học: nén thư mục sâu rồi mới chuyển vào Thùng rác. Bản sao khoá ký nay ở `_work/giu-khoa-ky-va-ghi-chu`.
