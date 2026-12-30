@@ -194,3 +194,8 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Antigravity rà 195 nguồn trong 3 đợt, sửa 61. Claude rà 14 trang bằng Claude in Chrome, sửa lõi và 15 nguồn, kiểm lại phần của Antigravity.
 - GitHub Copilot không sửa nguồn nào: app đòi duyệt từng lệnh, chế độ tự chạy chưa bật được.
 - RoPhim đổi sang `www.rophim.net` theo tin của chủ dự án; mạng nhà chặn, cần VPN.
+- Lượt cuối 126/197 (0.1.4 đo lại cùng ngày: 124/197). Release v0.1.5 đủ 11/11 tệp, sau đó thay tệp một lần để thêm bản sửa vBook/LeechText và Mangayomi (`6923575f`).
+- Note 9: vBook lỗi `Cannot find function is` có từ 0.0.1 mà các bản trước không thấy, vì chỉ thử nguồn không dùng `is`. Bài học: chạy `run-tests.mjs --vbook` ở mọi bản.
+- Mangayomi 0.9.97 trên Android 10 hỏng ảnh truyện và phim đen hình là lỗi app. Ảnh: né được từ tiện ích. Phim: phải sửa `mpv.conf` trên máy. Kho gốc đã đóng, không có nơi báo lỗi.
+- Video quay màn hình bắt đầu ở màn hình chính lộ địa phương và ứng dụng ngân hàng. Bài học: mở app trước rồi mới quay, và xem từng khung trước khi đẩy lên kho công khai.
+- Việc tiếp: thử IReader, LeechText, Aidoku trên máy thật; Dailymotion còn quay vòng; RoPhim cần thử qua VPN.

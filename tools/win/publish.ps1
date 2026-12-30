@@ -63,4 +63,9 @@ foreach ($f in $files) {
 # verification
 $rel = Invoke-RestMethod -Headers $H -Uri "$api/releases/tags/$Tag"
 $ok = 0
-foreach ($f in $files) { $a = $rel.assets | Where-Object { $_
+foreach ($f in $files) { $a = $rel.assets | Where-Object { $_.name -eq $f.Name -and $_.size -eq $f.Length }; if ($a) { $ok++ } else { L "  MISSING $($f.Name)" } }
+L "verify: $ok/$($files.Count) assets present on $($rel.html_url)"
+$remote = (& $git ls-remote origin refs/heads/main) -split "`t" | Select-Object -First 1
+$local = (& $git rev-parse HEAD)
+L "verify push: local=$local remote=$remote match=$($local -eq $remote)"
+L 'FINISHED'
