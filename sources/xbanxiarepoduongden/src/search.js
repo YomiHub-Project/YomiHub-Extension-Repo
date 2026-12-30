@@ -11,7 +11,7 @@ function execute(key, page) {
   var items = X.items(doc, 's_');
   if (!items.length) {
     var base = BASE_URL.replace(/\/+$/, '');
-    var location = doc.location();
+    var location = doc.location ? doc.location() : String(X.pick(doc, 'link[rel=canonical]@href || meta[property="og:url"]@content') || ''); // vBook: no location()
     var path = location.indexOf(base + '/') === 0 ? location.slice(base.length) : '';
     var name = X.pick(doc, G.d_title);
     if (/^\/books\/\d+\.html\/?$/.test(path) && name) {

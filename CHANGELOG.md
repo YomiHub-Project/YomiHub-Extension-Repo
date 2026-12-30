@@ -12,6 +12,11 @@
 - **RoPhim:** `www.rophim.net`, đọc theo giao diện mới của trang. Lịch sử xem từ tên miền cũ được giữ.
 - **Phimmoi:** `phimmoiw.org.uk`. **SexVietTop:** `sexvietchill.com`. **MotPhim:** `motphimchill1.com`.
 
+## Sửa lỗi theo ứng dụng
+- **vBook, LeechText:** nhiều nguồn không hiện danh sách nào vì tiện ích gọi hàm mà vBook không có (`Cannot find function is`). Lỗi có từ 0.0.1, có thể ảnh hưởng tới 94 nguồn; nay đã sửa.
+- **Mangayomi trên Android 10 trở xuống:** ảnh truyện không còn báo "This image couldn't be loaded". Đây là lỗi của Mangayomi 0.9.97; tiện ích tự nhận ra máy và tránh lỗi. Khi đó chế độ lật trang không phóng to được. Có thể đổi trong cài đặt từng nguồn: Tự động, Luôn bật, Tắt.
+- **Mangayomi phát phim nhưng đen hình** (gặp trên Galaxy Note 9): mở tệp `Mangayomi/mpv/mpv.conf`, xoá dòng `glsl-shaders=""` rồi mở lại app. Tệp này thuộc về ứng dụng nên tiện ích không sửa được.
+
 ## Sửa lỗi nguồn
 - **Phim phát lại được bằng trình phát của ứng dụng:** NguonC, MotPhim, HotPhim, LuPhim.
 - **Twitch:** tìm kiếm chạy lại; mục Tiếng Việt chỉ còn kênh tiếng Việt; hết thông báo "Thiếu … tập".

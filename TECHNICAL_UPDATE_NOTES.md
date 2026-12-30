@@ -39,6 +39,12 @@ Danh sách tệp và dòng đổi: `git diff --stat v0.1.4..v0.1.5 -- sources so
 - `aidoku-sim`: 92/152 (0.1.4: 97/152). Chạy cùng lúc với phép thử khác nên có nguồn bị giới hạn lượt gọi (429, 503).
 - 197 APK dựng trong 260 giây, 112,2 MB, cùng khoá ký với 0.1.4, `versionCode` đều tăng. 152 gói Aidoku dựng lại toàn bộ trên Windows (Rust stable, `x86_64-pc-windows-gnu`, cargo 179 giây).
 
+**Sửa thêm sau khi thử trên Note 9**
+- *vBook/LeechText* (`lib/lib_generic.js`: `X.imgOf`, `X.own`): vBook 1.1.57 không có `Element.is`, `ownText`, `parent`, `Document.location`… Thêm chặn ở jjwxcrepoduongden, jjwxctangiang, vivutruyencom, xbanxiarepoduongden. `hosts/node-runtime.js` có `strictVBook()`, `run-tests.mjs --vbook` chạy nguồn với đúng các hàm vBook có: 125/197 (chế độ thường 126/197; ciyuanji trượt một lần do mạng, chạy lại đạt). Phiên bản gói vBook = phiên bản nguồn + `VB_REV`.
+- *Mangayomi 0.9.97, ảnh truyện* (`hosts/mangayomi.tail.js`: `getPageList`, `__plainReader`, cài đặt `READER_FIX`): trình đọc lật trang dùng `libsubsampling_scale_image_view.so`, thư viện này gọi NDK `AImageDecoder` (API 30). Đối chứng trên Note 9 (API 29) bằng tiện ích thử: ảnh từ máy chủ nội bộ trả 200, header đúng, app vẫn báo lỗi; thêm `#.gif` thì hiện, trang bên cạnh không thêm thì vẫn lỗi. App vẽ địa chỉ có `.gif` bằng widget thường; phần sau `#` không gửi tới máy chủ. Phiên bản Android lấy từ `navigator.userAgent` của WebView ẩn (`about:blank`, khoảng 1,1 giây), nhớ trong `vb_android`. YomiHub không có `createHlsProxyUrl` nên không áp dụng; YomiHub đã tự sửa từ 15/11. `MG_REV` tăng phiên bản tệp truyện tranh.
+- *Mangayomi 0.9.97, phim đen hình*: `mpv.conf` trong `mangayomi_mpv.zip` của app chỉ có `glsl-shaders=""`. Tắt dòng này trên Note 9 thì cùng phim có hình ngay. Lỗi của app, tiện ích không sửa được; YomiHub sửa ngày 24/12.
+- *Báo lỗi Mangayomi*: kho `kodjodevf/mangayomi` trả 404 (đóng đầu tháng 12/2026), `mangayomi-forked/mangayomi-f` tắt Issues, `mangayomi-lastwords` đã lưu trữ. Không có nơi nhận nên chưa đăng ở đâu.
+
 **Chưa làm được**
 - RoPhim: mạng nhà chặn kết nối; qua Tor thì máy chủ trả 503. Chỉ kiểm được bằng Claude in Chrome và dữ liệu mẫu.
 - Dailymotion: danh sách chạy, video quay vòng mãi trong YomiHub.

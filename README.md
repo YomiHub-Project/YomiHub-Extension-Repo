@@ -137,11 +137,11 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 |---|---|---|
 | [YomiHub-Extension-0.1.5-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aidoku.zip) | 24.10 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
 | [YomiHub-Extension-0.1.5-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-aniyomi-apks.zip) | 26.01 MB | Gói ZIP 45 APK Anime cho Aniyomi / *45 Anime APKs for Aniyomi* |
-| [YomiHub-Extension-0.1.5-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-lnreader-ireader.zip) | 11.62 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.5-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-mangayomi-yomihub.zip) | 14.68 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
+| [YomiHub-Extension-0.1.5-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-lnreader-ireader.zip) | 11.73 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
+| [YomiHub-Extension-0.1.5-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-mangayomi-yomihub.zip) | 14.87 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
 | [YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-nekoyomi-novel-apks.zip) | 63.95 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
 | [YomiHub-Extension-0.1.5-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-tachiyomi-apks.zip) | 20.81 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.5-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-vbook-leechtext.zip) | 4.65 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
+| [YomiHub-Extension-0.1.5-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/YomiHub-Extension-0.1.5-vbook-leechtext.zip) | 4.68 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
 | [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/index.json) | 134.8 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
 | [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/index.min.json) | 25.2 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
 | [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.5/plugin.json) | 95.6 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
@@ -164,6 +164,9 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **Bộ kiểm tra mới** `tools/test/tabs-check.mjs`: mở từng mục, trang 2 và thể loại của mọi nguồn để tìm mục trống, mục trùng.
 - **RoPhim:** `www.rophim.net`, đọc theo giao diện mới của trang. Lịch sử xem từ tên miền cũ được giữ.
 - **Phimmoi:** `phimmoiw.org.uk`. **SexVietTop:** `sexvietchill.com`. **MotPhim:** `motphimchill1.com`.
+- **vBook, LeechText:** nhiều nguồn không hiện danh sách nào vì tiện ích gọi hàm mà vBook không có (`Cannot find function is`). Lỗi có từ 0.0.1, có thể ảnh hưởng tới 94 nguồn; nay đã sửa.
+- **Mangayomi trên Android 10 trở xuống:** ảnh truyện không còn báo "This image couldn't be loaded". Đây là lỗi của Mangayomi 0.9.97; tiện ích tự nhận ra máy và tránh lỗi. Khi đó chế độ lật trang không phóng to được. Có thể đổi trong cài đặt từng nguồn: Tự động, Luôn bật, Tắt.
+- **Mangayomi phát phim nhưng đen hình** (gặp trên Galaxy Note 9): mở tệp `Mangayomi/mpv/mpv.conf`, xoá dòng `glsl-shaders=""` rồi mở lại app. Tệp này thuộc về ứng dụng nên tiện ích không sửa được.
 - **Phim phát lại được bằng trình phát của ứng dụng:** NguonC, MotPhim, HotPhim, LuPhim.
 - **Twitch:** tìm kiếm chạy lại; mục Tiếng Việt chỉ còn kênh tiếng Việt; hết thông báo "Thiếu … tập".
 - **Dailymotion:** các mục Âm nhạc, Tin tức, Thể thao, Trò chơi và thể loại có video trở lại; bỏ mục luôn trống. Video vẫn chưa phát được.

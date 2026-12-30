@@ -72,10 +72,10 @@ function execute(key, page) {
     var name = String(a.text() || '').replace(/\s+/g, ' ').trim();
     if (!name) continue;
     seen[nid] = 1;
-    var row = a.parent();
+    var row = a.parent ? a.parent() : null; // vBook: no parent()
     var author = '';
     if (row) {
-      var tr = row.parent();
+      var tr = row.parent ? row.parent() : null;
       var au = (tr && tr.select('a[href*="oneauthor.php"]').first()) || row.select('a[href*="oneauthor.php"]').first();
       if (au) author = String(au.text() || '').replace(/\s+/g, ' ').trim();
     }

@@ -116,6 +116,11 @@
 - **(0.1.4) Node trên Windows:** gọi `process.exit()` ngay sau `fetch` có thể lỗi assertion; đặt `process.exitCode` rồi để tiến trình tự kết thúc.
 
 ## Bài học bản 0.1.5 (30/12/2026)
+- **vBook chỉ có một phần nhỏ của jsoup** (dò trên vBook 1.1.57): Element có `attr text html outerHtml select tagName remove attributes`; Elements có `size length first last get forEach map text html attr select remove isEmpty outerHtml`; Document có `select text html`. Không có `is ownText selectFirst parent children hasClass eq filter not next prev`, `CryptoJS`, `atob`, `URL`. Trình kiểm trên Node dễ tính hơn nên che lỗi này suốt từ 0.0.1: sửa `lib/` hay nguồn xong phải chạy `run-tests.mjs --vbook`.
+- **Ảnh lỗi trong app chưa chắc do nguồn:** dựng máy chủ nhỏ trên PC (`adb reverse`), cho tiện ích thử trả ảnh từ đó. Máy chủ trả 200 mà app vẫn báo lỗi thì hỏng ở app. Cách này ra kết luận trong một lần thử.
+- **`AImageDecoder` chỉ có từ Android 11:** Mangayomi 0.9.96 trở lên không hiện ảnh ở chế độ lật trang trên Android 10 trở xuống. Địa chỉ có `.gif` đi đường vẽ khác, nên thêm `#.gif`.
+- **Phim đen hình nhưng thời gian vẫn chạy, logcat có 1920x1080:** xem `mpv.conf` của app trước, dòng `glsl-shaders=""` làm đen hình trên Mali-G72.
+- **Trước khi điều tra lỗi app họ Mangayomi, tìm trong ghi chú của YomiHub:** cả hai lỗi trên đều đã có lời giải ở đó.
 - **Trang nào đi qua Cloudflare cũng có chuỗi `challenge-platform`.** Đừng dùng nó để nhận trang xác minh; chỉ dùng `cf_chl_`, `Just a moment`, `cf-turnstile`…
 - **Nhiều trang trả lại trang 1 khi hỏi trang 2.** Lõi nay tự dừng, nhưng vẫn phải tìm địa chỉ trang 2 thật của nguồn (LuPhim: số cuối của `/the-loai/hanh-dong-1` chính là số trang).
 - **Tham số lọc bị máy chủ bỏ qua thì không báo lỗi** (Valvrareteam `status`, Twitch `languages`, Dailymotion `channel` + `sort=trending`). Phải so nội dung hai mục với nhau, không chỉ xem có dữ liệu.

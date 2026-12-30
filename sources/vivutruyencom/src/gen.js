@@ -84,7 +84,7 @@ function execute(url, page) {
             if (!legacyLink || seen[legacyLink]) continue;
             if (legacyLink === BASE_URL + '/' || legacyLink.indexOf('/tac-gia/') > -1 || legacyLink.indexOf('/chuong-') > -1) continue;
 
-            var legacyContainer = legacyItem.parent();
+            var legacyContainer = legacyItem.parent ? legacyItem.parent() : null;
             var legacyTitle = '';
             var legacyCover = '';
             var legacyDesc = '';

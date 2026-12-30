@@ -155,6 +155,7 @@ const ElementsMethods = {
 };
 for (const k of Object.keys(ElementsMethods)) Object.defineProperty(EP, k, { value: ElementsMethods[k], writable: true, configurable: true });
 
+export const domHook = { wrap: null }; // test runner only (run-tests --vbook)
 export function parseHtml(html, baseUri) {
   const root = parseDocument(String(html == null ? '' : html), { decodeEntities: true, lowerCaseAttributeNames: true });
   const doc = new Element(root, null);
@@ -163,7 +164,7 @@ export function parseHtml(html, baseUri) {
   // <base href> overrides the document URL, as in jsoup
   const b = selectOne('base[href]', root);
   if (b && b.attribs.href) doc.__base = absUrl(doc.__base, b.attribs.href);
-  return doc;
+  return domHook.wrap ? domHook.wrap(doc) : doc;
 }
 
 // Html.clean(html, allowedTags) — vBook helper, keeps text-ish tags only.

@@ -1,5 +1,21 @@
 // Node runtime bundle for the test runner: one shared engine, per-source script modules loaded separately.
 import { VBookEngine } from '../runtime/engine.js';
+import { Element, Elements, domHook } from '../runtime/dom.js';
+// 0.1.5: expose only the element methods the real vBook 1.1.57 has (probed on a Note 9), so run-tests --vbook fails where vBook would.
+const VB_EL = 'attr text html outerHtml select tagName remove attributes'.split(' '), VB_ELS = 'size length first last get forEach map text html attr select remove isEmpty outerHtml'.split(' '), VB_DOC = 'select text html'.split(' ');
+export function strictVBook() {
+  const wrap = (o, doc) => {
+    const list = Array.isArray(o) && Object.getPrototypeOf(o) === Elements.prototype;
+    if (!list && !(o instanceof Element)) return o;
+    const ok = doc ? VB_DOC : list ? VB_ELS : VB_EL;
+    return new Proxy(o, { get(t, k) {
+      if (typeof k === 'string' && !/^\d+$/.test(k) && k !== 'toString' && k !== 'constructor' && !ok.includes(k)) return undefined;
+      const v = t[k]; if (typeof v !== 'function') return wrap(v);
+      return (...a) => wrap(v.apply(t, a.map(f => typeof f === 'function' ? (x, ...r) => f(wrap(x), ...r) : f)));
+    } });
+  };
+  domHook.wrap = d => wrap(d, true);
+}
 // 0.1.1: HTTP/2 request with a body (POST bootstrap of streamc.xyz embeds); GET retries use the runner's recorded h2 fetch
 async function h2req(url, method, headers, body) {
   const http2 = await import(['node', 'http2'].join(':')); const u = new URL(url); // non-literal import: esbuild must not bundle node:http2

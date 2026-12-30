@@ -53,7 +53,8 @@ globalThis.__kmnH2 = h2f;
 const MENU_NAME = /^(trang chủ|home|thể loại|the loai|danh sách( truyện)?|manhwa|manhua|manga|comic|novel|truyện (mới|hot|full|tranh|chữ)|top|bxh|bảng xếp hạng|đăng nhập|đăng ký|login|register|tìm kiếm|search|liên hệ|giới thiệu|lịch sử|theo dõi|xem thêm|more|categories|genres?|lịch sử( đọc)?|truyện đã lưu|tìm kiếm nâng cao|album( cộng đồng)?|thư viện|bookmark|history|library|首页|分类|排行榜|书架|登录|注册)$/i;
 const MENU_LINK = /\/(the-loai|theloai|category|categories|genre|genres|tag|tags|danh-sach|tim-kiem|search|tac-gia|author|login|dang-nhap|register|lien-he|contact|lib|library|albums?|history|lich-su|follows?|theo-doi|bookmarks?)(\/|\?|\.html|$)/i;
 const menuLike = items => { const bad = items.filter(x => MENU_NAME.test(String(x.name || '').trim()) || MENU_LINK.test(String(x.link || ''))).length; return items.length ? bad / items.length : 0; };
-const { makeEngineFor } = await import(pathToFileURL(path.join(dir, '_runtime.mjs')).href);
+const { makeEngineFor, strictVBook } = await import(pathToFileURL(path.join(dir, '_runtime.mjs')).href);
+if (args.includes('--vbook')) strictVBook(); // 0.1.5: only the element methods vBook/LeechText really have
 const ids = fs.readdirSync(dir).filter(f => f.endsWith('.scripts.js')).map(f => f.slice(0, -11)).filter(i => !i.startsWith('_') && (!only || only.has(i)));
 const timeout = (p, ms, what) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout ' + what)), ms))]);
 async function testOne(id) {

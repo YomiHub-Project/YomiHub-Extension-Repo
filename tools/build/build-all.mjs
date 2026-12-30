@@ -264,6 +264,8 @@ const ANDROID = path.join(ROOT, 'android');
 // versionCode = 1000 * APK_REV + plugin version. Bump APK_REV whenever the shared Android runtime changes
 // (android/shared, android/*/src/main/kotlin, runtime/engine.js, runtime/rhino-prelude.js, lib/*) so every APK gets an update.
 const APK_REV = 4; // 0.1.4: packed tabs/genres, status filter; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
+const MG_REV = 1; // same idea for the comic files of Mangayomi/YomiHub: bump when only hosts/mangayomi.tail.js changes (0.1.5: Android 10 reader fix)
+const VB_REV = 1; // vBook/LeechText package version = plugin version + VB_REV. Bump when only lib/* code used by vBook changes (0.1.5: el.is/ownText fix)
 const APK_LANG = { vi: 'vi', 'zh-CN': 'zh', zh: 'zh', en: 'en', ja: 'ja', all: 'all', global: 'all' };
 const APK_MODS = {
   anime: { pkg: 'eu.kanade.tachiyomi.animeextension', label: 'Aniyomi: ', ver: c => '14.' + c },
@@ -309,7 +311,7 @@ for (const id of ids) {
     // 0.1.0 (logo plan A): own website logo per source; the YomiHub Extensions logo (data/brand) is the repo icon and the fallback
     const icon = hasIcon ? `${BASE}/repo/icons/${id}.png` : `${BASE}/repo/icon.png`;
     // ---- vBook package (+ libraries it loads)
-    const files = [{ name: 'plugin.json', data: JSON.stringify(pj, null, 2) }];
+    const files = [{ name: 'plugin.json', data: JSON.stringify({ ...pj, metadata: { ...pj.metadata, version: md.version + VB_REV } }, null, 2) }];
     // Other hosts group sources by language code: repacked vBook sources use vi_VN / zh_CN / en_US, ours use vi / zh-CN / en.
     md.locale = ({ vi_VN: 'vi', 'vi-VN': 'vi', zh_CN: 'zh-CN', zh: 'zh-CN', en_US: 'en', 'en-US': 'en', ja_JP: 'ja' })[md.locale] || md.locale;
     const srcFiles = fs.readdirSync(path.join(dir, 'src'));
@@ -318,7 +320,7 @@ for (const id of ids) {
     for (const lib of usedLibs(allCode, path.join(dir, 'src'))) files.push({ name: 'src/' + lib, data: fs.readFileSync(path.join(LIB_DIR, lib), 'utf8') });
     files.push({ name: 'icon.png', data: fs.readFileSync(fs.existsSync(path.join(dir, 'icon.png')) ? path.join(dir, 'icon.png') : path.join(ROOT, 'data/brand/repo-icon.png')) });
     fs.writeFileSync(path.join(OUT, 'vbook', id + '.zip'), makeZip(files));
-    vbookIndex.push({ name: md.name, author: md.author, path: `${BASE}/repo/vbook/${id}.zip`, version: md.version, source: md.source, icon, description: md.description, type: md.type, locale: VB_LOCALE[md.locale] || md.locale, nsfw: !!md.nsfw });
+    vbookIndex.push({ name: md.name, author: md.author, path: `${BASE}/repo/vbook/${id}.zip`, version: md.version + VB_REV, source: md.source, icon, description: md.description, type: md.type, locale: VB_LOCALE[md.locale] || md.locale, nsfw: !!md.nsfw });
     // ---- shared async scripts module
     const genFile = path.join(GEN, id + '.scripts.js');
     fs.writeFileSync(genFile, generateScriptsModule(id, pj, dir, reg));
@@ -326,7 +328,7 @@ for (const id of ids) {
     { const r = await esbuild.build({ entryPoints: [genFile], bundle: true, write: false, format: 'esm', platform: 'neutral', target: 'es2022', nodePaths: [path.join(ROOT, 'node_modules'), path.join(ROOT, '_work/deps/node_modules'), path.join(ROOT, '../_work/deps/node_modules')], mainFields: ['module', 'main'], logLevel: 'silent' });
       fs.mkdirSync(path.join(GEN, 'test'), { recursive: true }); fs.writeFileSync(path.join(GEN, 'test', id + '.mjs'), r.outputFiles[0].text + '\n' + TEST_RUNNER_TAIL); }
     // ---- Mangayomi / YomiHub
-    const ver = `0.5.${md.version}`; // 0.1.x: pure-JS URL resolver; 0.2.x: image Referer; 0.3.x: lazy fallback; 0.4.x: Shorts flag; 0.5.x: stable URLs (resume/history keep across domains) + GET cache
+    const ver = `0.5.${md.version + (md.type === 'comic' ? MG_REV : 0)}`; // 0.1.x: pure-JS URL resolver; 0.2.x: image Referer; 0.3.x: lazy fallback; 0.4.x: Shorts flag; 0.5.x: stable URLs (resume/history keep across domains) + GET cache
     const mgMeta = { name: md.name, lang: md.locale === 'all' ? 'all' : md.locale, id: hash31('kiritokmn:' + id), baseUrl: md.source, apiUrl: '', iconUrl: icon, typeSource: 'single', itemType: ITEM_TYPE[md.type], isNsfw: !!md.nsfw, version: ver, dateFormat: '', dateFormatLocale: '', pkgPath: `repo/mangayomi/${id}.js`, shorts: !!reg.short, hasShorts: !!reg.short };
     const core = await bundle('entry.js', genFile, 'iife', { globalName: '__VB', target: 'es2020' });
     let mg = core;

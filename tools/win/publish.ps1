@@ -15,7 +15,7 @@ L "git=$git version=$Ver"
 if ($env:PUB_NO_COMMIT) { L 'PUB_NO_COMMIT: skip git add/commit/push (commit done separately)' } else {
 & $git add -A *>> $Log
 $msg = if ($env:PUB_MSG) { $env:PUB_MSG } else { "Extension Repo ${Tag}" }
-& $git -c user.name="kiritokmn1403" -c user.email="kietnguyenworking1403@gmail.com" commit -m "Extension Repo ${Tag} - $msg" -m "Co-Authored-By: Google Antigravity <noreply@google.com>`nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" *>> $Log
+& $git -c user.name="kiritokmn1403" -c user.email="kietnguyenworking1403@gmail.com" commit -m "Extension Repo ${Tag} - $msg" -m "Co-Authored-By: Google Antigravity <noreply@google.com>`nCo-Authored-By: Claude <noreply@anthropic.com>" *>> $Log
 L 'pushing (this can take a while: repo/ contains every built plugin)'
 & $git push origin HEAD:main *>> $Log
 }
@@ -36,12 +36,19 @@ $H = @{ Authorization = "token $tok"; 'User-Agent' = 'kiritokmn-publish'; Accept
 $api = "https://api.github.com/repos/$Owner/$Repo"
 $rel = $null
 try { $rel = Invoke-RestMethod -Headers $H -Uri "$api/releases/tags/$Tag" } catch { }
-$notes = if (Test-Path CHANGELOG.md) { [string]([IO.File]::ReadAllText("$Root\CHANGELOG.md")) } else { "Extension Repo $Tag" }
+$notes = if (Test-Path CHANGELOG.md) { [string](([IO.File]::ReadAllText("$Root\CHANGELOG.md") -split "\r?\n---\r?\n")[0]) } else { "Extension Repo $Tag" }
 if (-not $rel) {
   $body = @{ tag_name = $Tag; target_commitish = 'main'; name = "YomiHub Extension Repo $Tag"; body = $notes; draft = $false; prerelease = $false } | ConvertTo-Json
   $rel = Invoke-RestMethod -Headers $H -Method Post -Uri "$api/releases" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'application/json; charset=utf-8'
   L "created release $($rel.html_url)"
-} else { L "release exists $($rel.html_url)" }
+} else {
+  L "release exists $($rel.html_url)"
+  if ((([string]$rel.body) -replace "`r", '').Trim() -ne ($notes -replace "`r", '').Trim()) {
+    $body = @{ body = $notes } | ConvertTo-Json
+    Invoke-RestMethod -Headers $H -Method Patch -Uri "$api/releases/$($rel.id)" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'application/json; charset=utf-8' | Out-Null
+    L 'release notes updated from CHANGELOG'
+  }
+}
 $files = Get-ChildItem (Join-Path $Root 'Output') -File | Where-Object { $_.Name -notmatch '\.log$' }
 foreach ($f in $files) {
   $exist = $rel.assets | Where-Object { $_.name -eq $f.Name }
@@ -56,9 +63,4 @@ foreach ($f in $files) {
 # verification
 $rel = Invoke-RestMethod -Headers $H -Uri "$api/releases/tags/$Tag"
 $ok = 0
-foreach ($f in $files) { $a = $rel.assets | Where-Object { $_.name -eq $f.Name -and $_.size -eq $f.Length }; if ($a) { $ok++ } else { L "  MISSING $($f.Name)" } }
-L "verify: $ok/$($files.Count) assets present on $($rel.html_url)"
-$remote = (& $git ls-remote origin refs/heads/main) -split "`t" | Select-Object -First 1
-$local = (& $git rev-parse HEAD)
-L "verify push: local=$local remote=$remote match=$($local -eq $remote)"
-L 'FINISHED'
+foreach ($f in $files) { $a = $rel.assets | Where-Object { $_

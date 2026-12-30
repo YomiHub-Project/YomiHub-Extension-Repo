@@ -78,7 +78,32 @@ class DefaultExtension extends MProvider {
     if (__VB.META.itemType === 1) out.episodes = ch; else out.chapters = ch;
     return out;
   }
-  async getPageList(url) { const h = this.__imgHeaders(this.__eng().decanon(url)); return (await this.__eng().pages(url)).map(p => ({ url: p, headers: h })); }
+  async getPageList(url) {
+    const h = this.__imgHeaders(this.__eng().decanon(url));
+    const pages = await this.__eng().pages(url);
+    const plain = await this.__plainReader();
+    return pages.map(p => ({ url: plain && !/\.gif/i.test(p) && !/^data:/i.test(p) ? p + (p.indexOf('#') < 0 ? '#' : '&') + '.gif' : p, headers: h }));
+  }
+  // 0.1.5: Mangayomi 0.9.96/0.9.97 draws paged-reader images with the NDK AImageDecoder, which only exists from Android 11
+  // on: on Android 10 and older every page of every source says "This image couldn't be loaded". Addresses containing
+  // ".gif" take the app's ordinary image widget instead, so "#.gif" is added there (a fragment is never sent to the
+  // site). That widget has no pinch zoom, hence only on the devices that need it. YomiHub has its own fix and does not
+  // offer createHlsProxyUrl, which is how the two apps are told apart. READER_FIX: auto | on | off.
+  async __plainReader() {
+    if (__VB.META.itemType !== 0) return false;
+    let mode = ''; try { mode = String(this.prefs.get('READER_FIX') || ''); } catch (e) { }
+    if (mode === 'on') return true;
+    if (mode === 'off' || typeof createHlsProxyUrl !== 'function' || typeof evaluateJavascriptViaWebview !== 'function') return false;
+    let v = ''; try { v = String(this.prefs.getString('vb_android', '') || ''); } catch (e) { }
+    if (!v || v === 'x1') {
+      let ua = ''; try { ua = String(await evaluateJavascriptViaWebview('about:blank', {}, ['window.flutter_inappwebview.callHandler("setResponse",navigator.userAgent);'], 8) || ''); } catch (e) { }
+      // "Android 10; K" is the frozen value of reduced user agents, not a real version
+      const m = /Android (\d+)[^;)]*; (?!K\))/.exec(ua);
+      v = m ? m[1] : ua ? '99' : v ? 'x2' : 'x1'; // no answer twice: stop asking
+      try { this.prefs.setString('vb_android', v); } catch (e) { }
+    }
+    return +v > 0 && +v <= 10;
+  }
   async getVideoList(url) {
     // Resume A Video: Mangayomi / YomiHub save the playback position per episode themselves and seek to it on
     // open ("Resume video position"). The engine keeps episode URLs stable (default domain), so it survives refreshes
@@ -150,6 +175,7 @@ class DefaultExtension extends MProvider {
       if (k === 'DOMAIN' || k === 'DOMAIN_CUSTOM') return; const o = m.config[k] || {};
       prefs.push({ key: k, editTextPreference: { title: o.title || k, summary: o.subtitle || '', value: String(o.default == null ? '' : o.default), dialogTitle: o.title || k, dialogMessage: o.subtitle || '' } });
     });
+    if (m.itemType === 0) prefs.push({ key: 'READER_FIX', listPreference: { title: 'Sửa lỗi không hiện ảnh (Android 10 trở xuống)', summary: '%s', valueIndex: 0, entries: ['Tự động', 'Luôn bật (không phóng to được ở chế độ lật trang)', 'Tắt'], entryValues: ['auto', 'on', 'off'] } });
     return prefs;
   }
 }
