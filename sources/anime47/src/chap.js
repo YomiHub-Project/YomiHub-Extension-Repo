@@ -17,8 +17,9 @@ function execute(url) {
   var out = no ? PUB.servers([info.title, info.name, info.original_title, info.origin_name, info.other_name, slug.replace(/-/g, ' ')], parseFloat(no), { year: info.year, anime: true }) : [];
   // máy chủ công khai đứng sau: app không có cầu nối (Mangayomi) không đọc được đoạn phim có ảnh ở đầu
   if (own.length) return Response.success(own.concat(out));
-  if (out.length || PUB.down) return PUB.reply(out);
-  return Response.error('ĐĂNG NHẬP: Anime47 chỉ cho thành viên xem. Mở nguồn bằng WebView, đăng nhập tài khoản Anime47 rồi tải lại tập này.');
+  // 0.1.7: kho công khai không trả lời cũng báo cách chắc chắn xem được là đăng nhập, không chỉ báo mất kết nối
+  if (out.length) return PUB.reply(out);
+  return Response.error('ĐĂNG NHẬP: Anime47 chỉ cho thành viên xem. Mở nguồn bằng WebView, đăng nhập tài khoản Anime47 rồi tải lại tập này.' + (PUB.down ? ' (Kho phim công khai ' + PUB.down + ' cũng không trả lời, có thể nhà mạng đang chặn.)' : ''));
 }
 
 function siteStreams(epId, id, no) {
