@@ -1,5 +1,10 @@
-var BASE_URL = "https://www.shubenshu.com";
+var BASE_URL = "https://www.haiboluo.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
+if (/^https?:\/\/(?:www\.)?shubenshu\.com$/i.test(BASE_URL)) BASE_URL = "https://www.haiboluo.com";
+function S_URL(u) {
+  u = String(u || "");
+  return u.replace(/^https?:\/\/(?:www\.)?shubenshu\.com(?=\/|$)/i, BASE_URL);
+}
 var G = {
   "tabs": {
     "Huyền huyễn": "/list_1[_{p}]/",

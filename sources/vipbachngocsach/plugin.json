@@ -2,10 +2,10 @@
   "metadata": {
     "name": "【VIP】Bạch Ngọc Sách",
     "author": "Nhocconsr (Kiritokmn repack)",
-    "version": 11,
-    "source": "https://bnsvip.net",
-    "regexp": "(www.)?(bachngocsach.(info|pro|net.vn|io.vn)|bnsvip.(vn|com|com.vn|net))/truyen/[0-9a-z-]+/?",
-    "description": "New vesion! phamgiavang@gmail.com — gốc: Nhocconsr (lethituyen/vbooks-extension)",
+    "version": 12,
+    "source": "https://bachngocsach.space",
+    "regexp": "(www.)?(bachngocsach.(info|pro|net.vn|io.vn|space|me)|bnsvip.(vn|com|com.vn|net))/truyen/[0-9a-z-]+/?",
+    "description": "Bạch Ngọc Sách VIP-Reader — gốc: Nhocconsr (lethituyen/vbooks-extension)",
     "locale": "vi_VN",
     "language": "javascript",
     "type": "novel",
@@ -18,5 +18,26 @@
     "search": "search.js",
     "toc": "toc.js",
     "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://bachngocsach.space",
+      "values": [
+        "https://bachngocsach.space",
+        "https://bachngocsach.me"
+      ],
+      "mode": "input",
+      "format": "text",
+      "moved": {
+        "https://bnsvip.net": "https://bachngocsach.space",
+        "https://bnsvip.vn": "https://bachngocsach.space",
+        "https://bnsvip.com": "https://bachngocsach.space",
+        "https://bnsvip.com.vn": "https://bachngocsach.space",
+        "https://be-app-vip.com": "https://bachngocsach.space",
+        "https://reader.be-web-vip.com": "https://bachngocsach.space"
+      }
+    }
   }
 }
