@@ -30,6 +30,9 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Trang phát hiện công cụ gỡ lỗi (`/devtools-warning`); thử bằng ứng dụng thật, không gắn cổng gỡ lỗi.
 - `tools/win/publish.ps1` chạy `git add -A`: ảnh chụp điện thoại thật chưa đưa vào git trong `tests/` sẽ bị đẩy lên kho công khai. Kiểm `git status` trước khi phát hành.
 
+**Phát hành 15:24 31/12/2026:** commit `985d11c6`, Release `v0.1.6.2`, 11/11 tệp khớp SHA-256. Kiểm: đơn vị 64/64; 125 nguồn chạy theo cách của YomiHub đạt 120; 29 nguồn viết tay đạt 18 (Dâm Cô Nương đòi đăng nhập, MotPhim không vào được tên miền, các nguồn còn lại đã hỏng từ bản trước). Note 9: Nia Liston 12 trong Aniyomi mở nguội 3/3 phát ngay.
+
+
 ## 0.1.6.1 (30/12/2026, Claude)
 
 **Nguồn việc:** chủ dự án yêu cầu vá các tập AVSub báo "chưa có luồng trong ứng dụng", không ẩn tập, phát trong trình phát của ứng dụng, tải về xem offline được ở mọi ứng dụng.
