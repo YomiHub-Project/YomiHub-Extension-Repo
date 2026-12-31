@@ -793,7 +793,12 @@ var VBookEngine = (function () {
         if (!o.def)
             return u;
         var b = (/^https?:\/\/[^/?#]+/i.exec(this.base) || [])[0];
-        if (!b || o.key(b) === o.key(o.def))
+        if (!b)
+            return u;
+        var old = /^https?:\/\/[^/?#]+/i.exec(u);
+        if (old && o.moved[o.key(old[0])] === 1 && o.key(old[0]) !== o.key(b))
+            return b + u.slice(old[0].length);
+        if (o.key(b) === o.key(o.def))
             return u;
         var m = /^https?:\/\/[^/?#]+/i.exec(u);
         if (!m || m[0] === b)
@@ -811,11 +816,13 @@ var VBookEngine = (function () {
             var key = function (u) { var m = /^https?:\/\/(?:www\.|m\.)?([^/?#:]+)/i.exec(str(u).trim()); return m ? m[1].toLowerCase() : ''; };
             var set = {};
             [this.meta.source, d.default].concat(d.values || []).map(key).filter(Boolean).forEach(function (h) { set[h] = 1; });
+            var moved = {};
+            Object.keys(d.moved || {}).map(key).filter(Boolean).forEach(function (h) { set[h] = moved[h] = 1; });
             var list = [];
             [d.default].concat(d.values || [], [this.meta.source]).forEach(function (u) { var mm = /^https?:\/\/[^/?#]+/i.exec(str(u).trim()); if (mm && list.indexOf(mm[0]) < 0)
                 list.push(mm[0]); });
             var m0 = /^https?:\/\/[^/?#]+/i.exec(str(this.meta.source));
-            this._orig = { key: key, hosts: set, list: list, def: m0 ? m0[0] : '' };
+            this._orig = { key: key, hosts: set, moved: moved, list: list, def: m0 ? m0[0] : '' };
             return this._orig;
         },
         enumerable: false,
@@ -842,6 +849,7 @@ var VBookEngine = (function () {
             return u;
         return u.slice(0, o.def.length) === o.def ? b + u.slice(o.def.length) : u;
     };
+    VBookEngine.prototype.entry = function (u) { u = str(u).trim(); return /^\/(?!\/)/.test(u) ? this.base.replace(/\/+$/, '') + u : this.decanon(u); };
     VBookEngine.prototype.has = function (name) { return !!this.scripts[name]; };
     VBookEngine.prototype.run = function (name) {
         var _this = this;
@@ -1048,7 +1056,7 @@ var VBookEngine = (function () {
         return { items: applyClientFilters(res.items || [], rest, this.meta), hasNext: !!res.hasNext };
     };
     VBookEngine.prototype.detail = function (url) {
-        url = this.decanon(url);
+        url = this.entry(url);
         var d = (this.run('detail', url)).data || {};
         var genres = [].concat(d.genres || [], d.tags || []).map(function (g) { return (typeof g === 'string' ? g : g && g.title); }).filter(Boolean);
         return {
@@ -1059,7 +1067,7 @@ var VBookEngine = (function () {
     };
     VBookEngine.prototype.chapters = function (url) {
         var _this = this;
-        url = this.decanon(url);
+        url = this.entry(url);
         var list = [];
         if (this.meta.type === 'novel' && this.has('page') && this.has('toc')) {
             var pages = (this.run('page', url)).data || [url];
@@ -1077,7 +1085,7 @@ var VBookEngine = (function () {
     };
     VBookEngine.prototype.pages = function (url) {
         var _this = this;
-        url = this.decanon(url);
+        url = this.entry(url);
         var data;
         if (this.has('chap') && this.meta.type === 'comic')
             data = (this.run('chap', url)).data;
@@ -1099,7 +1107,7 @@ var VBookEngine = (function () {
         return (data || []).map(function (p) { return abs(_this.base + '/', pick(p)); }).filter(Boolean);
     };
     VBookEngine.prototype.content = function (url) {
-        url = this.decanon(url);
+        url = this.entry(url);
         var r = this.run('chap', url);
         return { html: str(r.data), title: str(r.data2) };
     };
@@ -1154,8 +1162,24 @@ var VBookEngine = (function () {
         return null;
     };
     VBookEngine.prototype.videos = function (url) {
+        url = this.entry(url);
+        var page = this.meta.webPlayer === 'page' && /#web$/.test(url);
+        if (page)
+            url = url.replace(/#web$/, '');
+        var site = page && /^https?:\/\//i.test(url) ? { url: 'yhweb:' + url.replace(/#.*$/, ''), quality: str(this.meta.name) + ' (web)', headers: { Referer: this.base + '/', 'User-Agent': DEFAULT_VIDEO_UA }, subtitles: [], audios: [], mimeType: '', http2: false, original: '' } : null;
+        if (!site)
+            return this._videos(url);
+        var list = [];
+        try {
+            list = this._videos(url);
+        }
+        catch (e) {
+            this.host.log && this.host.log('servers: ' + e.message);
+        }
+        return list.some(function (v) { return v.url === site.url; }) ? list : list.concat(site);
+    };
+    VBookEngine.prototype._videos = function (url) {
         var _this = this;
-        url = this.decanon(url);
         var servers = [{ title: 'Default', data: url }];
         if (this.has('chap')) {
             var d = (this.run('chap', url)).data;

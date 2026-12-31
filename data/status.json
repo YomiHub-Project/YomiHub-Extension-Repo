@@ -13,7 +13,6 @@
     "soixamfanqie": "api.langge.cf không phân giải",
     "truyenmoikk": "tên miền chết",
     "truyenchu": "truyenchu.net trả HTTP 503 Service Temporarily Unavailable",
-    "vipbachngocsach": "máy chủ ngắt kết nối (ECONNRESET)",
     "langgee": "HTTP 502",
     "animevnnet": "0.1.1 (04/12/2026): animevn.net hiện \"Sorry, the website has been stopped\" (kiểm bằng trình duyệt + domprobe)",
     "vfilm": "16/12/2026: vfilm.vn (http/https, www) không phản hồi cả từ Windows lẫn trình duyệt Cốc Cốc (HTTP 0 / trang lỗi) — giữ nguồn, đánh dấu ngừng"
@@ -42,6 +41,7 @@
     "novelpiaglobal": "chương đầu đọc miễn phí; chương sau cần tài khoản trả phí trên Novelpia Global"
   },
   "protected": {
+    "lnhakovnhako": "01/01/2027: Cloudflare yêu cầu xác minh trình duyệt (403) ở mọi trang; mở nguồn bằng WebView, chờ qua bước kiểm tra rồi tải lại",
     "alicesw": "24/12/2026: danh sách, tìm kiếm, chi tiết, mục lục chạy; nội dung chương trả 403 READER_TICKET_REQUIRED (trang bắt mở bằng trình duyệt) — đọc trong WebView",
     "moetruyen": "ảnh chương cấp qua token \"page-access\" (bảo vệ ảnh)",
     "hhpanda": "0.1.4 (25/12/2026): trình phát streamfree.vip được bảo vệ (không vượt). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 20 phim, tập mới nhất: 6 phát được; các tập cũ nhiều hơn)",

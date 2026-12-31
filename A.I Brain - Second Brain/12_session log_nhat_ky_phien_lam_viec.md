@@ -220,3 +220,10 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Chủ dự án yêu cầu ba bộ AVSub phải phát được bằng trình phát của YomiHub, và nhắc đọc A.I Brain của kho này trước khi phát hành (đã đọc 00 → 18).
 - Thêm máy chủ "AnimeVietsub (web)" chỉ dành cho YomiHub, giới hạn thời gian chờ của kho phim công khai, thử lại lâu hơn với BiliBili.
 - Thử trên Note 9 lộ lỗi trình phát của Aniyomi tự đóng ở lần mở đầu; sau khi sửa, mở nguội ba lần đều phát.
+
+## 01/01/2027 — bản 0.1.7 (Claude, Antigravity)
+- Yêu cầu: dọn việc tồn, tương thích mọi ứng dụng, TV Tizen là bắt buộc, nguồn Phim nhận đủ máy chủ, tự đổi giữa trình phát web và trình phát có sẵn.
+- Antigravity xét 43 nguồn, sửa 11, giữ lại 10. Copilot hết hạn mức. Claude làm phần còn lại.
+- Đo mạng thật: 125/197; theo cách của vBook 127/197; bản Mangayomi 124/125 nguồn đạt; TV 28/41 (Pornhub thử lại thì được).
+- Note 9: ba phim AVSub phát được, đổi trình phát hai chiều và tự đổi khi hỏng đều chạy.
+- Việc tiếp theo: thử trên TV Samsung thật; logo, bộ lọc, tải xuống và các Issue còn mở.

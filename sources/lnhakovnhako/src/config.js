@@ -64,9 +64,8 @@ function hakoFetchDoc(url) {
       }
       var text = res.text() || '';
       if (hakoIsCloudflare(res.status, text)) {
-        hadCf = true;
-        lastErr = mirror + ': Cloudflare HTTP ' + res.status;
-        continue;
+        hadCf = true; // blocked: stop here, do not ask the other addresses
+        break;
       }
       if (res.status >= 400 || res.status === 0 || text.length < 500) {
         lastErr = mirror + ': HTTP ' + res.status + ' (' + text.length + 'B)';

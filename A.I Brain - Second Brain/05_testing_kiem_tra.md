@@ -123,3 +123,11 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Bốn phép thử không phụ thuộc nhau, chạy song song trong khoảng 1 phút: `node --test test/*.test.mjs`, `python test/make_icons_test.py`, `run-tests --only anime47,avsubanimevietsub --stream --out …`, `run-tests --vbook --only … --out …`.
 - Tìm trong Aniyomi có thể ra một hoặc hai kết quả tuỳ lúc; chỉ một kết quả thì ứng dụng mở thẳng trang phim. Đọc màn hình trước khi chạm.
 - Ảnh chụp trên điện thoại thật không đưa vào `tests/` của kho công khai; lưu ở kho riêng tư.
+
+## Bổ sung 0.1.7 (01/01/2027)
+- `run-tests`, `tabs-check`, `aidoku-sim` đọc `.build/`: sửa trong `sources/` phải `node tools/build/build-all.mjs --only <id>` rồi mới đo.
+- Không `import` `build-all.mjs` để xem hàm: nó dựng lại toàn bộ kho ngay.
+- Thử tự đổi trình phát: dựng hai bản sao của một nguồn, một bản hỏng luồng có sẵn, một bản hỏng trang web, rồi xem ứng dụng tự chuyển.
+- Dò quảng cáo trước phim: mở trang xem bằng Chrome ẩn, ghi `duration` của thẻ video; dưới 2 phút là quảng cáo.
+- TV Samsung giả lập (Tizen Studio) từ chối gói khi chứng chỉ không ghi mã của máy giả lập; muốn dùng phải thêm mã đó vào chứng chỉ Samsung (cần chủ dự án đăng nhập).
+- Hai mục trang chủ trùng nhau chưa chắc là lỗi tiện ích: XemPhimGi trả cùng một danh sách cho "Phim lẻ" và "Phim bộ".

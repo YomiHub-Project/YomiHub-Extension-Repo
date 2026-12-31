@@ -167,3 +167,13 @@
 - Mọi phần tử của mảng trong `detail()` phải là đối tượng. `genres` dạng chuỗi làm hỏng cả trang ("cannot be converted to JSONObject"). Bộ chạy riêng của kho nhận cả hai dạng nên kiểm thử trên PC không thấy lỗi.
 - Phim cần `type: 'video'` và `format: 'series'` trong `detail()`; `track()` trả một đối tượng, không trả danh sách.
 - `tools/build/vbook-detail.mjs` tự đổi khi đóng gói, không cần sửa từng nguồn.
+
+## Trang web làm máy chủ cuối và đổi trình phát (0.1.7, 01/01/2027)
+- `webPlayer: "page"` chỉ dùng khi địa chỉ tập là trang xem và trang **không** chạy quảng cáo trong cùng thẻ video. YomiHub coi lúc video kết thúc là hết tập, nên quảng cáo xong là nhảy sang tập sau (đã gặp ở Phimmoi, PhimMoiHD).
+- `webPlayer: "chap"`: `chap.js` tự trả mục `yhweb:` khi địa chỉ có `#web`; `track.js` phải trả nguyên địa chỉ `yhweb:`.
+- Mangayomi, Aniyomi và các ứng dụng khác không nhận `#web`, không bao giờ thấy `yhweb:`.
+- Kho JSON ghi tên Việt hoặc Anh, trang anime ghi tên Nhật: hỏi tên Nhật ở AniList (`PUB.aliases`) rồi mới tìm trên trang.
+- `getString` với khoá chưa có trong YomiHub 0.7.6 tự ghi bản mặc định mà không chờ, làm mất giá trị ghi ngay sau đó. `hosts/mangayomi.tail.js` `__keep` ghi lại sau 60 ms.
+- Đổi tên miền thì thêm địa chỉ cũ vào `DOMAIN.moved` để truyện đã lưu còn mở được; `baseUrl` trong chỉ mục cũng theo `DOMAIN.moved`.
+- Bị Cloudflare chặn thì dừng ngay, không hỏi tên miền phụ: Ln.Hako từng tốn 23 giây rồi báo "0 mục", sửa xong báo đúng sau 0,4 giây.
+- Nhà mạng chặn theo tên miền (SNI): `vsmov.com` không vào được trong khi cùng IP với tên khác vẫn vào được. Đây là lỗi mạng, không phải nguồn hỏng.

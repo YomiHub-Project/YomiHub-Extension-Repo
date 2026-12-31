@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"XemPhimGi","lang":"vi","id":920260019,"baseUrl":"https://xemphimgi.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/xemphimgi.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.9","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/xemphimgi.js"}];
+const mangayomiSources = [{"name":"XemPhimGi","lang":"vi","id":920260019,"baseUrl":"https://xemphimgi.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/xemphimgi.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/xemphimgi.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -291,7 +291,8 @@ class DefaultExtension extends MProvider {
       const ep = (url.match(/\/tap-([^/]+)/) || [])[1] || "1";
       try { for (const v of await yhKKVideos(this.client, this.slugOf(url), ep, this.base() + "/")) videos.push(v); } catch (e) {}
     }
-    if (!videos.length) throw new Error("XemPhimGi: tập này chưa có link phát.");
+    const page = yhAbs(this.base(), url);
+    videos.push({ url: "yhweb:" + page, originalUrl: page, quality: "XemPhimGi (web)", headers: hdr });
     return videos;
   }
   getFilterList() {

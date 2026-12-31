@@ -6,6 +6,65 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.7 (01/01/2027, Claude + Antigravity)
+
+**Nguồn việc:** chủ dự án yêu cầu bản 0.1.7: dọn việc tồn, tương thích mọi ứng dụng và TV Tizen, nguồn Phim nhận đủ máy chủ, phát được 3 phim AVSub bằng trình phát của ứng dụng, tự đổi qua lại giữa trình phát web và trình phát có sẵn.
+
+**Phân công:** Antigravity (`/swarm`, worktree riêng, nhánh `agent/antigravity-0.1.7`) xét 43 nguồn, sửa 11: weebcentral, shubenshu, vipbachngocsach, xemphimgi, hotphim, animehay, nextphim, tiktok, phimmoihd, hihiphim, phimtv. Giữ lại 10; TikTok trả về mã cũ vì vẫn hỏi tiếp sau khi bị Cloudflare chặn (trái `test/shortvideo-blocked.test.mjs`). GitHub Copilot hết hạn mức tháng nên không làm gì. Phần còn lại do Claude.
+
+**Lỗi tìm thấy và cách sửa**
+
+| Lỗi | Nguyên nhân | Sửa ở |
+|---|---|---|
+| YomiHub 0.7.6 quên giá trị nguồn vừa lưu lần đầu | `getString` với khoá chưa có tự ghi bản mặc định mà không chờ; `setString` ngay sau đó tạo bản ghi thứ hai không bao giờ được đọc | `hosts/mangayomi.tail.js` `__keep`: ghi lại sau 60 ms khi lần đọc đầu không thấy khoá |
+| Nút WebView mở tên miền cũ ("Phim không tồn tại") | `baseUrl` trong chỉ mục không theo `DOMAIN.moved` | `tools/build/build-all.mjs`, `tools/build/yomihub-sources.mjs` |
+| AVSub báo lỗi kết nối kho thay vì cho xem trang | không tìm thấy trang phim thì không đưa máy chủ web | `sources/avsubanimevietsub/src/chap.js` `lookUp` |
+| AVSub chỉ mở trang tìm kiếm với Shinja Zero, Nia Liston | kho JSON ghi tên Việt/Anh, trang ghi tên Nhật | `chap.js` `embedOf`, `filmPage`: hỏi tên Nhật ở AniList (`PUB.aliases`); nhận cả tên có phụ đề khi chỉ có một phim khớp |
+| Hết quảng cáo thì nhảy sang tập sau | trang xem chạy quảng cáo 36–52 giây trong cùng thẻ video; ứng dụng coi video kết thúc là hết tập | Phimmoi: bỏ `webPlayer`. PhimMoiHD: `webPlayer: "chap"`, mở thẳng trang phát `streamvsmov.com/video/<mã>` mà trang ghi công khai |
+| Link phim lưu từ bản cũ, link tương đối, luồng thiếu tên miền | trang đổi giao diện hoặc tên miền | `runtime/engine.js`, `medoctruyen`, `phimmoi`, `sexviettop`, `motphim` |
+| HihiSex liệt kê luồng không trình phát nào mở được | danh sách trỏ tới ảnh giấu phim trong điểm ảnh; không giải mã | `sources-yomihub/hihisex.js`: chỉ đưa trang web |
+| Báo "thử lại sau ít phút" khi nhà mạng chặn kho phim | `vsmov.com` bị ngắt kết nối theo tên miền, cùng IP với tên khác vẫn vào được | câu báo mới trong `lib/lib_public.js` `PUB.reply`; Anime47 nói rõ cách đăng nhập |
+
+**Trang web làm máy chủ cuối (`webPlayer` trong `plugin.json`)**
+- `"page"`: địa chỉ tập là trang xem; `runtime/engine.js` thêm `yhweb:` vào cuối danh sách, không gọi mạng. `"chap"` hoặc `true`: `chap.js` nhận `#web` và tự trả mục web.
+- `#web` chỉ được thêm khi ứng dụng không có `createHlsProxyUrl` và có `evaluateJavascriptViaWebview` (YomiHub, bộ chạy trên TV). Mangayomi không nhận `yhweb:`.
+- Không dùng cho Shorts, YouTube, trang đòi đăng nhập hoặc CAPTCHA, trang chạy quảng cáo trước phim. Đo bằng Chrome ẩn: 16 trang, chỉ Phimmoi và PhimMoiHD có quảng cáo trong thẻ video.
+
+**Không làm:** không vượt Cloudflare (HentaiCube, Hako, Sonako), lớp chặn AdBlock và đăng nhập của Anime47, luồng mã hoá (AnimeVietsub, Phimmoi, GuPhim, NguonC, HihiSex).
+
+**Công cụ:** Node 24, Chrome ẩn qua CDP, Claude in Chrome, adb (Galaxy Note 9), `node tools/build/build-all.mjs --only a,b` để dựng vài giây (không ghi chỉ mục và tệp TV; bản phát hành phải dựng đủ).
+
+**Kiểm thử trên Note 9, YomiHub 0.7.6 (có video)**
+
+| Phim | Kết quả |
+|---|---|
+| AVSub, Dark Summoner tập 7 | phát qua trang AnimeVietsub sau khoảng 14 giây, nút điều khiển, vị trí, PiP dùng được |
+| AVSub, Nia Liston tập 1 | luồng có sẵn phát được |
+| AVSub, Shinja Zero tập 1 | có sẵn → web → có sẵn, tiếp đúng chỗ |
+| Cố ý làm hỏng luồng có sẵn | ứng dụng tự sang trang web, phim chạy sau khoảng 25 giây |
+| LuPhim, Tân Liêu Trai tập 1 | có sẵn → web được; lần mở đầu mất hơn 18 giây |
+| LuPhim, Cùng Nhau tập 1 | có sẵn (KKPhim) → web → có sẵn, tiếp đúng chỗ |
+| PhimMoiHD, Dexter: Hồi Sinh 2 tập 1 | hai chiều được; một lần đổi về luồng có sẵn không được, ứng dụng tự lùi về web, thử lại thì được |
+| Cố ý làm hỏng trang web | ứng dụng tự về luồng có sẵn, Shinja Zero tập 1 phát có phụ đề |
+
+**TV Samsung (Tizen)**
+- 41/41 tệp `repo/tv/*.js`: đúng `tvSha256`, đúng cú pháp ES5 (acorn, `ecmaVersion: 5`).
+- Ứng dụng TV ở nhánh `claude/project-thread-5f45ji` của kho YomiHub: `tv_e2e`, `web_player`, `bridge.test` (20/20) đạt. Chạy trên Chrome hiện hành và Node 24, **chưa chạy trên Chromium 47 và Node 4.4.3**.
+- Trang thật: 28/41 nguồn lấy được phim; Pornhub rớt vì mất kết nối, thử lại thì được. 12 nguồn còn lại: 3 chỉ có trang web (GuPhim, NguonC, Xôi Lạc TV); HihiSex đã bỏ luồng giả; số khác đòi đăng nhập, Cloudflare, chữ ký hoặc lỗi mạng.
+- TV giả lập chính hãng (Tizen Studio, Tizen 10) chạy được nhưng từ chối gói: `install failed[118, -12] Check certificate error`. Nhiều khả năng vì chứng chỉ Samsung `yomihub` chỉ ghi mã của TV thật (UA55MU6500); muốn thử phải thêm mã của máy giả lập, cần chủ dự án đăng nhập tài khoản Samsung. Chưa thử trên TV thật.
+
+**Mạng thật, 197 nguồn (01/01/2027):** 125 đạt; đầu ngày 121, bản 0.1.6.2 là 125, lần đo giữa chừng 126. Nguồn rớt so với lần giữa chừng: khotruyenchu, trang bật kiểm tra Cloudflare cho trang chương (mã không đổi).
+
+**Kinh nghiệm**
+- `vsmov.com` bị chặn theo tên miền (SNI): cùng IP nhưng tên khác vẫn vào được. Đừng tính là nguồn hỏng.
+- Đừng `import` `tools/build/build-all.mjs` để xem hàm: nó dựng lại toàn bộ kho ngay.
+- Theo cách của vBook: 127/197 (`run-tests --vbook`); bản Mangayomi: 124/125 (JulyComic: truyện mới nhất trên trang chưa có chương); Aidoku: 4/4 nguồn đổi mã.
+- Ln.Hako bị Cloudflare chặn: `hakoFetchDoc` dừng ngay thay vì hỏi tiếp hai tên miền khác (23 giây → 0,4 giây, câu báo đúng). `data/status.json`: bỏ vipbachngocsach khỏi `dead`, thêm lnhakovnhako vào `protected`.
+- Dựng và `git status` cùng lúc trên ổ này rất chậm; chạy lần lượt.
+- Trang có quảng cáo trước phim không được dùng `webPlayer: "page"`.
+
+---
+
 ## 0.1.6.2 (31/12/2026, Claude)
 
 **Nguồn việc:** chủ dự án yêu cầu phát Shinja Zero, Nia Liston, Dark Summoner của AVSub bằng trình phát của YomiHub, tập nào không phát được thì sửa và gửi Issue (Issue 9).
