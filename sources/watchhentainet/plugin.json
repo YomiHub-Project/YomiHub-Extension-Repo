@@ -2,13 +2,14 @@
   "metadata": {
     "name": "WatchHentai.net",
     "author": "Kiritokmn",
-    "version": 16,
+    "version": 17,
     "source": "https://watchhentai.net",
     "description": "WatchHentai.net — YomiHub Extension Repo",
     "locale": "en",
     "regexp": "watchhentai\\.net",
     "type": "video",
-    "nsfw": true
+    "nsfw": true,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

@@ -94,7 +94,8 @@ class DefaultExtension extends MProvider {
       const ep = (url.match(/\/tap-([^/]+)/) || [])[1] || "1";
       try { for (const v of await yhKKVideos(this.client, this.slugOf(url), ep, this.base() + "/")) videos.push(v); } catch (e) {}
     }
-    if (!videos.length) throw new Error("XemPhimGi: tập này chưa có link phát.");
+    const page = yhAbs(this.base(), url);
+    videos.push({ url: "yhweb:" + page, originalUrl: page, quality: "XemPhimGi (web)", headers: hdr });
     return videos;
   }
   getFilterList() {

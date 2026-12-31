@@ -2,13 +2,14 @@
   "metadata": {
     "name": "Xôi Lạc",
     "author": "Kiritokmn",
-    "version": 13,
+    "version": 14,
     "source": "https://xoilacxdd.tv",
     "description": "Xôi Lạc — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "xoilac.*",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

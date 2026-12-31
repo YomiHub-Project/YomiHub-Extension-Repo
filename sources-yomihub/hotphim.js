@@ -87,6 +87,7 @@ class DefaultExtension extends MProvider {
     while ((m = re.exec(html)) !== null) {
       if (!out.some((v) => v.url === m[1])) out.push({ url: m[1], originalUrl: m[1], quality: "HotPhim HLS", headers: this.getHeaders(m[1]) });
     }
+    out.push({ url: "yhweb:" + full, originalUrl: full, quality: "HotPhim (web)", headers: this.getHeaders(full) });
     return out;
   }
   getFilterList() {

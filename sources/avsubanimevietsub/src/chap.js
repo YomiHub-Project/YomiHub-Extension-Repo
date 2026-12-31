@@ -56,7 +56,7 @@ function execute(url) {
   for (var i = 0; i < els.size() && !cur; i++) if (pathOf(els.get(i).attr('href')) === path) cur = els.get(i);
   if (!cur) return Response.error(PUB.MISSING);
   var film = (/-a(\d+)\//.exec(path) || [])[1], l = direct(cur.attr('data-hash'), film);
-  if (l) return Response.success([{ title: 'AnimeVietsub', data: l }]);
+  if (l) return Response.success([{ title: 'AnimeVietsub', data: l }].concat(web ? embed(path) : [])); // 0.1.7: trang xem là máy chủ dự phòng
   if (web) { site = embed(path); PUB.until = Date.now() + 15000; }
   var info = siteDoc(path.replace(/\/[^\/]*$/, '/')), h = info.select('h1.Title').first() || info.select('h1').first(), s = info.select('.SubTitle').first();
   var title = String(h ? h.text() : '').trim(), sub = String(s ? s.text() : '').trim(), all = [];

@@ -8,7 +8,8 @@
     "locale": "vi",
     "regexp": "(sexvietchill|sexviet247|xemphimsexviet|sexviettuyenchon|sexvietnam69|sexviettop|top1sexvn|phimsexviet113)\\.(ink|com|net)",
     "type": "video",
-    "nsfw": true
+    "nsfw": true,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

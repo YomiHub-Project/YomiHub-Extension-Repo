@@ -40,3 +40,20 @@ test('only YomiHub asks for the web page', () => {
   assert.match(tail, /META\.webPlayer && typeof createHlsProxyUrl !== 'function'/);
   assert.match(chap, /if \(web\) \{ url = url\.replace\(\/#web\$\/, ''\); G\.web = 1; \}/);
 });
+test('0.1.7: the watch page follows the direct streams, for YomiHub only', async () => {
+  const { VBookEngine } = await import('../runtime/engine.js');
+  const make = (webPlayer, chap) => new VBookEngine({
+    meta: { name: 'Site', source: 'https://site.example', type: 'video', webPlayer },
+    scripts: { chap: async () => chap, track: async () => async data => ({ code: 0, data: { type: 'native', data } }) },
+    host: { config: () => '', log() {} }, env: { fetch: async () => { throw new Error('no request expected'); } },
+  });
+  const ep = 'https://site.example/film/tap-1#9', asked = [];
+  const good = async u => { asked.push(u); return { code: 0, data: [{ title: 'A', data: 'https://cdn.example/a.m3u8' }] }; };
+  const bad = async () => ({ code: 1, data: 'no stream' });
+  const urls = async (e, u) => (await e.videos(u)).map(v => v.url);
+  assert.deepEqual(await urls(make('page', good), ep + '#web'), ['https://cdn.example/a.m3u8', 'yhweb:https://site.example/film/tap-1']);
+  assert.deepEqual(asked, [ep]);
+  assert.deepEqual(await urls(make('page', good), ep), ['https://cdn.example/a.m3u8']);
+  assert.deepEqual(await urls(make('page', bad), ep + '#web'), ['yhweb:https://site.example/film/tap-1']);
+  await assert.rejects(make('page', bad).videos(ep), /no stream/);
+});

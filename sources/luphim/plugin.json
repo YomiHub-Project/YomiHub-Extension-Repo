@@ -2,13 +2,14 @@
   "metadata": {
     "name": "LuPhim",
     "author": "Kiritokmn",
-    "version": 19,
+    "version": 20,
     "source": "https://luphim.com",
     "description": "LuPhim — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "luphim\\.com",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

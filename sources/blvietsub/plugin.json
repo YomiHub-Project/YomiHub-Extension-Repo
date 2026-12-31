@@ -2,13 +2,14 @@
   "metadata": {
     "name": "BLVietsub",
     "author": "Kiritokmn",
-    "version": 16,
+    "version": 17,
     "source": "https://blvietsub.xyz",
     "description": "BLVietsub — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "blvietsub\\.(?:xyz|vip)",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

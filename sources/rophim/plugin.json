@@ -2,13 +2,14 @@
   "metadata": {
     "name": "Rổ Phim",
     "author": "Kiritokmn",
-    "version": 16,
+    "version": 17,
     "source": "https://rophim3.homes",
     "description": "Rổ Phim — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "rophim",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

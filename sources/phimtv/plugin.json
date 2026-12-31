@@ -2,13 +2,14 @@
   "metadata": {
     "name": "PhimTV",
     "author": "Kiritokmn",
-    "version": 15,
+    "version": 16,
     "source": "https://phimtv2.com",
     "description": "PhimTV — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "phimtv2\\.com|phimtv\\.my",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

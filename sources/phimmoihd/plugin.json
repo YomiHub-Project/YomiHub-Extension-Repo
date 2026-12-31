@@ -2,13 +2,14 @@
   "metadata": {
     "name": "PhimMoiHD",
     "author": "Kiritokmn",
-    "version": 14,
+    "version": 15,
     "source": "https://phimmoihd.online",
     "description": "PhimMoiHD — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "phimmoihd\\.(online|shop)",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

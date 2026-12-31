@@ -2,13 +2,14 @@
   "metadata": {
     "name": "HHPanda",
     "author": "Kiritokmn",
-    "version": 17,
+    "version": 18,
     "source": "https://hhpanda.st",
     "description": "HHPanda — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "hhpanda\\.st",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

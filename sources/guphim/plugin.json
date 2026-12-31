@@ -2,13 +2,14 @@
   "metadata": {
     "name": "GuPhim",
     "author": "Kiritokmn",
-    "version": 15,
+    "version": 16,
     "source": "https://guphimz.com",
     "description": "GuPhim — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "guphimz?\\.(com|cfd)",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",

@@ -743,6 +743,17 @@ export class VBookEngine {
   }
   async videos(url) {
     url = this.entry(url);
+    // 0.1.7: plugin.json webPlayer "page" = the episode address is the site's own watch page. YomiHub asks for it with "#web" and
+    // gets it after the direct streams, so its two players can take over from each other. No request is made for it.
+    const page = this.meta.webPlayer === 'page' && /#web$/.test(url);
+    if (page) url = url.replace(/#web$/, '');
+    const site = page && /^https?:\/\//i.test(url) ? { url: 'yhweb:' + url.replace(/#.*$/, ''), quality: str(this.meta.name) + ' (web)', headers: { Referer: this.base + '/', 'User-Agent': DEFAULT_VIDEO_UA }, subtitles: [], audios: [], mimeType: '', http2: false, original: '' } : null;
+    if (!site) return this._videos(url);
+    let list = [];
+    try { list = await this._videos(url); } catch (e) { this.host.log && this.host.log('servers: ' + e.message); }
+    return list.some(v => v.url === site.url) ? list : list.concat(site);
+  }
+  async _videos(url) {
     let servers = [{ title: 'Default', data: url }];
     if (this.has('chap')) {
       const d = (await this.run('chap', url)).data;

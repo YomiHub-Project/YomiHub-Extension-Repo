@@ -8,7 +8,8 @@
     "locale": "vi",
     "regexp": "motphimchill1\\.com|motphim\\.(?:com|team)|motchill\\.one|motphimc\\.(?:my|mx)|motchill10\\.io|motchille\\.cx|motphim\\.website",
     "type": "video",
-    "nsfw": false
+    "nsfw": false,
+    "webPlayer": "page"
   },
   "script": {
     "home": "home.js",
