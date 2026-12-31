@@ -28,7 +28,7 @@ function execute(key, page, filters) {
     u += "&sort=" + (filters.sort === 'views' || filters.sort === 'popular' ? 'Popularity' : 'Latest+Updates');
     return pagedFetch(u);
   }
-  var norm = q.replace(/['’]/g, ' ').replace(/\s+/g, ' ').trim();
+  var norm = q.replace(/[~'\u2018\u2019\u02BC`\uFF5E\u223C\u02DC]/g, ' ').replace(/\s+/g, ' ').trim();
   var res = X.search(norm || q, page);
   if (res && res.code === 0 && res.data && res.data.length) return res;
   if (C.page(page) === 1) {
