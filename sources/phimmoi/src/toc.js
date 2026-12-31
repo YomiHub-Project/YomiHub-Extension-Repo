@@ -4,7 +4,7 @@ load('lib_generic.js');
 
 // Trang phim có dữ liệu "episodes":[{"id","server","name","slug","type"}] cho mọi tập, mọi server.
 function execute(url) {
-  var page = url.replace(/[?#].*$/, ''), t = String(C.get(page).text() || '').replace(/\\"/g, '"');
+  var page = pmFilm(url), t = String(C.get(page).text() || '').replace(/\\"/g, '"');
   var re = /\{"id":(\d+),"movie_id":\d+,"server":"([^"]*)","name":"([^"]*)","slug":"([^"]*)"/g, m, out = [], seen = {};
   while ((m = re.exec(t))) {
     if (seen[m[1]]) continue;

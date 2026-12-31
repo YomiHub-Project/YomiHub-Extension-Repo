@@ -471,7 +471,10 @@ export class VBookEngine {
   live(u) {
     u = str(u); const o = this.origins; if (!o.def) return u;
     const b = (/^https?:\/\/[^/?#]+/i.exec(this.base) || [])[0];
-    if (!b || o.key(b) === o.key(o.def)) return u;
+    if (!b) return u;
+    const old = /^https?:\/\/[^/?#]+/i.exec(u); // 0.1.7: a domain the site has left (DOMAIN.moved) never answers; saved links go to the current one
+    if (old && o.moved[o.key(old[0])] === 1 && o.key(old[0]) !== o.key(b)) return b + u.slice(old[0].length);
+    if (o.key(b) === o.key(o.def)) return u;
     const m = /^https?:\/\/[^/?#]+/i.exec(u); if (!m || m[0] === b) return u;
     const h = o.key(m[0]); if (o.hosts[h] !== 1 || h === o.key(b)) return u;
     // o.key() keeps sub-domains (api., img., static.…), which are not in the mirror list and stay untouched
@@ -487,8 +490,9 @@ export class VBookEngine {
     const d = (this.meta.config || {}).DOMAIN || {};
     const key = u => { const m = /^https?:\/\/(?:www\.|m\.)?([^/?#:]+)/i.exec(str(u).trim()); return m ? m[1].toLowerCase() : ''; };
     const set = {}; [this.meta.source, d.default].concat(d.values || []).map(key).filter(Boolean).forEach(h => { set[h] = 1; });
+    const moved = {}; Object.keys(d.moved || {}).map(key).filter(Boolean).forEach(h => { set[h] = moved[h] = 1; });
     const list = []; [d.default].concat(d.values || [], [this.meta.source]).forEach(u => { const mm = /^https?:\/\/[^/?#]+/i.exec(str(u).trim()); if (mm && list.indexOf(mm[0]) < 0) list.push(mm[0]); });
-    const m0 = /^https?:\/\/[^/?#]+/i.exec(str(this.meta.source)); this._orig = { key, hosts: set, list, def: m0 ? m0[0] : '' };
+    const m0 = /^https?:\/\/[^/?#]+/i.exec(str(this.meta.source)); this._orig = { key, hosts: set, moved, list, def: m0 ? m0[0] : '' };
     return this._orig;
   }
   canon(u) {
@@ -502,6 +506,8 @@ export class VBookEngine {
     if (!b || b === o.def) return u;
     return u.slice(0, o.def.length) === o.def ? b + u.slice(o.def.length) : u;
   }
+  // 0.1.7: links saved without a domain ("/ten-phim.html", some older builds) get the current one before a script runs
+  entry(u) { u = str(u).trim(); return /^\/(?!\/)/.test(u) ? this.base.replace(/\/+$/, '') + u : this.decanon(u); }
   has(name) { return !!this.scripts[name]; }
   async run(name, ...args) {
     const factory = this.scripts[name];
@@ -651,7 +657,7 @@ export class VBookEngine {
     return { items: applyClientFilters(res.items || [], rest, this.meta), hasNext: !!res.hasNext };
   }
   async detail(url) {
-    url = this.decanon(url);
+    url = this.entry(url);
     const d = (await this.run('detail', url)).data || {};
     const genres = [].concat(d.genres || [], d.tags || []).map(g => (typeof g === 'string' ? g : g && g.title)).filter(Boolean);
     return {
@@ -661,7 +667,7 @@ export class VBookEngine {
     };
   }
   async chapters(url) {
-    url = this.decanon(url);
+    url = this.entry(url);
     let list = [];
     if (this.meta.type === 'novel' && this.has('page') && this.has('toc')) {
       // legacy contract: page.js lists TOC pages, toc.js parses each page
@@ -675,7 +681,7 @@ export class VBookEngine {
     return list.filter(c => c && c.url && c.type !== 'section').map((c, i) => ({ name: str(c.name).trim() || ('#' + (i + 1)), url: this.canon(abs(c.host || this.base + '/', c.url)), pay: !!(c.pay || c.lock) }));
   }
   async pages(url) {
-    url = this.decanon(url);
+    url = this.entry(url);
     let data;
     if (this.has('chap') && this.meta.type === 'comic') data = (await this.run('chap', url)).data;
     else if (this.has('page')) data = (await this.run('page', url)).data;
@@ -692,7 +698,7 @@ export class VBookEngine {
     return (data || []).map(p => abs(this.base + '/', pick(p))).filter(Boolean);
   }
   async content(url) {
-    url = this.decanon(url);
+    url = this.entry(url);
     const r = await this.run('chap', url);
     return { html: str(r.data), title: str(r.data2) };
   }
@@ -736,7 +742,7 @@ export class VBookEngine {
     return null;
   }
   async videos(url) {
-    url = this.decanon(url);
+    url = this.entry(url);
     let servers = [{ title: 'Default', data: url }];
     if (this.has('chap')) {
       const d = (await this.run('chap', url)).data;

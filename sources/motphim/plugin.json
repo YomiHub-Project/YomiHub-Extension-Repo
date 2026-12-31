@@ -2,7 +2,7 @@
   "metadata": {
     "name": "MotPhim",
     "author": "Kiritokmn",
-    "version": 15,
+    "version": 16,
     "source": "https://motphimchill1.com",
     "description": "MotPhim — YomiHub Extension Repo",
     "locale": "vi",
@@ -29,12 +29,14 @@
         "https://motchill.one",
         "https://motphimc.my",
         "https://motphim.website",
-        "https://motchill10.io",
         "https://motchille.cx",
         "https://motphimc.mx"
       ],
       "mode": "select",
-      "format": "single"
+      "format": "single",
+      "moved": {
+        "https://motchill10.io": "https://motphimchill1.com"
+      }
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",

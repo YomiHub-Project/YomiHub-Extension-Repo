@@ -47,3 +47,9 @@ var G = {
   "d_genres": ".category a, .tags a, .genre a",
   "single": "Xem phim"
 };
+
+// Link lưu từ bản cũ có thể thiếu tên miền ("/ten-phim.html").
+function svUrl(url) {
+  var u = String(url || '').trim();
+  return !u || /^https?:/i.test(u) ? u : u.indexOf('//') === 0 ? 'https:' + u : BASE_URL + (u.charAt(0) === '/' ? '' : '/') + u;
+}

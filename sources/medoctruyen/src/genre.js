@@ -2,22 +2,12 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 function execute() {
-  var res = MEDOC.api('/api/genres');
-  if (!res || !Array.isArray(res.data)) {
-    return Response.error('Dữ liệu thể loại không hợp lệ');
-  }
-  var out = [], seen = {};
-  for (var i = 0; i < res.data.length; i++) {
-    var g = res.data[i];
-    if (!g || !g.slug || !g.name) continue;
-    if (g.type && g.type !== 'genre') continue;
-    if (seen[g.slug]) continue;
-    seen[g.slug] = 1;
-    out.push({
-      title: String(g.name).trim(),
-      input: BASE_URL + '/browse?genre=' + encodeURIComponent(g.slug),
-      script: 'search.js'
-    });
+  var els = C.html(BASE_URL + '/kham-pha').select("a[href*='?the-loai=']"), out = [], seen = {};
+  for (var i = 0; i < els.size(); i++) {
+    var href = C.fix(els.get(i).attr('href')), title = String(els.get(i).text() || '').replace(/\s*[\d.,]+\s*$/, '').trim();
+    if (!title || seen[href]) continue;
+    seen[href] = 1;
+    out.push({ title: title, input: href, script: 'search.js' });
   }
   return Response.success(out);
 }

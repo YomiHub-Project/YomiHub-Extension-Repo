@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Mê Đọc Truyện",
     "author": "Kiritokmn",
-    "version": 13,
-    "source": "https://medoctruyen.vn",
+    "version": 14,
+    "source": "https://xemtruyenchu.com",
     "description": "Mê Đọc Truyện — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "medoctruyen\\.vn",
+    "regexp": "(?:medoctruyen\\.vn|xemtruyenchu\\.com)",
     "type": "novel",
     "nsfw": false
   },
@@ -14,6 +14,7 @@
     "home": "home.js",
     "search": "search.js",
     "detail": "detail.js",
+    "page": "page.js",
     "toc": "toc.js",
     "chap": "chap.js",
     "genre": "genre.js"
@@ -22,12 +23,15 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://medoctruyen.vn",
+      "default": "https://xemtruyenchu.com",
       "values": [
-        "https://medoctruyen.vn"
+        "https://xemtruyenchu.com"
       ],
       "mode": "input",
-      "format": "text"
+      "format": "text",
+      "moved": {
+        "https://medoctruyen.vn": "https://xemtruyenchu.com"
+      }
     }
   }
 }

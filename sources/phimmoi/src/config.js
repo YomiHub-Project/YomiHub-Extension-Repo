@@ -26,3 +26,15 @@ var G = {
  "genre": "a[href^='/the-loai/'], a[href^='/quoc-gia/'], a[href^='/nam-phat-hanh/']",
  "genrePage": "/"
 };
+
+// Phim lưu từ các bản trước giữ link của giao diện cũ: /movie/<phim>/, /xem-phim/<phim>/tap-N-sv-K/, <phim>|N|<link>.
+function pmFilm(url) {
+  var u = String(url || ''), m = /\/(?:movie|phim|intro|xem-phim)\/([^\/?#|]+)/i.exec(u.split('|')[0]) || /^\/?([a-z0-9-]+)(?:\||$)/i.exec(u);
+  return m ? BASE_URL + '/phim/' + m[1] : u;
+}
+function pmEp(url) {
+  var u = String(url || ''), p = u.split('|');
+  if (p.length > 1) return p[1];
+  var m = /\/(?:phim|xem-phim)\/[^\/?#]+\/([^\/?#]+)/i.exec(u);
+  return m ? m[1].replace(/-sv-\d+$/i, '').replace(/^tap-tap-/i, 'tap-') : '';
+}

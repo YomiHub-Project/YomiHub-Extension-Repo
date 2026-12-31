@@ -2,6 +2,9 @@ load('config.js');
 load('lib_common.js');
 
 function execute(data) {
+  data = svUrl(data);
+  var only = (/#sv=(\d+)$/.exec(data) || [])[1];
+  data = data.replace(/#sv=\d+$/, '');
   if (/\.(m3u8|mp4)(\?|$)/i.test(data)) {
     return Response.success({
       type: 'native',
@@ -61,6 +64,7 @@ function execute(data) {
         }
       }
     }
+    if (only) servers = [only];
     if (!servers.length) servers.push('1');
 
     var apiHosts = [activeHost];
@@ -136,6 +140,9 @@ function execute(data) {
   }
 
   if (stream) {
+    // 0.1.7: máy chủ có lúc trả "/m3u8/<mã>/…" không kèm tên miền, trình phát báo "No protocol handler".
+    if (stream.indexOf('//') === 0) stream = 'https:' + stream;
+    else if (!/^https?:/i.test(stream)) stream = activeHost + (stream.charAt(0) === '/' ? '' : '/') + stream;
     return Response.success({
       type: 'native',
       data: stream,
