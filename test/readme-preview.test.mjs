@@ -30,7 +30,7 @@ if (!fs.existsSync(new URL('../data/test-results.json', import.meta.url))) {
   assert.doesNotMatch(result.stdout, /0\/196 PASS/);
 } else {
   const recorded = JSON.parse(fs.readFileSync(new URL('../data/test-results.json', import.meta.url), 'utf8'));
-  if (recorded.date) assert.ok(result.stdout.includes(recorded.date.slice(0, 10)));
+  if (recorded.date) assert.ok(result.stdout.includes(new Date(Date.parse(recorded.date) + 7 * 36e5).toISOString().slice(0, 10))); // README ghi ngày theo giờ Việt Nam
   assert.match(result.stdout, /Recorded results do not guarantee current availability/);
 }
 const invalid = spawnSync(process.execPath, [fileURLToPath(script), '--stdout', '--preview-version', 'bad'], { encoding: 'utf8' });
