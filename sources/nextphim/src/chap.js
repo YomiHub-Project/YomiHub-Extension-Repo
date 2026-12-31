@@ -22,9 +22,10 @@ function execute(url) {
     } catch (e) {}
   } else {
     var mSlug = /\/phim\/([^/?#]+)/.exec(s);
-    slug = mSlug ? mSlug[1].replace(/^review-phim-/, "") : (s.split("|")[0] || "");
+    slug = mSlug ? mSlug[1] : (s.split("|")[0] || "");
     yt = s.split("|")[1] || "";
   }
+  slug = String(slug || "").replace(/^(?:review-)?phim-/, "");
 
   var out = [];
   var want = NP.epNo(ep);

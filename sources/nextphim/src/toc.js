@@ -4,7 +4,7 @@ load('lib_common.js');
 function execute(url) {
   var html = NP.getHtml(url);
   var path = NP.pathOf(url).replace(/[?#].*$/, "").replace(/\/+$/, "");
-  var slug = path.split("/").pop().replace(/^review-phim-/, "");
+  var slug = path.split("/").pop().replace(/^(?:review-)?phim-/, "");
   var ym = /data-video="([A-Za-z0-9_-]{11})"/.exec(html) || /(?:youtube(?:-nocookie)?\.com\/embed\/|youtu\.be\/|watch\?v=)([A-Za-z0-9_-]{11})/.exec(html);
   var yt = ym ? ym[1] : "";
 
