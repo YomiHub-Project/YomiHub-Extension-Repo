@@ -24,7 +24,7 @@ function execute(url) {
   var t = String(C.get(cleanUrl).text() || '').replace(/\\"/g, '"').replace(/\\\//g, '/');
   var nm = /\/tap-(\d+)/.exec(cleanUrl) || /#ep=(\d+)/.exec(raw);
   var n = nm ? parseInt(nm[1], 10) : 0;
-  var re = /"episode":(\d+),"servers":\[([^\]]*)\]/g, m, direct = [], other = [], seen = {};
+  var re = /"episode":(\d+),"servers":\[([^\]]*)\]/g, m, direct = [], other = [], seen = {}, web = '';
   while ((m = re.exec(t))) {
     if (parseInt(m[1], 10) !== n || direct.length || other.length) continue;
     var items = [];
@@ -36,6 +36,8 @@ function execute(url) {
     }
     for (var i = 0; i < items.length; i++) {
       var sv = items[i] || {};
+      // 0.1.7: trang xem chạy quảng cáo 50 giây trước phim, YomiHub tưởng hết tập và nhảy sang tập sau. Máy chủ web mở thẳng trang phát của phim.
+      if (!web && /^https?:\/\/[^\/]+\/video\/[\w-]+$/.test(sv.linkEmbed || '')) web = sv.linkEmbed;
       var u0 = pmUnwrap(sv.linkM3u8 || sv.linkEmbed || '');
       if (!u0 || !/^https?:\/\//i.test(u0) || seen[u0]) continue;
       seen[u0] = 1;
@@ -69,5 +71,6 @@ function execute(url) {
     for (var gi = 0; gi < gEls.size(); gi++) if (/hoạt hình|anime/i.test(gEls.get(gi).text())) opt.anime = true;
     PUB.add(out, names, n || 'Full', all, opt);
   } catch (e) {}
+  if (web && /#web$/.test(raw)) out.push({ title: 'PhimMoiHD (web)', data: 'yhweb:' + web });
   return out.length ? Response.success(out) : Response.error('PhimMoiHD: tập này chưa có server phát.');
 }

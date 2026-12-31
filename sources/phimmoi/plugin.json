@@ -8,8 +8,7 @@
     "locale": "vi",
     "regexp": "(phimmoii|phimmoi|messiahelartista)|phimmoiw\\.(co|org\\.uk)",
     "type": "video",
-    "nsfw": false,
-    "webPlayer": "page"
+    "nsfw": false
   },
   "script": {
     "home": "home.js",

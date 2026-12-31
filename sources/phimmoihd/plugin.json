@@ -9,7 +9,7 @@
     "regexp": "phimmoihd\\.(online|shop)",
     "type": "video",
     "nsfw": false,
-    "webPlayer": "page"
+    "webPlayer": "chap"
   },
   "script": {
     "home": "home.js",

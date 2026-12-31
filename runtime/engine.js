@@ -745,6 +745,7 @@ export class VBookEngine {
     url = this.entry(url);
     // 0.1.7: plugin.json webPlayer "page" = the episode address is the site's own watch page. YomiHub asks for it with "#web" and
     // gets it after the direct streams, so its two players can take over from each other. No request is made for it.
+    // Not for a page that plays an advert before the film: YomiHub takes its end for the end of the episode (Phimmoi, PhimMoiHD).
     const page = this.meta.webPlayer === 'page' && /#web$/.test(url);
     if (page) url = url.replace(/#web$/, '');
     const site = page && /^https?:\/\//i.test(url) ? { url: 'yhweb:' + url.replace(/#.*$/, ''), quality: str(this.meta.name) + ' (web)', headers: { Referer: this.base + '/', 'User-Agent': DEFAULT_VIDEO_UA }, subtitles: [], audios: [], mimeType: '', http2: false, original: '' } : null;
