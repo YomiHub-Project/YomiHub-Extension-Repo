@@ -339,7 +339,7 @@ for (const id of ids) {
       fs.mkdirSync(path.join(GEN, 'test'), { recursive: true }); fs.writeFileSync(path.join(GEN, 'test', id + '.mjs'), r.outputFiles[0].text + '\n' + TEST_RUNNER_TAIL); }
     // ---- Mangayomi / YomiHub
     const ver = `0.5.${md.version + (md.type === 'comic' ? MG_REV : md.type === 'video' ? MG_FILM_REV : 0)}`; // 0.1.x: pure-JS URL resolver; 0.2.x: image Referer; 0.3.x: lazy fallback; 0.4.x: Shorts flag; 0.5.x: stable URLs (resume/history keep across domains) + GET cache
-    const mgMeta = { name: md.name, lang: md.locale === 'all' ? 'all' : md.locale, id: hash31('kiritokmn:' + id), baseUrl: md.source, apiUrl: '', iconUrl: icon, typeSource: 'single', itemType: ITEM_TYPE[md.type], isNsfw: !!md.nsfw, version: ver, dateFormat: '', dateFormatLocale: '', pkgPath: `repo/mangayomi/${id}.js`, shorts: !!reg.short, hasShorts: !!reg.short };
+    const mgMeta = { name: md.name, lang: md.locale === 'all' ? 'all' : md.locale, id: hash31('kiritokmn:' + id), baseUrl: ((((pj.config || {}).DOMAIN || {}).moved || {})[md.source] || md.source), apiUrl: '', iconUrl: icon, typeSource: 'single', itemType: ITEM_TYPE[md.type], isNsfw: !!md.nsfw, version: ver, dateFormat: '', dateFormatLocale: '', pkgPath: `repo/mangayomi/${id}.js`, shorts: !!reg.short, hasShorts: !!reg.short };
     const core = await bundle('entry.js', genFile, 'iife', { globalName: '__VB', target: 'es2020' });
     let mg = core;
     const needGbk = /gbk|gb2312|gb18030/i.test(scriptsSrc(id));

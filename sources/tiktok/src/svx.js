@@ -170,16 +170,10 @@ SV.twTagId = function (name) {
   return id;
 };
 SV.twTag = function (name, n) { return SV.twPage(SV.tw('/api/challenge/posts', { challenge_id: SV.twTagId(name), count: 20, cursor: (n - 1) * 20 }), n); };
-// 0.1.7: keyword search falls back to /api/challenge/* when /api/feed/search is Cloudflare-gated (403 CF)
+// keyword search falls back to a hashtag only for ordinary API or network failures.
 SV.twSearch = function (key, n) {
-  var cfAt = SV.cget('tw_search_cf', 10 * 60000);
-  if (!cfAt) {
-    try { return SV.twPage(SV.tw('/api/feed/search', { keywords: key, count: 20, cursor: (n - 1) * 20, HD: 1 }, true), n); }
-    catch (e) {
-      if (e.svCode === 'CF') SV.cset('tw_search_cf', 1);
-      else if (e.svCode !== 'DOWN' && e.svCode !== 'API') throw e;
-    }
-  }
+  try { return SV.twPage(SV.tw('/api/feed/search', { keywords: key, count: 20, cursor: (n - 1) * 20, HD: 1 }, true), n); }
+  catch (e) { if (e.svCode !== 'DOWN' && e.svCode !== 'API') throw e; }
   return SV.twTag(key, n);
 };
 // TikTok list: "feed" (region feed) | "tag:<hashtag>" | "user:<unique_id>"

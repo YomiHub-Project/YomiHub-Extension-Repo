@@ -31,9 +31,9 @@ export function buildYomihubSources(root, base) {
   let shortIds = new Set(); try { shortIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data', 'sources.json'), 'utf8')).filter(r => r.short).map(r => r.id)); } catch (e) { }
   const converted = new Set();   // 0.1.6: vBook-converted files shipped under an old YomiHub id (useRepo)
   for (const s of meta.sources) {
-    if (s.useRepo) {   // the address follows the repo source, else the same site is listed twice after a domain change
+    if (s.useRepo) {   // the address follows the repo source, else the same site is listed twice after a domain change (0.1.7: today's address, which the WebView button opens)
       converted.add(`repo/mangayomi/${s.useRepo}.js`);
-      try { s.baseUrl = JSON.parse(fs.readFileSync(path.join(root, 'sources', s.useRepo, 'plugin.json'), 'utf8')).metadata.source.replace(/\/+$/, ''); } catch (e) { }
+      try { const pj = JSON.parse(fs.readFileSync(path.join(root, 'sources', s.useRepo, 'plugin.json'), 'utf8')), src = pj.metadata.source; s.baseUrl = ((((pj.config || {}).DOMAIN || {}).moved || {})[src] || src).replace(/\/+$/, ''); } catch (e) { }
     }
     const rid = s.useRepo || byHost[host(s.baseUrl)];
     const isShort = !!(s.short || s.shorts || (rid && shortIds.has(rid)));

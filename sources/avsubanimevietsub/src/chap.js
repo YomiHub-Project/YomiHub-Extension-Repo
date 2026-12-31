@@ -16,7 +16,13 @@ function direct(hash, id) {
 // của mình, phim phủ kín khung hình và dùng nút của ứng dụng. Các ứng dụng khác không mở được nên không bao giờ nhận. Trình phát của trang chỉ chạy bên
 // trong trang xem ("Video chỉ có thể phát trong iframe"), nên phải mở cả trang chứ không mở riêng khung phát.
 function embed(path) { return [{ title: 'AnimeVietsub (web)', data: 'yhweb:' + BASE_URL + path }]; }
-// tập của phim NguonC → đúng phim, đúng tập trên trang; [] khi không chắc chắn
+// 0.1.7: chưa biết đúng trang tập (trang đòi trình duyệt xác minh, hoặc có nhiều phim trùng tên) → mở trang tìm kiếm của AnimeVietsub với tên
+// phim, để người xem tự xác minh và chọn tập ngay trong màn hình xem, thay vì chỉ báo lỗi. Không gửi thêm yêu cầu nào.
+function lookUp(names) {
+  var q = String(names[0] || names[1] || '').replace(/[^0-9A-Za-zÀ-ỹ]+/g, ' ').trim().split(' ').slice(0, 6).join('+');
+  return q ? [{ title: 'AnimeVietsub – tìm phim (web)', data: 'yhweb:' + BASE_URL + '/tim-kiem/' + encodeURIComponent(q).replace(/%2B/g, '+') + '/' }] : [];
+}
+// tập của phim NguonC hoặc kho JSON → đúng phim, đúng tập trên trang; không chắc chắn thì trang tìm kiếm
 function embedOf(id, names, no) {
   try {
     var k = PUB.keys(names), film = '', i, j;
@@ -26,12 +32,12 @@ function embedOf(id, names, no) {
       var l = siteItems(siteDoc('/tim-kiem/' + encodeURIComponent(q).replace(/%2B/g, '+') + '/')).filter(function (x) { return isSite(x.link) && PUB.same(k, { name: x.name, origin_name: '' }, '') === k.season; });
       if (l.length === 1) film = pathOf(l[0].link).replace(/\/$/, '');
     }
-    if (!film) return [];
+    if (!film) return lookUp(names);
     try { localStorage.setItem('avs_web_' + id, film); } catch (e) {}
     var els = siteDoc(film + '/xem-phim.html').select('a[data-hash]');
     for (j = 0; j < els.size(); j++) if (PUB.ep(els.get(j).text()) === no) return embed(pathOf(els.get(j).attr('href')));
   } catch (e) {}
-  return [];
+  return lookUp(names);
 }
 function filmOf(slug) { return apiData('movie/' + slug).movie; }
 function execute(url) {
@@ -51,7 +57,12 @@ function execute(url) {
     if (got.length || PUB.down) return PUB.reply(got);
     return Response.error('AVSub: tập này chưa có luồng phát được trong ứng dụng. Hãy quay lại trang phim, bấm nút WebView để xem trên trang AnimeVietsub, hoặc thử lại sau vài ngày.');
   }
-  if (!isSite(url)) return Response.success(PUB.film('avs_recent', 'AnimeVietsub', url));
+  if (!isSite(url)) {
+    var list = PUB.film('avs_recent', 'AnimeVietsub', url);
+    // đã có luồng để xem: chỉ hỏi trang bằng yêu cầu thường, không chờ WebView ẩn
+    if (web && PUB.at) { G.web = 0; list = list.concat(embedOf(PUB.at.id, PUB.at.names, PUB.ep(PUB.at.ep))); }
+    return Response.success(list);
+  }
   var path = pathOf(url), doc = siteDoc(path), els = doc.select('a[data-hash]'), cur = null;
   for (var i = 0; i < els.size() && !cur; i++) if (pathOf(els.get(i).attr('href')) === path) cur = els.get(i);
   if (!cur) return Response.error(PUB.MISSING);
