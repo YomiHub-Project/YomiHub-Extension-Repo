@@ -96,6 +96,8 @@ class DefaultExtension extends MProvider {
     const add = (u, q) => {
       if (!u) return;
       u = u.replace(/\\\//g, "/");
+      // 0.1.7: these lists point to pictures that hold the film in their pixels; only the site's own page plays them
+      if (/^https?:\/\/(?:[\w-]+\.)*(?:fqcdn\.top|hihisex\.\w+)\//i.test(u)) return;
       if (seen[u]) return;
       seen[u] = 1;
       out.push({ url: u, originalUrl: u, quality: q, headers });
