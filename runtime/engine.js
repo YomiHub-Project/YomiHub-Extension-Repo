@@ -6,7 +6,7 @@ import { resolveUrl } from './url.js';
 function abs(base, u) {
   if (!u) return '';
   u = String(u).trim();
-  if (/^data:|^blob:/.test(u)) return u;
+  if (/^data:|^blob:|^yhweb:/.test(u)) return u; // yhweb: = a page YomiHub opens in its web player (0.1.6.2)
   if (u.startsWith('//')) return 'https:' + u;
   if (typeof __abs === 'function') return __abs(base, u); // Rhino: resolved by java.net.URI
   try { return resolveUrl(base, u); } catch (e) { return u; }

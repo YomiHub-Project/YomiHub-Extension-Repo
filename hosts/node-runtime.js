@@ -36,7 +36,7 @@ export function makeEngineFor(META, SCRIPTS, opts = {}) {
   return new VBookEngine({ meta: META, scripts: SCRIPTS, host: {
     name: 'Node',
     request: async (r) => {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), opts.timeout || 25000);
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), r.timeout || opts.timeout || 25000);
       try {
         let res = await fetch(r.url, { method: r.method, headers: r.headers, body: r.method === 'GET' ? undefined : r.body, redirect: 'follow', signal: ctl.signal });
         // 0.1.1: a Cloudflare 403 to HTTP/1.1 is retried over HTTP/2 (OkHttp in the APKs / vBook negotiates HTTP/2 by itself);

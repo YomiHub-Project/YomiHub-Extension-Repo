@@ -104,5 +104,6 @@ function resolveTrack(url, depth) {
 }
 
 function execute(url) {
+  if (/^yhweb:/.test(url)) return Response.success({ type: 'native', data: url, headers: { 'Referer': BASE_URL + '/', 'User-Agent': UA } });
   return PUB.track(url) || resolveTrack(url, 0);
 }

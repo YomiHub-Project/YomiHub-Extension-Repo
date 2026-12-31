@@ -15,8 +15,16 @@ var G = {};
 // "api:" = phim có luồng phát trong app; "Trang: …" = mục đọc thẳng từ animevietsub, có phim chỉ xem được bằng WebView.
 var TABS = [["Mới cập nhật", "api:phim-moi"], ["Phim bộ", "api:phim-bo"], ["Phim lẻ", "api:phim-le"], ["Trang: Mới cập nhật", "/"], ["Trang: Đang chiếu", "/danh-sach/list-dang-chieu/"], ["Trang: Anime bộ", "/anime-bo/"], ["Trang: Anime lẻ", "/anime-le/"], ["Trang: Trọn bộ", "/danh-sach/list-tron-bo/"], ["Trang: Hoạt hình Trung Quốc", "/hoat-hinh-trung-quoc/"], ["Trang: Sắp chiếu", "/anime-sap-chieu/"]];
 
+// 0.1.6.2: máy chủ dữ liệu có lúc treo 20 giây rồi báo lỗi 522, mỗi lần tìm phim hỏi nhiều lượt nên chờ cả phút. Treo một lần thì
+// nghỉ 10 phút, trong lúc đó dùng các danh sách khác.
 function apiData(path) {
-  var res = fetch(API_URL + '/api/v1/' + path, { headers: { 'Accept': 'application/json' } });
+  var off = 0, t = Date.now();
+  try { off = +localStorage.getItem('avs_api_off') || 0; } catch (e) {}
+  if (off > t && off < t + 620000) throw new Error('AVSub: máy chủ dữ liệu đang nghẽn, thử lại sau ít phút');
+  var res = null;
+  try { res = fetch(API_URL + '/api/v1/' + path, { headers: { 'Accept': 'application/json' } }); } catch (e) {}
+  G.slow = Date.now() - t > 8000; // trả lời được nhưng rất chậm: tìm kiếm không hỏi thêm các tên khác
+  if (G.slow && !(res && res.ok)) try { localStorage.setItem('avs_api_off', String(Date.now() + 600000)); } catch (e) {}
   if (!res || !res.ok) throw new Error('AVSub: máy chủ dữ liệu trả HTTP ' + (res ? res.status : 0));
   return JSON.parse(res.text()).data || {};
 }
@@ -46,9 +54,18 @@ function nameKey(s) {
 }
 function pathOf(url) { return String(url || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/[?#].*$/, '') || '/'; }
 function isSite(url) { return /\/phim\/[^\/]+-a\d+(\/|$)/.test(pathOf(url)); }
+// 0.1.6.2: G.web = YomiHub xin trang phát. Trang chỉ nhận trình duyệt thì đọc bằng chính WebView của ứng dụng; trang đòi xác minh thì
+// kết quả rỗng, người dùng tự xác minh khi mở WebView.
+var SITE_JS = "if(window.__yhs)return;window.__yhs=1;fetch('PATH',{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(t){if(t)done(t);else window.__yhs=0;},function(){window.__yhs=0;});";
 function siteDoc(path) {
-  var url = BASE_URL + path, res = fetch(url, { headers: { 'Referer': BASE_URL + '/' } });
+  var url = BASE_URL + path, res = null;
+  if (!G.closed) try { res = fetch(url, { headers: { 'Referer': BASE_URL + '/' } }); } catch (e) { if (!G.web) throw e; }
   if (res && res.ok) return Html.parse(res.text(), url);
+  if (G.web) {
+    G.closed = 1;
+    var t = fetch(BASE_URL + '/', { webEval: SITE_JS.replace('PATH', path.replace(/['\\\s]/g, encodeURIComponent)) }).text();
+    if (t) return Html.parse(t, url);
+  }
   if (res && (res.status === 403 || res.status === 503)) throw new Error('CLOUDFLARE: AnimeVietsub chỉ cho trình duyệt vào. Mở nguồn bằng WebView trong ứng dụng rồi tải lại.');
   throw new Error('AVSub: không mở được ' + BASE_URL + ' (HTTP ' + (res ? res.status : 0) + ')');
 }

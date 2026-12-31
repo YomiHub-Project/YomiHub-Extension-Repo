@@ -6,6 +6,30 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.6.2 (31/12/2026, Claude)
+
+**Nguồn việc:** chủ dự án yêu cầu phát Shinja Zero, Nia Liston, Dark Summoner của AVSub bằng trình phát của YomiHub, tập nào không phát được thì sửa và gửi Issue (Issue 9).
+
+**Nguyên nhân**
+- Tập chưa có trong kho phim công khai chỉ còn trên trang AnimeVietsub; tiện ích không đưa trang đó cho YomiHub.
+- `anime-api.clubc.org` treo khoảng 20 giây rồi trả 522, `vsmov.com` không trả lời. Tiện ích hỏi lại theo từng tên phim nên quá 2 phút (giới hạn của ứng dụng).
+- Khung phát của trang chỉ chạy bên trong trang xem; mở riêng thì đen.
+
+**Tệp đã đổi**
+- `sources/avsubanimevietsub`: `plugin.json` thêm `webPlayer`; `chap.js` trả `yhweb:` + địa chỉ trang xem khi có `#web`; `config.js` cho kho treo nghỉ 10 phút; `search.js`, `track.js` đi kèm.
+- `lib/lib_public.js`: `PUB.resting`: kho lỗi sau hơn 8 giây thì nghỉ 10 phút (`localStorage pub_off_<tên miền>`). Mỗi lần hỏi có hạn 9 giây (`fetch(..., { timeout: 9000 })`; `hosts/mangayomi.tail.js` dùng `Client({ timeout: 9 })`, `hosts/node*.js` đọc `r.timeout`). Kho không kết nối được hai lần liền thì không hỏi lại cho các tên khác của cùng phim. 17 nguồn dùng phần này tăng 1 phiên bản.
+- `lib/lib_public.js` `biliGet`: máy chủ không trả lời thì hỏi tối đa 6 lần trong 14 giây (trước là 3 lần); lỗi 5xx vẫn 3 lần, 4xx không hỏi lại. Lý do: trên Note 9, hai lần mở đầu của Nia Liston tập 12 bị đóng sau khoảng 6 giây, lần thứ ba phát được. Chưa bắt được dòng báo lỗi, nguyên nhân suy từ thời gian và bài học 04 về `api.bilibili.tv`.
+- `runtime/engine.js`: giữ nguyên địa chỉ `yhweb:`. `hosts/mangayomi.tail.js`: chỉ YomiHub hỏi thêm `#web`. `tools/build/build-all.mjs`: đưa `webPlayer` vào META. Các nguồn khác không đổi hành vi nên không tăng phiên bản. `sources-yomihub/meta.json` 0.7.9 (0.7.4–0.7.8 chỉ dùng trong kho thử).
+- `sources/phimmoihd/src/chap.js`: bỏ tên gốc `$undefined` do trang in ra.
+- Kiểm thử mới: `test/avsub-web-player.test.mjs` (tổng 64, đạt hết). Thử mạng thật lúc hai kho hỏng: PhimMoiHD 60 giây → 12 giây, GuPhim 60 giây → 12 giây (cả quy trình), AnimeHay đạt lại; NguonC vẫn lỗi vì phim đó chỉ có ở hai kho đang hỏng.
+
+**Không làm:** không lấy luồng của trang AnimeVietsub ra khỏi trang. Trang cấp mã cho từng đoạn và giao khoá riêng, nên các tập này không phát bằng trình phát gốc và không tải được.
+
+**Kinh nghiệm**
+- Đừng mở riêng khung phát của trang; mở cả trang xem.
+- Trang phát hiện công cụ gỡ lỗi (`/devtools-warning`); thử bằng ứng dụng thật, không gắn cổng gỡ lỗi.
+- `tools/win/publish.ps1` chạy `git add -A`: ảnh chụp điện thoại thật chưa đưa vào git trong `tests/` sẽ bị đẩy lên kho công khai. Kiểm `git status` trước khi phát hành.
+
 ## 0.1.6.1 (30/12/2026, Claude)
 
 **Nguồn việc:** chủ dự án yêu cầu vá các tập AVSub báo "chưa có luồng trong ứng dụng", không ẩn tập, phát trong trình phát của ứng dụng, tải về xem offline được ở mọi ứng dụng.

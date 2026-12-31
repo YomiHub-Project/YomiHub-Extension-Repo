@@ -25,6 +25,15 @@
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
 
+## D08. Trạng thái 31/12/2026 — v0.1.6.2 (Claude)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6.2
+- Mạng thật 125/197 (Phim 31/45, Truyện tranh 26/37, Tiểu thuyết 68/115); 64/64 kiểm thử mã. 16 nguồn Phim có sửa đo lại đạt 15/16, HHPanda hỏng vì kho vsmov.com không trả lời.
+- Note 9, Aniyomi: Nia Liston tập 12 mở nguội 3/3 lần phát ngay, có phụ đề. YomiHub 0.7.6 (bản thử, Windows): ba bộ Shinja Zero, Nia Liston, Dark Summoner phát trong trình phát của ứng dụng.
+- Tồn đọng:
+  - MotPhim: `motphimchill1.com` và tên mới `motphimz.to` không vào được từ mạng này; cần xem lại khi vào được.
+  - Tập chỉ có trên trang AnimeVietsub không tải xuống được (trang khoá từng đoạn, không vượt).
+  - Thử nguồn Phim trên vBook có trình phát video, Aidoku trên iOS, Samsung TV thật.
+
 ## D07. Trạng thái 30/12/2026 — v0.1.6.1 (Claude)
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6.1
 - Mạng thật 123/197 (Phim 28/45, Truyện tranh 28/37, Tiểu thuyết 67/115); 59/59 kiểm thử mã.

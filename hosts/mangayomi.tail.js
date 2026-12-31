@@ -24,9 +24,11 @@ class DefaultExtension extends MProvider {
     this.__e = __VB.create({
       name: 'Mangayomi',
       request: async (r) => {
-        let res;
-        if (r.method === 'POST') res = await self.client.post(r.url, r.headers, r.body == null ? '' : r.body);
-        else res = await self.client.get(r.url, r.headers);
+        let res, c = self.client;
+        // 0.1.6.2: a script may ask for a shorter limit (whole seconds here)
+        if (r.timeout > 0) { const s = Math.ceil(r.timeout / 1000); self.__quick = self.__quick || {}; c = self.__quick[s] = self.__quick[s] || new Client({ timeout: s }); }
+        if (r.method === 'POST') res = await c.post(r.url, r.headers, r.body == null ? '' : r.body);
+        else res = await c.get(r.url, r.headers);
         return { status: res.statusCode, url: (res.request && res.request.url) || r.url, headers: res.headers || {}, text: res.body };
       },
       storageGet: k => { try { const v = self.prefs.getString('vb_' + k, ''); return v === '' || v == null ? null : v; } catch (e) { return null; } },
@@ -108,7 +110,10 @@ class DefaultExtension extends MProvider {
     // Resume A Video: Mangayomi / YomiHub save the playback position per episode themselves and seek to it on
     // open ("Resume video position"). The engine keeps episode URLs stable (default domain), so it survives refreshes
     // and domain switches; nothing has to be added to the stream URL.
-    const list = await this.__eng().videos(url);
+    // 0.1.6.2: YomiHub 0.5+ opens "yhweb:" addresses (the site's own player page) on its watch screen.
+    // Mangayomi cannot, and is the one that offers createHlsProxyUrl.
+    const web = !!__VB.META.webPlayer && typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function';
+    const list = await this.__eng().videos(web ? url + '#web' : url);
     // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file
     // …/files/data:application/x-mpegURL;base64,…") → play the HTTPS playlist the source handed over in `original`;
     // a data: stream without one is dropped when another server has a normal URL.

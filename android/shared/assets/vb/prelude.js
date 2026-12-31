@@ -186,7 +186,7 @@ function abs(base, u) {
     if (!u)
         return '';
     u = String(u).trim();
-    if (/^data:|^blob:/.test(u))
+    if (/^data:|^blob:|^yhweb:/.test(u))
         return u;
     if (u.startsWith('//'))
         return 'https:' + u;

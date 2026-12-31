@@ -215,3 +215,8 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Thử trên máy thật lộ ba lỗi mà PC không thấy: YomiHub tải phim không có tiếng, vBook không mở được trang phim, vBook coi phim là truyện chữ. Đã sửa cả ba; phần phim trên vBook chưa phát thử được vì bản 1.1.57 không có trình phát.
 - Rà lại sheet và các trang bằng Claude in Chrome: không có tên miền nào cần đổi, nên không có việc sửa nguồn để chia cho Antigravity và Copilot.
 - Lượt cuối 123/197.
+
+## 31/12/2026 — bản 0.1.6.2 (Claude)
+- Chủ dự án yêu cầu ba bộ AVSub phải phát được bằng trình phát của YomiHub, và nhắc đọc A.I Brain của kho này trước khi phát hành (đã đọc 00 → 18).
+- Thêm máy chủ "AnimeVietsub (web)" chỉ dành cho YomiHub, giới hạn thời gian chờ của kho phim công khai, thử lại lâu hơn với BiliBili.
+- Thử trên Note 9 lộ lỗi trình phát của Aniyomi tự đóng ở lần mở đầu; sau khi sửa, mở nguội ba lần đều phát.

@@ -51,7 +51,7 @@ function variants(name) {
   return out;
 }
 
-function apiFind(q, p) { try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
+function apiFind(q, p) { if (G.slow) return null; try { var r = apiSearch(q, p); return r.list.length ? r : null; } catch (e) { return null; } }
 
 // Trang chặn ứng dụng: phim hoạt hình cùng tên trong danh sách công khai của NguonC mà kho phát được chưa có.
 // 0.1.6: mỗi phim phải hỏi thêm vài tên khác, nên giới hạn thời gian; kho phát được đã có kết quả thì chỉ bổ sung nhanh.
@@ -74,7 +74,7 @@ function ncItems(q, have, found) {
       }
     }
     // hết giờ mà chưa đối chiếu xong: bỏ qua để không hiện một phim hai lần
-    if (!same && n < ask.length && n < 8 && found) break;
+    if (!same && n < ask.length && n < 8 && found && !G.slow) break;
     if (a) have[a] = 1;
     if (b) have[b] = 1;
     out.push(same ? movieItem(same) : { name: f.name, link: NC_URL + '/phim/' + f.slug, cover: f.cover, description: [f.origin_name, f.progress].filter(function (x) { return x; }).join(' • '), host: BASE_URL });

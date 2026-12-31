@@ -218,7 +218,7 @@ function generateScriptsModule(id, pj, dir, reg = {}) {
   const META = {
     id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version,
     config: pj.config || {}, configDefaults: cfgDefaults, itemType: ITEM_TYPE[md.type],
-    short: !!reg.short, shorts: !!reg.short,
+    short: !!reg.short, shorts: !!reg.short, webPlayer: md.webPlayer ? true : undefined,
     lnId: 'kiritokmn.' + id, lnIcon: '', lnVersion: '1.4.' + md.version, ...catalogOf(id),
   };
   return `${needCrypto ? "import CryptoJS from 'crypto-js';\nglobalThis.CryptoJS = CryptoJS;\n" : ''}${ASYNC_HELPERS}\nexport const META = ${JSON.stringify(META)};\n${sharedDecl}export const SCRIPTS = {\n${entries.join(',\n')}\n};\n`;

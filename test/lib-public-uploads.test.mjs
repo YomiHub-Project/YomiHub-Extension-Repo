@@ -41,7 +41,9 @@ test('subtitles become WebVTT that decodes back to Vietnamese', () => {
 test('bilibili.tv: a failed address look-up is asked again, a refusal is not', () => {
   const run = answers => { let n = 0; const P = new Function('fetch', 'sleep', code + ';return PUB')(() => { const a = answers[Math.min(n++, answers.length - 1)]; if (a === 0) throw new Error('unknown host'); return { ok: a === 200, status: a, text: () => '{"data":{"x":1}}' }; }, () => {}); const d = P.biliGet('/a?b=1'); return [d.x || 0, n, P.down || '']; };
   assert.deepEqual(run([0, 200]), [1, 2, '']);
-  assert.deepEqual(run([0]), [0, 3, 'bilibili.tv']);
+  assert.deepEqual(run([0]), [0, 6, 'bilibili.tv']);
+  assert.deepEqual(run([0, 0, 0, 0, 200]), [1, 5, '']);
+  assert.deepEqual(run([502]), [0, 3, 'bilibili.tv']);
   assert.deepEqual(run([412]), [0, 1, 'bilibili.tv']);
   assert.deepEqual(run([404]), [0, 1, '']);
 });

@@ -6,7 +6,7 @@ export function makeEngine(opts = {}) {
   return create({
     name: 'Node',
     request: async (r) => {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), opts.timeout || 25000);
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), r.timeout || opts.timeout || 25000);
       try {
         const res = await fetch(r.url, { method: r.method, headers: r.headers, body: r.method === 'GET' ? undefined : r.body, redirect: 'follow', signal: ctl.signal });
         const bytes = new Uint8Array(await res.arrayBuffer());

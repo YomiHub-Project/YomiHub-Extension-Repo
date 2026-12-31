@@ -157,6 +157,12 @@
 - **Aniyomi báo "Vị trí không hợp lệ" khi tải:** thư mục lưu chọn qua mục Tệp tải xuống (`…providers.downloads…/msd:`) không mở lại được. Chọn thư mục trong bộ nhớ máy ở Thêm > Dữ liệu và kho chứa.
 - **Note 9 mất adb giữa chừng** (Windows vẫn thấy máy, adb trống hoặc `offline`): nối lại liên tục cho tới khi được, theo mục "Mất kết nối ADB" ở `02_…`. Rút cắm lại cáp thường là cách nhanh nhất.
 
+## Bổ sung 0.1.6.2 (31/12/2026)
+- **Trang chỉ phát được trong trang của nó** (AnimeVietsub): đừng mở riêng khung phát, sẽ đen. Trả `yhweb:` + địa chỉ cả trang xem và chỉ khi YomiHub xin bằng `#web`; ứng dụng khác không mở được loại này. Khai báo `webPlayer` trong `plugin.json`.
+- **Kho phim công khai treo thì phải nghỉ, không hỏi lại theo từng tên phim.** `PUB.resting` cho kho nghỉ 10 phút; mỗi lần hỏi có hạn 9 giây. YomiHub bỏ cuộc sau 2 phút.
+- **Trình phát tự đóng sau vài giây trong Aniyomi** thường là danh sách máy chủ trả lỗi, không phải lỗi phát. Chụp liên tục sau khi bấm để thấy trình phát dừng ở đâu; mở lại vài lần rồi mới kết luận.
+- Mỗi lần gọi, script được nạp lại từ đầu: biến trong `PUB` không sống qua lần gọi sau. Muốn nhớ lâu hơn phải dùng `localStorage`.
+
 ## vBook: kiểu dữ liệu bắt buộc (0.1.6.1, 30/12/2026)
 - Mọi phần tử của mảng trong `detail()` phải là đối tượng. `genres` dạng chuỗi làm hỏng cả trang ("cannot be converted to JSONObject"). Bộ chạy riêng của kho nhận cả hai dạng nên kiểm thử trên PC không thấy lỗi.
 - Phim cần `type: 'video'` và `format: 'series'` trong `detail()`; `track()` trả một đối tượng, không trả danh sách.

@@ -12,8 +12,31 @@ function direct(hash, id) {
     return /^https?:\/\/[^?#]+\.(m3u8|mp4)([?#]|$)/i.test(l || '') ? l : '';
   } catch (e) { return ''; }
 }
+// 0.1.6.2: trang xem của tập trên AnimeVietsub. Chỉ đưa ra khi ứng dụng xin (địa chỉ có "#web"): YomiHub mở trang này trong màn hình xem
+// của mình, phim phủ kín khung hình và dùng nút của ứng dụng. Các ứng dụng khác không mở được nên không bao giờ nhận. Trình phát của trang chỉ chạy bên
+// trong trang xem ("Video chỉ có thể phát trong iframe"), nên phải mở cả trang chứ không mở riêng khung phát.
+function embed(path) { return [{ title: 'AnimeVietsub (web)', data: 'yhweb:' + BASE_URL + path }]; }
+// tập của phim NguonC → đúng phim, đúng tập trên trang; [] khi không chắc chắn
+function embedOf(id, names, no) {
+  try {
+    var k = PUB.keys(names), film = '', i, j;
+    try { film = localStorage.getItem('avs_web_' + id) || ''; } catch (e) {}
+    for (i = 0; i < k.ask.length && i < 3 && !film; i++) {
+      var q = PUB.query(k.ask[i]).replace(/[^0-9A-Za-z\u00c0-\u1ef9]+/g, ' ').trim().split(' ').slice(0, 6).join('+');
+      var l = siteItems(siteDoc('/tim-kiem/' + encodeURIComponent(q).replace(/%2B/g, '+') + '/')).filter(function (x) { return isSite(x.link) && PUB.same(k, { name: x.name, origin_name: '' }, '') === k.season; });
+      if (l.length === 1) film = pathOf(l[0].link).replace(/\/$/, '');
+    }
+    if (!film) return [];
+    try { localStorage.setItem('avs_web_' + id, film); } catch (e) {}
+    var els = siteDoc(film + '/xem-phim.html').select('a[data-hash]');
+    for (j = 0; j < els.size(); j++) if (PUB.ep(els.get(j).text()) === no) return embed(pathOf(els.get(j).attr('href')));
+  } catch (e) {}
+  return [];
+}
 function filmOf(slug) { return apiData('movie/' + slug).movie; }
 function execute(url) {
+  var web = /#web$/.test(url), site = [];
+  if (web) { url = url.replace(/#web$/, ''); G.web = 1; }
   var nc = ncSlug(url), tap = /[?&]tap=([^&#]*)/.exec(url);
   if (nc) {
     var f = ncFilm(nc);
@@ -21,7 +44,10 @@ function execute(url) {
     var o = PUB.span(f.eps);
     o.year = PUB.year(f.year);
     o.anime = true;
+    if (web) site = embedOf(nc, [f.name, f.origin_name], PUB.ep(tap ? decodeURIComponent(tap[1]) : 'Full'));
+    if (site.length) PUB.until = Date.now() + 15000;
     var got = PUB.servers([f.name, f.origin_name], tap ? decodeURIComponent(tap[1]) : 'Full', o);
+    if (site.length) return Response.success(got.concat(site));
     if (got.length || PUB.down) return PUB.reply(got);
     return Response.error('AVSub: tập này chưa có luồng phát được trong ứng dụng. Hãy quay lại trang phim, bấm nút WebView để xem trên trang AnimeVietsub, hoặc thử lại sau vài ngày.');
   }
@@ -31,6 +57,7 @@ function execute(url) {
   if (!cur) return Response.error(PUB.MISSING);
   var film = (/-a(\d+)\//.exec(path) || [])[1], l = direct(cur.attr('data-hash'), film);
   if (l) return Response.success([{ title: 'AnimeVietsub', data: l }]);
+  if (web) { site = embed(path); PUB.until = Date.now() + 15000; }
   var info = siteDoc(path.replace(/\/[^\/]*$/, '/')), h = info.select('h1.Title').first() || info.select('h1').first(), s = info.select('.SubTitle').first();
   var title = String(h ? h.text() : '').trim(), sub = String(s ? s.text() : '').trim(), all = [];
   for (i = 0; i < els.size(); i++) all.push(els.get(i).text());
@@ -38,5 +65,5 @@ function execute(url) {
   var opt = PUB.span(all);
   opt.anime = true;
   var out = PUB.servers([title, sub].concat(sub.split(/\s*[,|]\s+/)), cur.text(), opt);
-  return PUB.reply(out);
+  return site.length ? Response.success(out.concat(site)) : PUB.reply(out);
 }

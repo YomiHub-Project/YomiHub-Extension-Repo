@@ -1,3 +1,20 @@
+# YomiHub Extension Repo — v0.1.6.2 (31/12/2026)
+
+## Điểm mới
+- **AVSub trong YomiHub xem được các tập chỉ có trên trang AnimeVietsub:** danh sách máy chủ có thêm "AnimeVietsub (web)". Đã phát được Shinja Zero tập 9 và 12, Nia Liston tập 12, Dark Summoner to Dekiteiru tập 2.
+
+## Sửa lỗi
+- **AVSub không còn báo hết thời gian chờ** khi kho phim công khai bị treo: mỗi lần hỏi chỉ chờ tối đa 9 giây (trước đây 20–60 giây), kho nào treo thì được bỏ qua trong 10 phút. Áp dụng cho 17 nguồn Phim dùng chung các kho này; ví dụ PhimMoiHD lấy máy chủ mất khoảng 11 giây thay vì hơn một phút lúc hai kho đang hỏng.
+- **Tập lấy từ BiliBili ít bị đóng ngang khi mở lần đầu:** điện thoại chưa tìm được địa chỉ máy chủ thì tiện ích thử lại lâu hơn (tối đa 14 giây).
+- **PhimMoiHD không còn tìm nhầm tên phim** khi trang không ghi tên gốc.
+
+## Lưu ý
+- **Nên dùng YomiHub 0.7.6 trở lên** cho máy chủ "AnimeVietsub (web)": phim phủ kín màn hình và nhận nút điều khiển của ứng dụng. Các ứng dụng khác không có máy chủ này.
+- **Tập chỉ có trên trang AnimeVietsub không tải xuống được**, vì trang khoá riêng từng đoạn phim và tiện ích không vượt lớp khoá đó. Tập có trong kho phim công khai vẫn tải được.
+- YomiHub 0.7.5 vẫn có thể thấy quảng cáo của trang khi tạm dừng; bản 0.7.6 ẩn quảng cáo này.
+
+---
+
 # YomiHub Extension Repo — v0.1.6.1 (30/12/2026)
 
 ## Điểm mới

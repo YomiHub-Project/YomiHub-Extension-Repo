@@ -141,7 +141,7 @@
   "sourceId": 780775032,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirianime47",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "animehay",
@@ -153,7 +153,7 @@
   "sourceId": 541065870,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirianimehay",
-  "version": "14.4006"
+  "version": "14.4007"
  },
  {
   "id": "animevnnet",
@@ -189,7 +189,7 @@
   "sourceId": 513314104,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub",
-  "version": "14.4020"
+  "version": "14.4021"
  },
  {
   "id": "banlong",
@@ -549,7 +549,7 @@
   "sourceId": 598979130,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriguphim",
-  "version": "14.4014"
+  "version": "14.4015"
  },
  {
   "id": "hacamchicac",
@@ -597,7 +597,7 @@
   "sourceId": 272962811,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihaychill",
-  "version": "14.4013"
+  "version": "14.4014"
  },
  {
   "id": "hentaivietsubcom",
@@ -633,7 +633,7 @@
   "sourceId": 1350604402,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihhpanda",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "hhtqhayvip",
@@ -657,7 +657,7 @@
   "sourceId": 1937000442,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihihiphim",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "hongqua",
@@ -681,7 +681,7 @@
   "sourceId": 814750280,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihotphim",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "html5qqcom",
@@ -933,7 +933,7 @@
   "sourceId": 675400803,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriluphim",
-  "version": "14.4018"
+  "version": "14.4019"
  },
  {
   "id": "luvevaland",
@@ -1125,7 +1125,7 @@
   "sourceId": 1123614177,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirimotphim",
-  "version": "14.4014"
+  "version": "14.4015"
  },
  {
   "id": "mottruyen",
@@ -1257,7 +1257,7 @@
   "sourceId": 867552912,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirinextphim",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "nguonc",
@@ -1269,7 +1269,7 @@
   "sourceId": 1557924559,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiringuonc",
-  "version": "14.4018"
+  "version": "14.4019"
  },
  {
   "id": "novelfullnet",
@@ -1341,7 +1341,7 @@
   "sourceId": 1001551078,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriphimmoi",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "phimmoihd",
@@ -1353,7 +1353,7 @@
   "sourceId": 1348774956,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriphimmoihd",
-  "version": "14.4013"
+  "version": "14.4014"
  },
  {
   "id": "phimnhua",
@@ -1377,7 +1377,7 @@
   "sourceId": 1628167011,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriphimtv",
-  "version": "14.4014"
+  "version": "14.4015"
  },
  {
   "id": "piaotia",
@@ -1521,7 +1521,7 @@
   "sourceId": 583423809,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirirophim",
-  "version": "14.4015"
+  "version": "14.4016"
  },
  {
   "id": "sayhentai",
@@ -2277,7 +2277,7 @@
   "sourceId": 794722254,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirixemphimgi",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "xfree",

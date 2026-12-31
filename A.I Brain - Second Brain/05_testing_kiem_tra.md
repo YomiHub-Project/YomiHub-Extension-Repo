@@ -117,3 +117,9 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Đếm phiên bản: khi chỉ `hosts/*.tail.js` hoặc `tools/build` đổi thì phiên bản nguồn không tự tăng. Phải tăng `MG_FILM_REV`, `MG_REV` hoặc `VB_REV`.
 - Thử nguồn Phim trên vBook cần bản vBook có trình phát video. Bản 1.1.57 không có.
 - Tệp tải về phải kiểm bằng ffmpeg (có dòng Audio) và mở khi tắt mạng, không chỉ nhìn dấu tích.
+
+## Bổ sung 0.1.6.2 (31/12/2026)
+- Nhắc của chủ dự án: đọc lại toàn bộ A.I Brain của kho này trước khi phát hành, kể cả khi phiên bắt đầu từ dự án YomiHub.
+- Bốn phép thử không phụ thuộc nhau, chạy song song trong khoảng 1 phút: `node --test test/*.test.mjs`, `python test/make_icons_test.py`, `run-tests --only anime47,avsubanimevietsub --stream --out …`, `run-tests --vbook --only … --out …`.
+- Tìm trong Aniyomi có thể ra một hoặc hai kết quả tuỳ lúc; chỉ một kết quả thì ứng dụng mở thẳng trang phim. Đọc màn hình trước khi chạm.
+- Ảnh chụp trên điện thoại thật không đưa vào `tests/` của kho công khai; lưu ở kho riêng tư.

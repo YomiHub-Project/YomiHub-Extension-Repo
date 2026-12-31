@@ -43,4 +43,6 @@ ID nguồn, `locale`, tên gói APK và khoá ký. Đổi một trong các mục
 - **Kho phim công khai**: danh mục phim có luồng phát trực tiếp, dùng khi trình phát của trang không đọc được.
 - **Shorts**: nguồn video ngắn, hiện ở mục riêng trên YomiHub.
 
-Cập nhật: 30/12/2026 (bản 0.1.6).
+- **AVSub từ 0.1.6.2**: thêm đường thứ ba là máy chủ `yhweb:` (cả trang xem), chỉ trả khi YomiHub xin bằng `#web`.
+
+Cập nhật: 31/12/2026 (bản 0.1.6.2).

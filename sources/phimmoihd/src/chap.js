@@ -22,7 +22,8 @@ function execute(url) {
     var h = C.html(cleanUrl.replace(/\/tap-\d+\/?$/, '')).select('h1, h2'), names = [], all = [], a, reA = /"episode":(\d+),"servers"/g;
     if (h.size()) names.push(h.get(0).text());
     var org = /"(?:origin_name|originName|originalName|original_name)":"([^"]+)"/.exec(t);
-    if (org) names.push(org[1]);
+    // the page writes "$undefined" when it has no original name
+    if (org && org[1].charAt(0) !== '$') names.push(org[1]);
     while ((a = reA.exec(t))) all.push(a[1]);
     PUB.add(out, names, n || 'Full', all);
   } catch (e) {}
