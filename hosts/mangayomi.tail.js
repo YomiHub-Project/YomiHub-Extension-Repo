@@ -20,7 +20,7 @@ class DefaultExtension extends MProvider {
   }
   __eng() {
     if (this.__e) return this.__e;
-    const self = this;
+    const self = this, seen = {}, late = {}; // see __keep()
     this.__e = __VB.create({
       name: 'Mangayomi',
       request: async (r) => {
@@ -31,13 +31,27 @@ class DefaultExtension extends MProvider {
         else res = await c.get(r.url, r.headers);
         return { status: res.statusCode, url: (res.request && res.request.url) || r.url, headers: res.headers || {}, text: res.body };
       },
-      storageGet: k => { try { const v = self.prefs.getString('vb_' + k, ''); return v === '' || v == null ? null : v; } catch (e) { return null; } },
-      storageSet: (k, v) => { try { self.prefs.setString('vb_' + k, v == null ? '' : String(v)); } catch (e) { } },
+      storageGet: k => { if (k in late) return late[k] || null; try { const v = self.prefs.getString('vb_' + k, ''); if (v === '' || v == null) { seen[k] = 1; return null; } return v; } catch (e) { return null; } },
+      storageSet: (k, v) => { v = v == null ? '' : String(v); if (seen[k] && typeof setTimeout === 'function') { late[k] = v; return; } try { self.prefs.setString('vb_' + k, v); } catch (e) { } },
       config: k => { try { const v = self.prefs.get(k); return v == null || v === '' ? null : String(v); } catch (e) { return null; } },
       log: m => console.log(m),
-      webEval: typeof evaluateJavascriptViaWebview === 'function' ? (page, js) => evaluateJavascriptViaWebview(page, {}, ['(function(done){' + js + '\n})(function(t){window.flutter_inappwebview.callHandler("setResponse",String(t))});']) : null,
+      webEval: typeof evaluateJavascriptViaWebview === 'function' ? (page, js, secs) => evaluateJavascriptViaWebview(page, {}, ['(function(done){' + js + '\n})(function(t){window.flutter_inappwebview.callHandler("setResponse",String(t))});'], secs || 30) : null,
     });
+    this.__keep(this.__e, seen, late);
     return this.__e;
+  }
+  // 0.1.7: YomiHub and Mangayomi store an empty value when a key that does not exist is read, without waiting for it. A value written right
+  // after that became a second record behind the empty one and was never read again. It is written once the empty record is there.
+  __keep(eng, seen, late) {
+    const write = async () => {
+      if (!Object.keys(late).length) return;
+      await new Promise(r => setTimeout(r, 60));
+      for (const k of Object.keys(late)) { try { this.prefs.setString('vb_' + k, late[k]); } catch (e) { } delete late[k]; delete seen[k]; }
+    };
+    for (const m of ['popular', 'latest', 'browse', 'search', 'detail', 'chapters', 'pages', 'content', 'videos']) {
+      const f = eng[m]; if (typeof f !== 'function') continue;
+      eng[m] = async (...a) => { try { return await f.apply(eng, a); } finally { await write(); } };
+    }
   }
   __list(r) { return { list: r.items.map(i => ({ name: i.name, imageUrl: i.cover, link: i.link })), hasNextPage: r.hasNext }; }
   async getPopular(page) { return this.__list(await this.__eng().popular(page)); }

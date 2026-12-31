@@ -80,7 +80,7 @@ export function createEnv(host, meta) {
     opts = opts || {};
     let u = String(url);
     // 0.1.4: opts.webEval = mã chạy trên trang này trong WebView ẩn của app; app không có WebView thì trả rỗng
-    if (opts.webEval) { let t = ''; try { t = host.webEval ? String(await host.webEval(u, String(opts.webEval)) || '') : ''; } catch (e) { } return new VResponse({ status: t ? 200 : 0, url: u, headers: {}, text: t }, { url: u, headers: {} }); }
+    if (opts.webEval) { let t = ''; try { t = host.webEval ? String(await host.webEval(u, String(opts.webEval), opts.webTime) || '') : ''; } catch (e) { } return new VResponse({ status: t ? 200 : 0, url: u, headers: {}, text: t }, { url: u, headers: {} }); }
     if (opts.queries) {
       const q = Object.entries(opts.queries).map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
       if (q) u += (u.includes('?') ? '&' : '?') + q;

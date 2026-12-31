@@ -63,7 +63,7 @@ function siteDoc(path) {
   if (res && res.ok) return Html.parse(res.text(), url);
   if (G.web) {
     G.closed = 1;
-    var t = fetch(BASE_URL + '/', { webEval: SITE_JS.replace('PATH', path.replace(/['\\\s]/g, encodeURIComponent)) }).text();
+    var t = fetch(BASE_URL + '/', { webEval: SITE_JS.replace('PATH', path.replace(/['\\\s]/g, encodeURIComponent)), webTime: G.web > 1 ? G.web : 0 }).text();
     if (t) return Html.parse(t, url);
   }
   if (res && (res.status === 403 || res.status === 503)) throw new Error('CLOUDFLARE: AnimeVietsub chỉ cho trình duyệt vào. Mở nguồn bằng WebView trong ứng dụng rồi tải lại.');
