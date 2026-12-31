@@ -224,6 +224,7 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 ## 01/01/2027 — bản 0.1.7 (Claude, Antigravity)
 - Yêu cầu: dọn việc tồn, tương thích mọi ứng dụng, TV Tizen là bắt buộc, nguồn Phim nhận đủ máy chủ, tự đổi giữa trình phát web và trình phát có sẵn.
 - Antigravity xét 43 nguồn, sửa 11, giữ lại 10. Copilot hết hạn mức. Claude làm phần còn lại.
-- Đo mạng thật: 125/197; theo cách của vBook 127/197; bản Mangayomi 124/125 nguồn đạt; TV 28/41 (Pornhub thử lại thì được).
+- Đo mạng thật, bản dựng cuối: 124/197; mở thêm chương sau: 111/124; theo cách của vBook 127/197; bản Mangayomi 124/125 nguồn đạt; TV 28/41 (Pornhub thử lại thì được).
 - Note 9: ba phim AVSub phát được, đổi trình phát hai chiều và tự đổi khi hỏng đều chạy.
-- Việc tiếp theo: thử trên TV Samsung thật; logo, bộ lọc, tải xuống và các Issue còn mở.
+- Rà từng mục trang Update: bảng ở `TECHNICAL_UPDATE_NOTES.md`, phần 0.1.7. Thử thêm LNReader, vBook và tải phim xem khi tắt mạng trên Note 9.
+- Việc tiếp theo: thử trên TV Samsung thật, YomiHub 0.7.6 cho Windows và các Issue còn mở.

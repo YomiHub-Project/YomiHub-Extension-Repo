@@ -130,4 +130,9 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Thử tự đổi trình phát: dựng hai bản sao của một nguồn, một bản hỏng luồng có sẵn, một bản hỏng trang web, rồi xem ứng dụng tự chuyển.
 - Dò quảng cáo trước phim: mở trang xem bằng Chrome ẩn, ghi `duration` của thẻ video; dưới 2 phút là quảng cáo.
 - TV Samsung giả lập (Tizen Studio) từ chối gói khi chứng chỉ không ghi mã của máy giả lập; muốn dùng phải thêm mã đó vào chứng chỉ Samsung (cần chủ dự án đăng nhập).
+- `run-tests` chỉ mở chương hoặc tập đầu. Chạy thêm `node tools/test/deep-check.mjs --in <kết quả run-tests>` để mở chương 2, giữa, cuối: MeDocTruyen từng được tính là đạt dù từ chương 2 trang đòi đăng nhập.
+- Sau khi dựng APK, so SHA-256 của `android/*/build/outputs` với `repo/*/apk`: bước chép có thể dừng giữa chừng khi tệp bị giữ.
+- Điện thoại của chủ dự án cài sẵn cả 197 APK của kho. Muốn thử nguồn nào thì cài đúng tệp đó, đừng lặp theo `pm list packages`.
+- Menu của ứng dụng là cửa sổ riêng, tên được dịch theo ngôn ngữ máy ("Cửa sổ bật lên"); chốt kiểm ứng dụng phải tính cả trường hợp này.
+- LNReader chỉ nhận kho có địa chỉ kết thúc bằng `plugins.min.json`. vBook: "Thêm extension" nhận thẳng tệp `.zip` và hiện ở nhóm Debug.
 - Hai mục trang chủ trùng nhau chưa chắc là lỗi tiện ích: XemPhimGi trả cùng một danh sách cho "Phim lẻ" và "Phim bộ".

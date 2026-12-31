@@ -89,6 +89,12 @@ function sniffDirectStream(text) {
   return '';
 }
 
+// Newest year first, counted from the clock: a fixed list lost the new year on every 1 January.
+function yearOptions() {
+  const out = [{ label: 'Tất Cả', value: '' }];
+  for (let y = Math.max(new Date().getFullYear(), 2027); y >= 2020; y--) out.push({ label: String(y), value: String(y) });
+  return out.concat({ label: 'Trước 2020', value: 'before_2020' });
+}
 export const STANDARD_FILTERS = {
   sort: [
     { label: 'Mặc định', value: '' },
@@ -118,17 +124,7 @@ export const STANDARD_FILTERS = {
     { label: 'Âu Mỹ', value: 'us' },
     { label: 'Khác', value: 'other' },
   ],
-  year: [
-    { label: 'Tất Cả', value: '' },
-    { label: '2026', value: '2026' },
-    { label: '2025', value: '2025' },
-    { label: '2024', value: '2024' },
-    { label: '2023', value: '2023' },
-    { label: '2022', value: '2022' },
-    { label: '2021', value: '2021' },
-    { label: '2020', value: '2020' },
-    { label: 'Trước 2020', value: 'before_2020' },
-  ],
+  year: yearOptions(),
   search_by: [
     { label: 'Tên', value: 'title' },
     { label: 'Tác giả', value: 'author' },
@@ -761,6 +757,7 @@ export class VBookEngine {
       if (Array.isArray(d) && d.length) servers = d.map(s => (typeof s === 'string' ? { title: 'Server', data: s } : { title: str(s.title || s.name || 'Server'), data: str(s.data || s.url || s.link) }));
     }
     const out = [];
+    let why = null; // 0.1.7: lý do của máy chủ đầu tiên bị lỗi, để app hiện ra thay vì danh sách rỗng
     for (const s of servers) {
       try {
         const t = (await this.run('track', s.data)).data || {};
@@ -795,8 +792,9 @@ export class VBookEngine {
             original: tr.original ? abs(tr.host || this.base + '/', str(tr.original)) : '',
           });
         }
-      } catch (e) { this.host.log && this.host.log('track ' + s.title + ': ' + e.message); }
+      } catch (e) { why = why || e; this.host.log && this.host.log('track ' + s.title + ': ' + e.message); }
     }
+    if (!out.length && why) throw why;
     return out;
   }
 }

@@ -34,5 +34,7 @@ function execute(url) {
         }
     }
     var decodedEl = Html.parse('<div id="nc">' + html + '</div>', url).select('#nc').first();
-    return Response.success(C.cleanContent(decodedEl), X.pick(doc, 'h1 || title'));
+    var out = C.cleanContent(decodedEl);
+    if (!String(out).replace(/<[^>]+>|&nbsp;|\s/g, '')) return Response.error('CHƯƠNG KHOÁ: trang ' + BASE_URL + ' chỉ mở chương này cho tài khoản đã đăng nhập hoặc trả phí. Các chương không có dấu 🔒 vẫn đọc bình thường.');
+    return Response.success(out, X.pick(doc, 'h1 || title'));
 }

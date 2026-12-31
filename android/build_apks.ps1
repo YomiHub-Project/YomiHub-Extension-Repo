@@ -44,4 +44,6 @@ foreach ($m in 'anime', 'manga', 'novel') {
 }
 # copies the APKs to repo\apk (<pkg>-v<version>.apk), icons to repo\icon, writes repo\index.min.json + repo.json
 & node (Join-Path $Root 'tools\build\aniyomi-index.mjs') $fp 2>&1 | ForEach-Object { L "$_" }
+# 0.1.7: truoc day buoc nay loi ma script van thoat 0 -> kho giu APK cu ma khong ai biet
+if ($LASTEXITCODE -ne 0) { L 'FAILED: aniyomi-index'; exit 1 }
 L 'FINISHED'

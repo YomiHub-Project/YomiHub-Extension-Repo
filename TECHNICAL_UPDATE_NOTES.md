@@ -55,8 +55,41 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 | Nekoyomi, Note 9: VIP Bạch Ngọc Sách 1.4.4010 → 1.4.4012 | danh sách, trang truyện, chương 1 đọc được. Hai ảnh bìa không hiện: một ảnh trang đã xoá (404); một ảnh (Linh Vũ Thiên Hạ) tải được trên máy tính, chưa rõ nguyên nhân |
 | Nekoyomi, Note 9: WeebCentral 1.4.4012 → 1.4.4014 | danh sách, 21 chương và chương 1 (41 trang ảnh) mở được |
 | Máy ảo Android, YomiHub 0.7.6 | Nia Liston tập 1 phát bằng luồng có sẵn sau khoảng 25 giây; trang web AVSub không phát, bản AVSub 0.7.9 đã phát hành cũng vậy |
+| Aniyomi, Note 9: tải Nia Liston tập 2 | xong sau khoảng 1 phút; tắt Wi-Fi, mất mạng hoàn toàn, vẫn phát (có video) |
+| LNReader 2.1.4, Note 9: kho thử với bản 0.1.7 của MeDocTruyen | danh sách, chi tiết, chương 1, bộ lọc, ô tên miền chạy |
+| vBook 1.1.57, Note 9: cài thẳng `medoctruyen.zip` | danh sách, chi tiết, mục lục 855 chương, chương 1 chạy; chương 2 trang đòi đăng nhập |
 | Aidoku (mô phỏng) | 96/152 (trước đó 97) |
 | Windows | chưa thử: máy đang cài YomiHub 0.7.5, trang web làm máy chủ cần 0.7.6 |
+
+**Bảng từng mục của trang Update (đọc lại 01/01/2027)**
+
+| Mục trong bảng | Tình trạng | Bằng chứng hoặc lý do |
+|---|---|---|
+| Một kho dùng cho mọi ứng dụng | Đạt | Bản này đã thử trên máy thật với YomiHub, Aniyomi, Nekoyomi, LNReader, vBook. Mangayomi và Aidoku chỉ thử trên máy tính; IReader, LeechText chưa thử |
+| Phân loại Anime, Manga, Novel | Đạt | `category-check` không báo nguồn nào nằm sai mục |
+| Tìm kiếm AVSub, TruyenQQ | Đạt | Mạng thật: AVSub 3/3 (kèm luồng phát), hai trang TruyenQQ 4/4 |
+| Anime47, AVSub nhận đủ tập, tải được | Một phần | AVSub: Nia Liston đủ 12 tập, tập 2 tải khoảng 1 phút và xem được khi tắt mạng (Aniyomi, có video). Anime47 cần đăng nhập với một số phim; tập chỉ có trên trang web không tải được |
+| AVSub đủ máy chủ DU, DU #2, HDX(ADS) | Một phần | Các máy chủ này nằm trong khung phát có mã theo từng đoạn, không lấy luồng ra. YomiHub xem được qua máy chủ "AnimeVietsub (web)"; luồng có sẵn lấy từ kho phim công khai và BiliBili |
+| Short Video, nhiều tên miền | Đạt | Đủ 11 nguồn Short Video. 250 địa chỉ trong bảng đều có trong bản dựng; địa chỉ đã đóng vẫn giữ để đổi |
+| Xem tiếp đúng chỗ | Đạt | Ứng dụng nhớ vị trí theo địa chỉ tập; địa chỉ không đổi khi đổi tên miền. Aniyomi hiện "Đã xem 12:24/24:39" |
+| Đổi tên miền trong cài đặt | Đạt | Ô "Tên miền" thấy trong LNReader; kiểm thử tự động đạt |
+| TikTok, Douyin | Một phần | TikTok xem được; tìm kiếm bị Cloudflare chặn ở `tikwm.com`, không vượt. Douyin có danh sách, xem phim cần máy chủ riêng của người dùng |
+| Lấy địa chỉ video, tải video | Một phần | Xem `run-tests --stream` và `deep-check` bên dưới; luồng mã hoá hoặc có chữ ký không lấy |
+| Logo từng trang | Đạt | 197/197 có logo; 4 cặp trùng là cùng một trang |
+| Bộ lọc theo Filter Extension | Đạt, có giới hạn | Đủ 10 phần, thấy trong LNReader. Ô năm có 2027 và tự thêm năm mới. Trang không hỗ trợ mục nào thì ứng dụng lọc trên danh sách đang có |
+| Nhận đủ luồng và máy chủ của phim | Một phần | Thêm máy chủ cho 7 nguồn; các nguồn còn lại xem README |
+| WebView trong trình phát, giao diện và cài đặt giống hệt trình phát có sẵn, PiP, chặn quảng cáo | Phần của ứng dụng | Tiện ích chỉ đưa địa chỉ. YomiHub 0.7.6 đã có trình phát web và tự đổi hai chiều; phần còn khác nhau phải sửa trong YomiHub |
+| Ẩn quá trình mở trang, chỉ hiện vòng xoay | Phần của ứng dụng | Có trong YomiHub 0.7.6 |
+| Mọi phim phát bằng trình phát có sẵn, không qua web | Không làm được hết | Trang mã hoá, chữ ký, đăng nhập hoặc Cloudflare: không vượt |
+| Ảnh YomiHub Extensions | Đạt cho kho | `data/brand/repo-icon.png` là ảnh của kho; từng nguồn giữ logo riêng để phân biệt |
+| README theo mẫu Standard | Đạt | Đủ các phần của mẫu |
+
+**Sửa thêm sau bản dựng đầu**
+- *Bộ lọc năm*: `runtime/engine.js` `yearOptions()`, `hosts/mangayomi.tail.js`: trước đây danh sách dừng ở 2026.
+- *Lý do không phát được*: `runtime/engine.js` `_videos`: khi không máy chủ nào có luồng, đưa ra lỗi của máy chủ đầu tiên. Trước đây ứng dụng chỉ nhận danh sách rỗng, ví dụ BiliBili không nói tập cần tài khoản VIP.
+- *Chương khoá*: `lib/lib_generic.js`, `sources/sweetastes`, `sources/medoctruyen` nói đúng lý do (VIP, đăng nhập). MeDocTruyen chỉ mở chương 1 cho khách; đã ghi vào nhóm `login` của `data/status.json`.
+- *Dựng APK*: `tools/build/aniyomi-index.mjs` thử lại khi tệp đích đang bị giữ; `android/build_apks.ps1` thoát 1 nếu bước này lỗi. Trước đây nó thoát 0 và kho giữ APK cũ.
+- *Công cụ mới* `tools/test/deep-check.mjs`: mở thêm chương 2, chương giữa và chương cuối của nguồn đang đạt. Kết quả 111/124: 8 nguồn khoá chương hoặc tập sau (medoctruyen, novelpiaglobal, apptruyenchu, hangtruyenchu, ciyuanji, sweetastes, banlong, goctruyentranh), bilibili tập VIP, hhpanda và haychill do nhà mạng chặn `vsmov.com`, shubenshu chương cuối trả trang trống, novelnext bị giới hạn lượt gọi (thử lại thì đạt).
 
 **TV Samsung (Tizen)**
 - 41/41 tệp `repo/tv/*.js`: đúng `tvSha256`, đúng cú pháp ES5 (acorn, `ecmaVersion: 5`).
@@ -64,7 +97,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Trang thật: 28/41 nguồn lấy được phim; Pornhub rớt vì mất kết nối, thử lại thì được. 12 nguồn còn lại: 3 chỉ có trang web (GuPhim, NguonC, Xôi Lạc TV); HihiSex đã bỏ luồng giả; số khác đòi đăng nhập, Cloudflare, chữ ký hoặc lỗi mạng.
 - TV giả lập chính hãng (Tizen Studio, Tizen 10) chạy được nhưng từ chối gói: `install failed[118, -12] Check certificate error`. Nhiều khả năng vì chứng chỉ Samsung `yomihub` chỉ ghi mã của TV thật (UA55MU6500); muốn thử phải thêm mã của máy giả lập, cần chủ dự án đăng nhập tài khoản Samsung. Chưa thử trên TV thật.
 
-**Mạng thật, 197 nguồn (01/01/2027):** 125 đạt; đầu ngày 121, bản 0.1.6.2 là 125, lần đo giữa chừng 126. Nguồn rớt so với lần giữa chừng: khotruyenchu, trang bật kiểm tra Cloudflare cho trang chương (mã không đổi).
+**Mạng thật, 197 nguồn (01/01/2027):** bản dựng cuối 124 đạt (Phim 26/45, Truyện tranh 28/37, Tiểu thuyết 70/115); bản 0.1.6.2 là 125, các lần đo trong ngày từ 121 đến 126. Khác nhau giữa các lần là do trang: rophim (phim mới nhất chưa có trong kho công khai), moyuemacduyet (khách chỉ được đọc 5 chương mỗi ngày), guphim. Nguồn rớt so với lần giữa chừng: khotruyenchu, trang bật kiểm tra Cloudflare cho trang chương (mã không đổi).
 
 **Kinh nghiệm**
 - `vsmov.com` bị chặn theo tên miền (SNI): cùng IP nhưng tên khác vẫn vào được. Đừng tính là nguồn hỏng.

@@ -135,13 +135,13 @@ Kích thước lấy từ `Output/` cục bộ, không xác minh tệp trên Rel
 
 | Tệp / Asset | Dung lượng / Size | Mô tả / Description |
 |---|---|---|
-| [YomiHub-Extension-0.1.7-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-aidoku.zip) | 24.26 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
-| [YomiHub-Extension-0.1.7-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-aniyomi-apks.zip) | 23.84 MB | Gói ZIP 45 APK Anime cho Aniyomi / *45 Anime APKs for Aniyomi* |
-| [YomiHub-Extension-0.1.7-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-lnreader-ireader.zip) | 7.82 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
-| [YomiHub-Extension-0.1.7-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-mangayomi-yomihub.zip) | 14.53 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
-| [YomiHub-Extension-0.1.7-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-nekoyomi-novel-apks.zip) | 60.11 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
-| [YomiHub-Extension-0.1.7-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-tachiyomi-apks.zip) | 19.38 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
-| [YomiHub-Extension-0.1.7-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-vbook-leechtext.zip) | 5.14 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
+| [YomiHub-Extension-0.1.7-aidoku.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-aidoku.zip) | 24.28 MB | Gói ZIP `.aix` WASM cho Aidoku (iOS/iPadOS) / *Aidoku WASM packages* |
+| [YomiHub-Extension-0.1.7-aniyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-aniyomi-apks.zip) | 23.85 MB | Gói ZIP 45 APK Anime cho Aniyomi / *45 Anime APKs for Aniyomi* |
+| [YomiHub-Extension-0.1.7-lnreader-ireader.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-lnreader-ireader.zip) | 7.83 MB | Gói ZIP plugin ES5 cho LNReader & IReader / *LNReader & IReader plugins* |
+| [YomiHub-Extension-0.1.7-mangayomi-yomihub.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-mangayomi-yomihub.zip) | 14.57 MB | Gói ZIP module JS cho Mangayomi & YomiHub / *Mangayomi & YomiHub JS bundle* |
+| [YomiHub-Extension-0.1.7-nekoyomi-novel-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-nekoyomi-novel-apks.zip) | 60.13 MB | Gói ZIP 115 APK Novel cho Nekoyomi (`NovelSource`) / *115 Novel APKs* |
+| [YomiHub-Extension-0.1.7-tachiyomi-apks.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-tachiyomi-apks.zip) | 19.39 MB | Gói ZIP 37 APK Manga cho Nekoyomi / Tachiyomi / *37 Manga APKs* |
+| [YomiHub-Extension-0.1.7-vbook-leechtext.zip](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/YomiHub-Extension-0.1.7-vbook-leechtext.zip) | 5.16 MB | Gói ZIP tiện ích chuẩn vBook & LeechText / *vBook & LeechText packages* |
 | [index.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/index.json) | 134.3 KB | Chỉ mục kho Mangayomi / YomiHub / *Mangayomi & YomiHub index* |
 | [index.min.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/index.min.json) | 25.2 KB | Chỉ mục kho APK tổng hợp Aniyomi / Nekoyomi / *Combined APK repo index* |
 | [plugin.json](https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/download/v0.1.7/plugin.json) | 95.5 KB | Chỉ mục kho vBook / LeechText / *vBook & LeechText repo index* |
@@ -161,15 +161,17 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **Nhận thêm máy chủ của mỗi tập:** AnimeHay, HiHiPhim, HotPhim, PhimMoiHD, PhimTV, XemPhimGi, SexVietTop.
 - **AVSub** mở đúng trang phim khi trang dùng tên tiếng Nhật; phim chưa có trong kho công khai vẫn xem được qua trang web.
 - **PhimMoiHD, Phimmoi:** không còn nhảy sang tập sau khi quảng cáo của trang kết thúc.
-- **Bách Ngọc Sách VIP, MeDocTruyen, Shubenshu** chạy lại theo địa chỉ mới của trang; truyện đã lưu vẫn mở được.
+- **Bạch Ngọc Sách VIP, Mê Đọc Truyện, Shubenshu** chạy lại theo địa chỉ mới của trang; truyện đã lưu vẫn mở được.
 - **WeebCentral** tìm được tên có dấu câu. **NextPhim** nhận thêm phim trước đây báo không có luồng.
 - **YomiHub không còn quên thiết lập của nguồn** ở lần lưu đầu tiên.
 - **Nút WebView mở đúng tên miền mới** của trang.
-- Báo lỗi rõ hơn khi nhà mạng chặn kho phim công khai và khi Anime47 đòi đăng nhập.
+- Báo lỗi rõ hơn khi nhà mạng chặn kho phim công khai, khi trang đòi đăng nhập, và khi chương hoặc tập chỉ dành cho tài khoản VIP.
+- **Bộ lọc năm phát hành** có thêm 2027 và tự thêm năm mới.
 - **Máy chủ "(web)" chỉ có trong YomiHub** và cần bản 0.7.6 trở lên. Trang web có thể có quảng cáo riêng; tập xem qua trang web không tải xuống được.
 - **Phimmoi, HihiSex:** luồng phim bị trang mã hoá hoặc giấu. HihiSex chỉ xem được qua trang web.
+- **Mê Đọc Truyện** chỉ mở chương 1 cho khách; từ chương 2 trang đòi đăng nhập (tài khoản miễn phí).
 - **Samsung TV:** đã kiểm tra 41 nguồn bằng bộ giả lập trên máy tính; chưa thử trên TV thật.
-- **Kiểm thử mạng thật ngày 01/01/2027:** 125/197 nguồn đạt. Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
+- **Kiểm thử mạng thật ngày 01/01/2027:** 124/197 nguồn đạt (bản 0.1.6.2: 125). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
 
 ### Có từ các bản trước / From earlier releases
 
@@ -194,13 +196,13 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
   - Bổ sung `C.cleanAds(docOrHtml)` trong `lib/lib_common.js` (loại banner, popup, overlay, iframe quảng cáo không kích hoạt anti-adblock), lọc ảnh rác trong `pages()` và iframe quảng cáo trong `track()`, củng cố `C.cleanDevTools` và `C.sniff`.
 - **Chuyển kho chính thức sang tổ chức `YomiHub-Project/YomiHub-Extension-Repo`:**
   - Cập nhật toàn bộ URL `raw.githubusercontent.com`, GitHub Releases, và cấu hình `publish.ps1` / `build-all.mjs` / `aniyomi-index.mjs`.
-- **Kiểm thử mạng thật / Live tests (2026-12-31):** **125/197 PASS (63.5%)** (Phim 26/45 · Truyện tranh 28/37 · Tiểu thuyết 71/115); mô phỏng Aidoku đạt **97/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
+- **Kiểm thử mạng thật / Live tests (2027-01-01):** **124/197 PASS (62.9%)** (Phim 26/45 · Truyện tranh 28/37 · Tiểu thuyết 70/115); mô phỏng Aidoku đạt **96/152**. Các kết quả đã ghi không bảo đảm phiên bản hiện tại vẫn hoạt động / Recorded results do not guarantee current availability.
 
 ---
 
 ## Danh mục nguồn / Source Catalog
 
-Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam (2026-12-31): **125/197** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps.
+Kiểm thử tự động trên mạng Việt Nam / Automated tests in Vietnam (2027-01-01): **124/197** nguồn đạt chuỗi đã kiểm / sources passed the recorded steps.
 
 Từ 0.1.4, cách đếm của bộ kiểm thử đã đổi: chương chỉ có ảnh không còn bị tính là lỗi, nên không so trực tiếp với số của bản trước / Counting changed in 0.1.4: image-only chapters no longer count as failures, so the number is not directly comparable with earlier releases.
 
@@ -214,7 +216,7 @@ Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động
 | 2 | AnimeVn.Net | animevn.net/the-loai/anime | vi |  | ⛔ **Ngừng hoạt động** – 0.1.1 (04/12/2026): animevn.net hiện "Sorry, the website has been stopped" (kiểm bằng trình duyệt + domprobe) |
 | 3 | Bilibili | www.bilibili.tv | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 4 | VTV Go | vtvgo.vn | vi |  | ✅ Đạt lần kiểm thử đã ghi |
-| 5 | Rổ Phim | www.rophimhd.com/phimhay | vi |  | ✅ Đạt lần kiểm thử đã ghi |
+| 5 | Rổ Phim | www.rophimhd.com/phimhay | vi |  | 🌐 30/12/2026: mặc định rophim3.homes (rophim.mobile chuyển hướng về đây) vào được từ mạng Việt Nam, có luồng .m3u8 và phát được. www.rophim.net bị nhà mạng chặn kết nối thường (trình duyệt vào được); muốn dùng tên miền đó cần VPN |
 | 6 | HotPhim | hotphim.org | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 7 | AVSub – AnimeVietsub | animevietsub.nl | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 8 | HayChill | phimhaychill.org | vi |  | ✅ Đạt lần kiểm thử đã ghi |
@@ -237,7 +239,7 @@ Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động
 | 25 | Dailymotion | www.dailymotion.com/vn | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 26 | Douyin | www.douyin.com | zh |  | 🧩 danh sách chủ đề nóng chạy không cần máy chủ; xem video cần máy chủ Douyin_TikTok_Download_API tự dựng (đặt trong cài đặt nguồn) |
 | 27 | FreeReels | free-reels.com | vi |  | 🔒 Vue SPA (free-reels.com); API api.free-reels.com/fr-api/* yêu cầu chữ ký oauth_signature/oauth_token/device-hash của app com.freereels.app và timeout kết nối từ mạng VN |
-| 28 | GuPhim | guphimz.com | vi |  | 🔒 0.1.4 (25/12/2026): trang mã hoá luồng của mình (không giải mã). Phim được phát từ kho phim công khai (KKPhim, AnimeAPI, VSMOV) khi có đúng phim, đúng mùa, đúng tập; phim không có ở kho công khai thì báo lỗi rõ ràng (đo 24 phim: 20 phát được) |
+| 28 | GuPhim | guphimz.com | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 29 | HentaiVietsub.com | hentaivietsub.com | vi | 🔞 | ✅ Đạt lần kiểm thử đã ghi |
 | 30 | HHPanda | hhpanda.st | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 31 | HHTQHAY.VIP | hhtqhay.vip | vi |  | 🔒 hhtqhay.vip bị Cloudflare 403 ở trang chủ và admin-ajax.php; mirror hhtq.sh dùng trình phát streamfree.vip mã hoá bytecode + nonce như hhpanda |
@@ -349,7 +351,7 @@ Ký hiệu: ✅ đạt lần kiểm thử đã ghi · ⛔ ngừng hoạt động
 | 45 | Mino Truyện | minotruyenv6.xyz | vi |  | 🔒 minotruyenv6.xyz / api.cloudkk-v2.xyz mã hoá nội dung chương tiểu thuyết trong ảnh PNG 69x69 (renderFromImage) |
 | 46 | Minttea Novel | mintteanovel.com | vi |  | 🔐 chương truyện (kể cả chương 1) bị khoá đăng nhập (.lock-card) |
 | 47 | MonkeyD | monkeydd.com | vi |  | ✅ Đạt lần kiểm thử đã ghi |
-| 48 | Moyue · Mặc Duyệt | moyue.app | vi |  | ✅ Đạt lần kiểm thử đã ghi |
+| 48 | Moyue · Mặc Duyệt | moyue.app | vi |  | 🔒 khách chỉ đọc được 5 chương mỗi ngày trên một IP; đọc thêm cần tài khoản |
 | 49 | MTC | metruyencv.biz | vi |  | ⛔ **Ngừng hoạt động** – metruyencv.xyz không phân giải |
 | 50 | Mê Truyện Chữ | metruyenchu.com.vn | vi |  | ✅ Đạt lần kiểm thử đã ghi |
 | 51 | Mê Truyện CV | metruyencv.com.vn | vi |  | ⛔ **Ngừng hoạt động** – trang báo "Tạm biệt!" (đóng cửa) |

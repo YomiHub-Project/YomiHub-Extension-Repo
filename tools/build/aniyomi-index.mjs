@@ -7,6 +7,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+// 0.1.7: tệp đích có thể đang bị chương trình khác đọc (git, phần mềm diệt virus) -> thử lại tới 15 giây rồi mới báo lỗi.
+function copyFile(from, to) {
+  for (let n = 0; ; n++) {
+    try { return fs.copyFileSync(from, to); } catch (e) { if (n >= 30) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const fingerprint = process.argv[2];
@@ -24,7 +30,7 @@ function linkOrCopy(src, dst) {
   try {
     fs.linkSync(src, dst);
   } catch {
-    fs.copyFileSync(src, dst);
+    copyFile(src, dst);
   }
 }
 
@@ -76,11 +82,11 @@ for (const mod of MODS) {
     const modApkPath = path.join(modApkDir, apkName);
     const modIconPath = path.join(modIconDir, iconName);
 
-    fs.copyFileSync(path.join(dir, built), modApkPath);
+    copyFile(path.join(dir, built), modApkPath);
     keepModApk.add(apkName);
     bytes += fs.statSync(modApkPath).size;
 
-    fs.copyFileSync(path.join(AND, mod, 'gen', f.flavor, 'res/mipmap-xxxhdpi/ic_launcher.png'), modIconPath);
+    copyFile(path.join(AND, mod, 'gen', f.flavor, 'res/mipmap-xxxhdpi/ic_launcher.png'), modIconPath);
     keepModIcon.add(iconName);
 
     // Hardlink into root repo/{apk,icon} so combined repo/index.min.json resolves without 404 or extra disk bloat

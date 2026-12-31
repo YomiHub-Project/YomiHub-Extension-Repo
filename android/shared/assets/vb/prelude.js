@@ -316,6 +316,12 @@ function sniffDirectStream(text) {
     }
     return '';
 }
+function yearOptions() {
+    var out = [{ label: 'Tất Cả', value: '' }];
+    for (var y = Math.max(new Date().getFullYear(), 2027); y >= 2020; y--)
+        out.push({ label: String(y), value: String(y) });
+    return out.concat({ label: 'Trước 2020', value: 'before_2020' });
+}
 var STANDARD_FILTERS = {
     sort: [
         { label: 'Mặc định', value: '' },
@@ -345,17 +351,7 @@ var STANDARD_FILTERS = {
         { label: 'Âu Mỹ', value: 'us' },
         { label: 'Khác', value: 'other' },
     ],
-    year: [
-        { label: 'Tất Cả', value: '' },
-        { label: '2026', value: '2026' },
-        { label: '2025', value: '2025' },
-        { label: '2024', value: '2024' },
-        { label: '2023', value: '2023' },
-        { label: '2022', value: '2022' },
-        { label: '2021', value: '2021' },
-        { label: '2020', value: '2020' },
-        { label: 'Trước 2020', value: 'before_2020' },
-    ],
+    year: yearOptions(),
     search_by: [
         { label: 'Tên', value: 'title' },
         { label: 'Tác giả', value: 'author' },
@@ -1187,6 +1183,7 @@ var VBookEngine = (function () {
                 servers = d.map(function (s) { return (typeof s === 'string' ? { title: 'Server', data: s } : { title: str(s.title || s.name || 'Server'), data: str(s.data || s.url || s.link) }); });
         }
         var out = [];
+        var why = null;
         for (var _i = 0, servers_1 = servers; _i < servers_1.length; _i++) {
             var s = servers_1[_i];
             try {
@@ -1227,9 +1224,12 @@ var VBookEngine = (function () {
                 }
             }
             catch (e) {
+                why = why || e;
                 this.host.log && this.host.log('track ' + s.title + ': ' + e.message);
             }
         }
+        if (!out.length && why)
+            throw why;
         return out;
     };
     return VBookEngine;

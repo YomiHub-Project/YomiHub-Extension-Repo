@@ -8,17 +8,19 @@
 ## Sửa lỗi
 - **AVSub** mở đúng trang phim khi trang dùng tên tiếng Nhật; phim chưa có trong kho công khai vẫn xem được qua trang web.
 - **PhimMoiHD, Phimmoi:** không còn nhảy sang tập sau khi quảng cáo của trang kết thúc.
-- **Bách Ngọc Sách VIP, MeDocTruyen, Shubenshu** chạy lại theo địa chỉ mới của trang; truyện đã lưu vẫn mở được.
+- **Bạch Ngọc Sách VIP, Mê Đọc Truyện, Shubenshu** chạy lại theo địa chỉ mới của trang; truyện đã lưu vẫn mở được.
 - **WeebCentral** tìm được tên có dấu câu. **NextPhim** nhận thêm phim trước đây báo không có luồng.
 - **YomiHub không còn quên thiết lập của nguồn** ở lần lưu đầu tiên.
 - **Nút WebView mở đúng tên miền mới** của trang.
-- Báo lỗi rõ hơn khi nhà mạng chặn kho phim công khai và khi Anime47 đòi đăng nhập.
+- Báo lỗi rõ hơn khi nhà mạng chặn kho phim công khai, khi trang đòi đăng nhập, và khi chương hoặc tập chỉ dành cho tài khoản VIP.
+- **Bộ lọc năm phát hành** có thêm 2027 và tự thêm năm mới.
 
 ## Lưu ý
 - **Máy chủ "(web)" chỉ có trong YomiHub** và cần bản 0.7.6 trở lên. Trang web có thể có quảng cáo riêng; tập xem qua trang web không tải xuống được.
 - **Phimmoi, HihiSex:** luồng phim bị trang mã hoá hoặc giấu. HihiSex chỉ xem được qua trang web.
+- **Mê Đọc Truyện** chỉ mở chương 1 cho khách; từ chương 2 trang đòi đăng nhập (tài khoản miễn phí).
 - **Samsung TV:** đã kiểm tra 41 nguồn bằng bộ giả lập trên máy tính; chưa thử trên TV thật.
-- **Kiểm thử mạng thật ngày 01/01/2027:** 125/197 nguồn đạt. Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
+- **Kiểm thử mạng thật ngày 01/01/2027:** 124/197 nguồn đạt (bản 0.1.6.2: 125). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
 
 ---
 

@@ -28,6 +28,7 @@
     "motphim": "30/12/2026: nhà mạng Việt Nam chặn motphimchill1.com lúc được lúc không; không vào được thì thử lại hoặc bật VPN. Rổ Phim (rophim3.homes) có kho phim tương tự"
   },
   "login": {
+    "medoctruyen": "01/01/2027: xemtruyenchu.com chỉ mở chương 1 cho khách; từ chương 2 trang đòi đăng nhập (tài khoản miễn phí) — đăng nhập trong WebView",
     "dualeotruyen": "dualeotruyen.info hoạt động (danh sách/tìm kiếm/chi tiết công khai), nhưng các chương khoá đăng nhập (.auth-protected) — đăng nhập trong WebView (dualeotruyenbet.com đã chết)",
     "doctruyentranhbl": "chương truyện chỉ mở khi đăng nhập Google (WP Manga Images Protection) — đăng nhập trong WebView",
     "tiemtruyenchu": "tiemtruyenchu.cloud chuyển hướng sang trang đăng nhập, không đọc công khai được",
