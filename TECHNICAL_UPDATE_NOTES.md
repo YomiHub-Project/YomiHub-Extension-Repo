@@ -47,6 +47,17 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 | PhimMoiHD, Dexter: Hồi Sinh 2 tập 1 | hai chiều được; một lần đổi về luồng có sẵn không được, ứng dụng tự lùi về web, thử lại thì được |
 | Cố ý làm hỏng trang web | ứng dụng tự về luồng có sẵn, Shinja Zero tập 1 phát có phụ đề |
 
+**Ứng dụng khác và máy ảo**
+
+| Nơi thử | Kết quả |
+|---|---|
+| Aniyomi 0.18.2.1, Note 9: cài đè APK AVSub 14.4021 → 14.4023 | chữ ký khớp; Nia Liston tập 1 phát trong khoảng 9 giây, có phụ đề (có video) |
+| Nekoyomi, Note 9: VIP Bạch Ngọc Sách 1.4.4010 → 1.4.4012 | danh sách, trang truyện, chương 1 đọc được. Hai ảnh bìa không hiện: một ảnh trang đã xoá (404); một ảnh (Linh Vũ Thiên Hạ) tải được trên máy tính, chưa rõ nguyên nhân |
+| Nekoyomi, Note 9: WeebCentral 1.4.4012 → 1.4.4014 | danh sách, 21 chương và chương 1 (41 trang ảnh) mở được |
+| Máy ảo Android, YomiHub 0.7.6 | Nia Liston tập 1 phát bằng luồng có sẵn sau khoảng 25 giây; trang web AVSub không phát, bản AVSub 0.7.9 đã phát hành cũng vậy |
+| Aidoku (mô phỏng) | 96/152 (trước đó 97) |
+| Windows | chưa thử: máy đang cài YomiHub 0.7.5, trang web làm máy chủ cần 0.7.6 |
+
 **TV Samsung (Tizen)**
 - 41/41 tệp `repo/tv/*.js`: đúng `tvSha256`, đúng cú pháp ES5 (acorn, `ecmaVersion: 5`).
 - Ứng dụng TV ở nhánh `claude/project-thread-5f45ji` của kho YomiHub: `tv_e2e`, `web_player`, `bridge.test` (20/20) đạt. Chạy trên Chrome hiện hành và Node 24, **chưa chạy trên Chromium 47 và Node 4.4.3**.
@@ -62,6 +73,16 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Ln.Hako bị Cloudflare chặn: `hakoFetchDoc` dừng ngay thay vì hỏi tiếp hai tên miền khác (23 giây → 0,4 giây, câu báo đúng). `data/status.json`: bỏ vipbachngocsach khỏi `dead`, thêm lnhakovnhako vào `protected`.
 - Dựng và `git status` cùng lúc trên ổ này rất chậm; chạy lần lượt.
 - Trang có quảng cáo trước phim không được dùng `webPlayer: "page"`.
+- Đừng đọc `repo/index.min.json` khi đang tạo chỉ mục APK: tệp bị giữ, bước này dừng với lỗi `UNKNOWN`. Chạy lại riêng `node tools/build/aniyomi-index.mjs <vân tay>` là được.
+
+**Nháp trả lời Issue 5 (chưa đăng, chờ chủ dự án đồng ý)**
+
+> **Kết quả với kho 0.1.7, 01/01/2027.** Đo bằng Chrome trên máy tính, dùng mã và cầu mạng của ứng dụng TV. Chưa thử trên TV Samsung thật.
+>
+> - 41/41 tệp nguồn cho TV đúng `tvSha256` và đúng ES5. 28/41 nguồn lấy được phim từ trang thật.
+> - Tập chỉ có trang xem (`yhweb:`): ứng dụng TV đã có trình phát web làm máy chủ cuối và tự đổi qua lại với trình phát của TV. Mã nằm ở nhánh riêng, chưa phát hành.
+> - NguonC, MotPhim: chưa đổi. `streamc.xyz` vẫn chỉ nhận HTTP/2; `motphimchill1.com` không kết nối được lúc thử.
+> - Còn lại: thử bộ nguồn 0.1.7 và trình phát web trên TV thật; video có tệp tiếng riêng.
 
 ---
 
