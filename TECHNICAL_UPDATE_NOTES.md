@@ -485,7 +485,7 @@ Danh sách tệp và dòng đổi: `git diff --stat v0.1.4..v0.1.5 -- sources so
 
 **Kiểm thử thiết bị (`_work/17_device_test.bat`)**
 - Emulator `sdk_gphone64_x86_64`: cài **thành công** Aniyomi 0.18.2.1, Nekoyomi 0.20.6, Mangayomi 0.9.95, LNReader 2.1.4, vBooks (APK chủ dự án cung cấp), LeechText 2.0.0 và cả 4 APK tiện ích; deep link `aniyomi://add-repo`, `tachiyomi://add-repo` mở hộp thoại *Add repo*, `mangayomi://add-repo` mở bộ chọn Mangayomi/YomiHub. Ảnh: `_work/shots/emulator_5554_*.png`, video `emulator_5554_install-and-addrepo.mp4`.
-- Note9 (`281038ac31217ece`): cài thành công 4 APK tiện ích; ảnh chụp màn hình trắng (máy khoá màn hình/tắt màn hình khi chạy script) → cần mở khoá máy rồi chạy lại để có ảnh.
+- Note9 (`<số máy Note 9>`): cài thành công 4 APK tiện ích; ảnh chụp màn hình trắng (máy khoá màn hình/tắt màn hình khi chạy script) → cần mở khoá máy rồi chạy lại để có ảnh.
 - IReader: không có bản APK x86_64 → chưa cài lên emulator.
 - Emulator báo *System UI isn't responding* khi mở nhiều app liên tiếp (máy ảo chậm, không phải lỗi tiện ích).
 
@@ -647,7 +647,7 @@ Bản phát hành lúc 14:34 (commit `f4d7c73`): **57/196** nguồn đạt kiể
 
 ### 08/11/2026 — Bản 0.0.2 (Nâng cấp Short Video YomiHub, Resume A Video cho Phim & Tối ưu hóa đa nền tảng)
 
-**Công cụ đã dùng:** Git (GitHub Desktop / Git CLI), Node.js v24.19.0, esbuild, TypeScript 5.6, Android Studio JBR + Android SDK 35/36 + Gradle 9.3.1 + AGP 8.13.1, adb + Samsung Galaxy Note9 SM-N960N (`281038ac31217ece`) + Android Emulator (API 34/37).
+**Công cụ đã dùng:** Git (GitHub Desktop / Git CLI), Node.js v24.19.0, esbuild, TypeScript 5.6, Android Studio JBR + Android SDK 35/36 + Gradle 9.3.1 + AGP 8.13.1, adb + Samsung Galaxy Note9 SM-N960N (`<số máy Note 9>`) + Android Emulator (API 34/37).
 
 **Hạng mục đã làm:**
 1. **Nâng cấp phiên bản toàn hệ thống lên 0.0.2:**
@@ -691,7 +691,7 @@ Bản phát hành lúc 14:34 (commit `f4d7c73`): **57/196** nguồn đạt kiể
 **Công cụ đã dùng:**
 - Mã nguồn & kho tham khảo: Git CLI (clone `Aidoku/aidoku-rs`, `Aidoku/Aidoku`, `Aidoku/AidokuRunner`, `Aidoku-Community/sources`, `kiritokmn1403/YomiHub-Project`, `apivideo/resumeAVideo`, `rust-lang/rust` (thư mục `library`) và `rust-lang/backtrace-rs` để dựng `core`/`std` cho wasm).
 - Dựng: Node.js 22/24 + esbuild + TypeScript; Rust 1.97 (`-Zbuild-std`, `wasm32-unknown-unknown`); `aidoku-cli` và `aidoku-test-runner` dựng từ aidoku-rs `ae6485e`; Python 3 + Pillow (biểu tượng nguồn Aidoku); Android SDK 35/36 + Gradle 9.3.1 + AGP 8.13.1 + JBR của Android Studio (APK).
-- Kiểm thử: adb, Samsung Galaxy Note9 SM-N960N (Android 10, `281038ac31217ece`) có Aniyomi 0.18.2.1, Nekoyomi 0.20.6, Mangayomi 0.9.95, YomiHub 0.5.3, LNReader 2.1.4, vBook 1.1.54, LeechText 2.0.0.
+- Kiểm thử: adb, Samsung Galaxy Note9 SM-N960N (Android 10, `<số máy Note 9>`) có Aniyomi 0.18.2.1, Nekoyomi 0.20.6, Mangayomi 0.9.95, YomiHub 0.5.3, LNReader 2.1.4, vBook 1.1.54, LeechText 2.0.0.
 - Thực thi: chạy script `.bat`/PowerShell trên máy Windows của chủ dự án (File Explorer). `_work/phone2.ps1` điều khiển điện thoại: chạm theo chữ qua `uiautomator dump`, chụp `screencap`, quay `screenrecord` thành từng đoạn 170 giây.
 
 **Đọc trước khi sửa:** `AGENTS.md` và toàn bộ tài liệu này; 2 tệp Excel (*Feature Check* → *Update* → *Extension Repo Main* 196 nguồn, *Tham Khảo*; *Project GitHub* 640+ link).
@@ -902,7 +902,7 @@ Quyết định của chủ dự án:
 
 **Công cụ đã dùng:**
 - Máy Windows của chủ dự án: Node 24, Gradle 9.3.1, AGP 8.13.1, Kotlin 2.2.20, JBR, Android SDK 35 / build-tools 36.0.0, adb. Trình chạy nền `_work/!RUNNER.bat`, bật lại bằng computer-use (bấm đúp trong File Explorer) vì đã dừng từ 09:22 UTC.
-- **Điện thoại thật Samsung Galaxy Note9** (SM-N960N, Android 10, 1440×2960, adb `281038ac31217ece`). Bộ điều khiển `_work/phone5.ps1` là bản sao của `phone4.ps1` nhắm máy này; ảnh và video ở `_work/shots/v005/`. Cài đặt máy trước khi kiểm ghi ở `_work/shots/v005/phone_settings_before.txt`. Trong lúc kiểm chỉ tạm khoá xoay màn hình; đã trả lại `accelerometer_rotation=1`, `user_rotation=0`. Máy Xiaomi 15T có cắm nhưng chưa bật gỡ lỗi USB, nên không dùng.
+- **Điện thoại thật Samsung Galaxy Note9** (SM-N960N, Android 10, 1440×2960, adb `<số máy Note 9>`). Bộ điều khiển `_work/phone5.ps1` là bản sao của `phone4.ps1` nhắm máy này; ảnh và video ở `_work/shots/v005/`. Cài đặt máy trước khi kiểm ghi ở `_work/shots/v005/phone_settings_before.txt`. Trong lúc kiểm chỉ tạm khoá xoay màn hình; đã trả lại `accelerometer_rotation=1`, `user_rotation=0`. Máy Xiaomi 15T có cắm nhưng chưa bật gỡ lỗi USB, nên không dùng.
 - Máy đám mây: Node 22, Git, Kotlin 2.2.20 + JDK 17. Phiên không có kết nối máy tính đã biên dịch `Http2Bridge.kt` và chạy `tools/test/Http2BridgeTest.kt`: 18/18 đạt.
 - Đồng bộ mã: `sync.tgz` gửi qua `SendUserFile` → `device_commit_files`, rồi chạy `_work/x/apply_sync.ps1` (giải nén + xoá theo `sync_deleted.txt`).
 
@@ -1005,7 +1005,7 @@ Quyết định của chủ dự án:
 - Riêng 17 nguồn đã sửa: 11 đạt.
 - 6 nguồn trước đạt nay báo HTTP 0, do DNS/IP nhà mạng chặn, không phải lỗi mã: apptruyenchu, ixdzs8, truyenc, truyendichai, vietnamthuquan, vinahentai.
 
-**Kiểm thử trên Galaxy Note9** (adb `281038ac31217ece`, Android 10, 16/11 15:07–15:52)
+**Kiểm thử trên Galaxy Note9** (adb `<số máy Note 9>`, Android 10, 16/11 15:07–15:52)
 - Ảnh và video ở `_work/shots/v006/`: 26 ảnh, 16 video. Cài đặt máy ghi ở `phone_settings_before.txt` và đã trả lại.
 - **Aniyomi 0.18.2.1:**
   - Cài đè 81 APK, 81/81 Success, 880 giây.
@@ -1072,7 +1072,7 @@ Quyết định của chủ dự án:
 | 8 | **Biquge (abcbiquge)** | Trang dùng bảng mã GBK, bị giới hạn tần suất. | `sources/abcbiquge/src/*`: Cấu hình charset GBK, chapter delay và bộ chọn mục lục/phân trang mới. | Node 24, one.mjs | Đạt 100% (popular 5, search 5, chapters 100). |
 | 9 | **TikTok & Douyin** | Rate limit HTTP 531 / 429 khi kiểm thử dồn dập. | Tối ưu bộ đệm và tần suất giãn cách request. | Node 24, run-tests | TikTok đạt trọn chuỗi (`PASS tiktok`); Douyin giữ catalog chuẩn. |
 | 10 | **Gradle APK Release Build** | Build 81 APK cho Aniyomi & Nekoyomi. | `android/build_apks.ps1`: Tự động nhận diện JBR từ `D:\Programs\ads\jbr`, SDK 35/36, assembleRelease thành công 81 APK (44 anime + 37 manga). | Gradle 9.3.1, JBR | 81/81 APK Success, ký số SHA-256 `b92c172d4939aa8a...`. |
-| 11 | **Kiểm thử trên Samsung Galaxy Note9** | Kiểm thử trực tiếp 6 app qua ADB (`281038ac31217ece`). | Cài đặt APK mới, kiểm tra Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, vBook. | ADB, PowerShell | Đã chụp 19 ảnh và quay 6 video MP4 tại `_work/shots/v007/`. |
+| 11 | **Kiểm thử trên Samsung Galaxy Note9** | Kiểm thử trực tiếp 6 app qua ADB (`<số máy Note 9>`). | Cài đặt APK mới, kiểm tra Aniyomi, Nekoyomi, Mangayomi, YomiHub, LNReader, vBook. | ADB, PowerShell | Đã chụp 19 ảnh và quay 6 video MP4 tại `_work/shots/v007/`. |
 
 **Số liệu kiểm thử tự động**
 - Mạng trực tiếp: **77/196 PASS** (tăng +8 nguồn so với 69/196 của 0.0.6).
@@ -1156,7 +1156,7 @@ Nhóm nguồn Phim & Video ngắn (Mục I), `lib/lib_common.js`, `lib/lib_gener
   - Xác minh 8 CDN host (`s1..s5.phim1280.tv`, `s6.kkphimplayer6.com`, `v7.kkphimplayer7.com`, `a.kvp726.com`) qua HTTP/1.1: HTTP 200 master → 200 variant → 200 `video/mp2t`.
   - Dựng lại APK `repo/apk/eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub-v14.1008.apk` (653.685 bytes, xoá bản cũ `v14.1007`) và `repo/mangayomi/avsubanimevietsub.js` (257.508 bytes).
 
-**2. Kiểm thử lại thực tế trên Samsung Galaxy Note9 (SM-N960N, `281038ac31217ece`, Android 10, 1440×2960):**
+**2. Kiểm thử lại thực tế trên Samsung Galaxy Note9 (SM-N960N, `<số máy Note 9>`, Android 10, 1440×2960):**
 - Mở khoá màn hình, lưu cài đặt gốc tại `_work/shots/v008/phone_settings_before.txt` và trả lại nguyên trạng sau khi hoàn tất.
 - Toàn bộ **44 ảnh PNG** và **8 video MP4** (`ftypmp42`) trong `_work/shots/v008/` đã được `verifier` kiểm định trực quan từng tệp (0 màn hình khoá, 0 "Bảo vệ tránh chạm vô tình"):
   - **Aniyomi (`xyz.jmir.tachiyomi.mi`):**
@@ -1213,7 +1213,7 @@ Nhóm nguồn Phim & Video ngắn (Mục I), `lib/lib_common.js`, `lib/lib_gener
 | 5 | **Chuyển kho sang tổ chức GitHub YomiHub-Project** | Kho lưu trữ chính thức chuyển từ tài khoản cá nhân sang tổ chức `YomiHub-Project`. | Cập nhật `git remote set-url origin https://github.com/YomiHub-Project/Kiritokmn---Extension-Repo.git`. Cập nhật URL trong `tools/build/{build-all,aniyomi-index,yomihub-sources,make-output}.mjs`, `tools/win/publish.ps1`, `tools/docs/gen-readme.mjs`. | Git, PowerShell | Mọi URL và link phát hành trỏ đồng bộ về `YomiHub-Project/Kiritokmn---Extension-Repo`. | 23/11/2026 |
 | 6 | **Đồng bộ tăng Version 196/196 nguồn** | Do engine, lib_common, và hệ thống filter thay đổi trên toàn hệ thống, mọi nguồn cần tăng version để các ứng dụng tự động nhận diện cập nhật. | `sources/<id>/plugin.json`: kiểm tra và tăng `version` +1 cho 100% 196 nguồn so với bản 0.0.8 (không tăng đúp). | Node 24, Git | Cả 196 nguồn đều được bump version sạch sẽ. | 23/11/2026 |
 
-**Bằng chứng kiểm thử thiết bị thật trên Samsung Galaxy Note9 (SM-N960N, Android 10, adb `281038ac31217ece`):**
+**Bằng chứng kiểm thử thiết bị thật trên Samsung Galaxy Note9 (SM-N960N, Android 10, adb `<số máy Note 9>`):**
 - Cài đặt thành công 196/196 APKs độc lập qua ADB loop `adb install -r` (0 lỗi).
 - Thu thập **6 video screenrecord (.mp4)** và **50+ ảnh màn hình (.png)** lưu trữ tại `_work/shots/v009/` (toàn bộ đã được kiểm định trực quan bằng `read_file` 100% ảnh nét, 0 ảnh màn hình khoá, 0 ảnh lỗi):
   - **Video (6 files):**
@@ -1301,7 +1301,7 @@ Nhóm nguồn Phim & Video ngắn (Mục I), `lib/lib_common.js`, `lib/lib_gener
 - Unit: `domain-fallback` 7/7, `domain-switch` 12/12, `filter-extension` 9/9.
 - Kiểm sâu trình phát AVSub (chủ dự án yêu cầu 16:03, `_work/v010/avsub_deep.mjs`): **11/11** luồng đạt — Đảo Hải Tặc (2210 mục = 1192 Vietsub + 1018 Lồng Tiếng), Chú Thuật Hồi Chiến 3, Tiên Nghịch, Thanh Gươm Diệt Quỷ: Vô Hạn Thành; tập đầu/giữa/cuối; HLS + segment HTTP 206 kèm Referer.
 
-**Kiểm thử trên Galaxy Note9** (adb `281038ac31217ece`, Android 10, 26/11; ảnh/video `_work/shots/v010/`)
+**Kiểm thử trên Galaxy Note9** (adb `<số máy Note 9>`, Android 10, 26/11; ảnh/video `_work/shots/v010/`)
 - Cài APK mới bằng `adb install -r -d`: Success.
 - **Aniyomi** (video `01_aniyomi_rec.mp4`): Duyệt → Nguồn Anime (logo riêng từng trang) ✅; NguonC danh sách ✅; Bộ lọc đủ 10 ô ✅; chi tiết "Phi Vụ 12-12-12" ✅; phát trực tiếp trong trình phát app (01:02/59:37) ✅; Resume: mở lại tiếp tục từ 01:02 ✅.
 - **Nekoyomi** (video `02_nekoyomi_rec.mp4`): 3 tab tách biệt Nguồn Anime / Nguồn Manga / Novel sources ✅; XTruyen (APK Novel mới) danh sách + chi tiết + đọc chương tiếng Việt ✅.

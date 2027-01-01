@@ -100,7 +100,7 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - **`avsub-fixer` sửa `sources/avsubanimevietsub/` (v7 → v8 / APK `v14.1008`):**
   - Khử trùng tập trong `toc.js` ưu tiên `.m3u8` trực tiếp, bóc `?url=` trong `track.js` trước khi kiểm tra đuôi stream kèm header `Referer`/`User-Agent`, sửa `DOMAIN_CUSTOM` trong `config.js` và `author` trong `detail.js`, gỡ khỏi `dead` trong `data/status.json`.
   - `run-tests.mjs --stream --dns 1.1.1.1,8.8.8.8 --only avsubanimevietsub` → PASS 100% (984ms), xác minh HTTP 200 MPEG-TS trên cả 8 CDN host; dựng lại `eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub-v14.1008.apk` và `repo/mangayomi/avsubanimevietsub.js`.
-- **`note9-tester` kiểm thử tương tác thực tế trên Note9 (`281038ac31217ece`, Android 10) & `verifier` kiểm định trực quan 100% (44 PNG + 8 MP4 tại `_work/shots/v008/`):**
+- **`note9-tester` kiểm thử tương tác thực tế trên Note9 (`<số máy Note 9>`, Android 10) & `verifier` kiểm định trực quan 100% (44 PNG + 8 MP4 tại `_work/shots/v008/`):**
   - Aniyomi: NguonC phát HLS (`00:40/23:19`) + lưu Resume (`0:43/23:19`), Anime47 tuỳ chỉnh tên miền, **AVSub v14.1008** phát trực tiếp `[Vietsub] Tập 01` (*Đảo Hải Tặc*, `00:54/24:14`) trong `PlayerActivity` không mở WebView.
   - Nekoyomi: chỉ Manga + `E Hentai` đa ngôn ngữ, TruyenQQ mở & vuốt trang 1/9 → 2/9 sắc nét.
   - LNReader: `Bàn Long` đọc chương tiếng Việt đầy đủ.
@@ -239,3 +239,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Việc tiếp theo: mục máy chủ DU, DU #2, HDX riêng trong YomiHub; DU và DU #2 không có hình trên Note 9; thử TV Samsung thật; đồng bộ AVSub, Rổ Phim, MotPhim sang nhánh TV.
 - Phát hành v0.1.7.1 lúc 12:31 ngày 01/01/2027: 11 tệp, 155,7 MB, tải lại khớp SHA-256 cả 11; 149 tệp lấy mẫu trên main khớp. Giả lập TV 28/41, deep-check 112/125. Ảnh thử Note 9 và kết quả đo ở kho riêng tư `extension-repo/0.1.7.1/`.
 - HihiSex: lần mở đầu hiện ảnh nhiễu, 00:01; bấm quả cầu thì phát và tua được. Phải sửa ở YomiHub.
+- Sau phát hành, chủ dự án nhắc đọc A.I Brain trên GitHub: đọc lại 00 → 19, bổ sung bảng phát hành ở 03 và 16, số liệu ở 14, đưa bàn giao 0.1.7.1 lên đầu mục D của 11, bỏ số máy điện thoại khỏi tài liệu.

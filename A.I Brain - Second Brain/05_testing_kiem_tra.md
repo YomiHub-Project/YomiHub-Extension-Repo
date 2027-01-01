@@ -32,7 +32,7 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 
 ## 3. Thiết bị
 - **Máy ảo** `Medium_Phone_API_37.0` (x86_64, 1080×2400): khởi động `_work/emu_start.ps1` (khoảng 45 giây). APK x86_64 của các app ở `_work/apks/`.
-- **Galaxy Note9** `SM-N960N`, Android 10, 1440×2960, adb `281038ac31217ece`. Xiaomi 15T cắm cùng lúc không hiện trong `adb devices` (chưa bật gỡ lỗi USB).
+- **Galaxy Note9** `SM-N960N`, Android 10, 1440×2960, adb `<số máy Note 9>`. Xiaomi 15T cắm cùng lúc không hiện trong `adb devices` (chưa bật gỡ lỗi USB).
   - **Trước khi kiểm**: ghi cài đặt máy vào `shots/v<ver>/phone_settings_before.txt` (xoay màn hình, độ sáng, hoạt ảnh, giữ màn hình sáng). **Sau khi kiểm**: trả lại đúng như cũ.
   - Aniyomi giữ màn hình ngang khi thoát trình phát → trong lúc kiểm khoá dọc (`accelerometer_rotation 0`, `user_rotation 0`), xong bật lại `accelerometer_rotation 1`.
   - `adb install` 81 APK: 7 phút (cài mới) đến 880 giây (cài đè). Log job chỉ ghi khi xong; xem tiến độ bằng job khác đếm `pm list packages | Select-String kiri`.

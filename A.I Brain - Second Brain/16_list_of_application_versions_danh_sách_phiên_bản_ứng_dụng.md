@@ -37,16 +37,20 @@ Ngày theo giờ Việt Nam. Commit là commit mà nhãn phiên bản trỏ tớ
 | 0.1.3 | 16/12/2026 | `4176b071` | 197 | 124 |
 | 0.1.4 | 25/12/2026 | `17d902eb` | 197 | 127 (đo lại 30/12: 124) |
 | 0.1.5 | 30/12/2026 | `efe7f9d3` | 197 | 126 (đo lại cuối ngày: 124) |
-| **0.1.6** | 30/12/2026 | xem thẻ `v0.1.6` | 197 | 125 |
+| 0.1.6 | 30/12/2026 | `0f11ce59` | 197 | 125 |
+| 0.1.6.1 | 30/12/2026 | `ce8f1a1e` | 197 | 123 |
+| 0.1.6.2 | 31/12/2026 | `985d11c6` | 197 | 125 |
+| 0.1.7 | 01/01/2027 | `d4991252` | 197 | 124 |
+| **0.1.7.1** | 01/01/2027 | `858cf9c3` | 197 | 126 |
 
 ## C. Số phiên bản bên trong
-| Mục | Giá trị ở 0.1.6.2 | Khi nào tăng |
+| Mục | Giá trị ở 0.1.7.1 | Khi nào tăng |
 |---|---|---|
-| `package.json` | 0.1.6.2 | Mỗi lần phát hành |
+| `package.json` | 0.1.7.1 | Mỗi lần phát hành |
 | `version` trong `sources/<id>/plugin.json` | riêng từng nguồn | Mỗi lần sửa nguồn; sửa `lib/`, `runtime/` thì tăng mọi nguồn dùng chung |
 | `APK_REV` (`tools/build/build-all.mjs`) | 4 | Khi đổi phần chung của APK. `versionCode` = 1000 × `APK_REV` + phiên bản nguồn |
 | `BRIDGE_REV` (`tools/build/aidoku-build.mjs`) | 10 | Khi đổi cầu nối hoặc máy chạy Aidoku |
-| `VB_REV` (`tools/build/build-all.mjs`) | 1 | Khi chỉ đổi phần `lib/` mà vBook dùng |
+| `VB_REV` (`tools/build/build-all.mjs`) | 2 | Khi chỉ đổi phần `lib/` mà vBook dùng |
 
 Ví dụ: AVSub phiên bản 21 có APK `14.4021`.
 

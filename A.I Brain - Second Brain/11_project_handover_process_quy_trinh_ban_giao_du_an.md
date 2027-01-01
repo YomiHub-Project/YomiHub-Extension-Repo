@@ -20,10 +20,18 @@
 - [ ] Báo cáo cuối: đã phát hành gì, kết quả kiểm, việc còn mở, việc chủ dự án cần tự làm.
 
 ## C. Nhận bàn giao (phiên/tác nhân mới)
-1. Đọc Second Brain 00 → 18, `AGENTS.md`, mục "Trạng thái hiện tại" + mục bản mới nhất của `TECHNICAL_UPDATE_NOTES.md`.
+1. Đọc Second Brain 00 → 19, `AGENTS.md`, mục "Trạng thái hiện tại" + mục bản mới nhất của `TECHNICAL_UPDATE_NOTES.md`.
 2. Đọc mục mới nhất của 12 và mục D dưới đây.
 3. Kiểm thực tế: `git status -sb`, `git log -5`; `_work/run/heartbeat.txt` (runner còn sống?), job mới nhất trong `_work/run/o/`; `_work/NOTES_*.md` mới nhất; `Output/publish.log` (UTF-16).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
+
+## D09. Trạng thái 01/01/2027 — v0.1.7.1 (Claude, Antigravity)
+- Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.7.1
+- Mạng thật 126/197 (Phim 27/45, Truyện tranh 28/37, Tiểu thuyết 71/115); 94/94 kiểm thử mã; giả lập TV 28/41. Bản 0.1.7 cùng ngày: xem 12 và `TECHNICAL_UPDATE_NOTES.md`.
+- Việc cho YomiHub: bỏ danh sách HLS có đoạn là tệp ảnh khi dò luồng trong trang (HihiSex); thêm mục riêng cho DU, DU #2, HDX(ADS) của AVSub.
+- Chưa rõ nguyên nhân DU, DU #2 không có hình trên Note 9. Chưa thử TV Samsung thật và Windows.
+- Nhánh TV còn nhúng nguồn 0.1.7: cần đồng bộ AVSub, Rổ Phim, MotPhim, Phim4K.
+- Valvrareteam: báo rõ khi chương bị khoá quyền.
 
 ## D08. Trạng thái 31/12/2026 — v0.1.6.2 (Claude)
 - Release: https://github.com/YomiHub-Project/YomiHub-Extension-Repo/releases/tag/v0.1.6.2
@@ -125,9 +133,3 @@
   - vBook 1.1.57 (cài tiện ích), LeechText 2.0.0 crash, IReader bị Play Protect chặn — lỗi phía app, chỉ ghi nhận.
   - Mangayomi/YomiHub chưa có cầu nối HTTP/2 (NguonC có thể vẫn 403 trên hai app này).
 - Tài liệu Claude Project `claude/ban-giao-0.0.5-dang-do.md` đã cũ (0.0.5 đã hoàn tất); dùng tệp này thay thế.
-
-## Bàn giao 0.1.7.1 (01/01/2027)
-- Việc cho YomiHub: bỏ danh sách HLS có đoạn là tệp ảnh khi dò luồng trong trang (HihiSex); thêm mục riêng cho DU, DU #2, HDX(ADS) của AVSub.
-- Chưa rõ nguyên nhân DU, DU #2 không có hình trên Note 9. Chưa thử TV Samsung thật và Windows.
-- Nhánh TV còn nhúng nguồn 0.1.7: cần đồng bộ AVSub, Rổ Phim, MotPhim, Phim4K.
-- Valvrareteam: báo rõ khi chương bị khoá quyền.
