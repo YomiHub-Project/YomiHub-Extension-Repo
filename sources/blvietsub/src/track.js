@@ -122,8 +122,6 @@ function blFromDailymotion(embedUrl, ua) {
     mimeType: mime,
     headers: { 'User-Agent': ua, 'Referer': 'https://www.dailymotion.com/', 'Origin': 'https://www.dailymotion.com' }
   };
-  var ck = /(?:^|[\s,;])(dmvk=[^;,\s]+)/.exec(String((r && r.header && r.header('set-cookie')) || ''));
-  if (ck) tr.headers.Cookie = ck[1];
   return Response.success(tr);
 }
 
