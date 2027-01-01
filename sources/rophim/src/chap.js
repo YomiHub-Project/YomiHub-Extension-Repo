@@ -50,7 +50,7 @@ function rnChap(url) {
   opt.year = PUB.year((/\\?"publish_year\\?":\s*(\d{4})/.exec(html) || [])[1]);
   return PUB.reply(PUB.servers(names, name || ep || 'Full', opt));
 }
-function execute(url) {
+function rpChap(url) {
   if (RP_NET && rnSlug(url)) return rnChap(url);
   url = rpEpisode(url);
   try {
@@ -90,4 +90,21 @@ function execute(url) {
     }
   } catch (e) {}
   return X.servers(url);
+}
+// 0.1.7 (01/01/2027): trang xem nay chuyển sang tên miền khác (rophim.ahphim.com), còn trang phim vẫn ở rophim3.homes. Trình phát web của YomiHub
+// dừng khi trang đổi tên miền giữa chừng, nên đưa thẳng địa chỉ cuối. Chỉ đưa ra khi ứng dụng xin (địa chỉ có "#web").
+// Ứng dụng không cho biết địa chỉ sau khi chuyển hướng, nên thử thẳng tên miền trang xem; không còn phim ở đó thì giữ địa chỉ cũ.
+var RP_WATCH = 'https://rophim.ahphim.com';
+function rpWeb(url) {
+  var page = url.replace(/#.*$/, ''), to = page.replace(/^https?:\/\/(?:www\.)?rophim3\.homes/i, RP_WATCH);
+  if (to !== page) try { var r = C.get(to, G.req); if (r.ok && /id="rp(?:EmbedStage|ArtPlayer)"/.test(r.text())) page = to; } catch (e) {}
+  return { title: 'Rổ Phim (web)', data: 'yhweb:' + page };
+}
+function execute(url) {
+  var raw = String(url || ''), web = /#web$/.test(raw), list = [], r;
+  if (!web) return rpChap(raw);
+  raw = raw.replace(/#web$/, '');
+  try { r = rpChap(raw); if (r && r.code === 0 && r.data && r.data.length) list = r.data; } catch (e) {}
+  try { if (!RP_NET) raw = rpEpisode(raw); } catch (e) {}
+  return Response.success(list.concat([rpWeb(raw)]));
 }

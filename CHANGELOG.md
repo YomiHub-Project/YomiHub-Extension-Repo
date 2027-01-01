@@ -9,6 +9,7 @@
 - **AVSub** mở đúng trang phim khi trang dùng tên tiếng Nhật; phim chưa có trong kho công khai vẫn xem được qua trang web.
 - **PhimMoiHD, Phimmoi:** không còn nhảy sang tập sau khi quảng cáo của trang kết thúc.
 - **Bạch Ngọc Sách VIP, Mê Đọc Truyện, Shubenshu** chạy lại theo địa chỉ mới của trang; truyện đã lưu vẫn mở được.
+- **Rổ Phim:** trang xem vừa chuyển sang tên miền khác; máy chủ "(web)" mở lại đúng trang.
 - **WeebCentral** tìm được tên có dấu câu. **NextPhim** nhận thêm phim trước đây báo không có luồng.
 - **YomiHub không còn quên thiết lập của nguồn** ở lần lưu đầu tiên.
 - **Nút WebView mở đúng tên miền mới** của trang.
@@ -18,7 +19,9 @@
 ## Lưu ý
 - **Máy chủ "(web)" chỉ có trong YomiHub** và cần bản 0.7.6 trở lên. Trang web có thể có quảng cáo riêng; tập xem qua trang web không tải xuống được.
 - **Phimmoi, HihiSex:** luồng phim bị trang mã hoá hoặc giấu. HihiSex chỉ xem được qua trang web.
+- **Rổ Phim:** phim chỉ có máy chủ của chính trang không phát được, vì trang đòi tắt chặn quảng cáo. **Anime47** cũng có lớp chặn này.
 - **Mê Đọc Truyện** chỉ mở chương 1 cho khách; từ chương 2 trang đòi đăng nhập (tài khoản miễn phí).
+- **Windows:** đã thử với YomiHub 0.7.6: xem phim, đổi trình phát, tải tập, đọc truyện tranh và truyện chữ.
 - **Samsung TV:** đã kiểm tra 41 nguồn bằng bộ giả lập trên máy tính; chưa thử trên TV thật.
 - **Kiểm thử mạng thật ngày 01/01/2027:** 124/197 nguồn đạt (bản 0.1.6.2: 125). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
 

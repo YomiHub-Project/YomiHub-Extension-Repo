@@ -23,6 +23,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 | Hết quảng cáo thì nhảy sang tập sau | trang xem chạy quảng cáo 36–52 giây trong cùng thẻ video; ứng dụng coi video kết thúc là hết tập | Phimmoi: bỏ `webPlayer`. PhimMoiHD: `webPlayer: "chap"`, mở thẳng trang phát `streamvsmov.com/video/<mã>` mà trang ghi công khai |
 | Link phim lưu từ bản cũ, link tương đối, luồng thiếu tên miền | trang đổi giao diện hoặc tên miền | `runtime/engine.js`, `medoctruyen`, `phimmoi`, `sexviettop`, `motphim` |
 | HihiSex liệt kê luồng không trình phát nào mở được | danh sách trỏ tới ảnh giấu phim trong điểm ảnh; không giải mã | `sources-yomihub/hihisex.js`: chỉ đưa trang web |
+| Rổ Phim: máy chủ web đen trên YomiHub Windows | từ 01/01/2027 `/xem-...` của rophim3.homes chuyển sang `rophim.ahphim.com`, các trang khác vẫn ở rophim3.homes; trình phát web dừng khi trang đổi tên miền, và ứng dụng chỉ trả địa chỉ ban đầu (`res.request.url`) | `sources/rophim/src/chap.js` `rpWeb`: thử thẳng `RP_WATCH`, còn phim thì dùng, không thì giữ địa chỉ cũ; `webPlayer: true`; bản 18 |
 | Báo "thử lại sau ít phút" khi nhà mạng chặn kho phim | `vsmov.com` bị ngắt kết nối theo tên miền, cùng IP với tên khác vẫn vào được | câu báo mới trong `lib/lib_public.js` `PUB.reply`; Anime47 nói rõ cách đăng nhập |
 
 **Trang web làm máy chủ cuối (`webPlayer` trong `plugin.json`)**
@@ -59,7 +60,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 | LNReader 2.1.4, Note 9: kho thử với bản 0.1.7 của MeDocTruyen | danh sách, chi tiết, chương 1, bộ lọc, ô tên miền chạy |
 | vBook 1.1.57, Note 9: cài thẳng `medoctruyen.zip` | danh sách, chi tiết, mục lục 855 chương, chương 1 chạy; chương 2 trang đòi đăng nhập |
 | Aidoku (mô phỏng) | 96/152 (trước đó 97) |
-| Windows | chưa thử: máy đang cài YomiHub 0.7.5, trang web làm máy chủ cần 0.7.6 |
+| Windows 11, YomiHub 0.7.6 giải nén chạy riêng, dữ liệu trống | AVSub: Nia Liston tập 1 (có sẵn → web → có sẵn), Shinja Zero tập 1, Dark Summoner tập 7 (trang web, chờ khoảng 30 giây) đều phát; tải Nia Liston tập 2 xong (276 MB, chưa mở lại khi tắt mạng) |
+| Windows, AnimeHay, Đảo Hải Tặc | cùng một tập có cả Vietsub và Lồng Tiếng, bản Vietsub phát |
+| Windows, TruyenQQ và Truyện Full | danh sách, chi tiết, một chương mỗi nguồn đọc được |
+| Windows, Rổ Phim, Trò Khỉ (Phần 2) | trước khi sửa: màn hình đen. Sau khi sửa: trang xem mở đúng nhưng trang đòi tắt chặn quảng cáo nên không phát; không vượt |
 
 **Bảng từng mục của trang Update (đọc lại 01/01/2027)**
 

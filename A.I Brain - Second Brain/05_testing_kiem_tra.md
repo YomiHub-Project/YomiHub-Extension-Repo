@@ -136,3 +136,8 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Menu của ứng dụng là cửa sổ riêng, tên được dịch theo ngôn ngữ máy ("Cửa sổ bật lên"); chốt kiểm ứng dụng phải tính cả trường hợp này.
 - LNReader chỉ nhận kho có địa chỉ kết thúc bằng `plugins.min.json`. vBook: "Thêm extension" nhận thẳng tệp `.zip` và hiện ở nhóm Debug.
 - Hai mục trang chủ trùng nhau chưa chắc là lỗi tiện ích: XemPhimGi trả cùng một danh sách cho "Phim lẻ" và "Phim bộ".
+- **Thử trên Windows bằng bản chạy riêng (01/01/2027):** bản giải nén dùng chung `Documents\YomiHub` với bản đã cài. Cần chủ dự án đồng ý, rồi: kiểm YomiHub không chạy → ghi danh sách tệp kèm dung lượng, giờ sửa → đổi tên thư mục → thử → đóng → trả tên → so lại từng tệp.
+- **Thư mục trống chưa chắc là dữ liệu trống:** không thấy `Documents\YomiHub`, ứng dụng tự chép từ `Documents\Mangayomi`, kể cả phiên đăng nhập (đã làm mới phiên MyAnimeList thật). Tạo sẵn `YomiHub\databases` rỗng và tệp `migrated_from_mangayomi.txt` trước khi mở.
+- **Quay cửa sổ ứng dụng bằng `PrintWindow` (cờ 2)**, không chụp vùng màn hình: cửa sổ khác nằm đè sẽ lọt vào video. Xem lại từng video trước khi đăng.
+- **Trước khi cài APK thử lên máy của chủ dự án, ghi rõ tên từng gói.** Vòng lặp theo `pm list packages` ngày 01/01/2027 đã cập nhật nhầm 29 tiện ích lên bản chưa phát hành. Nguồn sửa sau đó phải tăng `version`, nếu không máy không nhận bản sửa.
+- Mỗi lần phát hành, mở thật ít nhất một máy chủ "(web)" của nguồn vừa đổi tên miền: `run-tests` không thấy lỗi màn hình đen.

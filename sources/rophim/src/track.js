@@ -59,6 +59,7 @@ function rpStreamc(embedUrl, ua) {
 function execute(data) {
   var raw = String(data || '').trim();
   if (!raw) return Response.error('Không có URL tập phim');
+  if (/^yhweb:/.test(raw)) return Response.success({ type: 'native', data: raw, headers: { 'Referer': BASE_URL + '/' } });
   var pub = PUB.track(raw);
   if (pub) return pub;
   var ua = (typeof UserAgent !== 'undefined' && UserAgent.chrome) ? UserAgent.chrome() : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';

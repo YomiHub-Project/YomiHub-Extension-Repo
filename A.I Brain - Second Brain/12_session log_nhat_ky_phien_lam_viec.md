@@ -228,3 +228,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Note 9: ba phim AVSub phát được, đổi trình phát hai chiều và tự đổi khi hỏng đều chạy.
 - Rà từng mục trang Update: bảng ở `TECHNICAL_UPDATE_NOTES.md`, phần 0.1.7. Thử thêm LNReader, vBook và tải phim xem khi tắt mạng trên Note 9.
 - Việc tiếp theo: thử trên TV Samsung thật, YomiHub 0.7.6 cho Windows và các Issue còn mở.
+- Sáng 01/01: chủ dự án chọn "Phát hành ngay" (TV chỉ thử giả lập) và cho thử Windows. YomiHub 0.7.6 Windows: ba phim AVSub, AnimeHay, TruyenQQ, Truyện Full chạy. Phát hiện và sửa Rổ Phim (trang xem đổi tên miền), nâng lên bản 18.
