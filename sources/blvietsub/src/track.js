@@ -97,6 +97,36 @@ function blFromOkRu(embedUrl, ua) {
   return Response.error('BLVietsub: video trên OK.ru không khả dụng hoặc cần đăng nhập.');
 }
 
+function blFromDailymotion(embedUrl, ua) {
+  var idM = /[?&]video=([a-z0-9]+)/i.exec(embedUrl) || /(?:dailymotion\.com\/(?:embed\/)?video\/|dai\.ly\/)([a-z0-9]+)/i.exec(embedUrl);
+  if (!idM || !idM[1]) return Response.error('BLVietsub: không tìm thấy mã video Dailymotion.');
+  var r = fetch('https://www.dailymotion.com/player/metadata/video/' + idM[1], {
+    headers: { 'User-Agent': ua, 'Accept': 'application/json', 'Referer': 'https://www.dailymotion.com/' }
+  });
+  var m = (r && r.json()) || {};
+  if (m.error) return Response.error('BLVietsub Dailymotion: ' + (m.error.title || 'Video không khả dụng'));
+  var q = m.qualities || {}, src = '', mime = 'application/x-mpegURL';
+  var auto = q.auto || [];
+  for (var i = 0; i < auto.length && !src; i++) if (auto[i] && auto[i].url) src = auto[i].url;
+  if (!src) {
+    for (var k in q) {
+      var arr = q[k] || [];
+      for (var j = 0; j < arr.length && !src; j++) if (arr[j] && arr[j].url) { src = arr[j].url; mime = arr[j].type || mime; }
+    }
+  }
+  if (!src) return Response.error('BLVietsub: Dailymotion không trả luồng phát khả dụng.');
+  var tr = {
+    type: 'native',
+    data: src,
+    host: 'https://www.dailymotion.com',
+    mimeType: mime,
+    headers: { 'User-Agent': ua, 'Referer': 'https://www.dailymotion.com/', 'Origin': 'https://www.dailymotion.com' }
+  };
+  var ck = /(?:^|[\s,;])(dmvk=[^;,\s]+)/.exec(String((r && r.header && r.header('set-cookie')) || ''));
+  if (ck) tr.headers.Cookie = ck[1];
+  return Response.success(tr);
+}
+
 function execute(data) {
   var target = blUnesc(data);
   if (!target) return Response.error('Không có URL tập phim');
@@ -110,6 +140,7 @@ function execute(data) {
     }
     if (/rumble\.com\//i.test(target)) return blFromRumble(target, ua);
     if (/ok\.ru\//i.test(target)) return blFromOkRu(target, ua);
+    if (/dailymotion\.com\/|dai\.ly\//i.test(target)) return blFromDailymotion(target, ua);
     if (/vkvideo\.ru\/|vk\.com\//i.test(target)) {
       return Response.error('BLVietsub: server VK yêu cầu đăng nhập để phát video.');
     }
