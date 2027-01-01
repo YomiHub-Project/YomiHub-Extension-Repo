@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"FikFap (18+)","lang":"all","id":920260008,"baseUrl":"https://fikfap.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/fikfap.png","typeSource":"single","itemType":1,"isNsfw":true,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/fikfap.js"}];
+const mangayomiSources = [{"name":"FikFap (18+)","lang":"all","id":920260008,"baseUrl":"https://fikfap.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/fikfap.png","typeSource":"single","itemType":1,"isNsfw":true,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/fikfap.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -193,6 +193,17 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----
 
 // FikFap (18+). Bundled with YomiHub, đánh dấu NSFW.
@@ -345,10 +356,11 @@ class DefaultExtension extends MProvider {
       genre: (p.hashtags || []).map((h) => h.label || h).slice(0, 20),
       status: 1,
       link: `${yhBase(this)}/post/${o.id}`,
-      episodes: [{ name: "Xem video", url: "" + o.id }],
+      episodes: [{ name: "Xem video", url: yhPage(`${yhBase(this)}/post/${o.id}`, "" + o.id) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     // 0.1.8: a list item link ({"id":…}) works too (Short Video feed)
     url = this.postId(url);
     const p = await this.getJsonAny(`/posts/${url}`);

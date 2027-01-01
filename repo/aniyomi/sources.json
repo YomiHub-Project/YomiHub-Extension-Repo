@@ -153,7 +153,7 @@
   "sourceId": 541065870,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirianimehay",
-  "version": "14.4008"
+  "version": "14.4009"
  },
  {
   "id": "animevnnet",
@@ -189,7 +189,7 @@
   "sourceId": 513314104,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriavsubanimevietsub",
-  "version": "14.4023"
+  "version": "14.4024"
  },
  {
   "id": "banlong",
@@ -237,7 +237,7 @@
   "sourceId": 490751682,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriblvietsub",
-  "version": "14.4017"
+  "version": "14.4018"
  },
  {
   "id": "boylovebattu",
@@ -549,7 +549,7 @@
   "sourceId": 598979130,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriguphim",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "hacamchicac",
@@ -597,7 +597,7 @@
   "sourceId": 272962811,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihaychill",
-  "version": "14.4015"
+  "version": "14.4016"
  },
  {
   "id": "hentaivietsubcom",
@@ -657,7 +657,7 @@
   "sourceId": 1937000442,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihihiphim",
-  "version": "14.4018"
+  "version": "14.4019"
  },
  {
   "id": "hongqua",
@@ -681,7 +681,7 @@
   "sourceId": 814750280,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirihotphim",
-  "version": "14.4018"
+  "version": "14.4019"
  },
  {
   "id": "html5qqcom",
@@ -1269,7 +1269,7 @@
   "sourceId": 1557924559,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiringuonc",
-  "version": "14.4020"
+  "version": "14.4021"
  },
  {
   "id": "novelfullnet",
@@ -1321,15 +1321,15 @@
  },
  {
   "id": "phim4k",
-  "name": "Phim4K (Ngừng hoạt động)",
+  "name": "Phim4K",
   "lang": "vi",
-  "baseUrl": "https://phim4k.xyz",
+  "baseUrl": "https://phim4k.vip",
   "type": "video",
   "nsfw": false,
   "sourceId": 1390062832,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kiriphim4k",
-  "version": "14.4013"
+  "version": "14.4014"
  },
  {
   "id": "phimmoi",
@@ -1521,7 +1521,7 @@
   "sourceId": 583423809,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirirophim",
-  "version": "14.4018"
+  "version": "14.4019"
  },
  {
   "id": "sayhentai",
@@ -2061,7 +2061,7 @@
   "sourceId": 280368932,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.novelextension.vi.kirivalvrareteam",
-  "version": "1.4.4021"
+  "version": "1.4.4022"
  },
  {
   "id": "vfilm",

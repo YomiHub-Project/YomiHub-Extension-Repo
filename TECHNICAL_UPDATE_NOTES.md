@@ -6,6 +6,38 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.7.1 (01/01/2027, Claude + Antigravity)
+
+**Nguồn việc:** chủ dự án yêu cầu rà các trang bằng Claude in Chrome, nhận đủ máy chủ của nguồn Phim, xét DU / DU #2 / HDX(ADS) của AVSub, phát thử bốn phim bằng trang web trong trình phát và kiểm nút WebView của từng tập có trỏ đúng trang.
+
+**Phân công:** Antigravity (`/swarm`, nhánh `agent/antigravity-0.1.7.1`) sửa Phim4K, HotPhim, BLVietsub, HayChill, GuPhim, Valvrareteam và xét 26 nguồn truyện. GitHub Copilot hết hạn mức tháng, phần của Copilot chuyển cho Antigravity. Claude làm AVSub, Rổ Phim, NguonC, nguồn YomiHub, engine, rà lại và thử trên máy.
+
+| Lỗi | Nguyên nhân | Sửa ở |
+|---|---|---|
+| WebView của AVSub ra trang 404 | slug của kho phim công khai không có trên AnimeVietsub | `avsubanimevietsub/src/web.js` tìm trang thật, `detail.js`, `toc.js` trả thêm `web` |
+| Seitokai Tập 12 mở trang tìm kiếm | tập lấy từ NguonC mang mã phim khác, không có trang đã nhớ | `web.js` `sameFilm` chép trang đã nhớ sang mã phim kia |
+| AVSub mở nhầm trang khi trang chưa có tập | kho công khai liệt kê nhiều tập hơn trang | `chap.js` báo "AnimeVietsub mới có đến tập N" |
+| Rổ Phim: Tập 2 phát Tập 1 | trang xem trả HTTP 200 nhưng là tập đầu khi địa chỉ có mã máy chủ `-0-` | `rophim/src/config.js`, `chap.js`: so số tập của trang trước khi lấy luồng |
+| Phụ đề BiliBili lỗi chữ | chữ UTF-8 bị đọc như Latin-1 | `runtime/vbook.js` `utf8Again` |
+| NguonC qua trang web luôn mở tập đầu | trang không có địa chỉ riêng cho từng tập | `nguonc/src/chap.js`: bỏ máy chủ web với phim nhiều tập |
+| Phim4K không mở được | đổi tên miền | `phim4k/src/config.js`, `chap.js` |
+
+**Kiểm WebView của tập đầu, giữa, cuối**
+
+| Nguồn | Kết quả |
+|---|---|
+| AVSub (Seitokai, Shinja, Nia, Dark Summoner) | đúng, thử trong YomiHub trên Note 9 |
+| Rổ Phim, AnimeHay, HiHiPhim, BLVietsub, HHPanda, LuPhim, PhimTV, MotPhim, WatchHentai, Phimmoi | đúng |
+| HentaiVietsub, SexVietTop, HayChill | đúng; chỉ thử phim một tập |
+| NextPhim | trang chỉ có một địa chỉ cho cả phim |
+| GuPhim, PhimMoiHD, Xôi Lạc | chưa kiểm được: mạng đang dùng không vào được trang |
+
+**Kết quả:** 94 bài thử đơn vị đạt; dựng 197/197 nguồn, 197/197 APK; mạng thật 126/197 (0.1.7: 124). Rổ Phim và NguonC không đạt vì nhà mạng chặn `vsmov.com`.
+
+**Giới hạn:** DU, DU #2, HDX là nút của trang; muốn thành mục riêng trong danh sách máy chủ phải sửa YomiHub. DU và DU #2 nhảy giây, không có hình trên Note 9 cả khi mở WebView thường, nhưng chạy trong Chrome máy tính; chưa rõ nguyên nhân. Chưa thử trên TV Samsung thật.
+
+---
+
 ## Sau 0.1.7 (01/01/2027, Claude) — rà lại các trang bằng Claude in Chrome
 
 **Sheet:** đọc lại, vẫn 250 địa chỉ, không có địa chỉ mới. Gọi thử cả 250: 18 địa chỉ chuyển hướng, nguồn tương ứng đều đang đạt.

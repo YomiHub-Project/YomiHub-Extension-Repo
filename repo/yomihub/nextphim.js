@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"NextPhim","lang":"vi","id":920260020,"baseUrl":"https://nextphim.net","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/nextphim.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/nextphim.js"}];
+const mangayomiSources = [{"name":"NextPhim","lang":"vi","id":920260020,"baseUrl":"https://nextphim.net","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/nextphim.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/nextphim.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -193,6 +193,17 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----
 
 // NextPhim (nextphim.net) – phim chiếu rạp: thông tin, review, trailer. Bundled with YomiHub.
@@ -257,10 +268,11 @@ class DefaultExtension extends MProvider {
       genre: [...new Set(genres)],
       status: 1,
       link: this.base() + path,
-      episodes: [{ name: trailer ? "Trailer & phim" : "Xem", url: slug + "|" + trailer }],
+      episodes: [{ name: trailer ? "Trailer & phim" : "Xem", url: yhPage(this.base() + path, slug + "|" + trailer) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const [slug, yt] = ("" + url).split("|");
     const videos = [];
     try { for (const v of await yhKKVideos(this.client, slug, "Full", this.base() + "/")) videos.push(v); } catch (e) {}

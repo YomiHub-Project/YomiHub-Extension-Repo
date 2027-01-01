@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"FapReel (18+)","lang":"all","id":920260016,"baseUrl":"https://fapreel.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/fapreel.png","typeSource":"single","itemType":1,"isNsfw":true,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/fapreel.js"}];
+const mangayomiSources = [{"name":"FapReel (18+)","lang":"all","id":920260016,"baseUrl":"https://fapreel.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/fapreel.png","typeSource":"single","itemType":1,"isNsfw":true,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/fapreel.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -193,6 +193,17 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----
 
 // FapReel (18+) – "porn reels" dọc. YomiHub 0.2.0, có Short Video.
@@ -259,15 +270,17 @@ class DefaultExtension extends MProvider {
   }
   data(url) { try { return JSON.parse(url); } catch (e) { return { v: url }; } }
   async getDetail(url) {
+    url = yhOwn(url);
     const d = this.data(url);
     return {
       name: d.n || "FapReel", imageUrl: d.i || "", author: d.w || "",
       description: (d.n || "") + (d.t && d.t.length ? "\n" + d.t.join(" · ") : ""),
-      genre: d.t || [], status: 1, link: d.url || this.base(),
-      episodes: [{ name: "Xem reel", url: url }],
+      genre: d.t || [], status: 1, link: d.id ? yhPage(this.base() + "/", url) : d.url || this.base(),
+      episodes: [{ name: "Xem reel", url: yhPage(this.base() + "/", url) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const d = this.data(url);
     const v = d.v || "";
     if (!v) return [];

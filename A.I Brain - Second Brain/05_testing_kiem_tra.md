@@ -155,3 +155,7 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
   - Ví dụ: AVSub 0.1.7 phát được phim nhưng WebView ra 404.
 - Bài thử tự động: `test/avsub-page.test.mjs`, dữ liệu `test/fixtures/avsub-pages.json`.
 - Không chạy hai lượt `npm run build` cùng lúc: cả hai ghi vào `repo/`.
+- Trong trình phát YomiHub, quả cầu bấm lần một đổi sang máy chủ "(web)", bấm lần hai hiện trang gốc. Trên AnimeVietsub, tập đang xem có màu đỏ.
+- DU và DU #2 nhảy giây, không có hình trên Note 9; chọn HDX(ADS) một lần trên trang rồi mới thử.
+- Trang Rổ Phim bị quảng cáo che; kiểm đúng tập bằng cách so cảnh giữa luồng trực tiếp và máy chủ web.
+- Nguồn đạt ở lần trước mà lần này 404 thì chạy lại riêng nguồn đó trước khi sửa (HiHiPhim 01/01/2027: chạy lại đạt).

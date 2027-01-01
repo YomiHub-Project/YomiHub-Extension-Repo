@@ -187,3 +187,10 @@
 - Aniyomi khớp tập theo địa chỉ: không được đổi địa chỉ, chỉ nhớ trang ở khoá `web:` cho nút WebView.
 - AVSub: `web.js` tìm trang bằng WebView ẩn một lần cho mỗi phim, nhớ số tập và trang tập; trang không trả lời thì 30 phút sau mới hỏi lại.
 - Trang AVSub tự nhớ máy chủ (DU, DU #2, HDX) mà người xem bấm. Tiện ích chỉ đưa được địa chỉ trang, nên muốn có mục riêng cho từng máy chủ phải sửa YomiHub.
+- **HTTP 200 không chứng minh đúng tập.** Rổ Phim trả tập đầu cho địa chỉ sai mà vẫn 200. Phải so số tập ghi trên trang với tập đang mở rồi mới lấy luồng.
+- Hai kho phim có thể đặt hai mã cho cùng một phim: tìm được trang thật thì chép sang cả mã kia (`sameFilm`).
+- Kho công khai có thể liệt kê nhiều tập hơn trang. Trang chưa có tập thì báo rõ đến tập mấy, không mở tập khác.
+- Trang không có địa chỉ riêng cho từng tập (NguonC, NextPhim) thì không đưa trang web làm máy chủ của phim nhiều tập.
+- Node bị 403 không có nghĩa là ứng dụng cũng lỗi: trang AVSub chỉ tìm được bằng WebView của ứng dụng, nên phải kết luận trên máy thật.
+- Chữ "Ä‘", "áº" trong phụ đề là UTF-8 bị đọc như Latin-1; `utf8Again` trong `runtime/vbook.js` đổi lại.
+- Phiên bản nguồn YomiHub nằm ở `sources-yomihub/meta.json`; không tăng thì máy đã cài không nhận bản sửa.

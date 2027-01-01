@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"YouTube (NewPipe · Pure Tuber)","lang":"all","id":920260006,"baseUrl":"https://www.youtube.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/youtube.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/youtube.js"}];
+const mangayomiSources = [{"name":"YouTube (NewPipe · Pure Tuber)","lang":"all","id":920260006,"baseUrl":"https://www.youtube.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/youtube.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/youtube.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -192,6 +192,17 @@ function yhInnerM3u8(u) {
   const m = ("" + (u || "")).match(/[?&](?:url|link|src|file)=([^&]+\.m3u8[^&]*)/i);
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+}
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
 }
 // ---- end helpers ----
 
@@ -395,6 +406,9 @@ class DefaultExtension extends MProvider {
     return last || {};
   }
   async getDetail(url) {
+    // 0.1.7.1: the app saves the page address as the link; read the kind and id back from it
+    const pg = /[?&]v=([\w-]{6,})/.exec(url), pl = /[?&]list=([\w-]+)/.exec(url), cn = /\/channel\/([\w-]+)/.exec(url);
+    if (/^https?:|^\//.test(url)) url = pg ? "v:" + pg[1] : pl ? "p:" + pl[1] : cn ? "c:" + cn[1] : url;
     const [kind, id] = [url.slice(0, 1), url.slice(2)];
     if (kind === "v") {
       const p = await this.player(id);
@@ -408,7 +422,7 @@ class DefaultExtension extends MProvider {
         genre: (vd.keywords || []).slice(0, 12),
         status: 1,
         link: `https://www.youtube.com/watch?v=${id}`,
-        episodes: [{ name: vd.title || "Video", url: id, dateUpload: mf.publishDate ? "" + Date.parse(mf.publishDate) : null }],
+        episodes: [{ name: vd.title || "Video", url: yhPage("https://www.youtube.com/watch?v=" + id, id), dateUpload: mf.publishDate ? "" + Date.parse(mf.publishDate) : null }],
       };
     }
     let data, name = "", img = "", desc = "", link = "";
@@ -442,11 +456,12 @@ class DefaultExtension extends MProvider {
       } catch (e) {}
     }
     if (!img && all.length) img = all[0].imageUrl;
-    const episodes = all.map((v) => ({ name: v.name, url: v.link.slice(2), thumbnailUrl: v.imageUrl }));
+    const episodes = all.map((v) => ({ name: v.name, url: yhPage("https://www.youtube.com/watch?v=" + v.link.slice(2), v.link.slice(2)), thumbnailUrl: v.imageUrl }));
     if (kind === "p" && !id.startsWith("RD")) episodes.reverse();
     return { name, imageUrl: img, description: desc, author: kind === "c" ? name : "", status: 0, link, episodes };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const id = url.replace(/^v:/, "");
     const p = await this.player(id);
     const ps = p.playabilityStatus || {};

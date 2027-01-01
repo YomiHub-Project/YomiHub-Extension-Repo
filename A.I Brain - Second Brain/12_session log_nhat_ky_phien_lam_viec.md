@@ -230,3 +230,10 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Việc tiếp theo: thử trên TV Samsung thật, YomiHub 0.7.6 cho Windows và các Issue còn mở.
 - Sáng 01/01: chủ dự án chọn "Phát hành ngay" (TV chỉ thử giả lập) và cho thử Windows. YomiHub 0.7.6 Windows: ba phim AVSub, AnimeHay, TruyenQQ, Truyện Full chạy. Phát hiện và sửa Rổ Phim (trang xem đổi tên miền), nâng lên bản 18.
 - Phát hành v0.1.7 lúc 08:02 ngày 01/01/2027: 11 tệp, 155,5 MB, tải lại khớp SHA-256 cả 11; 148 tệp lấy mẫu trên main khớp. Ảnh, video điện thoại ở kho riêng tư `extension-repo/0.1.7/` (356 tệp, khớp mã băm). Còn lại cho bản sau: thử trên TV Samsung thật; nhánh TV của YomiHub còn nhúng Rổ Phim bản 17.
+
+## 01/01/2027 — bản 0.1.7.1 (Claude, Antigravity)
+- Yêu cầu: rà các trang bằng Claude in Chrome, nhận đủ máy chủ của nguồn Phim, xét DU / DU #2 / HDX(ADS) của AVSub, phát thử bốn phim bằng trang web và kiểm nút WebView của từng tập.
+- Antigravity sửa 6 nguồn và xét 26 nguồn truyện; Copilot hết hạn mức tháng. Chi tiết và bảng kiểm WebView: `TECHNICAL_UPDATE_NOTES.md`, phần 0.1.7.1.
+- Mạng thật 126/197, 94 bài thử đơn vị đạt, 197/197 APK.
+- Note 9 (YomiHub 0.7.6): bốn phim AVSub đúng trang ở tập đầu, giữa, cuối; Rổ Phim, AnimeHay, HiHiPhim phát được.
+- Việc tiếp theo: mục máy chủ DU, DU #2, HDX riêng trong YomiHub; DU và DU #2 không có hình trên Note 9; thử TV Samsung thật; đồng bộ AVSub, Rổ Phim, MotPhim sang nhánh TV.

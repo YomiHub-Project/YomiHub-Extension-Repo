@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"HiHiPhim","lang":"vi","id":920260028,"baseUrl":"https://hihiphim.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/hihiphim.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/hihiphim.js"}];
+const mangayomiSources = [{"name":"HiHiPhim","lang":"vi","id":920260028,"baseUrl":"https://hihiphim.com","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/hihiphim.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/hihiphim.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -193,6 +193,17 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----
 
 // HiHiPhim (hihiphim.com) – phim bộ, phim lẻ, anime Vietsub. Bundled with YomiHub.
@@ -285,7 +296,7 @@ class DefaultExtension extends MProvider {
     const multiSeason = Object.keys(seasons).length > 1;
     const episodes = eps.map((e) => ({
       name: (multiSeason ? "Phần " + (e.season_number || 1) + " – " : "") + (/^\d+$/.test("" + e.name) ? "Tập " + e.name : e.name) + (e.server ? " · " + e.server : ""),
-      url: [m.id, e.id, e.name, slug].join("|"),
+      url: yhPage(this.base() + "/xem-phim/" + slug + "." + e.id, [m.id, e.id, e.name, slug].join("|")),
       scanlator: e.server || "",
     })).reverse();
     const names = (a) => (a || []).map((x) => x.name).filter(Boolean);
@@ -312,6 +323,7 @@ class DefaultExtension extends MProvider {
     return "";
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const [movieId, epId, epName, slug] = ("" + url).split("|");
     const videos = [];
     const ref = { "User-Agent": YH_UA, "Referer": "https://api.hihiphim.com/" };

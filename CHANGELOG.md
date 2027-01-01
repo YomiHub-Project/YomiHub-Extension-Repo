@@ -1,3 +1,27 @@
+# YomiHub Extension Repo — v0.1.7.1 (01/01/2027)
+
+## Điểm mới
+- **Nút WebView mở đúng trang:** từ trang phim ra đúng phim, từ trình phát ra đúng tập. Áp dụng cho AVSub, AnimeHay, HiHiPhim, Valvrareteam và các nguồn riêng của YomiHub như FapReel, YouTube, VTVgo.
+- **AVSub báo rõ khi trang chưa có tập**, ví dụ "AnimeVietsub mới có đến tập 7", thay vì mở nhầm trang.
+- **Nhận thêm máy chủ của mỗi tập:** HotPhim, HayChill, BLVietsub, Phim4K.
+
+## Sửa lỗi
+- **Rổ Phim** phát đúng tập. Bản trước, hai máy chủ đầu của mọi tập đều phát Tập 1.
+- **Phụ đề tiếng Việt của BiliBili** không còn bị lỗi chữ.
+- **Phim4K** chạy lại ở địa chỉ mới của trang. **MotPhim** chuyển sang `motchill.one`.
+- **GuPhim** hết lặp số tập; **NguonC** không mở nhầm tập đầu khi xem qua trang web.
+
+## Lưu ý
+- **AVSub, máy chủ DU, DU #2, HDX(ADS):** mở phim bằng "AnimeVietsub (web)", bấm nút quả cầu để hiện trang, rồi chọn máy chủ trên trang. Trang nhớ lựa chọn cho các tập sau. Muốn có ba mục riêng trong danh sách máy chủ thì phải cập nhật ứng dụng YomiHub.
+- **DU và DU #2** nhảy giây mà không có hình trên một số điện thoại Android (đã gặp trên Galaxy Note 9); hãy chọn HDX(ADS).
+- **Máy chủ "(web)" chỉ có trong YomiHub** 0.7.6 trở lên. Trang web có thể có quảng cáo riêng.
+- **Rổ Phim, NguonC:** một phần phim dùng kho `vsmov.com`, có nhà mạng chặn. Cần bật VPN để xem các phim này.
+- **SayHentai, CBHentai, Hako, Sonako** có trang xác minh Cloudflare: mở nguồn bằng WebView, tự xác minh rồi tải lại. **Anime47** cần đăng nhập.
+- **Samsung TV:** chưa thử trên TV thật.
+- **Kiểm thử mạng thật ngày 01/01/2027:** 126/197 nguồn đạt (bản 0.1.7: 124). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
+
+---
+
 # YomiHub Extension Repo — v0.1.7 (01/01/2027)
 
 ## Điểm mới

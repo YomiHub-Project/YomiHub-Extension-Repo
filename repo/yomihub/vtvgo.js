@@ -1,4 +1,4 @@
-const mangayomiSources = [{"name":"VTVgo – Truyền hình","lang":"vi","id":920260005,"baseUrl":"https://vtvgo.vn","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/vtvgo.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.10","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/vtvgo.js"}];
+const mangayomiSources = [{"name":"VTVgo – Truyền hình","lang":"vi","id":920260005,"baseUrl":"https://vtvgo.vn","apiUrl":"","iconUrl":"https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/vtvgo.png","typeSource":"single","itemType":1,"isNsfw":false,"version":"0.7.11","dateFormat":"","dateFormatLocale":"","pkgPath":"repo/yomihub/vtvgo.js"}];
 // ---- YomiHub shared helpers (prepended to every bundled extension) ----
 const YH_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 function yhPref(key, def) {
@@ -193,6 +193,17 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----
 
 // VTVgo (vtvgo.vn) – truyền hình trực tiếp miễn phí của Đài THVN. Bundled with YomiHub.
@@ -246,7 +257,7 @@ class DefaultExtension extends MProvider {
     return { list, hasNextPage: false };
   }
   async getDetail(url) {
-    const id = url.replace("channel:", "");
+    const id = url.replace(/^channel:|^.*\/channel\//, "").replace(/[/?#].*$/, "");
     let ch = null, catName = "";
     for (const cat of await this.catalogs()) {
       for (const c of cat.channels || []) if (("" + c.id) === id) { ch = c; catName = cat.name; }
@@ -260,10 +271,11 @@ class DefaultExtension extends MProvider {
       genre: [catName || "Truyền hình"],
       status: 0,
       link: `${yhBase(this)}/channel/${id}`,
-      episodes: [{ name: "Trực tiếp", url: "live:" + id }],
+      episodes: [{ name: "Trực tiếp", url: yhPage(`${yhBase(this)}/channel/${id}`, "live:" + id) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const id = url.replace("live:", "");
     const res = await this.client.post(`${this.api()}/live-channel/v21.0/playback/source`, this.getHeaders(), { channelId: id, platform: "web" });
     const d = JSON.parse(res.body);
