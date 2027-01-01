@@ -37,6 +37,7 @@ function execute(url) {
         name: novel.title || "",
         cover: novel.illustration || "",
         host: BASE_URL,
+        web: BASE_URL + "/truyen/x-" + shortId(novelId),
         author: novel.author || "",
         description: stripHtml(novel.description || ""),
         detail: detailTxt,

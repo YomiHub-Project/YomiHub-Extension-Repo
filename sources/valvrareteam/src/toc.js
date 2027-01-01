@@ -19,6 +19,7 @@ function execute(url) {
             chapters.push({
                 name: chap.title || ("Chương " + chap.order),
                 url: makeChapUrl(novelId, chap._id),
+                web: BASE_URL + "/truyen/x-" + shortId(novelId) + "/chuong/" + shortId(chap._id),
                 host: BASE_URL
             });
         }
