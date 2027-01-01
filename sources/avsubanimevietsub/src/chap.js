@@ -25,8 +25,13 @@ function lookUp(names) {
 }
 // tập của phim NguonC hoặc kho JSON → đúng phim, đúng tập trên trang; không chắc chắn thì trang tìm kiếm
 function embedOf(id, names, no) {
-  var w = sitePages(id, names, no);
-  return w.film && w.map[no] ? embed(w.film + w.map[no]) : lookUp(w.names);
+  var w = sitePages(id, names, no), last = 0;
+  if (w.film && w.map[no]) return embed(w.film + w.map[no]);
+  // 0.1.7.1: đã biết đúng phim mà trang chưa ra tập này (danh mục công khai ghi đủ 12 tập, trang mới có 7): trang tìm kiếm không có gì để phát,
+  // màn hình xem sẽ quay mãi → không đưa ra, báo rõ tập mới nhất của trang
+  if (w.film) for (var k in w.map) last = Math.max(last, +k || 0);
+  if (last && +no > last) { G.upto = last; return []; }
+  return lookUp(w.names);
 }
 function filmOf(slug) { return apiData('movie/' + slug).movie; }
 function execute(url) {
@@ -43,6 +48,7 @@ function execute(url) {
     if (site.length) PUB.until = Date.now() + 15000;
     var got = PUB.servers([f.name, f.origin_name], tap ? decodeURIComponent(tap[1]) : 'Full', o);
     if (site.length) return Response.success(got.concat(site));
+    if (!got.length && G.upto) return Response.error('AVSub: AnimeVietsub mới có đến tập ' + G.upto + ', chưa có tập này. Các kho phim công khai cũng chưa có luồng. Hãy thử lại sau khi trang ra tập mới.');
     if (got.length || PUB.down) return PUB.reply(got);
     return Response.error('AVSub: tập này chưa có luồng phát được trong ứng dụng. Hãy quay lại trang phim, bấm nút WebView để xem trên trang AnimeVietsub, hoặc thử lại sau vài ngày.');
   }

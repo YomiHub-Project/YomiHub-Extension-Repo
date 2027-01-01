@@ -588,12 +588,12 @@
   "type": "movie",
   "name": "Phim4K",
   "urls": [
-   "https://phim4k.xyz/"
+   "https://phim4k.vip/"
   ],
   "lang": "Tiếng Việt",
   "nsfw": false,
   "short": false,
-  "host": "phim4k.xyz",
+  "host": "phim4k.vip",
   "ref": null,
   "id": "phim4k",
   "lang_code": "vi"

@@ -5,6 +5,7 @@ load('lib_public.js');
 function execute(data) {
     if (!data) return Response.error("Link trống");
 
+    if (/^yhweb:/.test(data)) return Response.success({ type: 'native', data: data, headers: { 'Referer': BASE_URL + '/' } });
     var pub = PUB.track(data);
     if (pub) return pub;
 

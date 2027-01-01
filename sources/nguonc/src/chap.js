@@ -27,5 +27,10 @@ function execute(url) {
     var opt = PUB.span(names);
     opt.year = PUB.year(movie.year) || year;
     opt.anime = anime;
-    return PUB.reply(PUB.servers([movie.name, movie.original_name || movie.origin_name], m[2] ? decodeURIComponent(m[2]) : 'Full', opt));
+    var out = PUB.servers([movie.name, movie.original_name || movie.origin_name], m[2] ? decodeURIComponent(m[2]) : 'Full', opt);
+    // 0.1.7.1: trang NguonC chỉ có một địa chỉ cho cả phim và luôn mở tập đầu ("?tap=" không có tác dụng), nên trang xem chỉ được làm máy chủ
+    // dự phòng cho phim một tập; phim nhiều tập mà đưa trang này ra là phát nhầm tập.
+    var one = names.filter(function (x, at) { return names.indexOf(x) === at; }).length === 1;
+    if (one && /#web$/.test(url)) return Response.success(out.concat([{ title: 'NguonC (web)', data: 'yhweb:https://phim.nguonc.com/phim/' + m[1] }]));
+    return PUB.reply(out);
 }
