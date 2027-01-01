@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Phim4K",
     "author": "Kiritokmn",
-    "version": 13,
-    "source": "https://phim4k.xyz",
+    "version": 14,
+    "source": "https://phim4k.vip",
     "description": "Phim4K — YomiHub Extension Repo",
     "locale": "vi",
-    "regexp": "phim4k\\.xyz",
+    "regexp": "phim4k\\.(?:xyz|vip)",
     "type": "video",
     "nsfw": false
   },
@@ -22,16 +22,19 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://phim4k.xyz",
+      "default": "https://phim4k.vip",
       "values": [
-        "https://phim4k.xyz"
+        "https://phim4k.vip"
       ],
       "mode": "input",
-      "format": "text"
+      "format": "text",
+      "moved": {
+        "https://phim4k.xyz": "https://phim4k.vip"
+      }
     },
     "DOMAIN_CUSTOM": {
       "title": "Tên miền tuỳ chỉnh",
-      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phim4k.xyz) khi trang đổi tên miền",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://phim4k.vip) khi trang đổi tên miền",
       "default": "",
       "mode": "input",
       "format": "text"
