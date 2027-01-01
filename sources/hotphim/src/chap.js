@@ -27,8 +27,14 @@ function execute(url) {
     var film = u.replace(/\/(?:tap-)?[\w-]+\/?$/, '/'), m = /\/(?:tap-)?([\w-]+)\/?$/.exec(u);
     if (film.replace(/^https?:\/\/[^\/]+\/?/, '').length < 2) { film = u; m = null; }
     var doc = film === u ? Html.parse(html, u) : C.html(film, G.req);
-    var h = doc.select('h1'), names = [], all = [], i;
-    for (i = 0; i < h.size() && i < 3; i++) names.push(String(h.get(i).text() || '').replace(/\s+/g, ' ').replace(/\s+-\s+Hot Phim\s*$/i, '').replace(/^Phim\s+/, '').replace(/\s*(?:Vietsub|Thuyết Minh)?\s*\[[^\]]*\]\s*$/i, '').trim());
+    var h = doc.select('h1, h2'), names = [], all = [], i;
+    for (i = 0; i < h.size() && names.length < 4; i++) {
+      var ht = String(h.get(i).text() || '').replace(/\s+/g, ' ').replace(/\s+-\s+Hot Phim\s*$/i, '').replace(/^Phim\s+/, '').replace(/\s*(?:Vietsub|Thuyết Minh)?\s*\[[^\]]*\]\s*$/i, '').trim();
+      if (!ht || /^(?:giới thiệu|nội dung|điểm đặc sắc|vì sao|thông tin|bình luận|phim liên quan|danh sách tập)/i.test(ht) || ht.length > 100) continue;
+      // h2 chỉ nhận khi là tên của chính phim này (nằm trong h1), không lấy tên phim khác trên trang
+      if (i && names.length && !names.some(function (n) { return n.indexOf(ht) >= 0; }) && !/^h1$/i.test(h.get(i).tagName ? h.get(i).tagName() : '')) continue;
+      if (names.indexOf(ht) < 0) names.push(ht);
+    }
     // "Trục Ngọc Pursuit Of Jade" cạnh "Trục Ngọc": phần còn lại là tên gốc
     if (names[1] && names[0] && names[0].indexOf(names[1] + ' ') === 0) names[0] = names[0].slice(names[1].length + 1);
     var els = doc.select(G.ch_list);

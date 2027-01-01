@@ -60,8 +60,29 @@ function execute(url) {
   opt.year = year;
   if (/\/phim-hoat-hinh|anime/i.test(u) || /hoạt hình|anime/i.test(desc)) opt.anime = true;
 
-  // 0.1.6: luồng của trang đứng trước, thêm cùng tập ở các kho phim công khai
-  if (direct) return Response.success(PUB.add([{ title: 'HayChill (HLS)', data: direct }], names, epLabel, epNames, opt));
+  // 0.1.7: với phim lẻ (/phim-le/), trang tách các máy chủ thành các thẻ ?video_index=N — gom thêm luồng trực tiếp (.m3u8/.mp4) từ các thẻ cùng phim
+  var own = [], seenUrl = {};
+  if (direct) { own.push({ title: 'HayChill (HLS)', data: direct }); seenUrl[direct] = 1; }
+  if (/\/phim-le\//i.test(u) && epItems.size() > 1) {
+    var tried = 0;
+    for (var sIdx = 0; sIdx < epItems.size() && tried < 4; sIdx++) {
+      var sEl = epItems.get(sIdx);
+      var sHref = C.fix(String(sEl.attr('href') || '').trim());
+      if (!sHref || sHref === u || sHref.indexOf('video_index=') < 0) continue;
+      tried++;
+      try {
+        var sr = C.get(sHref, G.req);
+        var sHtml = sr && sr.ok ? String(sr.text() || '') : '';
+        var sDir = hcDirectStream(sHtml);
+        if (sDir && !seenUrl[sDir]) {
+          seenUrl[sDir] = 1;
+          var sLbl = String(sEl.text() || '').replace(/\s+/g, ' ').trim();
+          own.push({ title: 'HayChill' + (sLbl ? ' (' + sLbl + ')' : '') + ' (HLS)', data: sDir });
+        }
+      } catch (e2) {}
+    }
+  }
+  if (own.length) return Response.success(PUB.add(own, names, epLabel, epNames, opt));
   if (hasStreamc) {
     var pubServers = PUB.servers(names, epLabel, opt);
     if (pubServers && pubServers.length) return Response.success(pubServers);

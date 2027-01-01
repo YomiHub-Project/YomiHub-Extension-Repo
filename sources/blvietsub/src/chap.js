@@ -51,11 +51,17 @@ function execute(url) {
       }
       var targets = epSlug ? all.filter(function (x) { return x.slug === epSlug; }) : all;
       if (targets.length) {
-        // ưu tiên server Phụ đề #1 / ssplay lên đầu để phát mặc định ổn định nhất
+        // ưu tiên server mở phát được (Phụ đề #1, OK, RU, DL) lên trước server bảo vệ/cần đăng nhập (HX, VK, VN)
+        var blRank = function (s) {
+          if (/phụ đề\s*#?1/i.test(s)) return 0;
+          if (/#ok\b|ok\.?ru/i.test(s)) return 1;
+          if (/#ru\b|rumble/i.test(s)) return 2;
+          if (/#dl\b|dailymotion/i.test(s)) return 3;
+          if (/#hx\b|#vk\b|#vn\b/i.test(s)) return 9;
+          return 5;
+        };
         targets.sort(function (a, b) {
-          var pa = /phụ đề\s*#?1/i.test(a.server) ? 0 : 1;
-          var pb = /phụ đề\s*#?1/i.test(b.server) ? 0 : 1;
-          return pa - pb;
+          return blRank(a.server) - blRank(b.server);
         });
         for (var i = 0; i < targets.length; i++) {
           var t = targets[i];
