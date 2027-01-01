@@ -2,6 +2,7 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 load('lib_public.js');
+load('web.js');
 
 function unwrapDirectStream(u) {
   u = String(u || '').trim();
@@ -56,11 +57,19 @@ function ncMore(m, out) {
   for (i = 0; i < lost.length; i++) out.push({ name: 'Tập ' + (lost[i].n < 10 ? '0' : '') + lost[i].n, url: ncEpUrl(f.slug, lost[i].name) });
   return out;
 }
+// 0.1.7.1: nút WebView của từng tập mở đúng trang tập trên AnimeVietsub
+function withWeb(out, id, names) {
+  var nos = {}, n = 0, w;
+  out.forEach(function (c) { var v = PUB.ep(c.name.replace(/^\[[^\]]*\]\s*/, '')); if (!nos[v]) { nos[v] = 1; n++; } });
+  w = sitePages(id, names, undefined, n);
+  out.forEach(function (c) { c.web = epWeb(w, c.name); });
+  return out;
+}
 function ncToc(slug) {
   var f = ncFilm(slug), out = [];
   if (!f) return Response.error('KẾT NỐI: danh sách tập công khai (NguonC) không trả lời. Thử lại sau ít phút.');
   for (var i = 0; i < f.eps.length; i++) out.push({ name: /^\d/.test(f.eps[i]) ? 'Tập ' + f.eps[i] : f.eps[i], url: ncEpUrl(slug, f.eps[i]) });
-  return out.length ? Response.success(out) : Response.error('AVSub: phim này chưa có tập nào.');
+  return out.length ? Response.success(withWeb(out, slug, [f.name, f.origin_name])) : Response.error('AVSub: phim này chưa có tập nào.');
 }
 function execute(url) {
   if (ncSlug(url)) return ncToc(ncSlug(url));
@@ -78,5 +87,5 @@ function execute(url) {
   }
   PUB.recent('avs_recent', slug);
   out = ncMore(m, out);
-  return out.length ? Response.success(out) : Response.error('AVSub: phim này chưa có tập nào.');
+  return out.length ? Response.success(withWeb(out, slug, [m.name, m.origin_name])) : Response.error('AVSub: phim này chưa có tập nào.');
 }

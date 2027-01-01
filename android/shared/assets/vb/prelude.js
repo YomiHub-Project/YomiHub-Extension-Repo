@@ -1058,7 +1058,7 @@ var VBookEngine = (function () {
         return {
             name: str(d.name).trim(), cover: abs(d.host || this.base + '/', d.cover), author: str(d.author).trim(),
             description: stripHtml(str(d.description)), detail: stripHtml(str(d.detail)), ongoing: d.ongoing !== false && d.ongoing !== 'false',
-            genres: uniq(genres.map(function (s) { return String(s).trim(); })), url: this.canon(str(d.link) || url), format: str(d.format),
+            genres: uniq(genres.map(function (s) { return String(s).trim(); })), url: this.canon(str(d.link) || url), format: str(d.format), web: str(d.web),
         };
     };
     VBookEngine.prototype.chapters = function (url) {
@@ -1077,7 +1077,7 @@ var VBookEngine = (function () {
         }
         else if (this.has('toc'))
             list = (this.run('toc', url)).data || [];
-        return list.filter(function (c) { return c && c.url && c.type !== 'section'; }).map(function (c, i) { return ({ name: str(c.name).trim() || ('#' + (i + 1)), url: _this.canon(abs(c.host || _this.base + '/', c.url)), pay: !!(c.pay || c.lock) }); });
+        return list.filter(function (c) { return c && c.url && c.type !== 'section'; }).map(function (c, i) { return ({ name: str(c.name).trim() || ('#' + (i + 1)), url: _this.canon(abs(c.host || _this.base + '/', c.url)), pay: !!(c.pay || c.lock), web: str(c.web) }); });
     };
     VBookEngine.prototype.pages = function (url) {
         var _this = this;

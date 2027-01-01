@@ -86,11 +86,18 @@ class DefaultExtension extends MProvider {
     }
     return out;
   }
+  // 0.1.7.1: YomiHub's WebView button opens the saved address of the film or episode. Where that address is a stream or a directory entry, the
+  // site's own page is saved instead, with the source's address kept behind "#yh=". Only YomiHub: it matches saved films and episodes by name
+  // when an address changes, so the watch history stays. Addresses saved by older versions still work.
+  __inYomi() { return typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function'; }
+  __paged(url, page) { return page && page !== url && /^https?:/i.test(page) && this.__inYomi() ? page.replace(/#.*$/, '') + '#yh=' + encodeURIComponent(url) : url; }
+  __own(url) { const m = /#yh=([^#]+)/.exec(String(url || '')); if (!m) return url; try { return decodeURIComponent(m[1]); } catch (e) { return url; } }
   async getDetail(url) {
+    url = this.__own(url);
     const e = this.__eng();
     const d = await e.detail(url);
-    const ch = (await e.chapters(url)).map(c => ({ name: c.name, url: c.url })).reverse();
-    const out = { name: d.name, imageUrl: d.cover, description: d.description, author: d.author, status: d.ongoing ? 0 : 1, genre: d.genres, link: d.url || url };
+    const ch = (await e.chapters(url)).map(c => ({ name: c.name, url: this.__paged(c.url, c.web) })).reverse();
+    const out = { name: d.name, imageUrl: d.cover, description: d.description, author: d.author, status: d.ongoing ? 0 : 1, genre: d.genres, link: this.__paged(d.url || url, d.web) };
     if (__VB.META.itemType === 1) out.episodes = ch; else out.chapters = ch;
     return out;
   }
@@ -126,6 +133,7 @@ class DefaultExtension extends MProvider {
     // and domain switches; nothing has to be added to the stream URL.
     // 0.1.6.2: YomiHub 0.5+ opens "yhweb:" addresses (the site's own player page) on its watch screen.
     // Mangayomi cannot, and is the one that offers createHlsProxyUrl.
+    url = this.__own(url);
     const web = !!__VB.META.webPlayer && typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function';
     const list = await this.__eng().videos(web ? url + '#web' : url);
     // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file

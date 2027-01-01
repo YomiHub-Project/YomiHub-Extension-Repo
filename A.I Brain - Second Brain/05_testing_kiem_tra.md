@@ -141,3 +141,12 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - **Quay cửa sổ ứng dụng bằng `PrintWindow` (cờ 2)**, không chụp vùng màn hình: cửa sổ khác nằm đè sẽ lọt vào video. Xem lại từng video trước khi đăng.
 - **Trước khi cài APK thử lên máy của chủ dự án, ghi rõ tên từng gói.** Vòng lặp theo `pm list packages` ngày 01/01/2027 đã cập nhật nhầm 29 tiện ích lên bản chưa phát hành. Nguồn sửa sau đó phải tăng `version`, nếu không máy không nhận bản sửa.
 - Mỗi lần phát hành, mở thật ít nhất một máy chủ "(web)" của nguồn vừa đổi tên miền: `run-tests` không thấy lỗi màn hình đen.
+
+## Bổ sung 0.1.7.1 (01/01/2027)
+- Mỗi bản phải kiểm WebView của từng tập với bốn phim sau (trang trên animevietsub.zone, số tập ngày 01/01/2027):
+  - Shinja Zero: `/phim/shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku-a6137/` (12)
+  - Nia Liston: `/phim/kyouran-reijou-nia-liston-byoujaku-reijou-ni-tensei-shita-kamigoroshi-no-bujin-no-karei-naru-musouroku-a6122/` (12, trang xếp tập 10 đứng đầu)
+  - Dark Summoner: `/phim/dark-summoner-to-dekiteiru-a6142/` (7)
+  - Seitokai ni mo Ana wa Aru!: `/phim/seitokai-ni-mo-ana-wa-aru-a6109/` (12)
+- Bài thử tự động: `test/avsub-page.test.mjs`, dữ liệu `test/fixtures/avsub-pages.json`.
+- Không chạy hai lượt `npm run build` cùng lúc: cả hai ghi vào `repo/`.

@@ -34,7 +34,7 @@ function execute(url) {
     if (!ep || !ep.link) continue;
     var srv = String(ep.server || '').trim(), name = String(ep.name || ('Tập ' + (i + 1))).trim();
     var key = (srv + '|' + (ep.slug || name)).toLowerCase(), link = unwrapDirectStream(ep.link);
-    if (at[key] === undefined) { at[key] = out.length; out.push({ name: (srv ? '[' + srv + '] ' : '') + name, url: link }); }
+    if (at[key] === undefined) { at[key] = out.length; out.push({ name: (srv ? '[' + srv + '] ' : '') + name, url: link, web: BASE_URL + '/phim/' + m.slug + (ep.slug ? '/' + ep.slug : '') }); } // web: trang tập cho nút WebView
     else if (isDirectStream(link) && !isDirectStream(out[at[key]].url)) out[at[key]].url = link;
   }
   if (m.slug) PUB.recent('ahay_recent', m.slug);

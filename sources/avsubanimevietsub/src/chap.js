@@ -2,6 +2,7 @@ load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
 load('lib_public.js');
+load('web.js');
 
 // Trang phát: tập của trang → /ajax/player. Chỉ dùng khi trả thẳng tệp .m3u8/.mp4; trang nhúng thì không can thiệp.
 function direct(hash, id) {
@@ -19,48 +20,13 @@ function embed(path) { return [{ title: 'AnimeVietsub (web)', data: 'yhweb:' + B
 // 0.1.7: chưa biết đúng trang tập (trang đòi trình duyệt xác minh, hoặc có nhiều phim trùng tên) → mở trang tìm kiếm của AnimeVietsub với tên
 // phim, để người xem tự xác minh và chọn tập ngay trong màn hình xem, thay vì chỉ báo lỗi. Không gửi thêm yêu cầu nào.
 function lookUp(names) {
-  var q = String(names[0] || names[1] || '').replace(/[^0-9A-Za-zÀ-ỹ]+/g, ' ').trim().split(' ').slice(0, 6).join('+');
-  return q ? [{ title: 'AnimeVietsub – tìm phim (web)', data: 'yhweb:' + BASE_URL + '/tim-kiem/' + encodeURIComponent(q).replace(/%2B/g, '+') + '/' }] : [];
-}
-// trang của đúng phim này theo một tên; '' khi không có hoặc không chắc chắn
-function filmPage(k, name) {
-  var q = PUB.query(name).replace(/[^0-9A-Za-z\u00c0-\u1ef9]+/g, ' ').trim().split(' ').slice(0, 6).join('+');
-  if (q.length < 3) return '';
-  var l = siteItems(siteDoc('/tim-kiem/' + encodeURIComponent(q).replace(/%2B/g, '+') + '/')).filter(function (x) { return isSite(x.link); });
-  function hit(cut) { return l.filter(function (x) { return PUB.same(k, { name: cut ? x.name.split(/\s*:\s/)[0] : x.name, origin_name: '' }, '') === k.season; }); }
-  // "Kyouran Reijou Nia Liston: Byoujaku Reijou ni…": trang ghi cả phụ đề, chỉ nhận khi không có phim nào trùng cả tên
-  var all = hit(0), one = all.length ? all : hit(1);
-  return one.length === 1 ? pathOf(one[0].link).replace(/\/$/, '') : '';
+  var u = searchPage(names);
+  return u ? [{ title: 'AnimeVietsub – tìm phim (web)', data: 'yhweb:' + u }] : [];
 }
 // tập của phim NguonC hoặc kho JSON → đúng phim, đúng tập trên trang; không chắc chắn thì trang tìm kiếm
 function embedOf(id, names, no) {
-  try {
-    var k = PUB.keys(names), film = '', map = {}, i, j;
-    // 0.1.7: nhớ cả trang của từng tập, nên chỉ tập đầu tiên của phim phải hỏi trang
-    try { var saved = String(localStorage.getItem('avs_web_' + id) || '').split('\n'); film = saved[0]; for (i = 1; i < saved.length; i++) { var kv = saved[i].split(' '); map[kv[0]] = map[kv[0]] || kv[1]; } } catch (e) {}
-    if (film && map[no]) return embed(film + map[no]);
-    // 0.1.7: kho JSON ghi tên Việt và tên Anh, trang ghi tên Nhật (romaji): lấy tên Nhật ở AniList. Kho JSON hỏi tên Nhật trước, NguonC
-    // (đã có tên Nhật) chỉ hỏi khi không thấy.
-    for (i = 0; i < 2 && !film; i++) {
-      var ask = k.ask.slice(0, 2);
-      if (G.web > 1 ? !i : i) {
-        ask = PUB.aliases(k, 0).names.filter(function (x) { return !k.map[PUB.norm(x)] && PUB.norm(x).length > 2 && /^[\x20-\x7e\u00c0-\u1ef9]+$/.test(x); }).slice(0, 2);
-        for (j = 0; j < ask.length; j++) { k.map[PUB.norm(ask[j])] = 1; PUB.learn(k, ask[j], PUB.norm(ask[j])); }
-        if (ask.length) names = ask;
-      }
-      for (j = 0; j < ask.length && !film; j++) film = filmPage(k, ask[j]);
-    }
-    if (!film) return lookUp(names);
-    var els = siteDoc(film + '/xem-phim.html').select('a[data-hash]'), keep = [film], hit = '';
-    for (j = 0; j < els.size(); j++) {
-      var n = PUB.ep(els.get(j).text()), at = pathOf(els.get(j).attr('href'));
-      if (n === no && !hit) hit = at;
-      if (at.indexOf(film) === 0 && keep.length < 400) keep.push(n + ' ' + at.slice(film.length));
-    }
-    try { localStorage.setItem('avs_web_' + id, keep.join('\n')); } catch (e) {}
-    if (hit) return embed(hit);
-  } catch (e) {}
-  return lookUp(names);
+  var w = sitePages(id, names, no);
+  return w.film && w.map[no] ? embed(w.film + w.map[no]) : lookUp(w.names);
 }
 function filmOf(slug) { return apiData('movie/' + slug).movie; }
 function execute(url) {

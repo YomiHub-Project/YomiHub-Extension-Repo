@@ -659,7 +659,7 @@ export class VBookEngine {
     return {
       name: str(d.name).trim(), cover: abs(d.host || this.base + '/', d.cover), author: str(d.author).trim(),
       description: stripHtml(str(d.description)), detail: stripHtml(str(d.detail)), ongoing: d.ongoing !== false && d.ongoing !== 'false',
-      genres: uniq(genres.map(s => String(s).trim())), url: this.canon(str(d.link) || url), format: str(d.format), // d.link: the title's new page when the site changed its URLs
+      genres: uniq(genres.map(s => String(s).trim())), url: this.canon(str(d.link) || url), format: str(d.format), web: str(d.web), // 0.1.7.1 web: the title's page on the site, for the app's WebView button; d.link: the title's new page when the site changed its URLs
     };
   }
   async chapters(url) {
@@ -674,7 +674,7 @@ export class VBookEngine {
         for (const r of part) list = list.concat(r.data || []);
       }
     } else if (this.has('toc')) list = (await this.run('toc', url)).data || [];
-    return list.filter(c => c && c.url && c.type !== 'section').map((c, i) => ({ name: str(c.name).trim() || ('#' + (i + 1)), url: this.canon(abs(c.host || this.base + '/', c.url)), pay: !!(c.pay || c.lock) }));
+    return list.filter(c => c && c.url && c.type !== 'section').map((c, i) => ({ name: str(c.name).trim() || ('#' + (i + 1)), url: this.canon(abs(c.host || this.base + '/', c.url)), pay: !!(c.pay || c.lock), web: str(c.web) }));
   }
   async pages(url) {
     url = this.entry(url);

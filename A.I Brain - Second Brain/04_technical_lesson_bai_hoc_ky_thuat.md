@@ -178,3 +178,12 @@
 - Bị Cloudflare chặn thì dừng ngay, không hỏi tên miền phụ: Ln.Hako từng tốn 23 giây rồi báo "0 mục", sửa xong báo đúng sau 0,4 giây.
 - Nhà mạng chặn theo tên miền (SNI): `vsmov.com` không vào được trong khi cùng IP với tên khác vẫn vào được. Đây là lỗi mạng, không phải nguồn hỏng.
 - **Trang xem tự chuyển sang tên miền khác thì trình phát web bị đen** (Rổ Phim). Trong ứng dụng, `res.request.url` luôn là địa chỉ ban đầu, không phải địa chỉ cuối như trong Node; phải ghi thẳng tên miền mới vào nguồn và kiểm trang còn khung phim trước khi dùng.
+
+## Địa chỉ cho nút WebView (0.1.7.1, 01/01/2027)
+- YomiHub mở WebView bằng `baseUrl` + đường dẫn của link phim hoặc tập. Aniyomi mở `getAnimeUrl` / `getEpisodeUrl`.
+- AVSub mở trang 404 vì slug của kho JSON và NguonC không có trên animevietsub.zone; địa chỉ tập lại là luồng `.m3u8` hoặc trang NguonC. Cùng lỗi: AnimeHay, HiHiPhim (tập), FapReel.
+- Quy tắc: WebView phải mở trang thật của đúng phim, đúng tập. Chưa chắc thì mở trang tìm kiếm, không mở nhầm phim. Biết phim mà trang chưa có tập thì mở trang xem của phim.
+- Cách làm: `detail.js` / `toc.js` trả thêm `web`. Bản YomiHub lưu `trang thật#yh=địa chỉ cũ`, khi gọi nguồn thì lấy lại địa chỉ cũ. YomiHub khớp phim theo tên và nguồn, khớp tập theo tên tập nên giữ được tiến độ xem.
+- Aniyomi khớp tập theo địa chỉ: không được đổi địa chỉ, chỉ nhớ trang ở khoá `web:` cho nút WebView.
+- AVSub: `web.js` tìm trang bằng WebView ẩn một lần cho mỗi phim, nhớ số tập và trang tập; trang không trả lời thì 30 phút sau mới hỏi lại.
+- Trang AVSub tự nhớ máy chủ (DU, DU #2, HDX) mà người xem bấm. Tiện ích chỉ đưa được địa chỉ trang, nên muốn có mục riêng cho từng máy chủ phải sửa YomiHub.
