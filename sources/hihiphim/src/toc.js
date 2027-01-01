@@ -17,7 +17,7 @@ function execute(url) {
     if (order.length > 1) out.push({ name: s, type: 'section' });
     groups[s].sort(function (a, b) { return num(a) - num(b); }).forEach(function (e) {
       var n = String(e.name || '');
-      out.push({ name: (/^\d+(\.\d+)?$/.test(n) ? 'Tập ' + n : n || 'Xem phim') + (order.length > 1 ? ' · ' + s : ''), url: 'https://api.hihiphim.com/embed/' + e.id, host: BASE_URL, web: page.replace('/phim/', '/xem-phim/') });
+      out.push({ name: (/^\d+(\.\d+)?$/.test(n) ? 'Tập ' + n : n || 'Xem phim') + (order.length > 1 ? ' · ' + s : ''), url: 'https://api.hihiphim.com/embed/' + e.id, host: BASE_URL, web: page.replace('/phim/', '/xem-phim/').replace(/[\/?#]*$/, '') + '.' + e.id });
     });
   });
   return Response.success(out);

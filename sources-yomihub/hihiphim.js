@@ -88,7 +88,7 @@ class DefaultExtension extends MProvider {
     const multiSeason = Object.keys(seasons).length > 1;
     const episodes = eps.map((e) => ({
       name: (multiSeason ? "Phần " + (e.season_number || 1) + " – " : "") + (/^\d+$/.test("" + e.name) ? "Tập " + e.name : e.name) + (e.server ? " · " + e.server : ""),
-      url: [m.id, e.id, e.name, slug].join("|"),
+      url: yhPage(this.base() + "/xem-phim/" + slug + "." + e.id, [m.id, e.id, e.name, slug].join("|")),
       scanlator: e.server || "",
     })).reverse();
     const names = (a) => (a || []).map((x) => x.name).filter(Boolean);
@@ -115,6 +115,7 @@ class DefaultExtension extends MProvider {
     return "";
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const [movieId, epId, epName, slug] = ("" + url).split("|");
     const videos = [];
     const ref = { "User-Agent": YH_UA, "Referer": "https://api.hihiphim.com/" };

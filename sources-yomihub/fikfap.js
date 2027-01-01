@@ -148,10 +148,11 @@ class DefaultExtension extends MProvider {
       genre: (p.hashtags || []).map((h) => h.label || h).slice(0, 20),
       status: 1,
       link: `${yhBase(this)}/post/${o.id}`,
-      episodes: [{ name: "Xem video", url: "" + o.id }],
+      episodes: [{ name: "Xem video", url: yhPage(`${yhBase(this)}/post/${o.id}`, "" + o.id) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     // 0.1.8: a list item link ({"id":…}) works too (Short Video feed)
     url = this.postId(url);
     const p = await this.getJsonAny(`/posts/${url}`);

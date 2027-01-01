@@ -87,3 +87,15 @@ for (const link of [N + '/xem-phim/duo?ep=tap-2', B + '/xem-duo-3-tap-2.html?ser
   assert.equal(context.asked, 'Duo/The Duo Tập 2 2024', link);
 }
 console.log('RoPhim old links: OK');
+
+// 0.1.7.1: trang mới mở Tập 1 khi địa chỉ có số máy chủ; phải đổi sang địa chỉ đúng tập, không được phát nhầm.
+{
+  const old = context.fetch, page = n => `<h1>Xem phim Khỉ (Phần 2) Tập ${n}</h1><div id="rpArtPlayer" data-server="V" data-m3u8="https://cdn.example/${n}.m3u8"></div>`;
+  let right = true, dom = context.DOMAIN; context.DOMAIN = B;
+  context.fetch = url => { const m = /\/xem-khi-phan-2(-\d+)?-tap-(\d+)/.exec(url), body = m ? page(m[1] || !right ? 1 : m[2]) : ''; return { ok: !!body, status: body ? 200 : 404, html: () => parseHtml(body, url), text: () => body }; };
+  assert.equal(run('chap', B + '/xem-khi-phan-2-0-tap-5.html').data[0].data, B + '/xem-khi-phan-2-tap-5.html');
+  assert.equal(run('chap', B + '/xem-khi-phan-2-0-tap-1.html').data[0].data, B + '/xem-khi-phan-2-0-tap-1.html');
+  assert.equal(run('chap', B + '/xem-khi-phan-2-tap-7.html').data[0].data, B + '/xem-khi-phan-2-tap-7.html');
+  right = false; assert.throws(() => run('chap', B + '/xem-khi-phan-2-0-tap-5.html'), /nhầm tập/);
+  context.fetch = old; context.DOMAIN = dom;
+}

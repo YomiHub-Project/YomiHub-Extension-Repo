@@ -87,10 +87,27 @@ function rpButtons(page) {
       var name = String(els.get(j).text() || '').replace(/^[^0-9A-Za-zÀ-ỹ]+/, '').trim(), no = rpEpNo(name) || (/full/i.test(name) ? 'full' : '');
       if (!no || seen[no]) continue;
       seen[no] = 1;
-      out.push({ name: name, url: BASE_URL + '/xem-' + slug + '-' + i + '-tap-' + no + '.html', host: BASE_URL });
+      out.push({ name: name, url: BASE_URL + '/xem-' + slug + '-' + i + '-tap-' + no + '.html', host: BASE_URL, web: BASE_URL + '/xem-' + slug + '-tap-' + no + '.html' });
     }
   }
   return out;
+}
+// 0.1.7.1 (01/01/2027): trang nay dùng /xem-<slug>-tap-<n>.html. Địa chỉ có số máy chủ (-0-tap-5) vẫn trả 200 nhưng luôn mở Tập 1.
+// Tập đã lưu giữ địa chỉ cũ để không mất tiến độ xem; khi mở thì so số tập trên trang, lệch thì mở địa chỉ mới.
+var RP_OPEN = {};
+function rpShown(doc) {
+  var h = doc.select('h1').first(), all = String(h ? h.text() : '').match(/tập\s*\d+/gi);
+  return all ? rpEpNo(all[all.length - 1]) : '';
+}
+function rpOpen(url) {
+  if (RP_OPEN[url]) return RP_OPEN[url];
+  var want = rpEpNo((/-tap-[^\/?#.]+/i.exec(url) || [''])[0]), doc = C.html(url, G.req), no = rpShown(doc), page = url;
+  if (want && no && no !== want) {
+    page = url.replace(/-\d+(-tap-[^\/?#]*\.html).*$/i, '$1');
+    if (page !== url) { doc = C.html(page, G.req); no = rpShown(doc); }
+    if (no !== want) throw new Error('RoPhim mở nhầm tập ' + (no || '?') + ' thay cho tập ' + want);
+  }
+  return (RP_OPEN[url] = { url: page, doc: doc });
 }
 // Link tập hiện nay của một tập lưu theo kiểu cũ: dò theo số tập trong trang phim. Phim lẻ: tập duy nhất.
 function rpEpisode(url) {

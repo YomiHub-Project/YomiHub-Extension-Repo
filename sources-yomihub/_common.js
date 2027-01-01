@@ -192,4 +192,15 @@ function yhInnerM3u8(u) {
   if (!m) return "";
   try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
+// 0.1.7.1: the WebView button opens baseUrl + the saved address, so YomiHub gets the real page with the source's own
+// address after "#yh="; yhOwn() reads that address back. Other apps keep the old address.
+function yhPage(page, own) {
+  const yomi = typeof createHlsProxyUrl !== "function" && typeof evaluateJavascriptViaWebview === "function";
+  return yomi && own !== page ? page.replace(/#.*$/, "") + "#yh=" + encodeURIComponent(own) : own;
+}
+function yhOwn(url) {
+  const m = /#yh=([^#]+)/.exec("" + (url || ""));
+  if (!m) return url;
+  try { return decodeURIComponent(m[1]); } catch (e) { return url; }
+}
 // ---- end helpers ----

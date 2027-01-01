@@ -62,15 +62,17 @@ class DefaultExtension extends MProvider {
   }
   data(url) { try { return JSON.parse(url); } catch (e) { return { v: url }; } }
   async getDetail(url) {
+    url = yhOwn(url);
     const d = this.data(url);
     return {
       name: d.n || "FapReel", imageUrl: d.i || "", author: d.w || "",
       description: (d.n || "") + (d.t && d.t.length ? "\n" + d.t.join(" · ") : ""),
-      genre: d.t || [], status: 1, link: d.url || this.base(),
-      episodes: [{ name: "Xem reel", url: url }],
+      genre: d.t || [], status: 1, link: d.id ? yhPage(this.base() + "/", url) : d.url || this.base(),
+      episodes: [{ name: "Xem reel", url: yhPage(this.base() + "/", url) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const d = this.data(url);
     const v = d.v || "";
     if (!v) return [];

@@ -11,6 +11,13 @@ function b64encodeBytes(bytes) {
   let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
   return b64(s);
 }
+// 0.1.7.1: Mangayomi and YomiHub read an answer without a charset as Latin-1, so UTF-8 text arrives broken ("Ä\x90Æ°á»£c", BiliBili subtitles).
+// Read it again only when the whole text is valid UTF-8 kept in single bytes.
+function utf8Again(t) {
+  if (typeof t !== 'string' || !/[\x80-\xff]/.test(t) || /[^\x00-\xff]/.test(t)) return t;
+  if (/[\x80-\xff]/.test(t.replace(/[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3}/g, ''))) return t;
+  try { return decodeURIComponent(t.replace(/[%\x80-\xff]/g, c => '%' + c.charCodeAt(0).toString(16))); } catch (e) { return t; }
+}
 function utf8Bytes(str) { return typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(str) : Uint8Array.from(unescape(encodeURIComponent(str)), c => c.charCodeAt(0)); }
 
 function gbkDecode(t) {
@@ -41,7 +48,8 @@ class VResponse {
     if (charset && this._raw.bytes && typeof TextDecoder !== 'undefined') {
       try { return new TextDecoder(String(charset).toLowerCase()).decode(this._raw.bytes); } catch (e) { /* fall through */ }
     }
-    const t = this._raw.text == null ? '' : String(this._raw.text);
+    let t = this._raw.text == null ? '' : String(this._raw.text);
+    if (!this._raw.bytes) t = utf8Again(t);
     if (!charset) charset = (String(this.header('content-type') || '').match(/charset=([\w-]+)/i) || [])[1];
     // Hosts without byte access (Mangayomi/Dart) decode unknown charsets as Latin-1: recover GBK from it.
     if (charset && /^(gbk|gb2312|gb18030)$/i.test(String(charset)) && typeof __GBK_TABLE === 'string' && /[\x80-\xff]/.test(t) && !/[^\x00-\xff]/.test(t)) return gbkDecode(t);

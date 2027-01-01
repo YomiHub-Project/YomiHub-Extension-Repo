@@ -49,7 +49,7 @@ class DefaultExtension extends MProvider {
     return { list, hasNextPage: false };
   }
   async getDetail(url) {
-    const id = url.replace("channel:", "");
+    const id = url.replace(/^channel:|^.*\/channel\//, "").replace(/[/?#].*$/, "");
     let ch = null, catName = "";
     for (const cat of await this.catalogs()) {
       for (const c of cat.channels || []) if (("" + c.id) === id) { ch = c; catName = cat.name; }
@@ -63,10 +63,11 @@ class DefaultExtension extends MProvider {
       genre: [catName || "Truyền hình"],
       status: 0,
       link: `${yhBase(this)}/channel/${id}`,
-      episodes: [{ name: "Trực tiếp", url: "live:" + id }],
+      episodes: [{ name: "Trực tiếp", url: yhPage(`${yhBase(this)}/channel/${id}`, "live:" + id) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const id = url.replace("live:", "");
     const res = await this.client.post(`${this.api()}/live-channel/v21.0/playback/source`, this.getHeaders(), { channelId: id, platform: "web" });
     const d = JSON.parse(res.body);

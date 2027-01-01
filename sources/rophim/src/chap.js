@@ -52,9 +52,10 @@ function rnChap(url) {
 }
 function rpChap(url) {
   if (RP_NET && rnSlug(url)) return rnChap(url);
-  url = rpEpisode(url);
+  var own = rpEpisode(url), at = rpOpen(own); // rpOpen báo lỗi khi trang mở nhầm tập
+  url = at.url;
   try {
-    var doc = C.html(url, G.req);
+    var doc = at.doc;
     var stage = doc.select('#rpArtPlayer').first();
     if (stage) {
       var srv = stage.attr('data-server') || 'Server chính';
@@ -81,12 +82,12 @@ function rpChap(url) {
           }
         } catch (e) {}
       }
-      return rpPublic(url, rpTabs(doc, url, out));
+      return rpPublic(own, rpTabs(doc, url, out));
     }
     var em = doc.select('#rpEmbedStage iframe[src]').first();
     if (em && em.attr('src')) {
       var on = doc.select('a.rp-srv-btn.is-active').first();
-      return rpPublic(url, rpTabs(doc, url, [{ title: (on && on.attr('data-srv-name')) || 'Server Embed', data: C.fix(em.attr('src')) }]));
+      return rpPublic(own, rpTabs(doc, url, [{ title: (on && on.attr('data-srv-name')) || 'Server Embed', data: C.fix(em.attr('src')) }]));
     }
   } catch (e) {}
   return X.servers(url);
@@ -105,6 +106,6 @@ function execute(url) {
   if (!web) return rpChap(raw);
   raw = raw.replace(/#web$/, '');
   try { r = rpChap(raw); if (r && r.code === 0 && r.data && r.data.length) list = r.data; } catch (e) {}
-  try { if (!RP_NET) raw = rpEpisode(raw); } catch (e) {}
+  try { if (!RP_NET) raw = rpOpen(rpEpisode(raw)).url; } catch (e) { if (/nhầm tập|không còn tập/.test(String(e))) return list.length ? Response.success(list) : Response.error(String(e.message || e)); }
   return Response.success(list.concat([rpWeb(raw)]));
 }

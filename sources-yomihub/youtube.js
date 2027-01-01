@@ -198,6 +198,9 @@ class DefaultExtension extends MProvider {
     return last || {};
   }
   async getDetail(url) {
+    // 0.1.7.1: the app saves the page address as the link; read the kind and id back from it
+    const pg = /[?&]v=([\w-]{6,})/.exec(url), pl = /[?&]list=([\w-]+)/.exec(url), cn = /\/channel\/([\w-]+)/.exec(url);
+    if (/^https?:|^\//.test(url)) url = pg ? "v:" + pg[1] : pl ? "p:" + pl[1] : cn ? "c:" + cn[1] : url;
     const [kind, id] = [url.slice(0, 1), url.slice(2)];
     if (kind === "v") {
       const p = await this.player(id);
@@ -211,7 +214,7 @@ class DefaultExtension extends MProvider {
         genre: (vd.keywords || []).slice(0, 12),
         status: 1,
         link: `https://www.youtube.com/watch?v=${id}`,
-        episodes: [{ name: vd.title || "Video", url: id, dateUpload: mf.publishDate ? "" + Date.parse(mf.publishDate) : null }],
+        episodes: [{ name: vd.title || "Video", url: yhPage("https://www.youtube.com/watch?v=" + id, id), dateUpload: mf.publishDate ? "" + Date.parse(mf.publishDate) : null }],
       };
     }
     let data, name = "", img = "", desc = "", link = "";
@@ -245,11 +248,12 @@ class DefaultExtension extends MProvider {
       } catch (e) {}
     }
     if (!img && all.length) img = all[0].imageUrl;
-    const episodes = all.map((v) => ({ name: v.name, url: v.link.slice(2), thumbnailUrl: v.imageUrl }));
+    const episodes = all.map((v) => ({ name: v.name, url: yhPage("https://www.youtube.com/watch?v=" + v.link.slice(2), v.link.slice(2)), thumbnailUrl: v.imageUrl }));
     if (kind === "p" && !id.startsWith("RD")) episodes.reverse();
     return { name, imageUrl: img, description: desc, author: kind === "c" ? name : "", status: 0, link, episodes };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const id = url.replace(/^v:/, "");
     const p = await this.player(id);
     const ps = p.playabilityStatus || {};

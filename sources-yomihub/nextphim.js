@@ -60,10 +60,11 @@ class DefaultExtension extends MProvider {
       genre: [...new Set(genres)],
       status: 1,
       link: this.base() + path,
-      episodes: [{ name: trailer ? "Trailer & phim" : "Xem", url: slug + "|" + trailer }],
+      episodes: [{ name: trailer ? "Trailer & phim" : "Xem", url: yhPage(this.base() + path, slug + "|" + trailer) }],
     };
   }
   async getVideoList(url) {
+    url = yhOwn(url);
     const [slug, yt] = ("" + url).split("|");
     const videos = [];
     try { for (const v of await yhKKVideos(this.client, slug, "Full", this.base() + "/")) videos.push(v); } catch (e) {}
