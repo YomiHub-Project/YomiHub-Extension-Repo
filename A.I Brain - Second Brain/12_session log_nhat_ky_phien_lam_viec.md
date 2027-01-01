@@ -237,3 +237,5 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Mạng thật 126/197, 94 bài thử đơn vị đạt, 197/197 APK.
 - Note 9 (YomiHub 0.7.6): bốn phim AVSub đúng trang ở tập đầu, giữa, cuối; Rổ Phim, AnimeHay, HiHiPhim phát được.
 - Việc tiếp theo: mục máy chủ DU, DU #2, HDX riêng trong YomiHub; DU và DU #2 không có hình trên Note 9; thử TV Samsung thật; đồng bộ AVSub, Rổ Phim, MotPhim sang nhánh TV.
+- Phát hành v0.1.7.1 lúc 12:31 ngày 01/01/2027: 11 tệp, 155,7 MB, tải lại khớp SHA-256 cả 11; 149 tệp lấy mẫu trên main khớp. Giả lập TV 28/41, deep-check 112/125. Ảnh thử Note 9 và kết quả đo ở kho riêng tư `extension-repo/0.1.7.1/`.
+- HihiSex: lần mở đầu hiện ảnh nhiễu, 00:01; bấm quả cầu thì phát và tua được. Phải sửa ở YomiHub.
