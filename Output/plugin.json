@@ -1,7 +1,7 @@
 {
  "metadata": {
   "author": "Kiritokmn",
-  "description": "YomiHub Extension Repo v0.1.7.1"
+  "description": "YomiHub Extension Repo v0.1.7.2"
  },
  "data": [
   {
@@ -188,7 +188,7 @@
    "name": "AVSub – AnimeVietsub",
    "author": "Kiritokmn",
    "path": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/vbook/avsubanimevietsub.zip",
-   "version": 26,
+   "version": 27,
    "source": "https://animevsub.co.uk",
    "icon": "https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/repo/icons/avsubanimevietsub.png",
    "description": "AVSub – AnimeVietsub — YomiHub Extension Repo",

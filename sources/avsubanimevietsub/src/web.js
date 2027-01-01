@@ -28,7 +28,22 @@ function pickFilm(k, l) {
   function hit(cut) { return l.filter(function (x) { return PUB.same(k, { name: cut ? x[0].split(/\s*:\s/)[0] : x[0], origin_name: '' }, '') === k.season; }); }
   // "Kyouran Reijou Nia Liston: Byoujaku Reijou ni…": trang ghi cả phụ đề, chỉ nhận khi không có phim nào trùng cả tên
   var all = hit(0), one = all.length ? all : hit(1);
+  // 0.1.7.2: AniList "Mahou Tsukai", trang "Mahoutsukai": cùng tên, chỉ khác chỗ cách chữ. Mùa vẫn phải đúng
+  if (!one.length) {
+    var tight = {}, key;
+    for (key in k.map) if (key.slice(-1) !== '|' && PUB.base(key).length > 7) tight[PUB.base(key).replace(/ /g, '')] = 1;
+    one = l.filter(function (x) { var y = PUB.norm(x[0]); return tight[PUB.base(y).replace(/ /g, '')] && PUB.season(y) === k.season; });
+  }
   return one.length === 1 ? sitePath(one[0][1]) : '';
+}
+// "Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)": tên trong ngoặc là tên của phim, trang dùng chính tên này
+function bracketNames(names) {
+  var out = [];
+  names.forEach(function (n) {
+    var m = /^\s*\S.*?\(([^()]{8,})\)\s*$/.exec(String(n || '')), x = m ? m[1].trim() : '', y = PUB.norm(x);
+    if (x && y.length > 7 && y.indexOf(' ') > 0 && !/^s\d+\b|\b(?:phan|mua|season|part|tap|movie|ova|live action|ban dien anh|uncensored|khong che)\b/.test(y)) out.push(x);
+  });
+  return out;
 }
 // { film: '/phim/…-a123', map: { số tập: '/tap-01-456.html' }, names }. no = tập đang cần (bỏ trống: cả danh sách, khi mở phim), count = số tập
 // ứng dụng đang có. Nhớ lại nên mỗi phim chỉ hỏi trang một lần, và hỏi lại khi có tập mới. Trang không trả lời thì 30 phút sau mới hỏi lại.
@@ -45,11 +60,12 @@ function sitePages(id, names, no, count) {
   if (r0) out.names = [r0].concat(names); // tên Nhật đã tìm được lần trước, cho trang tìm kiếm
   if (r > now - 1800000 && r <= now) return out;
   try {
-    var k = PUB.keys(names), ask = [];
+    var own = bracketNames(names), k = PUB.keys(names.concat(own)), ask = [];
     if (!out.film) {
       // kho JSON ghi tên Việt và tên Anh, trang ghi tên Nhật (romaji): lấy tên Nhật ở AniList, hỏi tên Nhật trước
       var al = PUB.aliases(k, 0).names.filter(function (x) { return !k.map[PUB.norm(x)] && PUB.norm(x).length > 2 && /^[\x20-\x7e\u00c0-\u1ef9]+$/.test(x); }).slice(0, 2);
       for (j = 0; j < al.length; j++) { k.map[PUB.norm(al[j])] = 1; PUB.learn(k, al[j], PUB.norm(al[j])); }
+      al = own.concat(al);
       ask = al.concat(k.ask.slice(0, 2));
       if (al.length) { out.names = al.slice(0, 1).concat(names); localStorage.setItem(key + '_n', al[0]); }
     }

@@ -6,6 +6,29 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.7.2 (02/01/2027, Claude)
+
+**Nguồn việc:** chủ dự án gửi ảnh phim "Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)" của AVSub, bấm WebView ra sai trang.
+
+| Lỗi | Nguyên nhân | Sửa ở |
+|---|---|---|
+| WebView của AVSub không ra trang phim | AniList ghi "Mahou Tsukai", trang ghi "Mahoutsukai"; so tên có khoảng trắng nên không khớp | `avsubanimevietsub/src/web.js`: `pickFilm` so thêm chuỗi bỏ khoảng trắng, `bracketNames` lấy tên trong ngoặc |
+
+Phiên bản: AVSub 25, bản YomiHub 0.7.12.
+
+**Kiểm tra:** dựng 197/197, kiểm thử đơn vị 98/98, thử trực tiếp 127/197 (GuPhim và HHPanda hỏng giống hệt khi chạy mã 0.1.7.1 vì vsmov.com không trả lời). Khoá ký APK không đổi.
+
+**Thử trong YomiHub (máy ảo Android 14), tiện ích cài với mã nguồn riêng cho bản thử**
+
+| Phim | WebView mở |
+|---|---|
+| Mizu Zokusei no Mahoutsukai, trang phim | `/phim/mizu-zokusei-no-mahoutsukai-a5685/` |
+| Mizu Zokusei no Mahoutsukai, Tập 12 | `tap-12-108879.html`, phát đúng tập 12 |
+| Shinja Zero, trang phim | `…-a6137/`, đúng |
+| Kyouran Reijou Nia Liston, trang phim | `…-a6122/`, đúng |
+| Dark Summoner to Dekiteiru, trang phim | `…-a6142/`, đúng |
+| Seitokai ni mo Ana wa Aru!, trang phim | `…-a6109/`, đúng |
+
 ## 0.1.7.1 (01/01/2027, Claude + Antigravity)
 
 **Nguồn việc:** chủ dự án yêu cầu rà các trang bằng Claude in Chrome, nhận đủ máy chủ của nguồn Phim, xét DU / DU #2 / HDX(ADS) của AVSub, phát thử bốn phim bằng trang web trong trình phát và kiểm nút WebView của từng tập có trỏ đúng trang.

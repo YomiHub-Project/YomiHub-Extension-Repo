@@ -195,3 +195,10 @@
 - Chữ "Ä‘", "áº" trong phụ đề là UTF-8 bị đọc như Latin-1; `utf8Again` trong `runtime/vbook.js` đổi lại.
 - Phiên bản nguồn YomiHub nằm ở `sources-yomihub/meta.json`; không tăng thì máy đã cài không nhận bản sửa.
 - YomiHub tự dò luồng trong trang web và có thể nhận nhầm danh sách ảnh giấu phim (HihiSex) là phim: hiện ảnh nhiễu, 00:01. Tiện ích không tắt được việc dò này; bấm quả cầu để dùng trình phát của trang.
+
+## Khớp tên phim khi chữ viết liền, viết rời (0.1.7.2, 02/01/2027)
+- "Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)": AniList ghi "Mahou Tsukai", trang ghi "Mahoutsukai". `PUB.norm` giữ khoảng trắng nên hai tên không khớp, WebView rơi về trang tìm kiếm; bản cũ hơn nữa mở trang 1 của một trang khác (`animevsub.fm`).
+- Cách sửa: không có phim nào khớp thì so lại với chuỗi bỏ hết khoảng trắng, mùa vẫn phải đúng. Tên trong ngoặc là một tên của phim, được hỏi trước.
+- **Thử tiện ích chưa phát hành trong YomiHub:** kho chính và kho thử có cùng mã nguồn thì ứng dụng cài bản của kho chính, kể cả khi danh sách ghi bản thử. Phải đặt `id` và tên riêng cho bản thử, rồi xem số phiên bản ở dòng "Đã cài đặt" trước khi kết luận.
+- `android/build_apks.ps1` tự tạo khoá ký mới khi thư mục `android/` không có khoá (worktree mới luôn thiếu). Chép khoá sẵn có vào trước, dựng xong so `fingerprint.txt` với bản trong kho.
+- `data/test-results.json` không nằm trong git: worktree mới phải có tệp này rồi mới chạy `gen-readme.mjs`, không thì README mất bảng trạng thái.
