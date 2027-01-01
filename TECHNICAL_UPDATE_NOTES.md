@@ -34,6 +34,12 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 **Kết quả:** 94 bài thử đơn vị đạt; dựng 197/197 nguồn, 197/197 APK; mạng thật 126/197 (0.1.7: 124). Rổ Phim và NguonC không đạt vì nhà mạng chặn `vsmov.com`.
 
+**TV Tizen:** 42/42 tệp `repo/tv` khớp `tvSha256` và đúng ES5. Giả lập trên máy tính: 28/41 nguồn phát được (0.1.7: 28/41). Twitch trả đoạn MP4 hợp lệ bắt đầu bằng hộp `emsg` nên bộ kiểm ghi "not a film". Phim4K chưa có trong ứng dụng TV. Chưa thử trên Windows ở bản này.
+
+**deep-check:** 112/125 (0.1.7: 111/124). Valvrareteam: chương giữa và cuối của truyện thử bị trang khoá quyền ("Đang kiểm tra quyền truy cập"), nguồn chỉ báo "Không tải được nội dung chương"; bản sau nên báo rõ hơn.
+
+**HihiSex trên Note 9:** YomiHub 0.7.6 tự dò luồng trong trang (`YomiWebStreamFinder`), nhận nhầm danh sách ảnh giấu phim là phim và chuyển sang trình phát có sẵn, nên hiện ảnh nhiễu, 00:01. Bấm quả cầu thì trình phát của trang chạy đúng: 02:03:50, tua tới 01:02:05 được, WebView mở đúng trang. Nguồn đã chỉ trả địa chỉ trang, nên phải sửa ở YomiHub: bỏ danh sách có đoạn là tệp ảnh.
+
 **Giới hạn:** DU, DU #2, HDX là nút của trang; muốn thành mục riêng trong danh sách máy chủ phải sửa YomiHub. DU và DU #2 nhảy giây, không có hình trên Note 9 cả khi mở WebView thường, nhưng chạy trong Chrome máy tính; chưa rõ nguyên nhân. Chưa thử trên TV Samsung thật.
 
 ---

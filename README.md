@@ -166,9 +166,10 @@ Xem lịch sử chi tiết tại [CHANGELOG.md](CHANGELOG.md) và ghi chú kỹ 
 - **AVSub, máy chủ DU, DU #2, HDX(ADS):** mở phim bằng "AnimeVietsub (web)", bấm nút quả cầu để hiện trang, rồi chọn máy chủ trên trang. Trang nhớ lựa chọn cho các tập sau. Muốn có ba mục riêng trong danh sách máy chủ thì phải cập nhật ứng dụng YomiHub.
 - **DU và DU #2** nhảy giây mà không có hình trên một số điện thoại Android (đã gặp trên Galaxy Note 9); hãy chọn HDX(ADS).
 - **Máy chủ "(web)" chỉ có trong YomiHub** 0.7.6 trở lên. Trang web có thể có quảng cáo riêng.
+- **HihiSex:** nếu trình phát hiện ảnh nhiễu và thời lượng 00:01, hãy bấm nút quả cầu một lần để chuyển sang trình phát của trang; phim phát và tua được bình thường.
 - **Rổ Phim, NguonC:** một phần phim dùng kho `vsmov.com`, có nhà mạng chặn. Cần bật VPN để xem các phim này.
 - **SayHentai, CBHentai, Hako, Sonako** có trang xác minh Cloudflare: mở nguồn bằng WebView, tự xác minh rồi tải lại. **Anime47** cần đăng nhập.
-- **Samsung TV:** chưa thử trên TV thật.
+- **Samsung TV:** đã kiểm 41 nguồn bằng bộ giả lập trên máy tính, 28 nguồn phát được (bằng bản 0.1.7); chưa thử trên TV thật. **Windows:** chưa thử lại ở bản này.
 - **Kiểm thử mạng thật ngày 01/01/2027:** 126/197 nguồn đạt (bản 0.1.7: 124). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
 
 ### Có từ các bản trước / From earlier releases

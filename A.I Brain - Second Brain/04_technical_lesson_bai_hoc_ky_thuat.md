@@ -194,3 +194,4 @@
 - Node bị 403 không có nghĩa là ứng dụng cũng lỗi: trang AVSub chỉ tìm được bằng WebView của ứng dụng, nên phải kết luận trên máy thật.
 - Chữ "Ä‘", "áº" trong phụ đề là UTF-8 bị đọc như Latin-1; `utf8Again` trong `runtime/vbook.js` đổi lại.
 - Phiên bản nguồn YomiHub nằm ở `sources-yomihub/meta.json`; không tăng thì máy đã cài không nhận bản sửa.
+- YomiHub tự dò luồng trong trang web và có thể nhận nhầm danh sách ảnh giấu phim (HihiSex) là phim: hiện ảnh nhiễu, 00:01. Tiện ích không tắt được việc dò này; bấm quả cầu để dùng trình phát của trang.

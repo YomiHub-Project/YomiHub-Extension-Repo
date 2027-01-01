@@ -49,3 +49,5 @@ Ngày theo giờ Việt Nam. Commit là commit mà nhãn phiên bản trỏ tớ
 | `VB_REV` (`tools/build/build-all.mjs`) | 1 | Khi chỉ đổi phần `lib/` mà vBook dùng |
 
 Ví dụ: AVSub phiên bản 21 có APK `14.4021`.
+
+Bản 0.1.7.1: AVSub 24, AnimeHay 9, HiHiPhim 19, Rổ Phim 19, MotPhim 17, NguonC 21, Phim4K 14, HotPhim 19, BLVietsub 18, HayChill 16, GuPhim 17, Valvrareteam 22; nguồn riêng của YomiHub 0.7.11.

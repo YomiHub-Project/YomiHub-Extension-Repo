@@ -125,3 +125,9 @@
   - vBook 1.1.57 (cài tiện ích), LeechText 2.0.0 crash, IReader bị Play Protect chặn — lỗi phía app, chỉ ghi nhận.
   - Mangayomi/YomiHub chưa có cầu nối HTTP/2 (NguonC có thể vẫn 403 trên hai app này).
 - Tài liệu Claude Project `claude/ban-giao-0.0.5-dang-do.md` đã cũ (0.0.5 đã hoàn tất); dùng tệp này thay thế.
+
+## Bàn giao 0.1.7.1 (01/01/2027)
+- Việc cho YomiHub: bỏ danh sách HLS có đoạn là tệp ảnh khi dò luồng trong trang (HihiSex); thêm mục riêng cho DU, DU #2, HDX(ADS) của AVSub.
+- Chưa rõ nguyên nhân DU, DU #2 không có hình trên Note 9. Chưa thử TV Samsung thật và Windows.
+- Nhánh TV còn nhúng nguồn 0.1.7: cần đồng bộ AVSub, Rổ Phim, MotPhim, Phim4K.
+- Valvrareteam: báo rõ khi chương bị khoá quyền.
