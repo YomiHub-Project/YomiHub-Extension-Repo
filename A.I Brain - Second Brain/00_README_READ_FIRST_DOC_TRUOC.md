@@ -1,6 +1,6 @@
 # A.I Brain – Second Brain (Kiritokmn Extension Repo) — ĐỌC TRƯỚC
 
-**BẮT BUỘC:** mọi phiên làm việc (Claude, Antigravity/Gemini, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 18) **trước khi làm bất kỳ việc gì**: sửa nguồn, dựng, kiểm thử, phát hành hay trả lời về dự án. Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục "Trạng thái hiện tại", mục của bản mới nhất và phần "Việc cần làm ở bản sau").
+**BẮT BUỘC:** mọi phiên làm việc (Claude, Antigravity/Gemini, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 19) **trước khi làm bất kỳ việc gì**: sửa nguồn, dựng, kiểm thử, phát hành hay trả lời về dự án. Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục "Trạng thái hiện tại", mục của bản mới nhất và phần "Việc cần làm ở bản sau").
 Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** bên dưới, có ghi ngày.
 
 ## Thứ tự đọc
@@ -25,6 +25,7 @@ Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** b
 | `16_list_of_application_versions_danh_sách_phiên_bản_ứng_dụng.md` | Phiên bản 9 ứng dụng đã thử, các bản của kho, số phiên bản bên trong | **Mỗi phiên bản** |
 | `17_readme_writing_guide_cach_viet_readme.md` | Cách viết và sinh `README.md` | Khi đổi `gen-readme.mjs` |
 | `18_application_features_tinh_nang_ung_dung.md` | Tính năng và giới hạn của từng ứng dụng | Khi ứng dụng ra bản mới hoặc gặp lỗi mới |
+| `19_google_sheet_requirements_yeu_cau_tu_google_sheet.md` | Yêu cầu của chủ dự án trong bảng tính Project Extension Repo | Khi bảng tính đổi |
 
 ## Ghi nhớ nhanh
 - Nguồn chỉ sửa trong `sources/<id>/` (hoặc `data/specs.manual.json` + `tools/gen/gen_sources.py`). **Không sửa tay `repo/`**: đó là đầu ra của `npm run build`.
@@ -35,5 +36,6 @@ Cuối mỗi phiên phải bổ sung kinh nghiệm mới vào **đúng tệp** b
 - Phát hành công khai (push, GitHub Release) phải được chủ dự án xác nhận rõ trong chat.
 - Trạng thái mới nhất: xem `11_…` mục D.
 - **Luôn kiểm tra kỹ Anime47 và AVSub – AnimeVietsub mỗi bản** (quy tắc 29 trong 07).
+- **Thử tập phim nào thì mở cả WebView của tập đó**, xem đúng phim, đúng tập (quy tắc 32 trong 07, cách làm ở 05).
 
 Lần tạo: 13/11/2026 (bản 0.0.4). Sắp xếp lại theo bộ 00–12: 18/11/2026 (sau bản 0.0.7). Thêm 13–18: 30/12/2026 (bản 0.1.5).

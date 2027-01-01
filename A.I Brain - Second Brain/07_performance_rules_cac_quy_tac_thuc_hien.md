@@ -54,3 +54,6 @@ Bổ sung cho `AGENTS.md`; khi hai nơi khác nhau thì làm theo quy tắc ch�
     - Gỡ liên kết (junction) trỏ vào `_work\deps` trước khi xoá worktree, nếu không sẽ xoá luôn thư viện của dự án.
     - Luôn giữ khoá ký, `keystore.properties`, tệp Excel, NOTES. Khoá ký cần có bản sao ở ngoài máy.
 31. **(Chủ dự án, 25/12/2026) Video phải phát bằng trình phát của ứng dụng, không qua WebView.**
+
+## WebView của tập phim (chủ dự án đặt 01/01/2027)
+32. **(Chủ dự án, 01/01/2027) Khi thử xem các tập phim, phải mở cả WebView của từng tập được thử và xem có đúng trang không:** đúng phim, đúng phần, đúng tập, không ra 404, trang chủ hay phim khác. Sai thì sửa nguồn rồi thử lại.

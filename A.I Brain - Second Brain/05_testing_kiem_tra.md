@@ -148,5 +148,10 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
   - Nia Liston: `/phim/kyouran-reijou-nia-liston-byoujaku-reijou-ni-tensei-shita-kamigoroshi-no-bujin-no-karei-naru-musouroku-a6122/` (12, trang xếp tập 10 đứng đầu)
   - Dark Summoner: `/phim/dark-summoner-to-dekiteiru-a6142/` (7)
   - Seitokai ni mo Ana wa Aru!: `/phim/seitokai-ni-mo-ana-wa-aru-a6109/` (12)
+- **Cách kiểm WebView (quy tắc 32 trong 07), cho mọi nguồn Phim, kể cả khi trình phát có sẵn đã phát được:**
+  1. Với mỗi phim thử, mở WebView từ trang phim và từ trình phát của tập đầu, giữa, cuối.
+  2. So tên phim và số tập trên trang với ứng dụng.
+  3. Ghi địa chỉ và kết quả, chụp ảnh làm bằng chứng.
+  - Ví dụ: AVSub 0.1.7 phát được phim nhưng WebView ra 404.
 - Bài thử tự động: `test/avsub-page.test.mjs`, dữ liệu `test/fixtures/avsub-pages.json`.
 - Không chạy hai lượt `npm run build` cùng lúc: cả hai ghi vào `repo/`.
