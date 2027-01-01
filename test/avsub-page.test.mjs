@@ -75,3 +75,25 @@ test('YomiHub keeps the source address behind the page address, other apps keep 
     await x.getVideoList(want); assert.equal(asked.pop(), src);
   }
 });
+// 02/01/2027, the owner's library: AniList writes "Mahou Tsukai", the site "Mahoutsukai"; the WebView button opened the search page
+const MIZU = { title: 'Mizu Zokusei no Mahoutsukai', film: '/phim/mizu-zokusei-no-mahoutsukai-a5685', eps: ['01-107209', '12-108879'] };
+for (const [what, names, alias] of [
+  ['spaced differently on AniList', ['Ma Pháp Sư Thuộc Tính Nước', 'The Water Magician'], ['The Water Magician', 'Mizu Zokusei no Mahou Tsukai']],
+  ['its Japanese name in brackets', ['Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)', 'The Water Magician'], []]
+]) test('the film is found with ' + what, () => {
+  const a = load(() => answer(MIZU), alias), w = a.sitePages('mizu', names, undefined, 2);
+  assert.equal(a.filmWeb(w), SITE + MIZU.film + '/');
+  assert.equal(a.epWeb(w, 'Tập 1'), SITE + MIZU.film + '/tap-01-107209.html');
+  assert.equal(a.epWeb(w, 'Tập 12'), SITE + MIZU.film + '/tap-12-108879.html');
+});
+test('looser spacing never opens another season or another film', () => {
+  for (const title of ['Mizu Zokusei no Mahoutsukai 2nd Season', 'Mizu Zokusei no Mahoutsukai-tachi'])
+    assert.equal(load(() => answer({ ...MIZU, title }), ['The Water Magician', 'Mizu Zokusei no Mahou Tsukai']).sitePages('m', ['The Water Magician']).film, '', title);
+  const two = ['The Water Magician Season 2 (Mizu Zokusei no Mahou Tsukai Season 2)'];
+  assert.equal(load(() => answer(MIZU), []).sitePages('m2', two).film, '');
+  assert.equal(load(() => answer({ ...MIZU, title: MIZU.title + ' 2nd Season' }), []).sitePages('m3', two).film, MIZU.film);
+});
+test('a note in brackets is not a name', () => {
+  const ask = []; load(js => { ask.push(js); return null; }, []).sitePages('n', ['Tên Phim Nào Đó (Phần 2 Vietsub)', 'Some Film (Live Action 2024)']);
+  assert.ok(!/"Ph%E1%BA%A7n|"Live/.test(ask.join()), ask.join().slice(0, 200));
+});
