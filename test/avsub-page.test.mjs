@@ -25,7 +25,7 @@ const load = (reply, alias, box = {}) => {
     var G = {}; function pathOf(u) { return String(u || '').replace(/^https?:\\/\\/[^\\/]+/i, '').replace(/[?#].*$/, '') || '/'; }
     function isSite(u) { return /\\/phim\\/[^\\/]+-a\\d+(\\/|$)/.test(pathOf(u)); }
     PUB.aliases = function () { return { names: ALIAS, year: 0 }; };
-    return { sitePages: sitePages, epWeb: epWeb, filmWeb: filmWeb };`.replace('ALIAS', JSON.stringify(alias || [])))(
+    return { sitePages: sitePages, sameFilm: sameFilm, epWeb: epWeb, filmWeb: filmWeb };`.replace('ALIAS', JSON.stringify(alias || [])))(
     (u, o) => { assert.ok(o.webEval, 'only the web view is asked'); n.web++; new Function('done', o.webEval); const t = reply(o.webEval); return { text: () => (t ? JSON.stringify(t) : '') }; },
     () => {}, { getItem: k => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); } }, SITE, () => { throw new Error('CLOUDFLARE'); }, () => []);
   return { ...api, n, box };
@@ -39,6 +39,13 @@ for (const f of films) test('every episode opens its own page: ' + f.title.slice
   const again = load(() => { throw new Error('asked twice'); }, [], box);
   assert.equal(again.epWeb(again.sitePages('slug-1', names, undefined, f.eps.length), 'Tập 02'), SITE + f.film + '/tap-' + f.eps.find(e => /^02/.test(e)) + '.html');
   assert.equal(a.n.web, 1);
+});
+test('episodes added from the second directory use the page already found', () => {
+  const f = films.find(x => /^Seitokai ni mo/.test(x.title)) || films[0], a = load(() => answer(f), [f.title]);
+  a.sitePages('kho-chinh-1', ['Hội Học Sinh Cũng Có'], undefined, f.eps.length);
+  a.sameFilm('kho-chinh-1', 'hoi-hoc-sinh');
+  const b = load(() => { throw new Error('asked twice'); }, [], a.box), last = f.eps[f.eps.length - 1];
+  assert.equal(b.epWeb(b.sitePages('hoi-hoc-sinh', ['Hội Học Sinh Cũng Có'], +last.slice(0, 2)), 'Tập ' + last.slice(0, 2)), SITE + f.film + '/tap-' + last + '.html');
 });
 test('an episode the site does not have opens the film, never another episode', () => {
   const f = films[3], a = load(() => answer(f), [f.title]);

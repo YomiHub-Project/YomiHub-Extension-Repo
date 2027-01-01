@@ -80,6 +80,13 @@ function sitePages(id, names, no, count) {
   } catch (x) {}
   return out;
 }
+// Tập lấy thêm từ NguonC mang mã phim của NguonC: dùng lại trang đã tìm được cho mã của kho chính, nếu không tập đó mở trang tìm kiếm
+// (gặp thật 01/01/2027 với "Seitokai ni mo Ana wa Aru!" tập 12).
+function sameFilm(from, to) {
+  try {
+    ['', '_n', '_t'].forEach(function (x) { var v = localStorage.getItem('avs_web_' + from + x); if (v) localStorage.setItem('avs_web_' + to + x, String(v)); });
+  } catch (e) {}
+}
 function pageEps(film) {
   var els = siteDoc(film + '/xem-phim.html').select('a[data-hash]'), out = [];
   for (var j = 0; j < els.size(); j++) out.push([String(els.get(j).text() || ''), pathOf(els.get(j).attr('href'))]);

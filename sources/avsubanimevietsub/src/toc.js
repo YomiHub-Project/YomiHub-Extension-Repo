@@ -59,9 +59,10 @@ function ncMore(m, out) {
 }
 // 0.1.7.1: nút WebView của từng tập mở đúng trang tập trên AnimeVietsub
 function withWeb(out, id, names) {
-  var nos = {}, n = 0, w;
+  var nos = {}, seen = {}, n = 0, w;
   out.forEach(function (c) { var v = PUB.ep(c.name.replace(/^\[[^\]]*\]\s*/, '')); if (!nos[v]) { nos[v] = 1; n++; } });
   w = sitePages(id, names, undefined, n);
+  if (w.film) out.forEach(function (c) { var x = ncSlug(c.url); if (x && x !== id && !seen[x]) { seen[x] = 1; sameFilm(id, x); } });
   out.forEach(function (c) { c.web = epWeb(w, c.name); });
   return out;
 }
