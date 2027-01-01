@@ -177,3 +177,4 @@
 - Đổi tên miền thì thêm địa chỉ cũ vào `DOMAIN.moved` để truyện đã lưu còn mở được; `baseUrl` trong chỉ mục cũng theo `DOMAIN.moved`.
 - Bị Cloudflare chặn thì dừng ngay, không hỏi tên miền phụ: Ln.Hako từng tốn 23 giây rồi báo "0 mục", sửa xong báo đúng sau 0,4 giây.
 - Nhà mạng chặn theo tên miền (SNI): `vsmov.com` không vào được trong khi cùng IP với tên khác vẫn vào được. Đây là lỗi mạng, không phải nguồn hỏng.
+- **Trang xem tự chuyển sang tên miền khác thì trình phát web bị đen** (Rổ Phim). Trong ứng dụng, `res.request.url` luôn là địa chỉ ban đầu, không phải địa chỉ cuối như trong Node; phải ghi thẳng tên miền mới vào nguồn và kiểm trang còn khung phim trước khi dùng.

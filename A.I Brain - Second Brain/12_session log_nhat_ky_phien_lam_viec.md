@@ -229,3 +229,4 @@ Mỗi phiên thêm một mục ở **cuối tệp**: ngày, người/tác nhân,
 - Rà từng mục trang Update: bảng ở `TECHNICAL_UPDATE_NOTES.md`, phần 0.1.7. Thử thêm LNReader, vBook và tải phim xem khi tắt mạng trên Note 9.
 - Việc tiếp theo: thử trên TV Samsung thật, YomiHub 0.7.6 cho Windows và các Issue còn mở.
 - Sáng 01/01: chủ dự án chọn "Phát hành ngay" (TV chỉ thử giả lập) và cho thử Windows. YomiHub 0.7.6 Windows: ba phim AVSub, AnimeHay, TruyenQQ, Truyện Full chạy. Phát hiện và sửa Rổ Phim (trang xem đổi tên miền), nâng lên bản 18.
+- Phát hành v0.1.7 lúc 08:02 ngày 01/01/2027: 11 tệp, 155,5 MB, tải lại khớp SHA-256 cả 11; 148 tệp lấy mẫu trên main khớp. Ảnh, video điện thoại ở kho riêng tư `extension-repo/0.1.7/` (356 tệp, khớp mã băm). Còn lại cho bản sau: thử trên TV Samsung thật; nhánh TV của YomiHub còn nhúng Rổ Phim bản 17.
