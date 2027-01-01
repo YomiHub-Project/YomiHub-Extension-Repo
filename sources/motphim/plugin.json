@@ -2,8 +2,8 @@
   "metadata": {
     "name": "MotPhim",
     "author": "Kiritokmn",
-    "version": 16,
-    "source": "https://motphimchill1.com",
+    "version": 17,
+    "source": "https://motchill.one",
     "description": "MotPhim — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "motphimchill1\\.com|motphim\\.(?:com|team)|motchill\\.one|motphimc\\.(?:my|mx)|motchill10\\.io|motchille\\.cx|motphim\\.website",
@@ -24,10 +24,10 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://motphimchill1.com",
+      "default": "https://motchill.one",
       "values": [
-        "https://motphimchill1.com",
         "https://motchill.one",
+        "https://motphimchill1.com",
         "https://motphimc.my",
         "https://motphim.website",
         "https://motchille.cx",
@@ -36,7 +36,7 @@
       "mode": "select",
       "format": "single",
       "moved": {
-        "https://motchill10.io": "https://motphimchill1.com"
+        "https://motchill10.io": "https://motchill.one"
       }
     },
     "DOMAIN_CUSTOM": {

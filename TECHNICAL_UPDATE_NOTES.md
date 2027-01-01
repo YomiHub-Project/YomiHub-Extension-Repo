@@ -6,6 +6,28 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## Sau 0.1.7 (01/01/2027, Claude) — rà lại các trang bằng Claude in Chrome
+
+**Sheet:** đọc lại, vẫn 250 địa chỉ, không có địa chỉ mới. Gọi thử cả 250: 18 địa chỉ chuyển hướng, nguồn tương ứng đều đang đạt.
+
+**Đã sửa: MotPhim 17.** `motchill.one` chạy lại với giao diện khác; `motphimchill1.com` mở được trong Chrome nhưng bị mạng đang dùng chặn. Nguồn mặc định sang `motchill.one`, `config.js` có bộ chọn riêng (`MC1`), link phim đã lưu vẫn mở được. Thử 10 phim: 5 có luồng từ kho phim công khai; 5 phim còn lại chỉ có trình phát của NguonC.
+
+| Trang | Mở bằng Chrome | Trong nguồn |
+|---|---|---|
+| AVSub, AnimeHay, Phimmoi, SexVietTop, Dâm Cô Nương, TruyenQQ, Valvrareteam | mở được | đạt |
+| TikTok | mở được | danh sách đạt; tìm kiếm phụ thuộc máy chủ ngoài |
+| Anime47 | mở được | tập phim cần đăng nhập |
+| Rổ Phim | mở được | phim có trong kho công khai thì phát; còn lại trang đòi tắt chặn quảng cáo |
+| SayHentai | mở được | Cloudflare chặn khi không phải trình duyệt; đọc sau khi xác minh bằng WebView |
+| CBHentai, Hako, Sonako | dừng ở trang xác minh Cloudflare | như trên; không vượt |
+| Dưa Leo | chuyển sang `dualeotruyenil.com` | không sửa: trang mới giấu địa chỉ ảnh bằng mã |
+| La Cà Truyện | chuyển sang `lacatruyen.space` | không sửa: API trả dữ liệu đã mã hoá |
+| Tik.porn, Việt Nam Thư Quán, Web Truyện Dịch | Việt Nam Thư Quán, Web Truyện Dịch mở được; Tik.porn không tải được | bị ngắt kết nối khi gọi ngoài trình duyệt |
+| Jelly Comics, Truyện Chữ | lỗi máy chủ 502, 503 | trang đang hỏng |
+| Boylove Bất Tử | lỗi chứng chỉ | trang đang hỏng |
+
+---
+
 ## 0.1.7 (01/01/2027, Claude + Antigravity)
 
 **Nguồn việc:** chủ dự án yêu cầu bản 0.1.7: dọn việc tồn, tương thích mọi ứng dụng và TV Tizen, nguồn Phim nhận đủ máy chủ, phát được 3 phim AVSub bằng trình phát của ứng dụng, tự đổi qua lại giữa trình phát web và trình phát có sẵn.

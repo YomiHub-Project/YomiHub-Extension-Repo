@@ -1119,13 +1119,13 @@
   "id": "motphim",
   "name": "MotPhim",
   "lang": "vi",
-  "baseUrl": "https://motphimchill1.com",
+  "baseUrl": "https://motchill.one",
   "type": "video",
   "nsfw": false,
   "sourceId": 1123614177,
   "short": false,
   "pkg": "eu.kanade.tachiyomi.animeextension.vi.kirimotphim",
-  "version": "14.4016"
+  "version": "14.4017"
  },
  {
   "id": "mottruyen",
