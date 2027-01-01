@@ -1,3 +1,15 @@
+# YomiHub Extension Repo — v0.1.7.2 (02/01/2027)
+
+## Sửa lỗi
+- **AVSub, nút WebView:** tìm đúng trang phim khi trang viết liền một chữ mà kho tên phim viết rời, ví dụ "Mahoutsukai" và "Mahou Tsukai". Trước đây các phim này mở ra trang tìm kiếm.
+- **AVSub nhận tên gốc ghi trong ngoặc**, ví dụ "Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)".
+
+## Lưu ý
+- **Phim đã lưu từ trước:** mở phim rồi kéo xuống để tải lại, nút WebView sẽ dùng địa chỉ mới.
+- **Kiểm thử mạng thật ngày 02/01/2027:** 127/197 nguồn đạt (bản 0.1.7.1: 126). Nguồn không đạt vì trang chặn, đòi đăng nhập, lỗi mạng hoặc đã đóng; xem README.
+
+---
+
 # YomiHub Extension Repo — v0.1.7.1 (01/01/2027)
 
 ## Điểm mới
