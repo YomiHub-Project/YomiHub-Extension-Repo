@@ -41,6 +41,22 @@ data class SourceDef(
     val short: Boolean = false,
 )
 
+/** 0.1.8: addresses are saved with the default domain; the WebView button opens them on the domain [now] picked in the settings. */
+fun SourceDef.onSite(url: String, now: String): String =
+    if (url.startsWith("/")) now + url else if (now != baseUrl && (url == baseUrl || url.startsWith("$baseUrl/"))) now + url.substring(baseUrl.length) else url
+
+// The site's own page of a film, an episode or a chapter whose address is not a page (an API, a stream, a directory entry), for the WebView button.
+fun SharedPreferences.webOf(url: String): String? = getString("web:$url", null)?.takeIf { it.startsWith("https://") }
+fun SharedPreferences.keepWeb(pages: List<Pair<String, String>>) {
+    val new = pages.filter { it.second.startsWith("https://") && it.second != it.first }
+    if (new.isEmpty()) return
+    val old = all.keys.filter { it.startsWith("web:") }
+    edit().apply {
+        if (old.size > 3000) old.forEach { remove(it) }
+        new.forEach { putString("web:${it.first}", it.second) }
+    }.apply()
+}
+
 fun loadSourceDefs(json: String): List<SourceDef> {
     val arr = JSONArray(json)
     return (0 until arr.length()).map { i ->

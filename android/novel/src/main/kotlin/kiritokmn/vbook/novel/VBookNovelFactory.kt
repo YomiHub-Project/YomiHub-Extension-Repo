@@ -17,7 +17,10 @@ import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.online.HttpSource
 import kiritokmn.vbook.SourceDef
 import kiritokmn.vbook.VBookRuntime
+import kiritokmn.vbook.keepWeb
 import kiritokmn.vbook.loadSourceDefs
+import kiritokmn.vbook.onSite
+import kiritokmn.vbook.webOf
 import okhttp3.Headers
 import okhttp3.Request
 import okhttp3.Response
@@ -180,6 +183,7 @@ class VBookNovelSource(private val def: SourceDef) : HttpSource(), ConfigurableS
 
     override fun fetchChapterList(manga: SManga): Observable<List<SChapter>> = Observable.fromCallable {
         val arr = rt.callObject("chapters", manga.url).getJSONArray("result")
+        preferences.keepWeb((0 until arr.length()).map { i -> arr.getJSONObject(i).let { it.getString("url") to it.optString("web") } })
         (0 until arr.length()).map { i ->
             val c = arr.getJSONObject(i)
             SChapter.create().apply {
@@ -198,8 +202,8 @@ class VBookNovelSource(private val def: SourceDef) : HttpSource(), ConfigurableS
         return rt.callObject("content", url).getJSONObject("result").optString("html")
     }
 
-    override fun getMangaUrl(manga: SManga): String = manga.url
-    override fun getChapterUrl(chapter: SChapter): String = chapter.url
+    override fun getMangaUrl(manga: SManga): String = def.onSite(manga.url, baseUrl)
+    override fun getChapterUrl(chapter: SChapter): String = def.onSite(preferences.webOf(chapter.url) ?: chapter.url, baseUrl)
 
     override fun setupPreferenceScreen(screen: PreferenceScreen) {
         val doms = (listOf(def.baseUrl) + def.domains).map { it.trim().trimEnd('/') }.filter { it.isNotEmpty() }.distinct().toTypedArray()

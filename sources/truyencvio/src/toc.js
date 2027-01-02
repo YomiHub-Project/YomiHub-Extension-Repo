@@ -51,6 +51,7 @@ function execute(url) {
             chapters.push({
                 name: it.title || ("Chương " + it.number),
                 url: BASE_URL + "/wp-json/initmanga/v1/chapter/" + it.id,
+                web: [it.link, it.url, it.permalink, url].filter(function (u) { return /^https:/.test(u || "") && !/wp-json/.test(u); })[0] || "", // 0.1.8: nút WebView mở trang, không mở API
                 host: BASE_URL
             });
         }

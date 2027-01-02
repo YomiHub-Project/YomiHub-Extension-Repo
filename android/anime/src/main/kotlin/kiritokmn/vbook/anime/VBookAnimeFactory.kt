@@ -20,7 +20,10 @@ import kiritokmn.vbook.Http2Bridge
 import kiritokmn.vbook.PageStream
 import kiritokmn.vbook.SourceDef
 import kiritokmn.vbook.VBookRuntime
+import kiritokmn.vbook.keepWeb
 import kiritokmn.vbook.loadSourceDefs
+import kiritokmn.vbook.onSite
+import kiritokmn.vbook.webOf
 import okhttp3.Headers
 import okhttp3.Headers.Companion.toHeaders
 import okhttp3.Request
@@ -187,7 +190,7 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
         val both = (0 until all.length()).map { all.getJSONObject(it) }
         val arr = both.filter { !it.getString("url").startsWith("yhweb:") }
         val site = both.firstOrNull { it.getString("url").startsWith("yhweb:") && !it.optString("quality").contains("tìm phim") }?.getString("url")?.removePrefix("yhweb:")?.substringBefore('#')
-            ?: getEpisodeUrl(episode).let { if (it.startsWith("/")) baseUrl + it else it }.substringBefore('#').takeIf { !def.webless }
+            ?: getEpisodeUrl(episode).substringBefore('#').takeIf { !def.webless }
         val web = if (site == null || !site.startsWith("https://")) null
             else if (arr.isEmpty()) fromPage(site)?.let { Video(it, "$name (web)", it) }
             else if (wanted) Http2Bridge.later { fromPage(site) }.let { Video(it, "$name (web)", it) } else null
@@ -230,25 +233,17 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     // 0.1.6.1: a film taken from a public directory has no page of its own on the site (404), so the WebView button opens the
     // site's search for its original name; the user then watches there with the site's own player.
     override fun getAnimeUrl(anime: SAnime): String {
-        webOf(anime.url)?.let { return it }
-        if (def.webSearch.isEmpty() || Regex("/phim/[^/]+-a\\d+(/|$)").containsMatchIn(anime.url)) return anime.url
+        webOf(anime.url)?.let { return def.onSite(it, baseUrl) }
+        if (def.webSearch.isEmpty() || Regex("/phim/[^/]+-a\\d+(/|$)").containsMatchIn(anime.url)) return def.onSite(anime.url, baseUrl)
         val q = Regex("(?m)^Tên gốc: (.+)$").find(anime.description.orEmpty())?.groupValues?.get(1)?.trim() ?: anime.title
         return def.webSearch.replace("{q}", java.net.URLEncoder.encode(q, "UTF-8"))
     }
-    override fun getEpisodeUrl(episode: SEpisode): String = webOf(episode.url) ?: episode.url
+    override fun getEpisodeUrl(episode: SEpisode): String = def.onSite(webOf(episode.url) ?: episode.url, baseUrl)
 
     // 0.1.7.1: where a film or episode address is a directory entry or a stream, the script also names the site's own page for it. The
     // address itself never changes (Aniyomi matches the watch history by it), so the page is remembered here for the WebView button.
-    private fun webOf(url: String): String? = preferences.getString("web:$url", null)?.takeIf { it.startsWith("https://") }
-    private fun keepWeb(pages: List<Pair<String, String>>) {
-        val new = pages.filter { it.second.startsWith("https://") && it.second != it.first }
-        if (new.isEmpty()) return
-        val old = preferences.all.keys.filter { it.startsWith("web:") }
-        preferences.edit().apply {
-            if (old.size > 3000) old.forEach { remove(it) }
-            new.forEach { putString("web:${it.first}", it.second) }
-        }.apply()
-    }
+    private fun webOf(url: String): String? = preferences.webOf(url)
+    private fun keepWeb(pages: List<Pair<String, String>>) = preferences.keepWeb(pages)
 
     override fun setupPreferenceScreen(screen: PreferenceScreen) {
         // 0.0.6: flexible domain switching — pick a known domain (incl. the ones in the owner's Excel sheet) or type a new one
