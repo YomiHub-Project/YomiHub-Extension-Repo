@@ -151,7 +151,9 @@ SV.twDedup = function (items) {
   }
   return out;
 };
-SV.twPage = function (d, n) { var list = (d && d.videos) || []; SV.twRemember(list); return Response.success(SV.twDedup(list.map(SV.twItem)), d && d.hasMore && list.length ? String(n + 1) : ''); };
+// 0.1.8: bài ảnh chỉ có nhạc nền ("play" là tệp mp3), không phải video
+SV.twFilms = function (list) { return (list || []).filter(function (v) { return v && !(v.images && v.images.length); }); };
+SV.twPage = function (d, n) { var list = SV.twFilms(d && d.videos); SV.twRemember(list); return Response.success(SV.twDedup(list.map(SV.twItem)), d && d.hasMore && list.length ? String(n + 1) : ''); };
 // hashtag name -> numeric id (kept forever: ids never change)
 SV.twTagId = function (name) {
   name = String(name || '').replace(/^#/, '').trim();
@@ -189,8 +191,9 @@ SV.ttList = function (input, page) {
   if (input.indexOf('user:') === 0) {
     try { d = SV.tw('/api/user/posts', { unique_id: input.slice(5), count: 20, cursor: page && page !== '1' ? page : 0 }); }
     catch (e) { if (e.svCode === 'CF') throw SV.fail('tikwm.com đang chặn danh sách video theo tài khoản (Cloudflare). Xem video của @' + input.slice(5) + ' cần máy chủ Douyin_TikTok_Download_API (DTK_SERVER) trong cài đặt nguồn.', 'CF'); throw e; }
-    SV.twRemember(d.videos || []);
-    return Response.success((d.videos || []).map(SV.twItem), d.hasMore ? String(d.cursor) : '');
+    var mine = SV.twFilms(d.videos);
+    SV.twRemember(mine);
+    return Response.success(mine.map(SV.twItem), d.hasMore ? String(d.cursor) : '');
   }
   if (input.indexOf('tag:') === 0) return SV.twTag(input.slice(4), n);
   // region feed = a fresh random batch per call ("_p" keeps every page a different URL). When tikwm is down the
@@ -198,7 +201,8 @@ SV.ttList = function (input, page) {
   var ck = 'tw_feed_' + SV.region();
   try {
     d = SV.tw('/api/feed/list', { region: SV.region(), count: 20, _p: n > 1 ? n : '' });
-    if (d && d.length) { SV.twRemember(d); if (n === 1) SV.cset(ck, d.map(SV.twPack)); return Response.success(SV.twDedup(d.map(SV.twItem)), n < 30 ? String(n + 1) : ''); }
+    d = SV.twFilms(d);
+    if (d.length) { SV.twRemember(d); if (n === 1) SV.cset(ck, d.map(SV.twPack)); return Response.success(SV.twDedup(d.map(SV.twItem)), n < 30 ? String(n + 1) : ''); }
   } catch (e3) {
     if (e3.svCode === 'CF' || e3.svCode === 'BLOCKED' || e3.svCode === 'LIMIT') throw e3;
     var old = n === 1 ? SV.cget(ck, 12 * 3600000) : null;

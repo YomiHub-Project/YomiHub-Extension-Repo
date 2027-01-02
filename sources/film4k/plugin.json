@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "name": "Film4K",
+    "author": "Kiritokmn",
+    "version": 1,
+    "source": "https://fiml4k.fun",
+    "description": "Film4K — YomiHub Extension Repo",
+    "locale": "vi",
+    "regexp": "fiml4k\\.fun/(?:movie|watch)/",
+    "type": "video",
+    "nsfw": false,
+    "webPlayer": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Tên miền",
+      "subtitle": "Đổi khi trang đổi tên miền",
+      "default": "https://fiml4k.fun",
+      "values": [
+        "https://fiml4k.fun"
+      ],
+      "mode": "input",
+      "format": "text"
+    },
+    "DOMAIN_CUSTOM": {
+      "title": "Tên miền tuỳ chỉnh",
+      "subtitle": "Nhập URL đầy đủ (ví dụ: https://fiml4k.fun) khi trang đổi tên miền",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}
