@@ -35,6 +35,8 @@ data class SourceDef(
     val prefs: List<Array<String>> = emptyList(),
     /** 0.1.6.1: page the WebView button opens when the item link comes from a public directory; "{q}" = film name. */
     val webSearch: String = "",
+    /** 0.1.8: the site has no page that plays one given episode, so PageStream must not look there. */
+    val webless: Boolean = false,
 )
 
 fun loadSourceDefs(json: String): List<SourceDef> {
@@ -51,6 +53,7 @@ fun loadSourceDefs(json: String): List<SourceDef> {
             nsfw = o.optBoolean("nsfw"),
             sourceId = o.getLong("sourceId"),
             webSearch = o.optString("webSearch"),
+            webless = o.optBoolean("webless"),
             domains = if (doms == null) emptyList() else (0 until doms.length()).map { doms.getString(it) },
             prefs = o.optJSONArray("prefs")?.let { a -> (0 until a.length()).map { j -> a.getJSONObject(j).let { p -> arrayOf(p.getString("key"), p.optString("title", p.getString("key")), p.optString("summary"), p.optString("default")) } } } ?: emptyList(),
         )

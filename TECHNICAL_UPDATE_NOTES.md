@@ -6,6 +6,27 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ---
 
+## 0.1.8 (02/01/2027, Claude) — ĐANG LÀM, chưa phát hành
+
+**Yêu cầu của chủ dự án (18:00–18:05):** mọi nguồn Phim, mọi tập đều có cả luồng phát và WebView; video xem bằng trình phát WebView phải tải xuống được; vẫn tương thích đầy đủ với bản Samsung TV (Tizen).
+
+| Việc | Cách làm | Ở đâu |
+|---|---|---|
+| Máy chủ "(web)" cho mọi nguồn Phim trong YomiHub | mặc định là trang xem của tập. Trang không có địa chỉ riêng cho tập: dùng trình phát web công khai của KKPhim với đúng luồng của tập, hoặc mở thẳng tệp MP4. `webPlayer`: bỏ trống hoặc `"page"`, `"chap"`/`true`, `"stream"` (không có trang của tập) | `runtime/engine.js` `videos`, `webPage`; `hosts/mangayomi.tail.js`; `sources-yomihub/_common.js` `yhWithWeb` |
+| Short Video | chỉ thêm "(web)" khi đã có luồng, vì bảng tin tự mở máy chủ đầu tiên | như trên |
+| Anime47 | trang xem `/xem/<tên>-<mã phim>/ep-<số>-<mã tập>` khi đã đăng nhập; khách dùng trình phát KKPhim | `sources/anime47/src/chap.js` |
+| Aniyomi | máy chủ "(web)": mở ngầm trang, ghi lại địa chỉ luồng mà trình phát của trang hỏi, đưa cho ứng dụng phát và tải. Tự chạy khi không có máy chủ nào; công tắc "Luôn thêm máy chủ WebView" mặc định tắt vì mỗi tập chờ thêm tới 25 giây. Không tải đoạn phim nên không phát ra tiếng; gặp DRM thì bỏ qua | `android/shared/kotlin/kiritokmn/vbook/PageStream.kt` |
+| VSMOV đứng trước KKPhim | 8/8 luồng VSMOV đã kiểm không có quảng cáo. Mỗi đoạn có ảnh PNG nhỏ ở đầu: danh sách ghi lại bằng `BYTERANGE` cho Mangayomi, YomiHub | `lib/lib_public.js`, `hosts/mangayomi.tail.js` `__bare` |
+| Samsung TV | chạy trong Worker (`importScripts`) nên nhận địa chỉ thường: bản 0.7.7 bỏ mọi địa chỉ `data:`, cầu mạng của TV tự cắt quảng cáo và ảnh ở đầu đoạn | `hosts/mangayomi.tail.js` `__streams` |
+
+**Tham khảo cho việc tải video:** cat-catch (GPL-3.0, chỉ lấy ý tưởng), hls-downloader, Minyami, Seal và YTDLnis (dùng yt-dlp), WebViewResolver thường gặp trong tiện ích Aniyomi. Không chép mã. YomiHub 0.7.7 đã có `web_stream.dart` (tìm luồng) và `web_capture.dart` (ghi phim từ trang).
+
+**Giới hạn:** phim có DRM không tải được. NguonC nhiều tập: trang của NguonC luôn mở tập 1 và trang phát `embed*.streamc.xyz` trả 403 khi mở thẳng, nên dùng trình phát KKPhim; tập không có ở KKPhim thì không có WebView. NextPhim cũng vậy. Khách của Anime47 chỉ có WebView khi KKPhim có tập đó.
+
+**Kiểm thử:** kiểm thử đơn vị 122/122; Kotlin biên dịch được, ca thử của `PageStream` đạt. **Chưa thử trong ứng dụng thật, chưa thử trên TV.**
+
+---
+
 ## 0.1.7.2 (02/01/2027, Claude)
 
 **Nguồn việc:** chủ dự án gửi ảnh phim "Ma Pháp Sư Thuộc Tính Nước (Mizu Zokusei no Mahoutsukai)" của AVSub, bấm WebView ra sai trang.

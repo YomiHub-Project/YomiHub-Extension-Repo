@@ -84,3 +84,11 @@ test('VSMOV: the film starts behind a small picture', async () => {
     `#EXTM3U\n#EXTINF:5,\n#EXT-X-BYTERANGE:1000000000@70\n${U}720/0.png\n#EXTINF:5,\n#EXT-X-BYTERANGE:1000000000@70\n${U}720/1.png\n#EXT-X-ENDLIST`);
   assert.equal((await app(false, files(Buffer.alloc(90)), [s]).get())[0].url, s.url, 'another picture on the last segment: left alone');
 });
+
+test('Samsung TV: plain addresses for its own bridge, no request of ours', async () => {
+  globalThis.importScripts = () => { };
+  try {
+    const a = app(true, () => { throw new Error('no request expected'); }, [{ ...v, url: KK, quality: 'KKPhim' }, web]), got = await a.get();
+    assert.deepEqual(got.map(x => x.url), [KK, web.url]); assert.equal(a.asked.length, 0);
+  } finally { delete globalThis.importScripts; }
+});

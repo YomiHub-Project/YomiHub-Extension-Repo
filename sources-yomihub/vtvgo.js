@@ -66,7 +66,8 @@ class DefaultExtension extends MProvider {
       episodes: [{ name: "Trực tiếp", url: yhPage(`${yhBase(this)}/channel/${id}`, "live:" + id) }],
     };
   }
-  async getVideoList(url) {
+  async getVideoList(url) { return yhWithWeb(() => this.streams(url), yhBase(this) + "/channel/" + yhOwn(url).replace("live:", ""), "VTVgo", false); }
+  async streams(url) {
     url = yhOwn(url);
     const id = url.replace("live:", "");
     const res = await this.client.post(`${this.api()}/live-channel/v21.0/playback/source`, this.getHeaders(), { channelId: id, platform: "web" });

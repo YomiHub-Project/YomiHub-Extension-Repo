@@ -8,6 +8,8 @@
     "locale": "vi",
     "regexp": "anime47\\.best",
     "type": "video",
+    "webPlayer": "chap",
+    "webPage": false,
     "nsfw": false
   },
   "script": {

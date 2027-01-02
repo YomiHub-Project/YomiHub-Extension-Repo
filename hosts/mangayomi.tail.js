@@ -133,9 +133,10 @@ class DefaultExtension extends MProvider {
     // and domain switches; nothing has to be added to the stream URL.
     // 0.1.6.2: YomiHub 0.5+ opens "yhweb:" addresses (the site's own player page) on its watch screen.
     // Mangayomi cannot, and is the one that offers createHlsProxyUrl.
+    const page = /#yh=/.test(String(url)) ? String(url).replace(/#.*$/, '') : '';
     url = this.__own(url);
     const web = !!__VB.META.webPlayer && typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function';
-    const list = await this.__streams(await this.__eng().videos(web ? url + '#web' : url));
+    const list = await this.__streams(await this.__eng().videos(web ? url + '#web' : url, page));
     // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file
     // …/files/data:application/x-mpegURL;base64,…") → play the HTTPS playlist the source handed over in `original`;
     // a data: stream without one is dropped when another server has a normal URL.
@@ -146,12 +147,14 @@ class DefaultExtension extends MProvider {
   // 0.1.8: playlists rewritten here, so that the player needs neither the site's page nor help from the app.
   // YomiHub (0.7.1+) writes a data: playlist to a file; mpv itself reads "lavf://data:" (Mangayomi, and a separate sound track in both).
   async __streams(list) {
-    const yomi = this.__inYomi(), others = list.some(v => !v.inPng && /^https?:/i.test(v.url));
+    // The Samsung TV version runs the sources in a Worker. Its own network bridge cuts adverts and the picture in front of a segment, and it takes
+    // no data: address up to 0.7.7, so it gets the plain addresses at once.
+    const tv = typeof importScripts === 'function', yomi = this.__inYomi(), others = list.some(v => !v.inPng && /^https?:/i.test(v.url));
     const out = await Promise.all(list.map(async v => {
       try {
         // Measuring the segments takes one tiny request each: only when the film has no other direct stream.
-        if (v.inPng) return others ? null : await this.__fromPng(v, yomi);
-        if (/^https?:[^?#]+\.m3u8/i.test(v.url)) return await this.__noAds(v, yomi);
+        if (v.inPng) return others ? null : await this.__fromPng(v, yomi, tv);
+        if (!tv && /^https?:[^?#]+\.m3u8/i.test(v.url)) return await this.__noAds(v, yomi);
       } catch (e) { console.log('playlist: ' + e.message); if (v.inPng) return null; }
       return v;
     }));
@@ -194,12 +197,12 @@ class DefaultExtension extends MProvider {
     if (!end || (await read(seg[seg.length - 1], end - 12)).type !== 'IEND') return '';
     return lines.map(l => (l && l[0] !== '#' ? '#EXT-X-BYTERANGE:1000000000@' + end + '\n' + l : l)).join('\n');
   }
-  async __fromPng(v, yomi) {
+  async __fromPng(v, yomi, tv) {
     const m = /^data:[^,]*;base64,(.*)$/.exec(v.url), p = m ? { text: vbUtf8(m[1]), url: '' } : await this.__text(v.url, v.headers);
     const best = vbBest(p.text, p.url), jobs = [this.__sized(best.url, v.headers)];
     if (best.audio) jobs.push(this.__sized(best.audio, v.headers));
     const t = await Promise.all(jobs);
-    const more = t[1] ? [{ file: vbInline(t[1], false), label: best.audioName || 'Audio' }] : [];
+    const more = t[1] ? [{ file: vbInline(t[1], tv), label: best.audioName || 'Audio' }] : [];
     return Object.assign({}, v, { url: vbInline(t[0], yomi), audios: more.concat(v.audios || []), made: true });
   }
   // The film is the data of the picture's "raWa" chunk, from byte 197 to 16 bytes before the end (checksum, end of picture).

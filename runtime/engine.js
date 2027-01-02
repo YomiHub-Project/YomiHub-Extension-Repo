@@ -384,6 +384,14 @@ const STATUS_TAB = {
 };
 
 const AUTO_BASE_MS = 12 * 3600 * 1000;
+// 0.1.8: the page that plays an episode: the site's own, else KKPhim's public player for the same stream, else the film file itself (a browser plays MP4)
+function webPage(pages, list) {
+  for (const p of pages) if (/^https?:\/\//i.test(p || '') && !/\.(?:m3u8|mp4|mpd)(?:[?#]|$)/i.test(p)) return p.replace(/#.*$/, '');
+  const kk = list.find(v => /^https:\/\/[^/]*(?:kkphimplayer\d*\.com|phim1280\.tv)\/[^?#]+\.m3u8/i.test(v.original || v.url));
+  if (kk) return 'https://player.phimapi.com/player/?url=' + (kk.original || kk.url);
+  const mp4 = list.find(v => /^https:\/\/[^?#]+\.mp4(?:[?#]|$)/i.test(v.url) && !(v.audios || []).length);
+  return mp4 ? mp4.url : '';
+}
 export class VBookEngine {
   constructor(opts) {
     const meta = opts.meta, scripts = opts.scripts, host = opts.host;
@@ -737,18 +745,23 @@ export class VBookEngine {
     }
     return null;
   }
-  async videos(url) {
+  // 0.1.8 (owner): every film source gives both the streams and the web player. YomiHub asks for the page with "#web" and gets it after the
+  // direct streams, so its two players can take over from each other and both can be downloaded.
+  // plugin.json webPlayer: none or "page" = the episode address (or [page], the site's page named by toc.js) is the watch page;
+  // "chap" or true = chap.js gets "#web" and names the page; "stream" = the site has no page that plays this very episode.
+  async videos(url, page = '') {
     url = this.entry(url);
-    // 0.1.7: plugin.json webPlayer "page" = the episode address is the site's own watch page. YomiHub asks for it with "#web" and
-    // gets it after the direct streams, so its two players can take over from each other. No request is made for it.
-    // Not for a page that plays an advert before the film: YomiHub takes its end for the end of the episode (Phimmoi, PhimMoiHD).
-    const page = this.meta.webPlayer === 'page' && /#web$/.test(url);
-    if (page) url = url.replace(/#web$/, '');
-    const site = page && /^https?:\/\//i.test(url) ? { url: 'yhweb:' + url.replace(/#.*$/, ''), quality: str(this.meta.name) + ' (web)', headers: { Referer: this.base + '/', 'User-Agent': DEFAULT_VIDEO_UA }, subtitles: [], audios: [], mimeType: '', http2: false, original: '' } : null;
-    if (!site) return this._videos(url);
-    let list = [];
-    try { list = await this._videos(url); } catch (e) { this.host.log && this.host.log('servers: ' + e.message); }
-    return list.some(v => v.url === site.url) ? list : list.concat(site);
+    if (!/#web$/.test(url)) return this._videos(url);
+    const mode = this.meta.webPlayer || 'page', own = mode === 'page' || mode === 'stream';
+    if (own) url = url.replace(/#web$/, '');
+    let list = [], why = null;
+    try { list = await this._videos(url); } catch (e) { why = e; this.host.log && this.host.log('servers: ' + e.message); }
+    if (list.some(v => /^yhweb:/.test(v.url))) return list;
+    const site = webPage(mode === 'page' ? [page, url] : [], list);
+    // a clip feed opens its first server by itself: a page alone is no stream for it
+    if (site && (list.length || !this.meta.short)) list = list.concat({ url: 'yhweb:' + site, quality: str(this.meta.name) + ' (web)', headers: { Referer: this.base + '/', 'User-Agent': DEFAULT_VIDEO_UA }, subtitles: [], audios: [], mimeType: '', http2: false, original: '' });
+    if (!list.length && why) throw why;
+    return list;
   }
   async _videos(url) {
     let servers = [{ title: 'Default', data: url }];

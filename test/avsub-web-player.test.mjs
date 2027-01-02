@@ -57,3 +57,29 @@ test('0.1.7: the watch page follows the direct streams, for YomiHub only', async
   assert.deepEqual(await urls(make('page', bad), ep + '#web'), ['yhweb:https://site.example/film/tap-1']);
   await assert.rejects(make('page', bad).videos(ep), /no stream/);
 });
+test('0.1.8: every film source gives a web player, and never for another episode', async () => {
+  const { VBookEngine } = await import('../runtime/engine.js');
+  const urls = async (meta, streams, u, page) => (await new VBookEngine({
+    meta: { name: 'Site', source: 'https://site.example', type: 'video', ...meta },
+    scripts: { chap: async () => async () => (streams.length ? { code: 0, data: streams.map(data => ({ title: 'A', data })) } : { code: 1, data: 'no stream' }), track: async () => async data => ({ code: 0, data: { type: 'native', data } }) },
+    host: { config: () => '', log() {} }, env: { fetch: async () => { throw new Error('no request expected'); } },
+  }).videos(u, page)).map(v => v.url);
+  const ep = 'https://site.example/film/tap-2', kk = 'https://s4.phim1280.tv/20240903/a/index.m3u8', mp4 = 'https://cdn.example/a.mp4?t=1';
+  assert.deepEqual(await urls({}, [kk], ep + '#web'), [kk, 'yhweb:' + ep], 'no setting: the episode page');
+  assert.deepEqual(await urls({}, [kk], ep), [kk], 'other apps: streams only');
+  assert.deepEqual(await urls({}, [kk], kk + '#web', ep), [kk, 'yhweb:' + ep], 'the address is a stream: the page toc.js named');
+  assert.deepEqual(await urls({ webPlayer: 'stream' }, [kk], ep + '#web'), [kk, 'yhweb:https://player.phimapi.com/player/?url=' + kk], 'no page for the episode');
+  assert.deepEqual(await urls({ webPlayer: 'stream' }, [mp4], ep + '#web'), [mp4, 'yhweb:' + mp4]);
+  await assert.rejects(urls({ webPlayer: 'stream' }, [], ep + '#web'), /no stream/);
+  await assert.rejects(urls({ short: true }, [], ep + '#web'), /no stream/, 'a clip feed never opens on a page alone');
+});
+test('0.1.8: the hand-written YomiHub sources follow the same rule', async () => {
+  const common = read('sources-yomihub/_common.js');
+  const f = new Function('SharedPreferences', common + ';return yhWithWeb')(class { get() { return ''; } });
+  const kk = { url: 'https://s1.kkphimplayer6.com/a/index.m3u8' };
+  assert.deepEqual((await f(async () => [kk], '', 'N')).map(v => v.url), [kk.url, 'yhweb:https://player.phimapi.com/player/?url=' + kk.url]);
+  assert.deepEqual((await f(async () => { throw new Error('x'); }, 'https://s.example/1', 'N')).map(v => v.url), ['yhweb:https://s.example/1']);
+  await assert.rejects(f(async () => { throw new Error('x'); }, 'https://s.example/1', 'N', true), /x/);
+  const fs = await import('node:fs'), meta = JSON.parse(read('sources-yomihub/meta.json'));
+  for (const s of meta.sources.filter(s => s.itemType === 1 && !s.useRepo)) assert.match(fs.readFileSync(new URL('../sources-yomihub/' + s.asset, import.meta.url), 'utf8'), /yhweb:|yhWithWeb/, s.name);
+});

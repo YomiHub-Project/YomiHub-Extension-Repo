@@ -10,7 +10,8 @@
     "type": "video",
     "language": "javascript",
     "nsfw": false,
-    "webPlayer": true
+    "webPlayer": true,
+    "webPage": false
   },
   "script": {
     "home": "home.js",
