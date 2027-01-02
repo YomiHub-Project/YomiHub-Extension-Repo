@@ -222,14 +222,15 @@ class DefaultExtension extends MProvider {
     const made = Object.assign({}, v, { url: vbInline(t, yomi), made: true, saveAs: v.url });
     return yomi ? [made, Object.assign({}, v, { quality: v.quality + ' (dự phòng)' })] : made;
   }
-  // VSMOV glues a tiny real PNG in front of every MPEG-TS segment: the player takes the film for a picture. The list tells it where the film
-  // starts; a range longer than the file ends with the file. '' = nothing of the kind.
+  // VSMOV and others glue a real PNG, of another size each time, in front of every MPEG-TS segment: the player takes the film for a picture.
+  // The list starts each segment behind the picture's 8 byte signature: an MPEG-TS reader looks for the first packet by itself. "#.ts" is
+  // never sent; it outweighs ".png" when the player guesses the format. A range longer than the file ends with the file. '' = nothing of the kind.
   async __bare(text, base, headers) {
     const lines = text.split(/\r?\n/).map(l => (l && l[0] !== '#' ? vbJoin(base, l.trim()) : l)), seg = lines.filter(l => l && l[0] !== '#');
-    if (!seg.length || !seg.every(u => /^[^?#]+\.png(?:[?#]|$)/i.test(u)) || /#EXT-X-(?:BYTERANGE|MAP)/.test(text)) return '';
-    const end = await this.__pngEnd(seg[0], headers);
-    if (!end || (await this.__chunk(seg[seg.length - 1], end - 12, headers)).type !== 'IEND') return '';
-    return lines.map(l => (l && l[0] !== '#' ? '#EXT-X-BYTERANGE:1000000000@' + end + '\n' + l : l)).join('\n');
+    if (!seg.length || seg.some(u => /^[^?#]+\.(?:ts|m2ts|m4s|mp4|aac)(?:[?#]|$)/i.test(u)) || /#EXT-X-(?:BYTERANGE|MAP)|#EXT-X-KEY:(?!.*METHOD=NONE)/.test(text)) return '';
+    const r = await this.client.get(seg[0], Object.assign({}, headers, { Range: 'bytes=1-3' }));
+    if (r.statusCode !== 206 || r.body !== 'PNG') return '';
+    return lines.map(l => (l && l[0] !== '#' ? '#EXT-X-BYTERANGE:1000000000@8\n' + l.replace(/#.*$/, '') + '#.ts' : l)).join('\n');
   }
   // one chunk header of a picture; asked for alone, because an app may read the bytes as text and shift what follows
   async __chunk(u, from, headers) {

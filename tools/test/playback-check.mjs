@@ -48,7 +48,7 @@ async function one(s, app) {
         for (const w of v.filter(q => /^yhweb:/.test(q.url)).slice(0, 1)) { const u = w.url.slice(6), g = await get(u, { 'User-Agent': 'Mozilla/5.0' }, 0, 65535).catch(er => ({ status: 0, body: '', why: er.message })); x.web = { url: mask(u), status: g.status, title: (/<title[^>]*>([^<]*)/i.exec(String(g.body)) || [])[1] }; }
         // AVSub falls back to its search page when it does not find the film; here it never finds one, as this host has no WebView
         if (x.web && /tìm kiếm|search/i.test(x.web.title || '')) x.check = 'trang web là trang tìm kiếm, cần kiểm trong ứng dụng';
-        x.subtitles = []; for (const c of (v[0] && v[0].subtitles) || []) { const t = /^https?:/.test(c.file) ? String((await get(c.file, v[0].headers, 0, 4095).catch(() => ({ body: '' }))).body) : String(c.file); x.subtitles.push({ label: c.label, ok: /-->|\[Script Info\]|\[Events\]/i.test(t) || isPlaylist(t) }); }
+        x.subtitles = []; for (const c of (v[0] && v[0].subtitles) || []) { const t = /^https?:/.test(c.file) ? String((await get(c.file, v[0].headers, 0, 4095).catch(() => ({ body: '' }))).body) : /;base64,/.test(c.file) ? Buffer.from(c.file.split(',')[1], 'base64').toString() : String(c.file); x.subtitles.push({ label: c.label, ok: /-->|\[Script Info\]|\[Events\]/i.test(t) || isPlaylist(t) }); }
         x.ok = x.servers.ok && x.streams.some(q => q.ok) && !(x.cut && !x.cut.ok) && x.subtitles.every(c => c.ok);
       } catch (er) { x.ok = false; x.why = String(er.message || er).slice(0, 200); }
     }

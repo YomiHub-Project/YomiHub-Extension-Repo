@@ -49,6 +49,7 @@ export function partKind(b) {
     const end = b.indexOf('IEND') + 8; // behind the picture: MP4 (Film4K since 02/01/2027)
     return b.includes('raWa') || (end > 8 && ['ftyp', 'styp', 'moof', 'sidx'].some(x => at(end + 4, x))) ? 'hidden' : 'picture';
   }
+  for (let i = 1; i < 65536 && i + 564 < b.length; i++) if ([0, 188, 376, 564].every(k => b[i + k] === 0x47)) return 'ts'; // the rest of a picture first: a TS reader finds the packets
   return 'unknown';
 }
 export const voiceOf = name => { const t = String(name).normalize('NFC').toLowerCase(); return /lồng tiếng/.test(t) ? 'Lồng tiếng' : /thuyết minh/.test(t) ? 'Thuyết minh' : /vietsub|phụ đề/.test(t) ? 'Vietsub' : ''; };

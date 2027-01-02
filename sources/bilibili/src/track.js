@@ -1,5 +1,6 @@
 load('config.js');
 load('bili.js');
+load('lib_public.js');
 
 function execute(data) {
   var epId = String(data || '').trim();
@@ -30,8 +31,9 @@ function execute(data) {
     var subList = (subRes && subRes.data && subRes.data.subtitles) || [];
     for (var s = 0; s < subList.length; s++) {
       var sb = subList[s];
-      if (sb && sb.url) {
-        subs.push({ data: sb.url, label: sb.title || sb.key || 'Phụ đề' });
+      var vtt = sb && sb.url ? (/\.json([?#]|$)/.test(sb.url) ? PUB.biliVtt(sb.url) : sb.url) : '';
+      if (vtt) {
+        subs.push({ data: vtt, label: sb.title || sb.key || 'Phụ đề' });
       }
     }
   } catch (e) {}
