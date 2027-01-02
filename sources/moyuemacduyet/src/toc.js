@@ -4,8 +4,10 @@ load('lib_generic.js');
 function execute(url) {
   var info = parseMoyueUrl(url);
   if (!info.bookId) return Response.error("URL sách không hợp lệ");
-  var j = C.json(BASE_URL + "/api/v1/book/" + C.enc(info.bookId) + "/chapters?source=" + C.enc(info.source));
-  if (!j || j.code !== 0 || !j.data) return Response.error((j && j.message) || "Không lấy được mục lục");
+  var j = moyueJson(BASE_URL + "/api/v1/book/" + C.enc(info.bookId) + "/chapters?source=" + C.enc(info.source), "lấy mục lục");
+  if (!j || j.code !== 0 || !j.data) {
+    return Response.error((j && j.message) || "Không lấy được mục lục từ moyue.app");
+  }
   var chs = j.data.chapters || [];
   var out = [];
   for (var i = 0; i < chs.length; i++) {
@@ -19,6 +21,9 @@ function execute(url) {
       pay: !!(ch.is_pay || ch.locked),
       host: BASE_URL
     });
+  }
+  if (!out.length) {
+    return Response.error("Mục lục rỗng trên moyue.app (nguồn: " + info.source + "). Thử lại sau hoặc đổi nguồn khác.");
   }
   return Response.success(out);
 }

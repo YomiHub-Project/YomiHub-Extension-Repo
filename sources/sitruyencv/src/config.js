@@ -19,16 +19,34 @@ function stcvApi(path, bodyObj) {
   return r.json();
 }
 
+function stcvResolveVersionId(storyId) {
+  var j = stcvApi("/api/stories/" + storyId + "/translate-versions");
+  var list = (j && j.data) || [];
+  if (!list.length) return "";
+  for (var i = 0; i < list.length; i++) {
+    if (list[i] && list[i].id && list[i].version_type === "Official") {
+      return String(list[i].id);
+    }
+  }
+  return list[0] && list[0].id ? String(list[0].id) : "";
+}
+
 function stcvStoryId(url) {
   var s = String(url || "");
-  var m = /\/story\/(\d+)/.exec(s) || /\/truyen\/(\d+)/.exec(s) || /\/api\/(?:stories|chapters)\/(\d+)/.exec(s) || /\/(\d+)(?:-[^/?#]+)?\/?$/.exec(s);
+  var m = /\/story\/(\d+)/.exec(s) || /\/truyen\/(\d+)/.exec(s) || /\/api\/(?:stories|chapters)\/(\d+)/.exec(s) || /\/(\d+)(?:-[^/?#]+)?\/?(?:[?#].*)?$/.exec(s);
   return m ? m[1] : "";
 }
 
 function stcvChapInfo(url) {
   var s = String(url || "");
   var m = /\/read\/(\d+)\/(\d+)/.exec(s) || /\/api\/chapters\/(\d+)\/read\/(\d+)/.exec(s);
-  return m ? { storyId: m[1], chapNum: m[2] } : null;
+  if (!m) return null;
+  var ms = /[?&]story_id=(\d+)/.exec(s);
+  return {
+    id: m[1],
+    chapNum: m[2],
+    storyId: ms ? ms[1] : ""
+  };
 }
 
 function stcvMapItems(items) {
