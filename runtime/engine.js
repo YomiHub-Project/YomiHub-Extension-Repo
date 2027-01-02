@@ -785,6 +785,7 @@ export class VBookEngine {
             // 0.0.5: separate audio renditions (YouTube serves video-only + audio-only streams)
             audios: (tr.audios || []).map(x => ({ file: abs(this.base + '/', x.data || x.file), label: str(x.label || x.language || 'Audio') })),
             mimeType,
+            inPng: !!tr.inPng, // 0.1.8: segments are PNG pictures with the film inside a chunk (see hosts/mangayomi.tail.js)
             http2: !!tr.http2, // 0.0.5: stream host refuses HTTP/1.1 (see sources/nguonc/src/track.js)
             // 0.1.2: HTTPS URL of the same stream when `data` is a data: URI playlist. ExoPlayer/mpv (APK) play the
             // data: URI; media_kit/libmpv (Mangayomi, YomiHub) cannot ("Cannot open file …/data:application/x-mpegURL")

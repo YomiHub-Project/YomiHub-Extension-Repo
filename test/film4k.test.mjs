@@ -13,11 +13,11 @@ const show = {
   movie: { ...card, slug: 'show', mediaType: 'tv', title: name('Phim Y (BẢN ĐẸP)', 'Y'), countryCode: 'JP', genres: { en: ['Animation'], vi: ['Phim Hoạt Hình'] }, overview: name('mô tả', 'text') },
   episodes: [{ season: 1, episode: 1, sources: hls('a') }, { season: 2, episode: 1, title: 'Mở đầu', sources: hls('b') }, { season: 2, episode: 2, sources: [] }], sources: [],
 };
-function run(script, replies, pub = []) {
+function run(script, replies, pub = [], raw) {
   const calls = [], asked = [];
   const ctx = {
     load: () => {}, Response, UserAgent: { chrome: () => 'UA' }, localStorage: { getItem: () => null, setItem: () => {} }, sleep: () => {},
-    fetch: u => { calls.push(u); const j = replies.find(r => u.includes(r[0])); return { ok: !!j, status: j ? 200 : 404, text: () => JSON.stringify(j && j[1]) }; },
+    fetch: u => { calls.push(u); const j = replies.find(r => u.includes(r[0])); return { ok: !!j, status: j ? 200 : 404, text: () => (raw ? (j && j[1]) || '' : JSON.stringify(j && j[1])) }; },
   };
   for (const f of ['lib/lib_common.js', 'lib/lib_public.js', 'sources/film4k/src/config.js']) vm.runInNewContext(read(f), ctx);
   vm.runInNewContext('PUB.servers = function () { asked.push([].slice.call(arguments)); return pub; }', Object.assign(ctx, { asked, pub }));
@@ -50,19 +50,38 @@ test('episodes: seasons are named, an episode without a stream is left out', () 
 test('servers: the right season and episode, the public name without "(BẢN ĐẸP)"', () => {
   const s = run('chap.js', [['/api/watch/show', show]], [{ title: 'K', data: 'k' }]);
   const r = s.run('https://fiml4k.fun/watch/show?e=s02e01');
-  assert.deepEqual(plain(r.d.map(x => x.data)), ['k', 'https://fiml4k.fun/api/hls/b/master.m3u8']);
+  assert.deepEqual(plain(r.d.map(x => x.data)), ['k', 'https://fiml4k.fun/api/hls/b/master.m3u8#a=vie']);
   assert.deepEqual(plain(s.asked[0][0]), ['Phim Y Phần 2', 'Y Phần 2']);
   assert.equal(s.asked[0][1], 'Tập 1');
   assert.equal(s.asked[0][2].anime, true);
 });
-test('YomiHub gets the site\'s own page of that episode, not the stream it cannot read', () => {
+test('YomiHub gets the stream first and the site\'s own page of that episode last', () => {
   const r = run('chap.js', [['/api/watch/show', show]]).run('https://fiml4k.fun/watch/show?e=s02e01#web');
-  assert.deepEqual(plain(r.d.map(x => x.data)), ['yhweb:https://fiml4k.fun/watch/show?e=s02e01#yhhide=.unit-guard']);
+  assert.deepEqual(plain(r.d.map(x => x.data)), ['https://fiml4k.fun/api/hls/b/master.m3u8#a=vie', 'yhweb:https://fiml4k.fun/watch/show?e=s02e01#yhhide=.unit-guard']);
 });
-test('track: the stream goes through the bridge of the APKs', () => {
-  const t = run('track.js', []).run('https://fiml4k.fun/api/hls/b/master.m3u8');
-  assert.equal(t.d.http2, true);
-  assert.equal(t.d.headers.Referer, 'https://fiml4k.fun/');
+const MASTER = `#EXTM3U
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud",NAME="বাংলা",LANGUAGE="ben",DEFAULT=YES,AUTOSELECT=YES,URI="/api/hls/b/a1.m3u8"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud",NAME="Tiếng Việt",LANGUAGE="vie",DEFAULT=NO,AUTOSELECT=YES,URI="/api/hls/b/a2.m3u8"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud-ec3",NAME="Tiếng Việt",LANGUAGE="vie",DEFAULT=NO,AUTOSELECT=YES,URI="/api/hls/b/e2.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="sub",NAME="Français",LANGUAGE="fre",DEFAULT=NO,URI="/api/hls/b/s1.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="sub",NAME="Tiếng Việt",LANGUAGE="vie",DEFAULT=NO,URI="/api/hls/b/s2.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=5,CODECS="avc1,mp4a",AUDIO="aud",SUBTITLES="sub"
+/api/hls/b/v0.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=5,CODECS="avc1,ec-3",AUDIO="aud-ec3",SUBTITLES="sub"
+/api/hls/b/v0.m3u8
+`;
+const SUB = '#EXTM3U\n#EXTINF:60,\n/api/subs/show_s2.vtt\n#EXT-X-ENDLIST\n# f4k x\n';
+test('track: one picture, the wanted voice first, subtitles as files', () => {
+  const ask = a => run('track.js', [['master', MASTER], ['s2.m3u8', SUB]], [], true).run('https://fiml4k.fun/api/hls/b/master.m3u8' + a).d;
+  const t = ask('#a=vie'), list = Buffer.from(t.data.split(',')[1], 'base64').toString();
+  assert.equal(t.http2 && t.inPng, true);
+  assert.equal(t.headers.Referer, 'https://fiml4k.fun/');
+  assert.deepEqual(plain(t.subtitles), [{ data: 'https://fiml4k.fun/api/subs/show_s2.vtt', label: 'Tiếng Việt' }]);
+  assert.equal(list.match(/STREAM-INF/g).length, 1);
+  assert.match(list, /NAME="Tiếng Việt",LANGUAGE="vie",URI="https:\/\/fiml4k\.fun\/api\/hls\/b\/a2\.m3u8",DEFAULT=YES/);
+  assert.equal(list.match(/DEFAULT=YES/g).length, 1);
+  assert.doesNotMatch(list, /SUBTITLES|ec3/);
+  assert.match(Buffer.from(ask('').data.split(',')[1], 'base64').toString(), /LANGUAGE="ben",URI="[^"]+",DEFAULT=YES/);
 });
 test('a film that is gone is explained', () => {
   assert.throws(() => run('toc.js', []).run('https://fiml4k.fun/movie/none'), /không còn phim này/);

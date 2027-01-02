@@ -275,7 +275,7 @@ const ANDROID = path.join(ROOT, 'android');
 const APK_REV = 4; // 0.1.4: packed tabs/genres, status filter; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
 const APK_FILM_REV = 5; // film APKs (0.1.8: adverts cut in the bridge, film inside PNG chunks); comics and novels keep theirs
 const MG_REV = 1; // same idea for the comic files of Mangayomi/YomiHub: bump when only hosts/mangayomi.tail.js changes (0.1.5: Android 10 reader fix)
-const MG_FILM_REV = 1; // film files of Mangayomi/YomiHub (0.1.6.1: download button accepts HLS links without .m3u8)
+const MG_FILM_REV = 2; // film files of Mangayomi/YomiHub (0.1.8: playlists rewritten in the extension; 0.1.6.1: download button accepts HLS links without .m3u8)
 const VB_REV = 2; // vBook/LeechText package version = plugin version + VB_REV. Bump when only lib/* code used by vBook changes (0.1.5: el.is/ownText fix; 0.1.6.1: genres as objects, films declared as video)
 const APK_LANG = { vi: 'vi', 'zh-CN': 'zh', zh: 'zh', en: 'en', ja: 'ja', all: 'all', global: 'all' };
 const APK_MODS = {

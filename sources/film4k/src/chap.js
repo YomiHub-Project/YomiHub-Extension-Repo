@@ -2,7 +2,7 @@ load('config.js');
 load('lib_common.js');
 load('lib_public.js');
 // Mỗi đoạn phim của trang là MP4 cắt khúc nằm trong một ảnh PNG (khối "raWa"). Cầu nối của gói APK lấy phần phim ra (cờ http2 ở
-// track.js), nên APK phát thẳng, không mở trang. Trình phát khác không đọc được: kho phim công khai đứng trước, YomiHub mở trang xem.
+// track.js); ở YomiHub và Mangayomi, hosts/mangayomi.tail.js (cờ inPng) chỉ cho trình phát đúng khúc byte của phim. Cả hai không mở trang.
 // Trang dò trình chặn quảng cáo rồi phủ khung ".unit-guard" lên phim; "#yhhide=" cho YomiHub (sau 0.7.7) biết phải ẩn gì trên trang.
 var HIDE = ['.unit-guard'];
 function execute(url) {
@@ -22,7 +22,9 @@ function execute(url) {
     return x.replace(/\s*\([^)]*(?:bản|cam|hd)[^)]*\)\s*$/i, '') + (season > 1 ? ' Phần ' + season : '');
   });
   var out = PUB.servers(title, at ? 'Tập ' + no : 'Full', opt), voice = f4Voice(m);
-  if (web) return Response.success(out.concat([{ title: 'Film4K' + (voice ? ' ' + voice : '') + ' (web)', data: 'yhweb:' + BASE_URL + '/watch/' + slug + (at ? '?e=' + at[0].slice(3) : '') + '#yhhide=' + encodeURIComponent(HIDE.join('\n')) }]));
-  for (i = 0; i < src.length; i++) if (/\.m3u8/.test(src[i].url || '')) out.push({ title: 'Film4K' + (voice ? ' ' + voice : '') + (src.length > 1 ? ' ' + (i + 1) : ''), data: C.fix(src[i].url) });
+  // tiếng cần nghe: thuyết minh / lồng tiếng Việt nếu có, không thì tiếng gốc của phim
+  var lang = m.viDub ? 'vie' : { US: 'eng', GB: 'eng', AU: 'eng', CA: 'eng', JP: 'jpn', KR: 'kor', CN: 'chi', TW: 'chi', HK: 'chi', TH: 'tha', FR: 'fre', IN: 'hin' }[m.countryCode] || '';
+  for (i = 0; i < src.length; i++) if (/\.m3u8/.test(src[i].url || '')) out.push({ title: 'Film4K' + (voice ? ' ' + voice : '') + (src.length > 1 ? ' ' + (i + 1) : ''), data: C.fix(src[i].url) + (lang ? '#a=' + lang : '') });
+  if (web) out.push({ title: 'Film4K' + (voice ? ' ' + voice : '') + ' (web)', data: 'yhweb:' + BASE_URL + '/watch/' + slug + (at ? '?e=' + at[0].slice(3) : '') + '#yhhide=' + encodeURIComponent(HIDE.join('\n')) });
   return PUB.reply(out);
 }
