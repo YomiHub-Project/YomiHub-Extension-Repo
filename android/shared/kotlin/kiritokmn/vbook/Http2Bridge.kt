@@ -116,6 +116,8 @@ object Http2Bridge {
     internal fun rewritePlaylist(text: String, base: String?, self: String): String {
         val attr = Regex("URI=\"([^\"]+)\"")
         val master = text.contains("#EXT-X-STREAM-INF")
+        val mp4 = text.contains("#EXT-X-MAP") // ffmpeg >= 7.1 compares the extension with what it finds inside
+        fun ext(u: String) = if (mp4 && extOf(u) == ".ts") ".m4s" else null
         return text.split("\n").joinToString("\n") { raw ->
             val line = raw.trimEnd('\r')
             when {
@@ -123,9 +125,9 @@ object Http2Bridge {
                 line.startsWith("#") -> attr.replace(line) { m ->
                     val abs = resolve(base, m.groupValues[1])
                     val pl = line.startsWith("#EXT-X-MEDIA") || line.startsWith("#EXT-X-I-FRAME-STREAM-INF")
-                    if (abs == null) m.value else "URI=\"" + local(self, abs, pl, if (line.startsWith("#EXT-X-KEY") || line.startsWith("#EXT-X-SESSION-KEY")) ".key" else null) + "\""
+                    if (abs == null) m.value else "URI=\"" + local(self, abs, pl, if (line.startsWith("#EXT-X-KEY") || line.startsWith("#EXT-X-SESSION-KEY")) ".key" else ext(abs)) + "\""
                 }
-                else -> resolve(base, line.trim())?.let { local(self, it, master || isPlaylistUrl(it), null) } ?: line
+                else -> resolve(base, line.trim())?.let { local(self, it, master || isPlaylistUrl(it), ext(it)) } ?: line
             }
         }
     }
@@ -147,10 +149,10 @@ object Http2Bridge {
                     val text = String(head + up.body.readBytes(), Charsets.UTF_8)
                     return writePlaylist(out, rewritePlaylist(text, target, self), headOnly)
                 }
-                val skip = mediaOffsetAfterPng(head)
-                if (skip > 0) {
+                val film = mediaInPng(head)
+                if (film != null) {
                     padded[target] = true
-                    return serveStripped(out, up, head, skip, from, headOnly)
+                    return serveStripped(out, up, head, film.first, film.second, from, headOnly)
                 }
                 return serveWhole(out, up, head, headOnly)
             }
@@ -183,23 +185,25 @@ object Http2Bridge {
     }
 
     /**
-     * Offset of the film when [b] starts with a PNG picture: the first MPEG-TS packet, or (0.1.8, Film4K) the first MP4 box right
-     * after the picture's last chunk. 0 when [b] is no picture or nothing playable follows.
+     * Where the film sits when [b] starts with a PNG picture: (offset, length), length -1 = up to the end. Either the MPEG-TS packets
+     * glued behind the picture, or (0.1.8) MP4 boxes: behind its last chunk, or as the data of one of its chunks (Film4K, chunk "raWa";
+     * the chunk's checksum and the picture's end follow the film and must not reach the player). Null: no picture, or only a picture.
      */
-    internal fun mediaOffsetAfterPng(b: ByteArray): Int {
+    internal fun mediaInPng(b: ByteArray): Pair<Int, Long>? {
         val png = intArrayOf(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
-        if (b.size < 8 || png.indices.any { (b[it].toInt() and 0xff) != png[it] }) return 0
-        for (i in 8 until b.size - 3 * 188) if ((0..3).all { b[i + it * 188].toInt() == 0x47 }) return i
+        if (b.size < 8 || png.indices.any { (b[it].toInt() and 0xff) != png[it] }) return null
+        for (i in 8 until b.size - 3 * 188) if ((0..3).all { b[i + it * 188].toInt() == 0x47 }) return Pair(i, -1L)
         var at = 8
-        while (at + 12 <= b.size) {
+        while (at + 8 <= b.size) {
             val len = (0..3).fold(0L) { n, k -> (n shl 8) or (b[at + k].toLong() and 0xff) }
-            val end = String(b, at + 4, 4, Charsets.ISO_8859_1) == "IEND"
+            if (len >= 8 && isMp4Box(b, at + 8)) return Pair(at + 8, len)
             val next = at + 12 + len
-            if (next > b.size) return 0
+            val end = String(b, at + 4, 4, Charsets.ISO_8859_1) == "IEND"
+            if (next > b.size) return null
             at = next.toInt()
-            if (end) return if (isMp4Box(b, at)) at else 0
+            if (end) return if (isMp4Box(b, at)) Pair(at, -1L) else null
         }
-        return 0
+        return null
     }
 
     private fun isMp4Box(b: ByteArray, at: Int): Boolean = at + 8 <= b.size && String(b, at + 4, 4, Charsets.ISO_8859_1) in MP4_BOXES
@@ -215,25 +219,26 @@ object Http2Bridge {
         out.flush()
     }
 
-    private fun serveStripped(out: OutputStream, up: Upstream, head: ByteArray, skip: Int, from: Long, headOnly: Boolean) {
-        val all = up.headers.entries.firstOrNull { it.key.equals("Content-Length", true) }?.value?.toLongOrNull()?.minus(skip)
+    private fun serveStripped(out: OutputStream, up: Upstream, head: ByteArray, skip: Int, size: Long, from: Long, headOnly: Boolean) {
+        val all = if (size >= 0) size else up.headers.entries.firstOrNull { it.key.equals("Content-Length", true) }?.value?.toLongOrNull()?.minus(skip)
         val sb = StringBuilder(if (from > 0 && all != null) "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes $from-${all - 1}/$all" else "HTTP/1.1 200 OK")
         sb.append("\r\nContent-Type: ").append(if (isMp4Box(head, skip)) "video/mp4" else "video/mp2t")
         if (all != null) sb.append("\r\nContent-Length: ").append(maxOf(0L, all - from))
         out.write(sb.append("\r\nConnection: close\r\n\r\n").toString().toByteArray(Charsets.ISO_8859_1))
         if (!headOnly) {
-            var left = skip + from
-            val inHead = minOf(left, head.size.toLong()).toInt()
-            out.write(head, inHead, head.size - inHead)
-            left -= inHead
+            var left = skip + from // still to drop
+            var room = if (size >= 0) maxOf(0L, size - from) else Long.MAX_VALUE // still to send
             val body = up.body!!
-            val buf = ByteArray(64 * 1024)
-            while (true) {
-                val n = body.read(buf)
-                if (n < 0) break
+            var buf = head
+            var n = head.size
+            while (n >= 0 && room > 0) {
                 val s = minOf(left, n.toLong()).toInt()
                 left -= s
-                out.write(buf, s, n - s)
+                val w = minOf(room, (n - s).toLong()).toInt()
+                out.write(buf, s, w)
+                room -= w
+                if (buf === head) buf = ByteArray(64 * 1024)
+                if (room > 0) n = body.read(buf)
             }
         }
         out.flush()

@@ -57,7 +57,7 @@ test('servers: the right season and episode, the public name without "(BẢN Đ�
 });
 test('YomiHub gets the site\'s own page of that episode, not the stream it cannot read', () => {
   const r = run('chap.js', [['/api/watch/show', show]]).run('https://fiml4k.fun/watch/show?e=s02e01#web');
-  assert.deepEqual(plain(r.d.map(x => x.data)), ['yhweb:https://fiml4k.fun/watch/show?e=s02e01']);
+  assert.deepEqual(plain(r.d.map(x => x.data)), ['yhweb:https://fiml4k.fun/watch/show?e=s02e01#yhhide=.unit-guard']);
 });
 test('track: the stream goes through the bridge of the APKs', () => {
   const t = run('track.js', []).run('https://fiml4k.fun/api/hls/b/master.m3u8');

@@ -29,6 +29,10 @@ fun get(url: String, method: String = "GET", range: String? = null): Resp {
 
 val PNG: ByteArray = Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
 val MP4: ByteArray = byteArrayOf(0, 0, 0, 16) + "stypmsdh".toByteArray() + ByteArray(4) + byteArrayOf(0, 0, 0, 8) + "moof".toByteArray()
+// Film4K: the segment is the data of a "raWa" chunk of the picture (larger than one read, so the end is cut in the streamed part)
+val BIG: ByteArray = MP4 + ByteArray(200_000) { (it % 251).toByte() }
+val CHUNKED: ByteArray = PNG.copyOf(PNG.size - 12) + byteArrayOf((BIG.size shr 24).toByte(), (BIG.size shr 16).toByte(), (BIG.size shr 8).toByte(), BIG.size.toByte()) +
+    "raWa".toByteArray() + BIG + byteArrayOf(1, 2, 3, 4) + PNG.copyOfRange(PNG.size - 12, PNG.size)
 
 // fake CDN: segment bytes = "SEG:" + url, labelled image/png like NguonC; honours Range; records request headers
 val seen = mutableListOf<Pair<String, Map<String, String>>>()
@@ -41,6 +45,7 @@ val cdn = Http2Bridge.Fetcher { url, h ->
             ByteArrayInputStream("#EXTM3U\r\n#EXT-X-KEY:METHOD=AES-128,URI=\"../key.bin\"\r\n#EXTINF:4,\r\nseg0.png\r\n#EXTINF:4,\r\n/abs/seg1.png?t=1\r\n#EXT-X-ENDLIST\r\n".toByteArray())) {}
         // 0.1.8, Film4K: 1x1 PNG, then an MP4 segment; and a PNG with nothing behind it
         url.contains("pngmp4") -> Http2Bridge.Upstream(200, mapOf("Content-Type" to "image/png", "Content-Length" to "${(PNG + MP4).size}"), ByteArrayInputStream(PNG + MP4)) {}
+        url.contains("pngchunk") -> Http2Bridge.Upstream(200, mapOf("Content-Type" to "image/png", "Content-Length" to "${CHUNKED.size}"), ByteArrayInputStream(CHUNKED)) {}
         url.contains("pngonly") -> Http2Bridge.Upstream(200, mapOf("Content-Type" to "image/png", "Content-Length" to "${PNG.size}"), ByteArrayInputStream(PNG)) {}
         url.contains("forbidden") -> Http2Bridge.Upstream(403, emptyMap(), ByteArrayInputStream("blocked".toByteArray())) {}
         else -> {
@@ -120,6 +125,11 @@ fun main() {
     check("PNG in front of MP4 cut off", r6.code == 200 && r6.body.contentEquals(MP4) && r6.headers["Content-Type"]?.firstOrNull() == "video/mp4", "${r6.body.size} bytes ${r6.headers["Content-Type"]}")
     val r6b = get(u6, range = "bytes=16-")
     check("PNG in front of MP4: resume at 16", r6b.code == 206 && r6b.body.contentEquals(MP4.copyOfRange(16, MP4.size)), "HTTP ${r6b.code} ${r6b.body.size} bytes")
+    val u8 = Http2Bridge.register("https://cdn.example/pngchunk", H, cdn)
+    val r8 = get(u8)
+    check("MP4 inside a PNG chunk: only the film", r8.body.contentEquals(BIG) && r8.headers["Content-Length"]?.firstOrNull() == "${BIG.size}", "${r8.body.size} of ${BIG.size} bytes")
+    val r8b = get(u8, range = "bytes=150000-")
+    check("MP4 inside a PNG chunk: resume", r8b.code == 206 && r8b.body.contentEquals(BIG.copyOfRange(150000, BIG.size)), "HTTP ${r8b.code} ${r8b.body.size} bytes")
     val r7 = get(Http2Bridge.register("https://cdn.example/pngonly", H, cdn))
     check("plain picture untouched", r7.body.contentEquals(PNG), "${r7.body.size} bytes")
 
