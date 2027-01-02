@@ -134,7 +134,7 @@ object Http2Bridge {
         self + (if (playlist) "p/" else "s/") + hex(abs) + (if (playlist) ".m3u8" else ext ?: extOf(abs))
 
     private fun serveMedia(out: OutputStream, e: Entry, target: String, range: String?, headOnly: Boolean, self: String) {
-        // 0.1.4: some CDNs (vsmov) glue a small real PNG in front of every MPEG-TS segment. ffmpeg then probes the segment as a
+        // 0.1.4: some CDNs (vsmov) glue a small real PNG in front of every segment (MPEG-TS, 0.1.8: also MP4). ffmpeg then probes the segment as a
         // picture and drops it, so the player jumps to the end. The leading picture is cut off here; nothing is decrypted.
         val from = if (range == null) 0L else Regex("^bytes=(\\d+)-$").find(range)?.groupValues?.get(1)?.toLongOrNull() ?: -1L
         val known = padded.containsKey(target)
@@ -147,7 +147,7 @@ object Http2Bridge {
                     val text = String(head + up.body.readBytes(), Charsets.UTF_8)
                     return writePlaylist(out, rewritePlaylist(text, target, self), headOnly)
                 }
-                val skip = tsOffsetAfterPng(head)
+                val skip = mediaOffsetAfterPng(head)
                 if (skip > 0) {
                     padded[target] = true
                     return serveStripped(out, up, head, skip, from, headOnly)
@@ -182,13 +182,28 @@ object Http2Bridge {
         return buf.copyOf(n)
     }
 
-    /** Offset of the first MPEG-TS packet when [b] starts with a PNG picture, 0 when it does not (or no TS follows). */
-    internal fun tsOffsetAfterPng(b: ByteArray): Int {
+    /**
+     * Offset of the film when [b] starts with a PNG picture: the first MPEG-TS packet, or (0.1.8, Film4K) the first MP4 box right
+     * after the picture's last chunk. 0 when [b] is no picture or nothing playable follows.
+     */
+    internal fun mediaOffsetAfterPng(b: ByteArray): Int {
         val png = intArrayOf(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
         if (b.size < 8 || png.indices.any { (b[it].toInt() and 0xff) != png[it] }) return 0
         for (i in 8 until b.size - 3 * 188) if ((0..3).all { b[i + it * 188].toInt() == 0x47 }) return i
+        var at = 8
+        while (at + 12 <= b.size) {
+            val len = (0..3).fold(0L) { n, k -> (n shl 8) or (b[at + k].toLong() and 0xff) }
+            val end = String(b, at + 4, 4, Charsets.ISO_8859_1) == "IEND"
+            val next = at + 12 + len
+            if (next > b.size) return 0
+            at = next.toInt()
+            if (end) return if (isMp4Box(b, at)) at else 0
+        }
         return 0
     }
+
+    private fun isMp4Box(b: ByteArray, at: Int): Boolean = at + 8 <= b.size && String(b, at + 4, 4, Charsets.ISO_8859_1) in MP4_BOXES
+    private val MP4_BOXES = setOf("ftyp", "styp", "sidx", "moof", "moov", "emsg", "prft")
 
     private fun serveWhole(out: OutputStream, up: Upstream, head: ByteArray, headOnly: Boolean) {
         val type = up.headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value ?: "application/octet-stream"
@@ -203,7 +218,7 @@ object Http2Bridge {
     private fun serveStripped(out: OutputStream, up: Upstream, head: ByteArray, skip: Int, from: Long, headOnly: Boolean) {
         val all = up.headers.entries.firstOrNull { it.key.equals("Content-Length", true) }?.value?.toLongOrNull()?.minus(skip)
         val sb = StringBuilder(if (from > 0 && all != null) "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes $from-${all - 1}/$all" else "HTTP/1.1 200 OK")
-        sb.append("\r\nContent-Type: video/mp2t")
+        sb.append("\r\nContent-Type: ").append(if (isMp4Box(head, skip)) "video/mp4" else "video/mp2t")
         if (all != null) sb.append("\r\nContent-Length: ").append(maxOf(0L, all - from))
         out.write(sb.append("\r\nConnection: close\r\n\r\n").toString().toByteArray(Charsets.ISO_8859_1))
         if (!headOnly) {

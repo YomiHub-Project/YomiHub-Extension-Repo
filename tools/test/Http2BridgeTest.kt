@@ -27,6 +27,9 @@ fun get(url: String, method: String = "GET", range: String? = null): Resp {
     } catch (e: Exception) { Resp(-1, (e.javaClass.simpleName + ": " + e.message).toByteArray(), emptyMap()) }
 }
 
+val PNG: ByteArray = Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+val MP4: ByteArray = byteArrayOf(0, 0, 0, 16) + "stypmsdh".toByteArray() + ByteArray(4) + byteArrayOf(0, 0, 0, 8) + "moof".toByteArray()
+
 // fake CDN: segment bytes = "SEG:" + url, labelled image/png like NguonC; honours Range; records request headers
 val seen = mutableListOf<Pair<String, Map<String, String>>>()
 val cdn = Http2Bridge.Fetcher { url, h ->
@@ -36,6 +39,9 @@ val cdn = Http2Bridge.Fetcher { url, h ->
             ByteArrayInputStream("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000\nhd/index.m3u8\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",URI=\"audio/a.m3u8\"\n".toByteArray())) {}
         url.endsWith("hd/index.m3u8") -> Http2Bridge.Upstream(200, emptyMap(),
             ByteArrayInputStream("#EXTM3U\r\n#EXT-X-KEY:METHOD=AES-128,URI=\"../key.bin\"\r\n#EXTINF:4,\r\nseg0.png\r\n#EXTINF:4,\r\n/abs/seg1.png?t=1\r\n#EXT-X-ENDLIST\r\n".toByteArray())) {}
+        // 0.1.8, Film4K: 1x1 PNG, then an MP4 segment; and a PNG with nothing behind it
+        url.contains("pngmp4") -> Http2Bridge.Upstream(200, mapOf("Content-Type" to "image/png", "Content-Length" to "${(PNG + MP4).size}"), ByteArrayInputStream(PNG + MP4)) {}
+        url.contains("pngonly") -> Http2Bridge.Upstream(200, mapOf("Content-Type" to "image/png", "Content-Length" to "${PNG.size}"), ByteArrayInputStream(PNG)) {}
         url.contains("forbidden") -> Http2Bridge.Upstream(403, emptyMap(), ByteArrayInputStream("blocked".toByteArray())) {}
         else -> {
             val full = ("SEG:" + url).toByteArray()
@@ -107,6 +113,15 @@ fun main() {
     val u5 = Http2Bridge.register("https://cdn.example/movie.mp4?x=1", H, cdn)
     val r5 = get(u5, range = "bytes=0-3")
     check("direct mp4 stream: short URL, Range works", u5.endsWith("/s/0.mp4") && r5.code == 206 && String(r5.body) == "SEG:", "$u5 HTTP ${r5.code}")
+
+    // 6. a picture glued in front of an MP4 segment is cut off, a plain picture is left alone
+    val u6 = Http2Bridge.register("https://cdn.example/pngmp4", H, cdn)
+    val r6 = get(u6)
+    check("PNG in front of MP4 cut off", r6.code == 200 && r6.body.contentEquals(MP4) && r6.headers["Content-Type"]?.firstOrNull() == "video/mp4", "${r6.body.size} bytes ${r6.headers["Content-Type"]}")
+    val r6b = get(u6, range = "bytes=16-")
+    check("PNG in front of MP4: resume at 16", r6b.code == 206 && r6b.body.contentEquals(MP4.copyOfRange(16, MP4.size)), "HTTP ${r6b.code} ${r6b.body.size} bytes")
+    val r7 = get(Http2Bridge.register("https://cdn.example/pngonly", H, cdn))
+    check("plain picture untouched", r7.body.contentEquals(PNG), "${r7.body.size} bytes")
 
     println(if (failures == 0) "ALL PASSED" else "$failures FAILED")
     System.exit(if (failures == 0) 0 else 1)
