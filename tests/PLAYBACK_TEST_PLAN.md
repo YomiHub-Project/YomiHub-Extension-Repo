@@ -52,6 +52,8 @@ Trước khi thử: tắt tiếng hoặc âm lượng nhỏ nhất, ghi mức c�
 
 Mỗi ứng dụng phát: HotPhim (KKPhim, quảng cáo phút 15), XemPhimGi hoặc Phimmoi (VSMOV, phim nấp sau ảnh), NguonC (HTTP/2), Film4K (MP4 trong ảnh), AVSub (bốn phim bắt buộc: Shinja Zero, Nia Liston, Dark Summoner, Seitokai), RoPhim Conan 26 (Vietsub và lồng tiếng). Nekoyomi: TruyenQQ, một nguồn cần `Referer` cho ảnh, một nguồn tiểu thuyết. Các nguồn phim còn lại: P1, P2 và P7 trên ít nhất một ứng dụng, cộng phần tự động.
 
+**Phạm vi 0.1.8 (chủ dự án, 02/01/2027 18:30):** chưa kiểm thử Samsung TV, để dành cho bản cập nhật YomiHub sau ([Issue #27](https://github.com/YomiHub-Project/YomiHub-Project/issues/27)); chạy công cụ với `--app yomi,mangayomi,aniyomi,nekoyomi`. YomiHub Android và Windows thử bình thường; lỗi cần sửa trong ứng dụng YomiHub thì tạo Issue ở kho YomiHub-Project, không sửa trong đợt này.
+
 Samsung TV: `tizen/tools/test/` của kho YomiHub-Project (`tv_e2e`, `web_player`, `bridge.test`, `sources.mjs`), rồi P1 đến P6 trên TV khi có TV. Android TV: P1, P2, P7, P8, P9 bằng điều khiển. WebView cũ (Chromium 74): phải có câu nhắc cập nhật, không quay mãi.
 
 ## 4. Giới hạn
