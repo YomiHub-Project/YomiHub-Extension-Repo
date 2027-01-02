@@ -120,7 +120,8 @@ object Http2Bridge {
     /**
      * 0.1.8: public film directories (KKPhim, AnimeAPI…) splice adverts into the film's playlist, between #EXT-X-DISCONTINUITY tags: same
      * host, another folder. Takes out the blocks that come from another folder than most of the film (or say "ad") and are short. A live
-     * list, or a list where that would leave nothing, is returned as it is. Same rule as YomiHub's own filter.
+     * list, or a list where that would leave nothing, is returned as it is. A folder inside the film's own one (KKPhim: convertvN/, near minute 3)
+     * is the film itself with a line of text burnt in: its clock runs on across the block, so cutting it would lose 23-27 s of the film.
      */
     internal fun cutAds(text: String, base: String?): String {
         if (!text.contains("#EXT-X-DISCONTINUITY") || !text.contains("#EXT-X-ENDLIST") || text.contains("#EXT-X-STREAM-INF")) return text
@@ -150,7 +151,7 @@ object Http2Bridge {
         val share = HashMap<String, Double>()
         for (b in full) for (d in b.dirs) share[d] = (share[d] ?: 0.0) + b.time / b.dirs.size
         val main = share.entries.maxByOrNull { it.value }?.key
-        val keep = full.filterNot { b -> b.urls.all { AD_WORD.containsMatchIn(it) } || (b.dirs.all { it != main } && b.time <= 120 && b.time < total * 0.25) }
+        val keep = full.filterNot { b -> b.urls.all { AD_WORD.containsMatchIn(it) } || (b.dirs.all { it != main && !it.startsWith("$main/") } && b.time <= 120 && b.time < total * 0.25) }
         if (keep.isEmpty() || keep.size == full.size) return text
         val out = ArrayList(head)
         for ((i, b) in keep.withIndex()) { if (i > 0) out.add("#EXT-X-DISCONTINUITY"); out.addAll(b.lines) }
