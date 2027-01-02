@@ -25,12 +25,21 @@ function execute(url) {
         var p = doc.select('.entry-content p').first();
         if (p) description = p.text();
 
+        var author = 'Unknown';
+        var bq = doc.select('.entry-content blockquote').first();
+        var metaText = bq ? String(bq.text() || '') : description;
+        var cm = /Cosplayer\s*:\s*([^\r\n]+?)(?:\s+Character\s*:|\s+Appear\s+In\s*:|\s+Photos\s*:|$)/i.exec(metaText);
+        if (cm && cm[1]) {
+            var ca = cm[1].replace(/\s+/g, ' ').trim();
+            if (ca) author = ca;
+        }
+
         return Response.success({
             name: name,
             cover: cover,
-            author: 'Unknown',
+            author: author,
             description: description,
-            detail: "Title: " + name + "<br>Author: Unknown",
+            detail: "Title: " + name + "<br>Author: " + author,
             host: BASE_URL
         });
     }

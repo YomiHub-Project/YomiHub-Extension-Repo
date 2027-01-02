@@ -27,3 +27,18 @@ var G = {
   "pages": ".reading-content img.manga-page, .page-break img, .reading-content img:not([src*='HEADER.webp']):not([src*='FOOTER.webp'])",
   "genre": "a[href*='/the-loai/']"
 };
+function jcInstallGuard() {
+  if (typeof C === 'undefined' || !C || C._jcGuarded) return;
+  C._jcGuarded = true;
+  var origCheck = C.check;
+  C.check = function (r, url) {
+    if (r && r.status >= 520 && r.status <= 526) {
+      var origin = String(url || BASE_URL).split('/').slice(0, 3).join('/');
+      if (r.status === 522) {
+        throw new Error('MÁY CHỦ: Máy chủ gốc của Jelly Comics (' + origin + ') không phản hồi (Cloudflare HTTP 522: Connection timed out). Thử lại sau.');
+      }
+      throw new Error('MÁY CHỦ: Không kết nối được tới máy chủ gốc của Jelly Comics (' + origin + ', Cloudflare HTTP ' + r.status + '). Thử lại sau.');
+    }
+    return origCheck.call(C, r, url);
+  };
+}

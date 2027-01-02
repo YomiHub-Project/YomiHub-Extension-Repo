@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_madara.js');
+jcInstallGuard();
 function execute() {
   var out = [], seen = {};
   var jr = C.get(BASE_URL + '/wp-json/wp/v2/wp-manga-genre?per_page=100&orderby=count&order=desc', { headers: { 'Accept': 'application/json' } });

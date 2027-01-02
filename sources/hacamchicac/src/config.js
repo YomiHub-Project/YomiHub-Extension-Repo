@@ -11,6 +11,8 @@ var G = {
  "ch_list": "#chapter-list div.chapter-item a",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content || img@img",
+ "d_author": ".manga-info-details a[href*='/creator/'] || .manga-info-details a[href*='/tac-gia/']",
+ "d_status": "li.im-series-status || .im-series-status",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "d_genres": "a[href*='/genre/']",
  "cover": "img@img",

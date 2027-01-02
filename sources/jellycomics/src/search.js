@@ -1,6 +1,7 @@
 load('config.js');
 load('lib_common.js');
 load('lib_generic.js');
+jcInstallGuard();
 function execute(key, page) {
   if (C.isUrl(key)) return X.search(key, page);
   var q = String(key || '').trim();

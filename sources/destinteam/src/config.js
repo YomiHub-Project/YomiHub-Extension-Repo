@@ -1,4 +1,4 @@
-var BASE_URL = "https://destinteam.xyz";
+var BASE_URL = "https://deiunghe.com";
 try { if (DOMAIN) BASE_URL = String(DOMAIN).replace(/\/+$/, ""); } catch (e) {}
 var G = {
  "tabs": {
@@ -21,6 +21,8 @@ var G = {
  "pages": "#chapter-content img",
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": "meta[property=og:image]@content",
+ "d_author": ".manga-info-details a[href*='/creator/'] || .manga-info-details a[href*='/tac-gia/']",
+ "d_status": "li.im-series-status || .im-series-status",
  "d_desc": "meta[property=og:description]@content || meta[name=description]@content",
  "genre": "a[href*='/the-loai/']"
 };
