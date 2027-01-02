@@ -135,13 +135,75 @@ class DefaultExtension extends MProvider {
     // Mangayomi cannot, and is the one that offers createHlsProxyUrl.
     url = this.__own(url);
     const web = !!__VB.META.webPlayer && typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function';
-    const list = await this.__eng().videos(web ? url + '#web' : url);
+    const list = await this.__streams(await this.__eng().videos(web ? url + '#web' : url));
     // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file
     // …/files/data:application/x-mpegURL;base64,…") → play the HTTPS playlist the source handed over in `original`;
     // a data: stream without one is dropped when another server has a normal URL.
     const playable = list.map(v => ((/^data:/i.test(v.url) && v.original) ? Object.assign({}, v, { url: v.original }) : v));
-    const normal = playable.filter(v => !/^data:/i.test(v.url));
-    return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: vbSaveHint(v), quality: v.quality, headers: v.headers, subtitles: (v.subtitles || []).map(vbSubText), audios: v.audios || [] }));
+    const normal = playable.filter(v => v.made || !/^data:/i.test(v.url));
+    return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: v.saveAs || vbSaveHint(v), quality: v.quality, headers: v.headers, subtitles: (v.subtitles || []).map(vbSubText), audios: v.audios || [] }));
+  }
+  // 0.1.8: playlists rewritten here, so that the player needs neither the site's page nor help from the app.
+  // YomiHub (0.7.1+) writes a data: playlist to a file; mpv itself reads "lavf://data:" (Mangayomi, and a separate sound track in both).
+  async __streams(list) {
+    const yomi = this.__inYomi(), others = list.some(v => !v.inPng && /^https?:/i.test(v.url));
+    const out = await Promise.all(list.map(async v => {
+      try {
+        // Measuring the segments takes one tiny request each: only when the film has no other direct stream.
+        if (v.inPng) return others ? null : await this.__fromPng(v, yomi);
+        if (!yomi && /^https?:[^?#]+\.m3u8/i.test(v.url)) return await this.__noAds(v);
+      } catch (e) { console.log('playlist: ' + e.message); if (v.inPng) return null; }
+      return v;
+    }));
+    const left = out.filter(Boolean);
+    return left.length ? left : list;
+  }
+  async __text(url, headers, secs) {
+    const c = secs ? (this.__short = this.__short || new Client({ timeout: secs })) : this.client, r = await c.get(url, headers);
+    if (r.statusCode !== 200 || !/^\s*#EXTM3U/.test(r.body)) throw new Error('no playlist, HTTP ' + r.statusCode);
+    return { text: r.body, url: (r.request && r.request.url) || url };
+  }
+  async __noAds(v) {
+    let p = await this.__text(v.url, v.headers, 8);
+    if (/#EXT-X-STREAM-INF/.test(p.text)) {
+      if (/#EXT-X-MEDIA:/.test(p.text)) return v; // separate sound: left alone
+      p = await this.__text(vbBest(p.text, p.url).url, v.headers, 8);
+    }
+    const t = vbCutAds(p.text, p.url);
+    return t ? Object.assign({}, v, { url: vbInline(t, false), made: true, saveAs: v.url }) : v;
+  }
+  async __fromPng(v, yomi) {
+    const m = /^data:[^,]*;base64,(.*)$/.exec(v.url), p = m ? { text: vbUtf8(m[1]), url: '' } : await this.__text(v.url, v.headers);
+    const best = vbBest(p.text, p.url), jobs = [this.__sized(best.url, v.headers)];
+    if (best.audio) jobs.push(this.__sized(best.audio, v.headers));
+    const t = await Promise.all(jobs);
+    const more = t[1] ? [{ file: vbInline(t[1], false), label: best.audioName || 'Audio' }] : [];
+    return Object.assign({}, v, { url: vbInline(t[0], yomi), audios: more.concat(v.audios || []), made: true });
+  }
+  // The film is the data of the picture's "raWa" chunk, from byte 197 to 16 bytes before the end (checksum, end of picture).
+  async __sized(url, headers) {
+    const p = await this.__text(url, headers), at = 197, lines = p.text.split(/\r?\n/), want = [];
+    lines.forEach((l, i) => {
+      const map = /^#EXT-X-MAP:.*URI="([^"]+)"/.exec(l);
+      if (map || (l && l[0] !== '#')) want.push({ i, map: !!map, url: vbJoin(p.url, map ? map[1] : l.trim()) });
+    });
+    let next = 0;
+    const size = async u => {
+      for (let n = 0; ; n++) {
+        try {
+          const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + (at - 4) + '-' + (at - 1) })), h = r.headers || {};
+          const k = Object.keys(h).find(x => x.toLowerCase() === 'content-range'), all = k ? +String(h[k]).split('/')[1] : 0;
+          if (r.statusCode === 206 && r.body === 'raWa' && all > at + 16) return all - at - 16;
+          throw new Error('segment not as expected, HTTP ' + r.statusCode);
+        } catch (e) { if (n) throw e; }
+      }
+    };
+    const work = async () => { while (next < want.length) { const w = want[next++]; w.size = await size(w.url); } };
+    await Promise.all(Array.from({ length: 10 }, work));
+    want.forEach(w => {
+      lines[w.i] = w.map ? '#EXT-X-MAP:URI="' + w.url + '",BYTERANGE="' + w.size + '@' + at + '"' : '#EXT-X-BYTERANGE:' + w.size + '@' + at + '\n' + w.url;
+    });
+    return lines.filter(l => l && !/^# /.test(l)).join('\n');
   }
   async getHtmlContent(name, url) { const c = await this.__eng().content(url); return c.html; }
   async cleanHtmlContent(html) { return html; }
@@ -225,4 +287,62 @@ function vbSubText(t) {
     b.push(n >> 16 & 255); if (v[2] >= 0) b.push(n >> 8 & 255); if (v[3] >= 0) b.push(n & 255);
   }
   return { file: decodeURIComponent(b.map(x => '%' + (x < 16 ? '0' : '') + x.toString(16)).join('')), label: t.label };
+}
+
+// ---- 0.1.8: playlists (see __streams)
+function vbJoin(base, ref) {
+  if (/^https?:/i.test(ref) || !base) return ref;
+  const o = /^(https?:)\/\/[^\/?#]+/i.exec(base);
+  if (ref.startsWith('//')) return o[1] + ref;
+  const path = (ref[0] === '/' ? ref : base.slice(o[0].length).replace(/[?#].*$/, '').replace(/[^\/]*$/, '') + ref), q = path.search(/[?#]/), cut = q < 0 ? path.length : q, out = [];
+  path.slice(0, cut).split('/').forEach((x, i, a) => { if (x === '..') { if (out.length > 1) out.pop(); } else if (x !== '.') out.push(x); });
+  return o[0] + (out[0] === '' ? '' : '/') + out.join('/') + path.slice(cut);
+}
+// the sharpest picture of a master playlist and the sound that belongs to it
+function vbBest(text, base) {
+  const l = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean), pics = [];
+  l.forEach((x, i) => { if (/^#EXT-X-STREAM-INF/.test(x) && l[i + 1]) pics.push({ url: vbJoin(base, l[i + 1]), rate: +(/[:,]BANDWIDTH=(\d+)/.exec(x) || [])[1] || 0, group: (/AUDIO="([^"]+)"/.exec(x) || [])[1] }); });
+  if (!pics.length) return { url: base };
+  const p = pics.reduce((a, b) => (b.rate > a.rate ? b : a));
+  const s = l.filter(x => p.group && /^#EXT-X-MEDIA:.*TYPE=AUDIO/.test(x) && x.indexOf('GROUP-ID="' + p.group + '"') >= 0 && /URI="/.test(x)), a = s.find(x => /DEFAULT=YES/.test(x)) || s[0];
+  return { url: p.url, audio: a ? vbJoin(base, /URI="([^"]+)"/.exec(a)[1]) : '', audioName: a ? (/NAME="([^"]*)"/.exec(a) || [])[1] : '' };
+}
+// Film directories splice adverts into the film between #EXT-X-DISCONTINUITY tags: same host, another folder. A folder inside the film's own
+// (KKPhim "convertv9/") is the film itself, encoded again with a line of text over it, and stays. '' = nothing to cut.
+function vbCutAds(text, base) {
+  if (!/#EXT-X-DISCONTINUITY\s/.test(text) || !/#EXT-X-ENDLIST/.test(text)) return '';
+  const AD = /adjump|\/ads?\/|[\/_-]ads?[_-]|quangcao|qc_|advert|\/promo\/|doubleclick/i, head = [], blocks = [{ lines: [], dirs: [], urls: [], time: 0 }];
+  let wait = [], on = false, time = 0;
+  for (const raw of text.split(/\r?\n/)) {
+    const l = raw.trim(), b = blocks[blocks.length - 1];
+    if (!l) continue;
+    if (l === '#EXT-X-DISCONTINUITY') { on = true; if (b.urls.length) blocks.push({ lines: [], dirs: [], urls: [], time: 0 }); }
+    else if (/^#EXTINF/.test(l)) { on = true; time = parseFloat(l.slice(8)) || 0; wait.push(l); }
+    else if (l[0] === '#') (on || /^#EXT-X-(?:KEY|MAP)/.test(l) ? wait : head).push(l.replace(/URI="([^"]+)"/, (x, u) => 'URI="' + vbJoin(base, u) + '"'));
+    else {
+      const u = vbJoin(base, l);
+      b.lines.push(...wait, u); b.urls.push(u); b.dirs.push(u.replace(/[?#].*$/, '').replace(/[^\/]*$/, '')); b.time += time; wait = []; time = 0;
+    }
+  }
+  const full = blocks.filter(b => b.urls.length), share = {};
+  let total = 0;
+  for (const b of full) { total += b.time; for (const d of b.dirs) share[d] = (share[d] || 0) + b.time / b.dirs.length; }
+  const main = Object.keys(share).sort((a, b) => share[b] - share[a])[0];
+  const keep = full.filter(b => !(b.urls.every(u => AD.test(u)) || (b.dirs.every(d => d.indexOf(main) !== 0) && b.time <= 120 && b.time < total * 0.25)));
+  if (!keep.length || keep.length === full.length) return '';
+  return head.concat(...keep.map((b, i) => (i ? ['#EXT-X-DISCONTINUITY'] : []).concat(b.lines)), wait).join('\n');
+}
+// ffmpeg looks at the end of the address for a known extension; what follows the "=" of base64 is not read
+function vbInline(text, file) {
+  let t = text + '\n';
+  while (t.length % 3 !== 1) t += '\n';
+  const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', o = [];
+  for (let i = 0; i < t.length; i += 3) {
+    const a = t.charCodeAt(i), b = t.charCodeAt(i + 1), d = t.charCodeAt(i + 2);
+    o.push(c[a >> 2] + c[(a & 3) << 4 | b >> 4] + (i + 1 < t.length ? c[(b & 15) << 2 | d >> 6] + c[d & 63] : '=='));
+  }
+  return (file ? '' : 'lavf://') + 'data:application/vnd.apple.mpegurl;base64,' + o.join('') + (file ? '' : '.m3u8');
+}
+function vbUtf8(b64) {
+  return vbSubText({ file: 'data:text/vtt;base64,' + b64 }).file;
 }
