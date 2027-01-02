@@ -10,7 +10,7 @@ function execute(input, page) {
       limit: "30",
     });
     if (data) return parseStories(data);
-    return Response.success([]);
+    return Response.error(WP_CONN_ERR);
   }
   var data = fetchWattpadJson(API_V4 + "/search/stories", {
     query: input,
@@ -20,5 +20,5 @@ function execute(input, page) {
     limit: "30",
   });
   if (data) return parseStories(data);
-  return Response.success([]);
+  return Response.error(WP_CONN_ERR);
 }

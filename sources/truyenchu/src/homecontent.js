@@ -9,12 +9,13 @@ function execute(url, page) {
         : BASE_URL + "/truyen/page/" + p + "/";
 
     var res = fetchRetry(fetchUrl);
-    if (!res || !res.ok) return Response.error("Không tải được trang " + fetchUrl);
+    if (!res || !res.ok) return Response.error(tcHttpError(res, fetchUrl));
     var doc = res.html();
-    if (!doc) return Response.success([], null);
+    var docErr = tcDocError(doc, fetchUrl);
+    if (docErr) return Response.error(docErr);
 
     var items = parseList(doc);
-    if (!items || items.length === 0) return Response.success([], null);
+    if (!items || items.length === 0) return Response.error("Không tìm thấy truyện nào trên " + fetchUrl + " (cấu trúc trang có thể đã thay đổi).");
 
     var next = getNextPage(doc, p);
     return Response.success(items, next);

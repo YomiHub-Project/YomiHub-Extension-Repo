@@ -2,8 +2,8 @@
   "metadata": {
     "name": "Destin Team",
     "author": "Kiritokmn",
-    "version": 16,
-    "source": "https://destinteam.xyz",
+    "version": 17,
+    "source": "https://deiunghe.com",
     "description": "Destin Team — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "destinteam\\.xyz|deiunghe\\.com",
@@ -22,11 +22,14 @@
     "DOMAIN": {
       "title": "Tên miền",
       "subtitle": "Đổi khi trang đổi tên miền",
-      "default": "https://destinteam.xyz",
+      "default": "https://deiunghe.com",
       "values": [
-        "https://destinteam.xyz",
-        "https://deiunghe.com"
+        "https://deiunghe.com",
+        "https://destinteam.xyz"
       ],
+      "moved": {
+        "https://destinteam.xyz": "https://deiunghe.com"
+      },
       "mode": "input",
       "format": "text"
     }

@@ -6,9 +6,10 @@ var GENRE_SLUG_RE = /\/the-loai\/([^\/]+)\/?/;
 function execute(url) {
     var storyUrl = resolveUrl(url);
     var res = fetchRetry(storyUrl);
-    if (!res || !res.ok) return Response.error("Không tải được trang truyện");
+    if (!res || !res.ok) return Response.error(tcHttpError(res, storyUrl));
     var doc = res.html();
-    if (!doc) return Response.error("Không đọc được nội dung trang");
+    var docErr = tcDocError(doc, storyUrl);
+    if (docErr) return Response.error(docErr);
 
     // Tiêu đề — truyenchu.net dùng <h1> nằm ngoài .post-title
     var titleEl = selFirst(doc, "h1.entry-title, .post-title h1, h1.post-title, h1");

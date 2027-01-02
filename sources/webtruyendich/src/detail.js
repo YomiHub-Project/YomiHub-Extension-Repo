@@ -1,8 +1,8 @@
 load("config.js");
 
 function execute(url) {
-    var res = fetch(url);
-    if (!res || !res.ok) return null;
+    var res = wtFetchRetry(url, {});
+    if (!res || !res.ok) return Response.error(wtHttpError(res, url));
     var doc = res.html();
 
     var name = doc.select('h1').text().trim() + "";

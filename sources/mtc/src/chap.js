@@ -3,25 +3,29 @@ load("config.js");
 function execute(url) {
     var info = parseBookUrl(url);
     var chapterSlug = info.chapterSlug || extractChapterSlug(url);
-    if (!info.mangaId || !chapterSlug) return null;
+    if (!info.mangaId || !chapterSlug) {
+        return Response.error("Không xác định được mã truyện/chương trên " + BASE_URL + ".");
+    }
 
-    var response = fetch(AJAX_URL + "?" + buildQueryString({
+    var ajaxUrl = AJAX_URL + "?" + buildQueryString({
         postID: info.mangaId,
         chapter: chapterSlug,
         "truyen-paged": 1,
         style: "paged",
         action: "chapter_navigate_page"
-    }), {
+    });
+    var response = fetch(ajaxUrl, {
         headers: {
             accept: "application/json, text/javascript, */*; q=0.01",
             "x-requested-with": "XMLHttpRequest"
         }
     });
-    if (!response || !response.ok) return null;
+    var err = checkSiteError(response, ajaxUrl);
+    if (err) return Response.error(err);
 
     var payload = response.json();
     var html = extractAjaxContent(payload);
-    if (!html) return null;
+    if (!html) return Response.error("Nội dung chương trống hoặc trang " + BASE_URL + " đã ngừng hoạt động.");
 
     var doc = Html.parse(html);
     doc.select("script").remove();

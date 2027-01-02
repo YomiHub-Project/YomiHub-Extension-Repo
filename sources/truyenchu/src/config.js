@@ -41,6 +41,41 @@ function fetchRetry(url) {
     return res;
 }
 
+function tcHttpError(res, url) {
+    if (!res || !res.status) {
+        return "KẾT NỐI: Không kết nối được tới " + BASE_URL + " (tên miền không phản hồi hoặc lỗi mạng). (HTTP 0)";
+    }
+    var body = "";
+    try { body = res.text() || ""; } catch (e) {}
+    var head = body.slice(0, 20000);
+    if (/cf_chl_|challenge-platform|__CF\$cv\$params|Just a moment|Attention Required|cf-turnstile|Verifying you are human|Đang kiểm tra trình duyệt/i.test(head)) {
+        return "CLOUDFLARE: Trang " + BASE_URL + " yêu cầu xác minh trình duyệt (HTTP " + res.status + "). Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.";
+    }
+    if ((res.status === 401 || res.status === 403) && /đăng nhập|dang-nhap|\/login|sign in|log in/i.test(body.slice(0, 100000))) {
+        return "ĐĂNG NHẬP: Trang " + BASE_URL + " yêu cầu đăng nhập (HTTP " + res.status + "). Mở nguồn bằng WebView trong ứng dụng, đăng nhập rồi tải lại.";
+    }
+    if (res.status === 503 || /503\s+Service\s+Temporarily\s+Unavailable/i.test(head)) {
+        return "MÁY CHỦ: Trang " + BASE_URL + " tạm ngừng dịch vụ (HTTP 503 Service Temporarily Unavailable).";
+    }
+    if (res.status === 429) {
+        return "QUÁ NHANH: Trang " + BASE_URL + " tạm chặn vì gửi quá nhiều yêu cầu (HTTP 429). Vui lòng thử lại sau.";
+    }
+    if (res.status >= 500) {
+        return "MÁY CHỦ: Trang " + BASE_URL + " đang gặp sự cố máy chủ (HTTP " + res.status + "). Vui lòng thử lại sau.";
+    }
+    return "HTTP " + res.status + ": Không tải được " + url;
+}
+
+function tcDocError(doc, url) {
+    if (!doc) return "Không đọc được dữ liệu HTML từ " + url;
+    var titleEl = selFirst(doc, "title");
+    var title = titleEl ? titleEl.text().trim() : "";
+    if (/503\s+Service\s+Temporarily\s+Unavailable/i.test(title)) {
+        return "MÁY CHỦ: Trang " + BASE_URL + " tạm ngừng dịch vụ (HTTP 503 Service Temporarily Unavailable).";
+    }
+    return "";
+}
+
 // Trích xuất cover từ element (Madara dùng data-src lazy loading)
 function extractCover(el) {
     var imgEl = selFirst(el, "img[data-src], img[data-lazy], img[src]");

@@ -28,7 +28,7 @@ function execute(key, page) {
       var seen = {};
       for (var pg = 1; pg <= 8; pg++) {
         try {
-          var listJ = stcvApi("/api/stories?page=" + pg + "&limit=50");
+          var listJ = stcvApi("/api/stories/?page=" + pg + "&limit=50");
           var listItems = stcvMapItems((listJ && listJ.data && listJ.data.items) || []);
           if (!listItems.length) break;
           for (var i = 0; i < listItems.length; i++) {

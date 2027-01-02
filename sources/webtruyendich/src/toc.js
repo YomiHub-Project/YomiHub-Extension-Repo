@@ -2,12 +2,12 @@ load("config.js");
 
 function execute(url) {
     url = normalizeUrl(url);
-    var res = fetchPage(url);
-    if (!res || !res.ok) return Response.success([]);
+    var res = wtFetchRetry(url, {});
+    if (!res || !res.ok) return Response.error(wtHttpError(res, url));
     var html = res.text() + "";
 
     var nIdMatch = html.match(/novel_id\s*=\s*["'](\d+)["']/) || html.match(/data-novel-id=["'](\d+)["']/);
-    var sNameMatch = html.match(/defaultSource\s*=\s*["']([^"']+)["']/) || html.match(/source_name\s*=\s*['"]([^'"]+)['"]/);
+    var sNameMatch = html.match(/defaultSource\s*=\s*["']([^"']+)["']/) || html.match(/source_name\s*=\s*['"]([^'"]+)['"]/) || html.match(/\/truyen\/[^\/"'?#\s]+\/([a-z0-9_-]+)\/chuong-/i);
     var nSlugMatch = html.match(/novel_url\s*=\s*["']([^"']+)["']/);
     var slug = nSlugMatch ? nSlugMatch[1] : (url.split('/').filter(Boolean).pop() || "");
 
@@ -42,7 +42,10 @@ function execute(url) {
                         seen[cUrl1] = true;
                     }
                 }
-                return Response.success(allChapters);
+                if (allChapters.length === 0) {
+        return Response.error("Không tìm thấy danh sách chương trên " + BASE_ORIGIN + ".");
+    }
+    return Response.success(allChapters);
             }
         }
     }
@@ -67,5 +70,8 @@ function execute(url) {
         });
     }
 
+    if (allChapters.length === 0) {
+        return Response.error("Không tìm thấy danh sách chương trên " + BASE_ORIGIN + ".");
+    }
     return Response.success(allChapters);
 }

@@ -11,7 +11,8 @@ function execute(url) {
   if (!data || !data.parts) {
     data = fetchWattpadJson(API_V3 + "/stories/" + storyId, TOC_FIELDS);
   }
-  if (!data || !data.parts || !data.parts.length) return Response.success([]);
+  if (!data) return Response.error(WP_CONN_ERR);
+  if (!data.parts || !data.parts.length) return Response.error("Không tìm thấy danh sách chương trên wattpad.com.");
 
   var list = [];
   var parts = data.parts;
