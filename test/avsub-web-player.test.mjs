@@ -35,9 +35,9 @@ test('the watch page is opened, not the bare player', () => {
   const f = new Function('BASE_URL', chap.slice(chap.indexOf('function embed('), chap.indexOf('\n', chap.indexOf('function embed('))) + ';return embed')('https://site.example');
   assert.deepEqual(f('/phim/x-a1/tap-12-3.html'), [{ title: 'AnimeVietsub (web)', data: 'yhweb:https://site.example/phim/x-a1/tap-12-3.html' }]);
 });
-test('only YomiHub asks for the web page', () => {
+test('only YomiHub gets the web page itself', () => {
   const tail = read('hosts/mangayomi.tail.js');
-  assert.match(tail, /META\.webPlayer && typeof createHlsProxyUrl !== 'function'/);
+  assert.match(tail, /if \(own\) all = await this\.__webStream\(all\)/); // 0.1.8: Mangayomi gets the film of the page, never the page
   assert.match(chap, /if \(web\) \{ url = url\.replace\(\/#web\$\/, ''\); G\.web = 1; \}/);
 });
 test('0.1.7: the watch page follows the direct streams, for YomiHub only', async () => {

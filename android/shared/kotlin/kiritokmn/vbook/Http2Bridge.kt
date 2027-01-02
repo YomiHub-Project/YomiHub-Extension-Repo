@@ -26,7 +26,7 @@ object Http2Bridge {
     fun interface Fetcher { fun open(url: String, headers: Map<String, String>): Upstream }
 
     /** [cut]: take spliced-in adverts out of playlists. [direct]: only playlists pass here, segments are fetched by the player itself. */
-    private class Entry(val url: String, val headers: Map<String, String>, val fetcher: Fetcher, val cut: Boolean, val direct: Boolean)
+    private class Entry(val url: String, val headers: Map<String, String>, val fetcher: Fetcher, val cut: Boolean, val direct: Boolean, val find: (() -> String?)? = null) { var found: String? = null }
 
     private val entries = ConcurrentHashMap<String, Entry>()
     private val order = ArrayList<String>()
@@ -39,19 +39,27 @@ object Http2Bridge {
     /** Registers a stream and returns the loopback URL to hand to the player. */
     @Synchronized
     fun register(url: String, headers: Map<String, String>, cut: Boolean, direct: Boolean, fetcher: Fetcher): String {
+        val playlist = url.startsWith("data:") || isPlaylistUrl(url)
+        // The registered URL itself is addressed as ROOT ("0", never a valid hex string), not hex-encoded into the path:
+        // NguonC hands the whole playlist of a film as a data: URI (~1500 segments, ~300 KB), which as hex would make a
+        // ~600 KB request line that no player sends and readHead() refuses.
+        return add(Entry(url, headers, fetcher, cut, direct)) + (if (playlist) "p/$ROOT.m3u8" else "s/$ROOT" + extOf(url))
+    }
+
+    /** 0.1.8: an address whose stream is looked for only when the player (or the downloader) opens it. [find] gives the real address, or null. */
+    @Synchronized
+    fun later(find: () -> String?): String = add(Entry("", emptyMap(), { _, _ -> throw IllegalStateException() }, false, false, find)) + "w/$ROOT.m3u8"
+
+    private fun add(entry: Entry): String {
         val s = server?.takeIf { !it.isClosed } ?: ServerSocket(0, 50, InetAddress.getByName("127.0.0.1")).also { ss ->
             server = ss
             Thread({ acceptLoop(ss) }, "kmn-h2-bridge-accept").apply { isDaemon = true }.start()
         }
         val token = ByteArray(12).also { random.nextBytes(it) }.joinToString("") { "%02x".format(it) }
-        entries[token] = Entry(url, headers, fetcher, cut, direct)
+        entries[token] = entry
         order.add(token)
         while (order.size > 64) entries.remove(order.removeAt(0))
-        val playlist = url.startsWith("data:") || isPlaylistUrl(url)
-        // The registered URL itself is addressed as ROOT ("0", never a valid hex string), not hex-encoded into the path:
-        // NguonC hands the whole playlist of a film as a data: URI (~1500 segments, ~300 KB), which as hex would make a
-        // ~600 KB request line that no player sends and readHead() refuses.
-        return "http://127.0.0.1:${s.localPort}/$token/" + (if (playlist) "p/$ROOT.m3u8" else "s/$ROOT" + extOf(url))
+        return "http://127.0.0.1:${s.localPort}/$token/"
     }
 
     private const val ROOT = "0"
@@ -80,6 +88,11 @@ object Http2Bridge {
         val target = if (e == null || key == null) null else if (key == ROOT) e.url else unhex(key)
         if (e == null || target == null) return simple(out, 404, "Not Found")
         val self = "http://127.0.0.1:${sock.localPort}/${parts[0]}/"
+        if (e.find != null) {
+            // players connect more than once: the page is opened for the first one, the others wait for its answer
+            val to = synchronized(e) { e.found ?: try { e.find.invoke() } catch (ex: Exception) { null }.also { e.found = it } }
+            return if (to == null) simple(out, 404, "No film on the page") else redirect(out, to)
+        }
         try {
             if (parts[1] == "p") servePlaylist(out, e, target, self, rl[0] == "HEAD") else serveMedia(out, e, target, range, rl[0] == "HEAD", self)
         } catch (ex: java.net.SocketException) {

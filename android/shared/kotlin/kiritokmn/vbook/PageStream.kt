@@ -44,14 +44,23 @@ object PageStream {
     }
 
     /** A playlist of a film: no advert clip of under a minute, no DRM key. */
-    internal fun isFilm(text: String): Boolean {
+    internal fun isFilm(text: String, short: Boolean = false): Boolean {
         if (!text.trimStart('\uFEFF', ' ', '\r', '\n').startsWith("#EXTM3U")) return false
         if (Regex("METHOD=SAMPLE-AES|KEYFORMAT=\"(?!identity\")", RegexOption.IGNORE_CASE).containsMatchIn(text)) return false
         if (text.contains("#EXT-X-STREAM-INF") || (text.contains("#EXTINF") && !text.contains("#EXT-X-ENDLIST"))) return true
-        return Regex("#EXTINF:([\\d.]+)").findAll(text).sumOf { it.groupValues[1].toDoubleOrNull() ?: 0.0 } >= 60
+        return Regex("#EXTINF:([\\d.]+)").findAll(text).sumOf { it.groupValues[1].toDoubleOrNull() ?: 0.0 } >= (if (short) 3 else 60)
     }
 
-    fun find(page: String, referer: String, client: OkHttpClient, seconds: Long = 25): Found? {
+    /** The film named by the page's address itself: a public player with the playlist behind "url=", or a plain file. */
+    internal fun named(page: String): String? {
+        Regex("[?&](?:url|file|src)=(https?(?::|%3a)[^&#]+)", RegexOption.IGNORE_CASE).find(page)?.let { m ->
+            val u = m.groupValues[1].let { if (it.startsWith("http", true) && it.contains("://")) it else java.net.URLDecoder.decode(it, "UTF-8") }
+            if (kindOf(u) == Kind.FILM) return u
+        }
+        return page.takeIf { Regex("\\.(?:m3u8|mp4)$", RegexOption.IGNORE_CASE).containsMatchIn(it.substringBefore('#').substringBefore('?')) }
+    }
+
+    fun find(page: String, referer: String, client: OkHttpClient, short: Boolean = false, seconds: Long = 25): Found? {
         val main = Looper.getMainLooper()
         if (!page.startsWith("https://") || Thread.currentThread() === main.thread) return null
         val ui = Handler(main)
@@ -104,8 +113,8 @@ object PageStream {
                 if (left <= 0) return null
                 val c = asked.poll(minOf(left, 500_000_000L), TimeUnit.NANOSECONDS) ?: continue
                 val cookie = try { CookieManager.getInstance().getCookie(c.url).orEmpty() } catch (e: Throwable) { "" }
-                if (plays(c, client)) return c
-                if (cookie.isNotEmpty()) Found(c.url, c.headers + ("Cookie" to cookie)).let { if (plays(it, client)) return it }
+                if (plays(c, client, short)) return c
+                if (cookie.isNotEmpty()) Found(c.url, c.headers + ("Cookie" to cookie)).let { if (plays(it, client, short)) return it }
             }
             return null
         } finally {
@@ -114,15 +123,15 @@ object PageStream {
         }
     }
 
-    private fun plays(c: Found, client: OkHttpClient): Boolean = try {
+    private fun plays(c: Found, client: OkHttpClient, short: Boolean): Boolean = try {
         val quick = client.newBuilder().callTimeout(10, TimeUnit.SECONDS).build()
         val list = Regex("\\.(?:m3u8|txt)(?:[?#&/]|$)", RegexOption.IGNORE_CASE).containsMatchIn(c.url)
         val h = if (list) c.headers else c.headers + ("Range" to "bytes=0-15")
         quick.newCall(Request.Builder().url(c.url).headers(h.toHeaders()).build()).execute().use { r ->
-            if (list) r.isSuccessful && isFilm(r.peekBody(4_000_000).string())
+            if (list) r.isSuccessful && isFilm(r.peekBody(4_000_000).string(), short)
             else {
                 val size = r.header("Content-Range")?.substringAfter('/')?.toLongOrNull() ?: r.header("Content-Length")?.toLongOrNull() ?: 0
-                r.isSuccessful && size > 5_000_000 && !r.header("Content-Type").orEmpty().startsWith("text/")
+                r.isSuccessful && size > (if (short) 200_000 else 5_000_000) && !r.header("Content-Type").orEmpty().startsWith("text/")
             }
         }
     } catch (e: Exception) { false }

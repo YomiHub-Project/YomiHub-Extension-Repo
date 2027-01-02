@@ -132,17 +132,59 @@ class DefaultExtension extends MProvider {
     // open ("Resume video position"). The engine keeps episode URLs stable (default domain), so it survives refreshes
     // and domain switches; nothing has to be added to the stream URL.
     // 0.1.6.2: YomiHub 0.5+ opens "yhweb:" addresses (the site's own player page) on its watch screen.
-    // Mangayomi cannot, and is the one that offers createHlsProxyUrl.
+    // Mangayomi cannot, and is the one that offers createHlsProxyUrl: there the film is taken out of the page (0.1.8, __webStream).
     const page = /#yh=/.test(String(url)) ? String(url).replace(/#.*$/, '') : '';
     url = this.__own(url);
-    const web = !!__VB.META.webPlayer && typeof createHlsProxyUrl !== 'function' && typeof evaluateJavascriptViaWebview === 'function';
-    const list = await this.__streams(await this.__eng().videos(web ? url + '#web' : url, page));
+    const own = typeof createHlsProxyUrl === 'function', web = !!__VB.META.webPlayer && typeof evaluateJavascriptViaWebview === 'function' && !(own && this.__webMode() === 'off');
+    let all = await this.__eng().videos(web ? url + '#web' : url, page);
+    if (own) all = await this.__webStream(all);
+    const list = await this.__streams(all);
     // 0.1.2: media_kit/libmpv cannot open data: URI playlists (YomiHub log 07/12: "Cannot open file
     // …/files/data:application/x-mpegURL;base64,…") → play the HTTPS playlist the source handed over in `original`;
     // a data: stream without one is dropped when another server has a normal URL.
     const playable = list.map(v => ((/^data:/i.test(v.url) && v.original) ? Object.assign({}, v, { url: v.original }) : v));
     const normal = playable.filter(v => v.made || !/^data:/i.test(v.url));
     return (normal.length ? normal : playable).map(v => ({ url: v.url, originalUrl: v.saveAs || vbSaveHint(v), quality: v.quality, headers: v.headers, subtitles: (v.subtitles || []).map(vbSubText), audios: v.audios || [] }));
+  }
+  __webMode() { try { return String(this.prefs.get('WEB_SERVER') || 'on'); } catch (e) { return 'on'; } }
+  // 0.1.8 (owner): the site's web player as a server of Mangayomi, which the app plays and downloads like the others. It has no screen for a page,
+  // so the page is opened unseen and the playlist or file that its player asks for becomes the stream. The app wants the whole list at once:
+  // a film that has other servers waits at most 12 seconds more. Nothing is decrypted; a page with a protected stream gives no server.
+  async __webStream(all) {
+    const list = all.filter(v => !/^yhweb:/.test(v.url)), web = all.find(v => /^yhweb:/.test(v.url) && !/tìm phim/.test(v.quality));
+    // a clip feed opens clip after clip: no waiting for a second copy of the same clip
+    if (!web || (list.length && (this.__webMode() === 'auto' || __VB.META.short))) return list;
+    let f = null;
+    try { f = await this.__sniff(web.url.slice(6).replace(/#.*$/, ''), web.headers, list.length ? 12 : 25); } catch (e) { console.log('web player: ' + e.message); }
+    return this.__some(f ? list.concat(Object.assign({}, web, { url: f.url, headers: f.headers })) : list);
+  }
+  __some(list) { if (!list.length) throw new Error('Không tìm thấy luồng phim trong trang của tập này. Bấm nút WebView để xem trên trang.'); return list; }
+  async __sniff(site, headers, secs) {
+    const ua = (headers && headers['User-Agent']) || '', root = u => (/^https?:\/\/[^\/?#]+/i.exec(u) || [''])[0];
+    const named = vbNamed(site); if (named) return { url: named, headers: { Referer: root(site) + '/', 'User-Agent': ua } };
+    const end = Date.now() + secs * 1000, todo = [{ url: site, from: (headers && headers.Referer) || root(site) + '/' }], seen = {};
+    // the page, the player inside it and, where there is one, the player inside that
+    for (let n = 0; todo.length && n < 4; n++) {
+      const p = todo.shift(), left = Math.floor((end - Date.now()) / 1000); if (left < 2) break;
+      if (seen[p.url]) { n--; continue; } seen[p.url] = 1;
+      const inside = vbNamed(p.url); if (inside) return { url: inside, headers: { Referer: root(p.url) + '/', 'User-Agent': ua } };
+      const job = evaluateJavascriptViaWebview(p.url, { Referer: p.from }, [VB_SNIFF.replace('LIMIT', String(Math.max(2, left - 2) * 1000))], left);
+      const t = await (typeof setTimeout === 'function' ? Promise.race([job, new Promise(r => setTimeout(() => r(''), left * 1000))]) : job);
+      let got = {}; try { got = JSON.parse(t || '{}'); } catch (e) { }
+      for (const u of (got.media || []).filter(vbIsFilm).slice(0, 4)) {
+        const h = { Referer: root(got.at || p.url) + '/', Origin: root(got.at || p.url), 'User-Agent': got.ua || ua };
+        if (!/\.m3u8|\.txt/i.test(u) || await this.__plays(u, h)) return { url: u, headers: h };
+      }
+      todo.unshift(...(got.frames || []).filter(u => /^https:/i.test(u) && !VB_ADVERT.test(u)).slice(0, 2).map(url => ({ url, from: root(got.at || p.url) + '/' })));
+    }
+    return null;
+  }
+  async __plays(url, h) {
+    try {
+      const t = (await this.__text(url, h, 8)).text; if (/METHOD=SAMPLE-AES|KEYFORMAT="(?!identity")/i.test(t)) return false;
+      let d = 0; for (const m of t.matchAll(/#EXTINF:([\d.]+)/g)) d += +m[1] || 0;
+      return /#EXT-X-STREAM-INF/.test(t) || (d > 0 && !/#EXT-X-ENDLIST/.test(t)) || d >= (__VB.META.short ? 3 : 60);
+    } catch (e) { return false; }
   }
   // 0.1.8: playlists rewritten here, so that the player needs neither the site's page nor help from the app.
   // YomiHub (0.7.1+) writes a data: playlist to a file; mpv itself reads "lavf://data:" (Mangayomi, and a separate sound track in both).
@@ -291,6 +333,7 @@ class DefaultExtension extends MProvider {
       if (k === 'DOMAIN' || k === 'DOMAIN_CUSTOM') return; const o = m.config[k] || {};
       prefs.push({ key: k, editTextPreference: { title: o.title || k, summary: o.subtitle || '', value: String(o.default == null ? '' : o.default), dialogTitle: o.title || k, dialogMessage: o.subtitle || '' } });
     });
+    if (m.itemType === 1 && m.webPlayer && typeof createHlsProxyUrl === 'function') prefs.push({ key: 'WEB_SERVER', listPreference: { title: 'Máy chủ WebView "(web)"', summary: '%s', valueIndex: 0, entries: ['Luôn thêm (mỗi tập chờ thêm tối đa 12 giây)', 'Chỉ khi không có máy chủ khác', 'Tắt'], entryValues: ['on', 'auto', 'off'] } });
     if (m.itemType === 0) prefs.push({ key: 'READER_FIX', listPreference: { title: 'Sửa lỗi không hiện ảnh (Android 10 trở xuống)', summary: '%s', valueIndex: 0, entries: ['Tự động', 'Luôn bật (không phóng to được ở chế độ lật trang)', 'Tắt'], entryValues: ['auto', 'on', 'off'] } });
     return prefs;
   }
@@ -313,6 +356,46 @@ function vbSubText(t) {
   }
   return { file: decodeURIComponent(b.map(x => '%' + (x < 16 ? '0' : '') + x.toString(16)).join('')), label: t.label };
 }
+
+// ---- 0.1.8: the film of a page (see __webStream; the APKs do the same in PageStream.kt)
+const VB_ADVERT = /googlesyndication|doubleclick|google-analytics|googletagmanager|(?:^|[\/._-])(?:vast|vpaid|preroll|midroll|adserver|ads?)(?:[\/._?-]|$)/i;
+function vbIsFilm(u) {
+  const m = /^https?:\/\/([^\/?#:]+)([^?#]*)/i.exec(u || '');
+  if (!m || VB_ADVERT.test(u) || /^(?:localhost|.*\.local|\d+|(?:0|10|127|169\.254|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.[\d.]+)$/i.test(m[1])) return false;
+  return /\.(?:m3u8|mp4|webm)(?:[?#&\/]|$)|\/(?:master|playlist|index)\.txt/i.test(u) && !/\.(?:ts|m4s|aac|m4a|mp3|ogg|wav)$/i.test(m[2]);
+}
+// a public player with the playlist behind "url=", or a plain file
+function vbNamed(page) {
+  const m = /[?&](?:url|file|src)=(https?(?::|%3a)[^&#]+)/i.exec(page); let u = m ? m[1] : '';
+  if (u && !/^https?:\/\//i.test(u)) try { u = decodeURIComponent(u); } catch (e) { u = ''; }
+  return vbIsFilm(u) ? u : /^[^?#]+\.(?:m3u8|mp4)(?:[?#]|$)/i.test(page) && vbIsFilm(page) ? page : '';
+}
+// Runs in the page: keeps it silent, presses play, and reports the addresses that its player asked for, or else the players inside it.
+const VB_SNIFF = '(' + function (limit) {
+  if (window.__vbSniff) return; window.__vbSniff = 1;
+  var t0 = Date.now(), media = [], frames = [], first = 0, id, film = /\.(?:m3u8|mp4|webm)(?:[?#&\/]|$)|\/(?:master|playlist|index)\.txt/i;
+  function add(u) { u = String(u || ''); if (/^https?:/i.test(u) && film.test(u) && media.indexOf(u) < 0) media.push(u); }
+  function look(d) {
+    var v = d.querySelectorAll('video'), i, e, b;
+    for (i = 0; i < v.length; i++) { v[i].muted = true; add(v[i].currentSrc || v[i].src); try { e = v[i].play(); if (e && e.catch) e.catch(function () { }); } catch (x) { } }
+    for (v = d.querySelectorAll('video source'), i = 0; i < v.length; i++) add(v[i].src);
+    for (v = (d.defaultView || window).performance.getEntriesByType('resource'), i = 0; i < v.length; i++) add(v[i].name);
+    b = d.querySelector('.jw-icon-display,.vjs-big-play-button,.plyr__control--overlaid,.art-control-playAndPause'); if (b && !media.length) b.click();
+    for (v = d.querySelectorAll('iframe'), i = 0; i < v.length; i++) {
+      e = null; try { e = v[i].contentDocument; } catch (x) { }
+      if (e && e.body && e.body.children.length) { try { look(e); } catch (x) { } }
+      else { b = v[i].src || v[i].getAttribute('data-src') || ''; if (/^https:/i.test(b) && (v[i].offsetWidth >= 200 || v[i].allowFullscreen) && frames.indexOf(b) < 0) frames.push(b); }
+    }
+  }
+  function tick() {
+    try { look(document); } catch (x) { }
+    var t = Date.now() - t0; if (media.length && !first) first = Date.now();
+    // the playlist inside a master list, or the film after its advert, may follow at once
+    if (!((first && Date.now() - first > 700) || (frames.length && !media.length && t > 2500) || t > limit)) return;
+    clearInterval(id); window.flutter_inappwebview.callHandler('setResponse', JSON.stringify({ media: media, frames: frames, ua: navigator.userAgent, at: location.href }));
+  }
+  id = setInterval(tick, 400); tick();
+} + ')(LIMIT);';
 
 // ---- 0.1.8: playlists (see __streams)
 function vbJoin(base, ref) {
