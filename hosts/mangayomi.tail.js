@@ -151,11 +151,11 @@ class DefaultExtension extends MProvider {
       try {
         // Measuring the segments takes one tiny request each: only when the film has no other direct stream.
         if (v.inPng) return others ? null : await this.__fromPng(v, yomi);
-        if (!yomi && /^https?:[^?#]+\.m3u8/i.test(v.url)) return await this.__noAds(v);
+        if (/^https?:[^?#]+\.m3u8/i.test(v.url)) return await this.__noAds(v, yomi);
       } catch (e) { console.log('playlist: ' + e.message); if (v.inPng) return null; }
       return v;
     }));
-    const left = out.filter(Boolean);
+    const left = [].concat(...out.filter(Boolean));
     return left.length ? left : list;
   }
   async __text(url, headers, secs) {
@@ -163,14 +163,18 @@ class DefaultExtension extends MProvider {
     if (r.statusCode !== 200 || !/^\s*#EXTM3U/.test(r.body)) throw new Error('no playlist, HTTP ' + r.statusCode);
     return { text: r.body, url: (r.request && r.request.url) || url };
   }
-  async __noAds(v) {
+  // YomiHub up to 0.7.7 has a filter of its own that also drops the film's re-encoded part (see vbCutAds), so it gets the finished list. The
+  // plain address follows as a spare: only the app can reach a host that the network provider blocks.
+  async __noAds(v, yomi) {
     let p = await this.__text(v.url, v.headers, 8);
     if (/#EXT-X-STREAM-INF/.test(p.text)) {
       if (/#EXT-X-MEDIA:/.test(p.text)) return v; // separate sound: left alone
       p = await this.__text(vbBest(p.text, p.url).url, v.headers, 8);
     }
-    const t = vbCutAds(p.text, p.url);
-    return t ? Object.assign({}, v, { url: vbInline(t, false), made: true, saveAs: v.url }) : v;
+    const t = vbCutAds(p.text, p.url, yomi);
+    if (!t) return v;
+    const made = Object.assign({}, v, { url: vbInline(t, yomi), made: true, saveAs: v.url });
+    return yomi ? [made, Object.assign({}, v, { quality: v.quality + ' (dự phòng)' })] : made;
   }
   async __fromPng(v, yomi) {
     const m = /^data:[^,]*;base64,(.*)$/.exec(v.url), p = m ? { text: vbUtf8(m[1]), url: '' } : await this.__text(v.url, v.headers);
@@ -309,7 +313,8 @@ function vbBest(text, base) {
 }
 // Film directories splice adverts into the film between #EXT-X-DISCONTINUITY tags: same host, another folder. A folder inside the film's own
 // (KKPhim "convertv9/") is the film itself, encoded again with a line of text over it, and stays. '' = nothing to cut.
-function vbCutAds(text, base) {
+// [whole]: also return a list with such a part when there is no advert.
+function vbCutAds(text, base, whole) {
   if (!/#EXT-X-DISCONTINUITY\s/.test(text) || !/#EXT-X-ENDLIST/.test(text)) return '';
   const AD = /adjump|\/ads?\/|[\/_-]ads?[_-]|quangcao|qc_|advert|\/promo\/|doubleclick/i, head = [], blocks = [{ lines: [], dirs: [], urls: [], time: 0 }];
   let wait = [], on = false, time = 0;
@@ -329,7 +334,7 @@ function vbCutAds(text, base) {
   for (const b of full) { total += b.time; for (const d of b.dirs) share[d] = (share[d] || 0) + b.time / b.dirs.length; }
   const main = Object.keys(share).sort((a, b) => share[b] - share[a])[0];
   const keep = full.filter(b => !(b.urls.every(u => AD.test(u)) || (b.dirs.every(d => d.indexOf(main) !== 0) && b.time <= 120 && b.time < total * 0.25)));
-  if (!keep.length || keep.length === full.length) return '';
+  if (!keep.length || (keep.length === full.length && !(whole && full.some(b => b.dirs.every(d => d !== main))))) return '';
   return head.concat(...keep.map((b, i) => (i ? ['#EXT-X-DISCONTINUITY'] : []).concat(b.lines)), wait).join('\n');
 }
 // ffmpeg looks at the end of the address for a known extension; what follows the "=" of base64 is not read
