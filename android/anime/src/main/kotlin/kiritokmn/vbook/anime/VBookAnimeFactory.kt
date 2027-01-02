@@ -20,7 +20,10 @@ import kiritokmn.vbook.Http2Bridge
 import kiritokmn.vbook.PageStream
 import kiritokmn.vbook.SourceDef
 import kiritokmn.vbook.VBookRuntime
+import kiritokmn.vbook.keepWeb
 import kiritokmn.vbook.loadSourceDefs
+import kiritokmn.vbook.onSite
+import kiritokmn.vbook.webOf
 import okhttp3.Headers
 import okhttp3.Headers.Companion.toHeaders
 import okhttp3.Request
@@ -179,13 +182,20 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     }
 
     override fun fetchVideoList(episode: SEpisode): Observable<List<Video>> = Observable.fromCallable {
-        // 0.1.8: the site's web player is the last server (PageStream), also where the scripts found nothing; it can be downloaded like the others.
+        // 0.1.8 (owner): the site's web player is the last server of every episode. Its page is opened (PageStream) when that server is chosen, so the
+        // list does not wait for it. Where the scripts found no stream it is opened at once, so that their reason is shown if the page has none either.
+        val wanted = preferences.getBoolean("WEB_SERVER", true)
         var why: Exception? = null
-        val arr = try { rt.callObject("videos", episode.url).getJSONArray("result") } catch (e: Exception) { why = e; JSONArray() }
-        val web = if (arr.length() == 0 || preferences.getBoolean("WEB_SERVER", false)) fromPage(episode) else null
-        why?.let { if (web == null) throw it }
-        (0 until arr.length()).map { i ->
-            val v = arr.getJSONObject(i)
+        val all = try { rt.callObject("videos", episode.url + (if (wanted) "#web" else ""), webOf(episode.url).orEmpty()).getJSONArray("result") } catch (e: Exception) { why = e; JSONArray() }
+        val both = (0 until all.length()).map { all.getJSONObject(it) }
+        val arr = both.filter { !it.getString("url").startsWith("yhweb:") }
+        val site = both.firstOrNull { it.getString("url").startsWith("yhweb:") && !it.optString("quality").contains("tìm phim") }?.getString("url")?.removePrefix("yhweb:")?.substringBefore('#')
+            ?: getEpisodeUrl(episode).substringBefore('#').takeIf { !def.webless }
+        val web = if (site == null || !site.startsWith("https://")) null
+            else if (arr.isEmpty()) fromPage(site)?.let { Video(it, "$name (web)", it) }
+            else if (wanted) Http2Bridge.later { fromPage(site) }.let { Video(it, "$name (web)", it) } else null
+        if (arr.isEmpty() && web == null) throw why ?: Exception("Không tìm thấy luồng phim trong trang của tập này. Bấm nút WebView để xem trên trang.")
+        arr.map { v ->
             val hj = v.optJSONObject("headers")
             val headers = if (hj == null) headers else hj.keys().asSequence().associateWith { hj.getString(it) }.toHeaders()
             val subs = v.optJSONArray("subtitles")
@@ -203,15 +213,12 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
         } + listOfNotNull(web)
     }
 
-    private fun fromPage(episode: SEpisode): Video? {
-        if (def.webless) return null
-        val page = getEpisodeUrl(episode).let { if (it.startsWith("/")) baseUrl + it else it }
-        if (Regex("\\.(?:m3u8|mp4)(?:[?#]|$)").containsMatchIn(page)) return null
-        val f = try { PageStream.find(page, "$baseUrl/", client) } catch (e: Exception) { null } ?: return null
-        val cut = preferences.getBoolean("CUT_ADS", true)
-        val h = f.headers.toHeaders()
-        val url = if (cut && PLAYLIST.containsMatchIn(f.url)) bridged(f.url, h, true, true) else f.url
-        return Video(url, "$name (web)", url, h)
+    /** The film behind the site's page as an address of the bridge, which sends the page's own headers for every part. */
+    private fun fromPage(page: String): String? {
+        val origin = Regex("^https?://[^/?#]+").find(page)?.value.orEmpty()
+        val f = PageStream.named(page)?.let { PageStream.Found(it, mapOf("Referer" to "$origin/", "User-Agent" to (headers["User-Agent"] ?: "Mozilla/5.0"))) }
+            ?: try { PageStream.find(page, "$baseUrl/", client, def.short) } catch (e: Exception) { null } ?: return null
+        return bridged(f.url, f.headers.toHeaders(), preferences.getBoolean("CUT_ADS", true), false)
     }
 
     private val PLAYLIST = Regex("^https?://[^?#]+\\.m3u8", RegexOption.IGNORE_CASE)
@@ -226,25 +233,17 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     // 0.1.6.1: a film taken from a public directory has no page of its own on the site (404), so the WebView button opens the
     // site's search for its original name; the user then watches there with the site's own player.
     override fun getAnimeUrl(anime: SAnime): String {
-        webOf(anime.url)?.let { return it }
-        if (def.webSearch.isEmpty() || Regex("/phim/[^/]+-a\\d+(/|$)").containsMatchIn(anime.url)) return anime.url
+        webOf(anime.url)?.let { return def.onSite(it, baseUrl) }
+        if (def.webSearch.isEmpty() || Regex("/phim/[^/]+-a\\d+(/|$)").containsMatchIn(anime.url)) return def.onSite(anime.url, baseUrl)
         val q = Regex("(?m)^Tên gốc: (.+)$").find(anime.description.orEmpty())?.groupValues?.get(1)?.trim() ?: anime.title
         return def.webSearch.replace("{q}", java.net.URLEncoder.encode(q, "UTF-8"))
     }
-    override fun getEpisodeUrl(episode: SEpisode): String = webOf(episode.url) ?: episode.url
+    override fun getEpisodeUrl(episode: SEpisode): String = def.onSite(webOf(episode.url) ?: episode.url, baseUrl)
 
     // 0.1.7.1: where a film or episode address is a directory entry or a stream, the script also names the site's own page for it. The
     // address itself never changes (Aniyomi matches the watch history by it), so the page is remembered here for the WebView button.
-    private fun webOf(url: String): String? = preferences.getString("web:$url", null)?.takeIf { it.startsWith("https://") }
-    private fun keepWeb(pages: List<Pair<String, String>>) {
-        val new = pages.filter { it.second.startsWith("https://") && it.second != it.first }
-        if (new.isEmpty()) return
-        val old = preferences.all.keys.filter { it.startsWith("web:") }
-        preferences.edit().apply {
-            if (old.size > 3000) old.forEach { remove(it) }
-            new.forEach { putString("web:${it.first}", it.second) }
-        }.apply()
-    }
+    private fun webOf(url: String): String? = preferences.webOf(url)
+    private fun keepWeb(pages: List<Pair<String, String>>) = preferences.keepWeb(pages)
 
     override fun setupPreferenceScreen(screen: PreferenceScreen) {
         // 0.0.6: flexible domain switching — pick a known domain (incl. the ones in the owner's Excel sheet) or type a new one
@@ -272,9 +271,9 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
         }.also(screen::addPreference)
         SwitchPreferenceCompat(screen.context).apply {
             key = "WEB_SERVER"
-            title = "Luôn thêm máy chủ WebView / Always add the web player"
-            summary = "Mở ngầm trang phim để lấy luồng, mỗi tập chờ thêm tối đa 25 giây. Khi tắt, chỉ dùng lúc không có máy chủ nào khác."
-            setDefaultValue(false)
+            title = "Máy chủ WebView / Web player as a server"
+            summary = "Máy chủ \"(web)\" ở cuối danh sách: lấy phim từ trang của tập khi được chọn, chờ tối đa 25 giây; xem và tải như máy chủ khác. Khi tắt, chỉ dùng lúc không có máy chủ nào khác."
+            setDefaultValue(true)
         }.also(screen::addPreference)
         def.prefs.forEach { p ->
             EditTextPreference(screen.context).apply {

@@ -37,7 +37,25 @@ data class SourceDef(
     val webSearch: String = "",
     /** 0.1.8: the site has no page that plays one given episode, so PageStream must not look there. */
     val webless: Boolean = false,
+    /** 0.1.8: clips, so that a film of a few seconds is no advert. */
+    val short: Boolean = false,
 )
+
+/** 0.1.8: addresses are saved with the default domain; the WebView button opens them on the domain [now] picked in the settings. */
+fun SourceDef.onSite(url: String, now: String): String =
+    if (url.startsWith("/")) now + url else if (now != baseUrl && (url == baseUrl || url.startsWith("$baseUrl/"))) now + url.substring(baseUrl.length) else url
+
+// The site's own page of a film, an episode or a chapter whose address is not a page (an API, a stream, a directory entry), for the WebView button.
+fun SharedPreferences.webOf(url: String): String? = getString("web:$url", null)?.takeIf { it.startsWith("https://") }
+fun SharedPreferences.keepWeb(pages: List<Pair<String, String>>) {
+    val new = pages.filter { it.second.startsWith("https://") && it.second != it.first }
+    if (new.isEmpty()) return
+    val old = all.keys.filter { it.startsWith("web:") }
+    edit().apply {
+        if (old.size > 3000) old.forEach { remove(it) }
+        new.forEach { putString("web:${it.first}", it.second) }
+    }.apply()
+}
 
 fun loadSourceDefs(json: String): List<SourceDef> {
     val arr = JSONArray(json)
@@ -54,6 +72,7 @@ fun loadSourceDefs(json: String): List<SourceDef> {
             sourceId = o.getLong("sourceId"),
             webSearch = o.optString("webSearch"),
             webless = o.optBoolean("webless"),
+            short = o.optBoolean("short"),
             domains = if (doms == null) emptyList() else (0 until doms.length()).map { doms.getString(it) },
             prefs = o.optJSONArray("prefs")?.let { a -> (0 until a.length()).map { j -> a.getJSONObject(j).let { p -> arrayOf(p.getString("key"), p.optString("title", p.getString("key")), p.optString("summary"), p.optString("default")) } } } ?: emptyList(),
         )

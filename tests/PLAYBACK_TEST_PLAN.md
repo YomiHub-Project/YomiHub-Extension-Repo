@@ -37,15 +37,16 @@ Trước khi thử: tắt tiếng hoặc âm lượng nhỏ nhất, ghi mức c�
 | P4 | Đổi máy chủ giữa phim, vẫn đúng tập | có | có | có | không có |
 | P5 | Nghe tiếng và đọc phụ đề của từng máy chủ; một tập có cả Vietsub và thuyết minh hoặc lồng tiếng | có | có | có | không có |
 | P6 | Đi qua phút 3 và phút 15 (KKPhim): không quảng cáo chèn, không đứng hình, không mất phim | có | có | có | không có |
-| P7 | WebView ở trang chi tiết và trong trình phát: đúng phim, đúng tập, trang tự phát | máy chủ "(web)" và nút WebView | nút WebView; công tắc "Luôn thêm máy chủ WebView" | nút WebView | nút WebView mở đúng truyện, đúng chương |
-| P8 | Tải xuống; tệp dài đúng phim (lệch tối đa 2 giây, sau khi trừ quảng cáo đã cắt) | tải cả từ máy chủ "(web)" | tải cả từ máy chủ "(web)" | tải từ luồng | tải chương |
+| P7 | WebView ở trang chi tiết và trong trình phát: đúng phim, đúng tập, trang tự phát | máy chủ "(web)" và nút WebView | máy chủ "(web)" (mở trang khi được chọn) và nút WebView | máy chủ "(web)" (chờ thêm tối đa 12 giây) và nút WebView | nút WebView mở đúng truyện, đúng chương |
+| P8 | Tải xuống; tệp dài đúng phim (lệch tối đa 2 giây, sau khi trừ quảng cáo đã cắt) | tải cả từ máy chủ "(web)" | tải cả từ máy chủ "(web)" | tải cả từ máy chủ "(web)" | tải chương |
 | P9 | Bật chế độ máy bay, mở lại tệp đã tải, tua đầu, giữa, cuối; còn tiếng và phụ đề | có | có | có | đọc lại chương |
 | P10 | Mở tập chưa tải khi không có mạng: báo lý do, không quay mãi | có | có | có | có |
 | P11 | Đang tải thì chuyển ứng dụng ra nền, tải vẫn xong | có | có | có | có |
 | P12 | Đổi tốc độ phát, hình trong hình (nếu ứng dụng có) | có | có | có | không có |
 
 - **Nekoyomi 0.20.6** trong ghi chép của dự án chỉ có truyện tranh và tiểu thuyết. Kiểm lại trên máy: nếu bản đang cài có mục phim thì chạy cột Aniyomi cho nó; nếu không thì ghi rõ và chạy cột truyện.
-- **Mangayomi** không mở được máy chủ `yhweb:`, nên không có "(web)" trong trình phát; không tính đó là lỗi của nguồn.
+- **Máy chủ "(web)" của Aniyomi và Mangayomi** (chủ dự án yêu cầu 18:37) là phim lấy từ trình phát của trang, phát bằng trình phát của ứng dụng, nên bài P2 đến P12 áp dụng cho cả máy chủ này. Ghi số giây chờ. Nguồn nào không có thì ghi lý do: trang không có phim của tập, DRM, khung phát chỉ chạy trong trang mẹ, hay quá giờ. Trong Mangayomi, Short Video đã có luồng thì không thêm "(web)".
+- Công cụ tự động không có WebView, nên không kiểm được máy chủ "(web)" của hai ứng dụng này.
 - **Tính năng ứng dụng không có** thì ghi "ứng dụng không có", không ghi ĐẠT.
 
 ## 3. Mẫu phim
