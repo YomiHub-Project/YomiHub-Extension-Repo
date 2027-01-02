@@ -6,13 +6,15 @@ function execute(url, page) {
     if (isNaN(current) || current < 1) current = 1;
     var path = String(url || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/\/+$/, '').replace(/\/trang-\d+$/i, '');
     if (path && path.charAt(0) !== '/') path = '/' + path;
-    var requestUrl = BASE_URL + path + "/trang-" + current;
+    // the random list has no pagination: "/truyen-ngau-nhien/trang-1" answers 404
+    var single = path === '/truyen-ngau-nhien';
+    var requestUrl = BASE_URL + path + (single ? "" : "/trang-" + current);
     var doc = bypass(requestUrl, fetch(requestUrl).html());
 
     if (doc) {
         var novelList = [];
         var next = null;
-        var pLinks = doc.select(".page_redirect a[href]");
+        var pLinks = doc.select(single ? "none" : ".page_redirect a[href]");
         for (var i = 0; i < pLinks.size(); i++) {
             var href = String(pLinks.get(i).attr("href") || "");
             var m = href.match(/\/trang-(\d+)/);

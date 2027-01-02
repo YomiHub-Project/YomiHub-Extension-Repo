@@ -12,6 +12,7 @@ var G = {
  "ch_reverse": true,
  "d_title": "h1 || meta[property=og:title]@content",
  "d_cover": ".tgt-info-thumb img@img || meta[property=og:image]@content",
+ "d_author": ".tgt-meta-table tr:contains(Tác giả) td",
  "d_status": ".tgt-meta-table tr:contains(Tình trạng) td",
  "d_genres": ".tgt-meta-table a.tgt-genre-tag, a.tgt-genre-tag",
  "d_desc": ".tgt-desc || meta[property=og:description]@content || meta[name=description]@content",
