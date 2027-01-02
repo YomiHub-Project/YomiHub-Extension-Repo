@@ -31,10 +31,17 @@ test('nothing to cut, a live list, an error: the address stays', async () => {
   for (const body of [film.replace(/#EXT-X-DISCONTINUITY\n#EXT-X-KEY[\s\S]*?#EXT-X-DISCONTINUITY\n/, ''), film.replace('#EXT-X-ENDLIST\n', ''), '<html>'])
     assert.equal((await app(false, () => ({ body }), [v]).get())[0].url, KK);
 });
-test('YomiHub filters playlists itself: not asked twice', async () => {
-  const a = app(true, () => ({ body: film }), [v]);
-  assert.equal((await a.get())[0].url, KK);
-  assert.equal(a.asked.length, 0);
+test('YomiHub: the finished list first, the plain address as a spare', async () => {
+  const cut = film.replace(/#EXT-X-DISCONTINUITY\n#EXT-X-KEY[\s\S]*?#EXT-X-DISCONTINUITY\n/, '');
+  for (const body of [film, cut]) { // also without an advert: the app would drop the re-encoded part
+    const r = await app(true, () => ({ body }), [v]).get();
+    assert.deepEqual(r.map(x => x.quality), ['KKPhim Vietsub', 'KKPhim Vietsub (dự phòng)']);
+    assert.match(r[0].url, /^data:application\/vnd/);
+    assert.equal(plainOf(r[0].url).split('\n').filter(l => /^http/.test(l)).length, 42);
+    assert.equal(r[1].url, KK);
+  }
+  const plain = await app(true, () => ({ body: '#EXTM3U\n#EXTINF:5,\na.ts\n#EXT-X-ENDLIST' }), [v]).get();
+  assert.deepEqual(plain.map(x => x.url), [KK]);
 });
 
 const B = 'https://f.example', master = `#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud",NAME="ben",URI="${B}/a1.m3u8",DEFAULT=NO\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud",NAME="Tiếng Việt",URI="${B}/a2.m3u8",DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=5,AUDIO="aud"\n${B}/v.m3u8\n`;
@@ -60,6 +67,6 @@ test('Film4K: byte ranges of the film inside the pictures, sound as its own trac
 test('Film4K: another direct stream makes measuring needless; an unknown picture drops the server', async () => {
   const a = app(true, pics(), [v, own, web]);
   assert.deepEqual((await a.get()).map(x => x.quality), [v.quality, 'web']);
-  assert.equal(a.asked.length, 0);
+  assert.ok(!a.asked.some(x => x[1]));
   assert.deepEqual((await app(true, pics('2'), [own, web]).get()).map(x => x.quality), ['web']);
 });
