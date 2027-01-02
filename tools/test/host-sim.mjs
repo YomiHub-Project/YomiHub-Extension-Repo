@@ -8,7 +8,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 // 0.1.2: like Mangayomi (Dart), decode pages that declare a GBK/GB2312/GB18030 charset as Latin-1 so runtime/vbook.js
 // can rebuild the GBK text (undici's text() is UTF-8 only and destroys the bytes — po18sm, Biquge sites).
-async function __body(r) { const ct = String(r.headers.get('content-type') || ''); if (/charset=\s*"?(gbk|gb2312|gb18030)/i.test(ct)) return Buffer.from(await r.arrayBuffer()).toString('latin1'); return r.text(); }
+async function __body(r) { const ct = String(r.headers.get('content-type') || ''); if (/^(?:image|video|audio)\/|octet-stream/i.test(ct) && !/mpegurl/i.test(ct)) return Buffer.from(await r.arrayBuffer()).toString('latin1'); if (/charset=\s*"?(gbk|gb2312|gb18030)/i.test(ct)) return Buffer.from(await r.arrayBuffer()).toString('latin1'); return r.text(); }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -17,12 +17,14 @@ async function httpFetch(url, init = {}) {
   try { return await fetch(url, { ...init, redirect: 'follow', signal: ctl.signal }); } finally { clearTimeout(t); }
 }
 
-export function loadMangayomi(id) {
-  const code = fs.readFileSync(path.join(ROOT, 'repo/mangayomi', id + '.js'), 'utf8');
+// app: 'yomi' = YomiHub, 'mangayomi', 'tv' = YomiHub on a Samsung TV (a Worker); none = as before. file: another built file, e.g. repo/yomihub/hotphim.js
+export function loadMangayomi(id, { app = '', file = 'repo/mangayomi/' + id + '.js', source = {} } = {}) {
+  const code = fs.readFileSync(path.join(ROOT, file), 'utf8');
   const prefs = {};
   const ctx = {
-    console, setTimeout, clearTimeout, URL, TextDecoder, TextEncoder,
-    MProvider: class { get source() { return {}; } },
+    console, setTimeout, clearTimeout, URL, URLSearchParams, TextDecoder, TextEncoder, escape, unescape, atob, btoa,
+    MProvider: class { get source() { return source; } },
+    ...(app === 'mangayomi' ? { createHlsProxyUrl: () => { } } : {}), ...(app ? { evaluateJavascriptViaWebview: async () => '' } : {}), ...(app === 'tv' ? { importScripts() { } } : {}),
     Client: class {
       async get(url, headers) { const r = await httpFetch(url, { headers }); return { statusCode: r.status, body: await __body(r), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }
       async post(url, headers, body) { const r = await httpFetch(url, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) }); return { statusCode: r.status, body: await __body(r), headers: Object.fromEntries(r.headers), request: { url: r.url } }; }

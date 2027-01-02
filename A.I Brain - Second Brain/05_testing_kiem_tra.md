@@ -162,3 +162,8 @@ Kết quả qua các bản (mạng thật): 0.0.4: 60 · 0.0.5: 66 · 0.0.6: 69 
 - Giả lập TV với tệp mới mà không đụng nhánh TV: chép `tizen/ext`, `tizen/service`, `sources.mjs` ra thư mục tạm, chép đè `repo/tv`, thêm `package.json` có `"type":"commonjs"` (thiếu thì báo "bridge did not start"). Nguồn trượt thì chạy lại riêng trước khi kết luận.
 - Phim 18+: chỉ chụp dải thời gian, không lưu khung hình phim.
 - Gỡ bản thử khỏi điện thoại: trong tab Tiện ích, chỉ bấm vào dòng nằm dưới mục "Đã cài đặt". Bản trong kho mà chưa cài cũng hiện cùng tên, bấm vào có thể cài lại. Gỡ hết tiện ích rồi mới xoá kho thử; thẻ kho ghi số tiện ích đã cài, phải không còn bản nào.
+
+## Bổ sung 0.1.8 (02/01/2027) – bài kiểm tra phát video lấy từ YomiHub
+- Chủ dự án yêu cầu đưa các bài kiểm tra phát video của YomiHub vào quy trình này và kiểm với nội dung tương tự trên Aniyomi, Mangayomi, Nekoyomi. Kế hoạch: `tests/PLAYBACK_TEST_PLAN.md` (P1 đến P12, mẫu phim, giới hạn).
+- `node --import ./tools/test/dnspre.mjs tools/test/playback-check.mjs` mở tập đầu và tập giữa của mọi nguồn theo từng ứng dụng: luồng ở đầu, 30, 60, 90% độ dài, quảng cáo bị cắt đúng số giây, có đủ luồng và WebView, phụ đề đọc được. `build_all.ps1` chạy ở bước 3e.
+- "Có địa chỉ luồng" không có nghĩa là xem được. Kết quả từ công cụ không thay cho việc mở ứng dụng: nó không nghe tiếng, không biết đúng phim hay không.

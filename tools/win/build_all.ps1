@@ -31,6 +31,8 @@ L 'step 3c: YomiHub hand-written sources (repo/yomihub) + Mangayomi/YomiHub buil
 L 'step 3d: category check (Anime/Manga/Novel only in their own section on every app)'
 & node tools\test\category-check.mjs *>> $Log
 L "category check exit $LASTEXITCODE"
+L 'step 3e: playback check (YomiHub playback tests, per app)'
+& node --import ./tools/test/dnspre.mjs tools\test\playback-check.mjs --out _work/playback *>> $Log
 L 'step 4: output bundle + README'
 & node tools\build\make-output.mjs *>> $Log
 & node tools\docs\gen-readme.mjs *>> $Log

@@ -16,6 +16,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 | Short Video | chỉ thêm "(web)" khi đã có luồng, vì bảng tin tự mở máy chủ đầu tiên | như trên |
 | Anime47 | trang xem `/xem/<tên>-<mã phim>/ep-<số>-<mã tập>` khi đã đăng nhập; khách dùng trình phát KKPhim | `sources/anime47/src/chap.js` |
 | Aniyomi | máy chủ "(web)": mở ngầm trang, ghi lại địa chỉ luồng mà trình phát của trang hỏi, đưa cho ứng dụng phát và tải. Tự chạy khi không có máy chủ nào; công tắc "Luôn thêm máy chủ WebView" mặc định tắt vì mỗi tập chờ thêm tới 25 giây. Không tải đoạn phim nên không phát ra tiếng; gặp DRM thì bỏ qua | `android/shared/kotlin/kiritokmn/vbook/PageStream.kt` |
+| Bài kiểm tra phát video của YomiHub (yêu cầu 18:24) | quy tắc `tools/test/playback.mjs`, chạy mạng thật `tools/test/playback-check.mjs` cho YomiHub, Mangayomi, Samsung TV, Aniyomi, Nekoyomi; kế hoạch thử tay P1 đến P12. Mới kiểm bằng mẫu dựng sẵn, chưa chạy với trang thật | `tests/PLAYBACK_TEST_PLAN.md`, `test/playback.test.mjs` |
 | VSMOV đứng trước KKPhim | 8/8 luồng VSMOV đã kiểm không có quảng cáo. Mỗi đoạn có ảnh PNG nhỏ ở đầu: danh sách ghi lại bằng `BYTERANGE` cho Mangayomi, YomiHub | `lib/lib_public.js`, `hosts/mangayomi.tail.js` `__bare` |
 | Samsung TV | chạy trong Worker (`importScripts`) nên nhận địa chỉ thường: bản 0.7.7 bỏ mọi địa chỉ `data:`, cầu mạng của TV tự cắt quảng cáo và ảnh ở đầu đoạn | `hosts/mangayomi.tail.js` `__streams` |
 
