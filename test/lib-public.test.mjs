@@ -76,4 +76,6 @@ assert.deepEqual(plain(v.servers(['Vua', 'King'], 'Tập 1')), [{ title: 'VSMOV 
 assert.equal(v.servers(['Vua', 'King'], 'Tập 2').length, 0);
 assert.equal(v.servers(['Vua', 'King'], 'Tập 1', { anime: true }).length, 0, 'not an animation');
 assert.equal(v.track('https://example.com/video/1'), null);
+const both = load({ 'https://phimapi.com/v1/api/tim-kiem': { data: { items: [{ name: 'Vua', origin_name: 'King', slug: 'vua', year: 2020 }] } }, 'https://phimapi.com/phim/vua': { movie: {}, episodes: [{ server_name: 'Vietsub #1', server_data: [{ name: '1', link_m3u8: 'https://kk.example/1.m3u8' }, { name: '2', link_m3u8: 'https://kk.example/2.m3u8' }] }] }, 'https://vsmov.com/api/tim-kiem': { items: [{ name: 'Vua', origin_name: 'King', slug: 'vua', year: 2020 }] }, 'https://vsmov.com/api/phim/vua': { movie: { type: 'series' }, episodes: [{ server_name: 'Vietsub #1', server_data: [{ name: '1', link_embed: 'https://v8.streamvsmov.com/video/ab-1' }, { name: '2', link_embed: 'https://v8.streamvsmov.com/video/ab-2' }] }] } });
+assert.deepEqual(plain(both.servers(['Vua', 'King'], 'Tập 1')).map(s => s.title), ['VSMOV Vietsub #1', 'KKPhim Vietsub #1'], 'the directory without adverts first');
 console.log('lib_public: OK');

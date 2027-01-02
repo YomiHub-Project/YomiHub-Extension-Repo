@@ -70,3 +70,17 @@ test('Film4K: another direct stream makes measuring needless; an unknown picture
   assert.ok(!a.asked.some(x => x[1]));
   assert.deepEqual((await app(true, pics('2'), [own, web]).get()).map(x => x.quality), ['web']);
 });
+
+test('VSMOV: the film starts behind a small picture', async () => {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'), U = 'https://v8.example/stream/x/';
+  const files = last => (u, h) => {
+    if (u === U + 'master.m3u8') return { body: '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\n720/i.m3u8\n' };
+    if (u === U + '720/i.m3u8') return { body: '#EXTM3U\n#EXTINF:5,\n0.png\n#EXTINF:5,\n1.png\n#EXT-X-ENDLIST' };
+    const m = /^bytes=(\d+)-(\d+)$/.exec(h.Range || ''); if (!m) return null;
+    return { statusCode: 206, body: (/1\.png$/.test(u) ? last : png).subarray(+m[1], +m[2] + 1).toString('latin1') };
+  };
+  const s = { ...v, url: U + 'master.m3u8', quality: 'VSMOV' };
+  for (const yomi of [true, false]) assert.equal(plainOf((await app(yomi, files(png), [s]).get())[0].url).trim(),
+    `#EXTM3U\n#EXTINF:5,\n#EXT-X-BYTERANGE:1000000000@70\n${U}720/0.png\n#EXTINF:5,\n#EXT-X-BYTERANGE:1000000000@70\n${U}720/1.png\n#EXT-X-ENDLIST`);
+  assert.equal((await app(false, files(Buffer.alloc(90)), [s]).get())[0].url, s.url, 'another picture on the last segment: left alone');
+});

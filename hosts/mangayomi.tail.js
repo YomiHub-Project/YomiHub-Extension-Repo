@@ -171,10 +171,28 @@ class DefaultExtension extends MProvider {
       if (/#EXT-X-MEDIA:/.test(p.text)) return v; // separate sound: left alone
       p = await this.__text(vbBest(p.text, p.url).url, v.headers, 8);
     }
-    const t = vbCutAds(p.text, p.url, yomi);
+    const cut = vbCutAds(p.text, p.url, yomi), t = (await this.__bare(cut || p.text, p.url, v.headers)) || cut;
     if (!t) return v;
     const made = Object.assign({}, v, { url: vbInline(t, yomi), made: true, saveAs: v.url });
     return yomi ? [made, Object.assign({}, v, { quality: v.quality + ' (dự phòng)' })] : made;
+  }
+  // VSMOV glues a tiny real PNG in front of every MPEG-TS segment: the player takes the film for a picture. The list tells it where the film
+  // starts; a range longer than the file ends with the file. '' = nothing of the kind.
+  async __bare(text, base, headers) {
+    const lines = text.split(/\r?\n/).map(l => (l && l[0] !== '#' ? vbJoin(base, l.trim()) : l)), seg = lines.filter(l => l && l[0] !== '#');
+    if (!seg.length || !seg.every(u => /^[^?#]+\.png(?:[?#]|$)/i.test(u)) || /#EXT-X-(?:BYTERANGE|MAP)/.test(text)) return '';
+    const read = async (u, from) => {
+      const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + from + '-' + (from + 7) })), b = String(r.body);
+      if (r.statusCode !== 206 || b.length !== 8) throw new Error('picture not as expected, HTTP ' + r.statusCode);
+      return { size: ((b.charCodeAt(0) << 24) | (b.charCodeAt(1) << 16) | (b.charCodeAt(2) << 8) | b.charCodeAt(3)) >>> 0, type: b.slice(4) };
+    };
+    let at = 8, end = 0;
+    for (let n = 0; n < 12 && !end; n++) {
+      const c = await read(seg[0], at);
+      if (c.type === 'IEND') end = at + 12; else if (/^[A-Za-z]{4}$/.test(c.type) && c.size < 65536) at += 12 + c.size; else return '';
+    }
+    if (!end || (await read(seg[seg.length - 1], end - 12)).type !== 'IEND') return '';
+    return lines.map(l => (l && l[0] !== '#' ? '#EXT-X-BYTERANGE:1000000000@' + end + '\n' + l : l)).join('\n');
   }
   async __fromPng(v, yomi) {
     const m = /^data:[^,]*;base64,(.*)$/.exec(v.url), p = m ? { text: vbUtf8(m[1]), url: '' } : await this.__text(v.url, v.headers);
