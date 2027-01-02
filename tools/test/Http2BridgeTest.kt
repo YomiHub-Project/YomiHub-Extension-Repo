@@ -133,6 +133,40 @@ fun main() {
     val r7 = get(Http2Bridge.register("https://cdn.example/pngonly", H, cdn))
     check("plain picture untouched", r7.body.contentEquals(PNG), "${r7.body.size} bytes")
 
+    // 7. adverts spliced into a film (KKPhim, 02/01/2027): folders convertvN/ and /vN/<hash>/; segments stay direct
+    val film = (1..40).joinToString("") { n ->
+        "#EXTINF:10.0,\nf$n.ts\n" + when (n) {
+            10 -> "#EXT-X-DISCONTINUITY\n#EXTINF:4.64,\nconvertv9/a1.ts\n#EXT-X-DISCONTINUITY\n#EXT-X-DISCONTINUITY\n#EXTINF:2.8,\nconvertv9/a2.ts\n#EXT-X-DISCONTINUITY\n"
+            20 -> "#EXT-X-DISCONTINUITY\n#EXT-X-KEY:METHOD=NONE\n#EXTINF:5.833,\n/v9/d3b5/segment_0001.ts\n#EXTINF:2.733,\n/v9/d3b5/segment_0002.ts\n#EXT-X-DISCONTINUITY\n"
+            30 -> "#EXT-X-DISCONTINUITY\n" // a cut of the film itself
+            else -> ""
+        }
+    }
+    val kk = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n$film#EXT-X-ENDLIST\n"
+    val lists = Http2Bridge.Fetcher { url, _ ->
+        fun pl(t: String, at: String = url) = Http2Bridge.Upstream(200, emptyMap(), ByteArrayInputStream(t.toByteArray()), at) {}
+        when {
+            url.contains("master") -> pl("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nhls/index.m3u8\n", "https://moved.example/film/master.m3u8")
+            url.contains("live") -> pl(kk.replace("#EXT-X-ENDLIST\n", ""))
+            url.contains("gone") -> Http2Bridge.Upstream(403, emptyMap(), null) {}
+            else -> pl(kk)
+        }
+    }
+    val m9 = String(get(Http2Bridge.register("https://cdn.example/film/master.m3u8", H, true, true, lists)).body)
+    val v9 = m9.lines().first { it.startsWith("http") }
+    val t9 = String(get(v9).body)
+    val seg9 = t9.lines().filter { it.startsWith("http") }
+    check("adverts cut, film whole and direct", seg9.size == 40 && seg9.all { Regex("^https://moved\\.example/film/hls/f\\d+\\.ts$").matches(it) }, "${seg9.size} segments, first ${seg9.firstOrNull()}")
+    check("cut list stays valid", t9.startsWith("#EXTM3U") && t9.trim().endsWith("#EXT-X-ENDLIST") && !t9.contains("METHOD=NONE") && Regex("#EXTINF").findAll(t9).count() == 40)
+    fun segs(u: String, cut: Boolean) = String(get(Http2Bridge.register(u, H, cut, true, lists)).body).lines().count { it.startsWith("http") }
+    check("switched off: nothing cut", segs("https://cdn.example/a.m3u8", false) == 44)
+    check("live list left alone", segs("https://cdn.example/live.m3u8", true) == 44)
+    val c10 = URL(Http2Bridge.register("https://cdn.example/gone.m3u8", H, true, true, lists)).openConnection() as HttpURLConnection
+    c10.instanceFollowRedirects = false
+    check("playlist refused: the player gets the original address", c10.responseCode == 302 && c10.getHeaderField("Location") == "https://cdn.example/gone.m3u8")
+    val odd = "#EXTM3U\n#EXTINF:10,\n/a/1.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:10,\n/b/2.ts\n#EXT-X-ENDLIST"
+    check("two equal halves: nothing cut", Http2Bridge.cutAds(odd, "https://x.example/i.m3u8") == odd)
+
     println(if (failures == 0) "ALL PASSED" else "$failures FAILED")
     System.exit(if (failures == 0) 0 else 1)
 }

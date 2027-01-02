@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceScreen
+import androidx.preference.SwitchPreferenceCompat
 import eu.kanade.tachiyomi.animesource.AnimeSource
 import eu.kanade.tachiyomi.animesource.AnimeSourceFactory
 import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
@@ -186,17 +187,23 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
             val tracks = if (subs == null) emptyList() else (0 until subs.length()).map { s -> subs.getJSONObject(s).let { Track(it.getString("file"), it.optString("label", "Sub")) } }
             // 0.0.5: streams whose CDN refuses HTTP/1.1 (flag `http2`, e.g. NguonC) are played through the loopback
             // HTTP/2 bridge, because the mpv/ffmpeg player of Aniyomi cannot speak HTTP/2.
-            val url = if (v.optBoolean("http2")) bridged(v.getString("url"), headers) else v.getString("url")
+            // 0.1.8: other playlists pass through it too, so that adverts spliced into the film are cut; the film itself is fetched directly.
+            val raw = v.getString("url")
+            val h2 = v.optBoolean("http2")
+            val cut = preferences.getBoolean("CUT_ADS", true)
+            val url = if (h2 || (cut && PLAYLIST.containsMatchIn(raw))) bridged(raw, headers, cut, !h2) else raw
             val auds = v.optJSONArray("audios")
             val audioTracks = if (auds == null) emptyList() else (0 until auds.length()).map { a -> auds.getJSONObject(a).let { Track(it.getString("file"), it.optString("label", "Audio")) } }
             Video(url, v.optString("quality", "Default"), url, headers, tracks, audioTracks)
         }
     }
 
-    private fun bridged(url: String, h: Headers): String = try {
-        Http2Bridge.register(url, h.names().associateWith { h[it] ?: "" }) { u, hs ->
+    private val PLAYLIST = Regex("^https?://[^?#]+\\.m3u8", RegexOption.IGNORE_CASE)
+
+    private fun bridged(url: String, h: Headers, cut: Boolean, direct: Boolean): String = try {
+        Http2Bridge.register(url, h.names().associateWith { h[it] ?: "" }, cut, direct) { u, hs ->
             val r = client.newCall(Request.Builder().url(u).headers(hs.toHeaders()).build()).execute()
-            Http2Bridge.Upstream(r.code, r.headers.names().associateWith { r.header(it) ?: "" }, r.body?.byteStream()) { r.close() }
+            Http2Bridge.Upstream(r.code, r.headers.names().associateWith { r.header(it) ?: "" }, r.body?.byteStream(), r.request.url.toString()) { r.close() }
         }
     } catch (e: Exception) { url }
 
@@ -240,6 +247,12 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
             dialogTitle = "Tên miền tuỳ chỉnh"
             dialogMessage = "Nhập tên miền mới khi trang đổi địa chỉ (VD: https://example.com). Để trống để dùng danh sách."
             setDefaultValue("")
+        }.also(screen::addPreference)
+        SwitchPreferenceCompat(screen.context).apply {
+            key = "CUT_ADS"
+            title = "Cắt quảng cáo chèn trong phim / Cut in-stream ads"
+            summary = "Tắt nếu phim lỗi, hoặc khi phát sang TV qua Chromecast"
+            setDefaultValue(true)
         }.also(screen::addPreference)
         def.prefs.forEach { p ->
             EditTextPreference(screen.context).apply {

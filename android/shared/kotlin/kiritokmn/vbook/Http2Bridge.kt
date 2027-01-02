@@ -22,10 +22,11 @@ import java.util.concurrent.Executors
  * This file has no Android / OkHttp dependency (the caller supplies [Fetcher]) so it can be tested on a plain JVM.
  */
 object Http2Bridge {
-    class Upstream(val code: Int, val headers: Map<String, String>, val body: InputStream?, val close: () -> Unit)
+    class Upstream(val code: Int, val headers: Map<String, String>, val body: InputStream?, val url: String? = null, val close: () -> Unit)
     fun interface Fetcher { fun open(url: String, headers: Map<String, String>): Upstream }
 
-    private class Entry(val url: String, val headers: Map<String, String>, val fetcher: Fetcher)
+    /** [cut]: take spliced-in adverts out of playlists. [direct]: only playlists pass here, segments are fetched by the player itself. */
+    private class Entry(val url: String, val headers: Map<String, String>, val fetcher: Fetcher, val cut: Boolean, val direct: Boolean)
 
     private val entries = ConcurrentHashMap<String, Entry>()
     private val order = ArrayList<String>()
@@ -33,15 +34,17 @@ object Http2Bridge {
     private val random = SecureRandom()
     @Volatile private var server: ServerSocket? = null
 
+    fun register(url: String, headers: Map<String, String>, fetcher: Fetcher): String = register(url, headers, false, false, fetcher)
+
     /** Registers a stream and returns the loopback URL to hand to the player. */
     @Synchronized
-    fun register(url: String, headers: Map<String, String>, fetcher: Fetcher): String {
+    fun register(url: String, headers: Map<String, String>, cut: Boolean, direct: Boolean, fetcher: Fetcher): String {
         val s = server?.takeIf { !it.isClosed } ?: ServerSocket(0, 50, InetAddress.getByName("127.0.0.1")).also { ss ->
             server = ss
             Thread({ acceptLoop(ss) }, "kmn-h2-bridge-accept").apply { isDaemon = true }.start()
         }
         val token = ByteArray(12).also { random.nextBytes(it) }.joinToString("") { "%02x".format(it) }
-        entries[token] = Entry(url, headers, fetcher)
+        entries[token] = Entry(url, headers, fetcher, cut, direct)
         order.add(token)
         while (order.size > 64) entries.remove(order.removeAt(0))
         val playlist = url.startsWith("data:") || isPlaylistUrl(url)
@@ -95,14 +98,64 @@ object Http2Bridge {
             text = if (target.substring(0, comma).contains(";base64", true)) String(unbase64(payload), Charsets.UTF_8) else java.net.URLDecoder.decode(payload, "UTF-8")
             base = null
         } else {
-            val up = e.fetcher.open(target, e.headers)
+            val up = try { e.fetcher.open(target, e.headers) } catch (ex: java.io.IOException) { if (e.direct) return redirect(out, target) else throw ex }
             try {
-                if (up.code != 200 && up.code != 206) return simple(out, up.code, "Upstream")
+                if (up.code != 200 && up.code != 206) return if (e.direct) redirect(out, target) else simple(out, up.code, "Upstream")
                 text = String(up.body?.readBytes() ?: ByteArray(0), Charsets.UTF_8)
             } finally { up.close() }
-            base = target
+            base = up.url ?: target
         }
-        writePlaylist(out, rewritePlaylist(text, base, self), headOnly)
+        // not a playlist after all: the player may know better
+        if (e.direct && !text.trimStart('\uFEFF', ' ', '\r', '\n').startsWith("#EXTM3U")) return redirect(out, target)
+        writePlaylist(out, rewritePlaylist(if (e.cut) cutAds(text, base) else text, base, self, e.direct), headOnly)
+    }
+
+    private fun redirect(out: OutputStream, url: String) {
+        out.write("HTTP/1.1 302 Found\r\nLocation: $url\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray(Charsets.ISO_8859_1))
+        out.flush()
+    }
+
+    private val AD_WORD = Regex("adjump|/ads?/|[/_-]ads?[_-]|quangcao|qc_|advert|/promo/|doubleclick", RegexOption.IGNORE_CASE)
+
+    /**
+     * 0.1.8: public film directories (KKPhim, AnimeAPI…) splice adverts into the film's playlist, between #EXT-X-DISCONTINUITY tags: same
+     * host, another folder. Takes out the blocks that come from another folder than most of the film (or say "ad") and are short. A live
+     * list, or a list where that would leave nothing, is returned as it is. Same rule as YomiHub's own filter.
+     */
+    internal fun cutAds(text: String, base: String?): String {
+        if (!text.contains("#EXT-X-DISCONTINUITY") || !text.contains("#EXT-X-ENDLIST") || text.contains("#EXT-X-STREAM-INF")) return text
+        class Block { val lines = ArrayList<String>(); val dirs = ArrayList<String>(); val urls = ArrayList<String>(); var time = 0.0 }
+        val head = ArrayList<String>()
+        val blocks = arrayListOf(Block())
+        var wait = ArrayList<String>()
+        var started = false
+        var time = 0.0
+        val digits = Regex("\\d+")
+        for (raw in text.split("\n")) {
+            val l = raw.trim()
+            when {
+                l.isEmpty() -> {}
+                l == "#EXT-X-DISCONTINUITY" -> { started = true; if (blocks.last().urls.isNotEmpty()) blocks.add(Block()) }
+                l.startsWith("#EXTINF") -> { started = true; time = l.substring(8).substringBefore(',').trim().toDoubleOrNull() ?: 0.0; wait.add(l) }
+                l.startsWith("#") -> if (started || l.startsWith("#EXT-X-KEY") || l.startsWith("#EXT-X-MAP")) wait.add(l) else head.add(l)
+                else -> blocks.last().let {
+                    val abs = resolve(base, l) ?: l
+                    it.lines.addAll(wait); it.lines.add(l); it.urls.add(abs); it.dirs.add(pathOf(abs).substringBeforeLast('/').replace(digits, "#")); it.time += time
+                    wait = ArrayList(); time = 0.0
+                }
+            }
+        }
+        val full = blocks.filter { it.urls.isNotEmpty() }
+        val total = full.sumOf { it.time }
+        val share = HashMap<String, Double>()
+        for (b in full) for (d in b.dirs) share[d] = (share[d] ?: 0.0) + b.time / b.dirs.size
+        val main = share.entries.maxByOrNull { it.value }?.key
+        val keep = full.filterNot { b -> b.urls.all { AD_WORD.containsMatchIn(it) } || (b.dirs.all { it != main } && b.time <= 120 && b.time < total * 0.25) }
+        if (keep.isEmpty() || keep.size == full.size) return text
+        val out = ArrayList(head)
+        for ((i, b) in keep.withIndex()) { if (i > 0) out.add("#EXT-X-DISCONTINUITY"); out.addAll(b.lines) }
+        out.addAll(wait)
+        return out.joinToString("\n")
     }
 
     private fun writePlaylist(out: OutputStream, text: String, headOnly: Boolean) {
@@ -113,7 +166,7 @@ object Http2Bridge {
     }
 
     /** Points every URI of an HLS playlist (variants, segments, keys, init sections, renditions) back at the bridge. */
-    internal fun rewritePlaylist(text: String, base: String?, self: String): String {
+    internal fun rewritePlaylist(text: String, base: String?, self: String, direct: Boolean = false): String {
         val attr = Regex("URI=\"([^\"]+)\"")
         val master = text.contains("#EXT-X-STREAM-INF")
         val mp4 = text.contains("#EXT-X-MAP") // ffmpeg >= 7.1 compares the extension with what it finds inside
@@ -125,9 +178,9 @@ object Http2Bridge {
                 line.startsWith("#") -> attr.replace(line) { m ->
                     val abs = resolve(base, m.groupValues[1])
                     val pl = line.startsWith("#EXT-X-MEDIA") || line.startsWith("#EXT-X-I-FRAME-STREAM-INF")
-                    if (abs == null) m.value else "URI=\"" + local(self, abs, pl, if (line.startsWith("#EXT-X-KEY") || line.startsWith("#EXT-X-SESSION-KEY")) ".key" else ext(abs)) + "\""
+                    if (abs == null) m.value else if (direct && !pl) "URI=\"$abs\"" else "URI=\"" + local(self, abs, pl, if (line.startsWith("#EXT-X-KEY") || line.startsWith("#EXT-X-SESSION-KEY")) ".key" else ext(abs)) + "\""
                 }
-                else -> resolve(base, line.trim())?.let { local(self, it, master || isPlaylistUrl(it), ext(it)) } ?: line
+                else -> resolve(base, line.trim())?.let { val pl = master || isPlaylistUrl(it); if (direct && !pl) it else local(self, it, pl, ext(it)) } ?: line
             }
         }
     }
@@ -147,7 +200,7 @@ object Http2Bridge {
                 // a playlist whose address has no .m3u8 (Anime47: /file/<hex>)
                 if (from == 0L && String(head, 0, minOf(head.size, 16), Charsets.ISO_8859_1).trimStart('\uFEFF', '\u00EF', '\u00BB', '\u00BF').startsWith("#EXTM3U")) {
                     val text = String(head + up.body.readBytes(), Charsets.UTF_8)
-                    return writePlaylist(out, rewritePlaylist(text, target, self), headOnly)
+                    return writePlaylist(out, rewritePlaylist(if (e.cut) cutAds(text, up.url ?: target) else text, up.url ?: target, self, e.direct), headOnly)
                 }
                 val film = mediaInPng(head)
                 if (film != null) {

@@ -273,6 +273,7 @@ const ANDROID = path.join(ROOT, 'android');
 // versionCode = 1000 * APK_REV + plugin version. Bump APK_REV whenever the shared Android runtime changes
 // (android/shared, android/*/src/main/kotlin, runtime/engine.js, runtime/rhino-prelude.js, lib/*) so every APK gets an update.
 const APK_REV = 4; // 0.1.4: packed tabs/genres, status filter; // 0.1.0: engine mirror fallback + R8-shrunk Rhino (was 2 in 0.0.9)
+const APK_FILM_REV = 5; // film APKs (0.1.8: adverts cut in the bridge, film inside PNG chunks); comics and novels keep theirs
 const MG_REV = 1; // same idea for the comic files of Mangayomi/YomiHub: bump when only hosts/mangayomi.tail.js changes (0.1.5: Android 10 reader fix)
 const MG_FILM_REV = 1; // film files of Mangayomi/YomiHub (0.1.6.1: download button accepts HLS links without .m3u8)
 const VB_REV = 2; // vBook/LeechText package version = plugin version + VB_REV. Bump when only lib/* code used by vBook changes (0.1.5: el.is/ownText fix; 0.1.6.1: genres as objects, films declared as video)
@@ -370,7 +371,7 @@ for (const id of ids) {
     if (md.type === 'video' || md.type === 'comic' || md.type === 'novel') {
       const mod = md.type === 'video' ? 'anime' : md.type === 'comic' ? 'manga' : 'novel', M = APK_MODS[mod];
       const flavor = apkName(id), lang = md.locale === 'global' ? 'all' : md.locale, sourceId = hash31('aniyomi:' + id);
-      const code = 1000 * APK_REV + (+md.version || 0);
+      const code = 1000 * (mod === 'anime' ? APK_FILM_REV : APK_REV) + (+md.version || 0);
       const gdir = path.join(ANDROID, mod, 'gen', flavor);
       fs.rmSync(gdir, { recursive: true, force: true });
       fs.mkdirSync(path.join(gdir, 'assets', 'vb', 'src'), { recursive: true });
