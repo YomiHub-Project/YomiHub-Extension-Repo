@@ -9,7 +9,8 @@ function execute(key, page) {
         page || "1"
     );
     var response = fetch(pageUrl);
-    if (!response || !response.ok) return null;
+    var err = checkListPageError(response, pageUrl);
+    if (err) return Response.error(err);
 
     var doc = response.html();
     var novels = [];

@@ -7,7 +7,8 @@ function execute() {
             post_type: "wp-manga"
         }
     });
-    if (!response || !response.ok) return null;
+    var err = checkListPageError(response, BASE_URL);
+    if (err) return Response.error(err);
 
     var doc = response.html();
     var genreList = [];
@@ -27,6 +28,10 @@ function execute() {
             script: "book.js"
         });
     });
+
+    if (genreList.length === 0) {
+        return Response.error("Không tìm thấy thể loại nào trên " + BASE_URL + " (trang có thể đã ngừng hoạt động hoặc thay đổi cấu trúc).");
+    }
 
     return Response.success(genreList);
 }

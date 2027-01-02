@@ -6,9 +6,10 @@ function execute(url) {
 
     if (!chapterSlug) {
         chapterSlug = fetchFirstChapterSlug(info.mangaId);
+        if (_lastFirstChapError) return Response.error(_lastFirstChapError);
     }
     if (!info.mangaId || !chapterSlug) {
-        return Response.success([]);
+        return Response.error("Không lấy được mã truyện hoặc chương đầu trên " + BASE_URL + " (trang có thể đã ngừng hoạt động).");
     }
 
     var chapterRes = fetch(AJAX_URL, {
@@ -26,7 +27,8 @@ function execute(url) {
             type: "manga"
         })
     });
-    if (!chapterRes || !chapterRes.ok) return Response.success([]);
+    var err = checkSiteError(chapterRes, AJAX_URL);
+    if (err) return Response.error(err);
 
     var doc = Html.parse(chapterRes.text());
     var chapters = [];
@@ -41,6 +43,10 @@ function execute(url) {
             host: BASE_URL
         });
     });
+
+    if (chapters.length === 0) {
+        return Response.error("Không tìm thấy danh sách chương trên " + BASE_URL + ".");
+    }
 
     chapters.reverse();
     return Response.success(chapters);

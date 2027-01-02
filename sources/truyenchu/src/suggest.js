@@ -14,9 +14,10 @@ function execute(input, page) {
         : BASE_URL + "/tac-gia/" + slug + "/page/" + p + "/";
 
     var res = fetchRetry(fetchUrl);
-    if (!res || !res.ok) return Response.success([], null);
+    if (!res || !res.ok) return Response.error(tcHttpError(res, fetchUrl));
     var doc = res.html();
-    if (!doc) return Response.success([], null);
+    var docErr = tcDocError(doc, fetchUrl);
+    if (docErr) return Response.error(docErr);
 
     var items = parseList(doc);
     if (!items || items.length === 0) return Response.success([], null);

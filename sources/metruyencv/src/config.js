@@ -1,10 +1,73 @@
 var BASE_URL = "https://metruyencv.xyz";
 
 try {
-    if (CONFIG_URL) {
-        BASE_URL = CONFIG_URL.replace(/\/+$/, "");
+    if (typeof DOMAIN !== "undefined" && DOMAIN) {
+        BASE_URL = String(DOMAIN).replace(/\/+$/, "");
+    } else if (typeof CONFIG_URL !== "undefined" && CONFIG_URL) {
+        BASE_URL = String(CONFIG_URL).replace(/\/+$/, "");
     }
 } catch (error) {
+}
+
+function urlOrigin(url) {
+    var m = /^https?:\/\/[^\/?#]+/i.exec(String(url || BASE_URL));
+    return m ? m[0] : BASE_URL;
+}
+
+function checkSiteError(response, url) {
+    var origin = urlOrigin(url);
+    if (!response || !response.status) {
+        return "KẾT NỐI: Không kết nối được tới " + origin + " (tên miền có thể đã ngừng hoạt động hoặc hết hạn). (HTTP 0)";
+    }
+    var body = "";
+    try { body = response.text() || ""; } catch (e) {}
+    var head = body.slice(0, 25000);
+    var finalUrl = String(response.url || url || "");
+    var finalOrigin = urlOrigin(finalUrl);
+
+    if (!response.ok) {
+        if ((response.status === 403 || response.status === 503 || response.status === 429) &&
+            /cf_chl_|challenge-platform|__CF\$cv\$params|Just a moment|Attention Required|cf-turnstile|Verifying you are human|Đang kiểm tra trình duyệt/i.test(head)) {
+            return "CLOUDFLARE: Trang " + origin + " yêu cầu xác minh trình duyệt (HTTP " + response.status + "). Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.";
+        }
+        if ((response.status === 401 || response.status === 403) && /đăng nhập|dang-nhap|\/login|sign in|log in/i.test(body.slice(0, 100000))) {
+            return "ĐĂNG NHẬP: Trang " + origin + " yêu cầu đăng nhập (HTTP " + response.status + "). Mở nguồn bằng WebView trong ứng dụng, đăng nhập rồi tải lại.";
+        }
+        if (response.status === 429) {
+            return "QUÁ NHANH: Trang " + origin + " tạm chặn vì gửi quá nhiều yêu cầu (HTTP 429). Vui lòng thử lại sau.";
+        }
+        if (response.status === 503) {
+            return "MÁY CHỦ: Trang " + origin + " tạm ngừng dịch vụ (HTTP 503). Vui lòng thử lại sau.";
+        }
+        if (response.status >= 500) {
+            return "MÁY CHỦ: Trang " + origin + " đang gặp sự cố máy chủ (HTTP " + response.status + "). Vui lòng thử lại sau.";
+        }
+        return "HTTP " + response.status + ": Không tải được " + url;
+    }
+
+    if (/<title[^>]*>\s*Tạm biệt!\s*<\/title>/i.test(body) || /website của chúng tôi đã đóng cửa|đã đóng cửa từ ngày/i.test(body)) {
+        var dm = /đóng cửa từ ngày\s*([0-9\/.-]+)/i.exec(body);
+        return "NGỪNG HOẠT ĐỘNG: Trang " + origin + " đã đóng cửa (\"Tạm biệt!\"" + (dm ? " — đóng cửa từ ngày " + dm[1] : "") + ").";
+    }
+    if (/\/\/ww\d+\./i.test(finalUrl) || /buy this domain|find the best information and most relevant links|domain is for sale|sedoparking|bodis\.com|parked domain|cleargreenvest/i.test(body)) {
+        var extra = (finalOrigin && finalOrigin !== origin) ? " (" + finalOrigin + ")" : "";
+        return "NGỪNG HOẠT ĐỘNG: Tên miền " + origin + " đã ngừng hoạt động và chuyển hướng sang trang đỗ/bán tên miền" + extra + ".";
+    }
+    return "";
+}
+
+function checkListPageError(response, url) {
+    var err = checkSiteError(response, url);
+    if (err) return err;
+    var body = "";
+    try { body = response.text() || ""; } catch (e) {}
+    if (!/wp-manga|madara|post-title|page-item-detail|c-tabs-item/i.test(body)) {
+        var origin = urlOrigin(url);
+        var finalOrigin = urlOrigin(response.url || url);
+        var suffix = (finalOrigin && finalOrigin !== origin) ? " — chuyển hướng tới " + finalOrigin : "";
+        return "NGỪNG HOẠT ĐỘNG: Trang " + origin + " không còn trả cấu trúc truyện (có thể đã đóng cửa hoặc đỗ tên miền" + suffix + ").";
+    }
+    return "";
 }
 
 var AJAX_URL = BASE_URL + "/wp-admin/admin-ajax.php";
@@ -380,23 +443,31 @@ function resolveBookInfo(url) {
                 post_type: "wp-manga"
             }
         });
+        var err = checkListPageError(response, BASE_URL);
+        if (err) return { error: err };
 
-        if (response && response.ok) {
-            resolved = matchResolvedItem(extractListItems(response.html()), info);
-        }
+        resolved = matchResolvedItem(extractListItems(response.html()), info);
     }
 
     return mergeBookInfo(info, resolved);
 }
 
+var _lastFirstChapError = "";
+
 function fetchFirstChapterSlug(mangaId) {
+    _lastFirstChapError = "";
     if (!mangaId) return "";
 
-    var response = fetch(AJAX_URL + "?" + buildQueryString({
+    var ajaxUrl = AJAX_URL + "?" + buildQueryString({
         action: "get_first_chapter_content",
         manga_id: mangaId
-    }));
-    if (!response || !response.ok) return "";
+    });
+    var response = fetch(ajaxUrl);
+    var err = checkSiteError(response, ajaxUrl);
+    if (err) {
+        _lastFirstChapError = err;
+        return "";
+    }
 
     var payload = response.json();
     var html = extractAjaxContent(payload);

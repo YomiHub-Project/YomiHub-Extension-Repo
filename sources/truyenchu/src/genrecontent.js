@@ -9,12 +9,13 @@ function execute(url, page) {
         : BASE_URL + "/the-loai/" + url + "/page/" + p + "/";
 
     var res = fetchRetry(fetchUrl);
-    if (!res || !res.ok) return Response.error("Không tải được thể loại: " + url);
+    if (!res || !res.ok) return Response.error(tcHttpError(res, fetchUrl));
     var doc = res.html();
-    if (!doc) return Response.success([], null);
+    var docErr = tcDocError(doc, fetchUrl);
+    if (docErr) return Response.error(docErr);
 
     var items = parseList(doc);
-    if (!items || items.length === 0) return Response.success([], null);
+    if (!items || items.length === 0) return Response.error("Không tìm thấy truyện nào trong thể loại " + url + " trên " + BASE_URL + ".");
 
     var next = getNextPage(doc, p);
     return Response.success(items, next);

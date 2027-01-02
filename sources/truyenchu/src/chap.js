@@ -3,9 +3,10 @@ load("config.js");
 function execute(url) {
     var chapUrl = resolveUrl(url);
     var res = fetchRetry(chapUrl);
-    if (!res || !res.ok) return Response.error("Không tải được chương");
+    if (!res || !res.ok) return Response.error(tcHttpError(res, chapUrl));
     var doc = res.html();
-    if (!doc) return Response.error("Không đọc được nội dung chương");
+    var docErr = tcDocError(doc, chapUrl);
+    if (docErr) return Response.error(docErr);
 
     // Lấy vùng nội dung chương — Madara theme
     var el = selFirst(doc, ".reading-content .text-left, .reading-content, .entry-content-single, .text-left");

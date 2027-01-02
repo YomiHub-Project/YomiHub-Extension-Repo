@@ -30,9 +30,10 @@ function execute(url) {
             "User-Agent": FETCH_HEADERS["User-Agent"]
         }
     });
-    if (!ajaxRes || !ajaxRes.ok) return Response.error("Không tải được danh sách chương");
+    if (!ajaxRes || !ajaxRes.ok) return Response.error(tcHttpError(ajaxRes, ajaxUrl));
     var ajaxDoc = ajaxRes.html();
-    if (!ajaxDoc) return Response.error("Không đọc được danh sách chương");
+    var docErr = tcDocError(ajaxDoc, ajaxUrl);
+    if (docErr) return Response.error(docErr);
 
     var chapters = [];
     var seen = {};

@@ -2,6 +2,7 @@ load("config.js");
 
 function execute(url) {
     var info = resolveBookInfo(url);
+    if (info && info.error) return Response.error(info.error);
 
     return Response.success({
         name: info.title || slugToKeyword(info.slug),
