@@ -13,6 +13,15 @@ function hpDirectStream(html) {
   return full;
 }
 
+// 0.1.8: tiêu đề trang ghi "… Vietsub [32/32]" hoặc "… Thuyết Minh [Full]"; YomiHub chọn máy chủ theo loại tiếng ghi trong tên. Ghi hai loại: không đoán.
+function pageVoice(h1) {
+  var t = String(h1 || '').normalize('NFC').toLowerCase(), v = [];
+  if (t.indexOf('vietsub') >= 0) v.push('Vietsub');
+  if (t.indexOf('thuyết minh') >= 0) v.push('Thuyết minh');
+  if (t.indexOf('lồng tiếng') >= 0) v.push('Lồng tiếng');
+  return v.length === 1 ? ' ' + v[0] : '';
+}
+
 function execute(url) {
   var u = C.fix(String(url || '').replace(/[?#].*$/, ''));
   var r = C.check(C.get(u, G.req), u);
@@ -47,6 +56,8 @@ function execute(url) {
       if (ys.length) opt.year = ys[0];
     }
     if (/hoạt hình|anime/i.test(tagText)) opt.anime = true;
+    var h1 = doc.select('h1').first(), voice = pageVoice(h1 ? h1.text() : '');
+    for (i = 0; voice && i < out.length; i++) out[i].title += voice;
     PUB.add(out, names, m ? 'tap ' + m[1] : 'Full', all, opt);
   } catch (e) {}
   return out.length ? Response.success(out) : Response.error('HotPhim: không tìm thấy nguồn phát cho tập này.');
