@@ -40,15 +40,9 @@ function execute(input, page, filters) {
         if (filters && filters.sort) target += "&sort=" + encodeURIComponent(filters.sort);
     }
     target += (target.indexOf("?") >= 0 ? "&" : "?") + "page=" + curPage;
-    var res = fetch(target, {
-        headers: { "User-Agent": typeof BASE_UA !== "undefined" ? BASE_UA : "Mozilla/5.0", "Referer": BASE_ORIGIN + "/" }
-    });
+    var res = wtFetchRetry(target, {});
     if (!res || !res.ok) {
-        var st = res ? res.status : 0;
-        if (st === 403 || st === 503) {
-            return Response.error("CLOUDFLARE: trang " + BASE_ORIGIN + " yêu cầu xác minh (HTTP " + st + "). Mở nguồn bằng WebView trong ứng dụng.");
-        }
-        return Response.error("KẾT NỐI: không tới được " + BASE_ORIGIN + " (HTTP " + st + "). Có thể bị chặn mạng/tên miền không phản hồi.");
+        return Response.error(wtHttpError(res, target));
     }
     return parseHtmlSearch(res.text(), curPage);
 }

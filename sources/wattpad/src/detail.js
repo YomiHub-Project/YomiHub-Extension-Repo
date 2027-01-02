@@ -12,7 +12,8 @@ function execute(url) {
   if (!data || !data.title) {
     data = fetchWattpadJson(API_V3 + "/stories/" + storyId, DETAIL_FIELDS);
   }
-  if (!data || !data.title) return Response.error("Không thể tải thông tin truyện");
+  if (!data) return Response.error(WP_CONN_ERR);
+  if (!data.title) return Response.error("Không thể tải thông tin truyện");
 
   var genreStr = "";
   var firstTag = null;

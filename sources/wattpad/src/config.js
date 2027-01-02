@@ -3,6 +3,7 @@ var API_V3 = BASE_URL + "/api/v3";
 var API_V4 = BASE_URL + "/v4";
 var APIV2 = BASE_URL + "/apiv2";
 var LANG_VI = "19"; // Tiếng Việt (xác nhận từ Wattpad language select)
+var WP_CONN_ERR = "KẾT NỐI: không tới được wattpad.com (bị chặn tại Việt Nam — cần bật VPN rồi thử lại).";
 
 var OFFSET_RE = /offset=(\d+)/;
 var STORY_ID_RE = /\/(\d+)-/;

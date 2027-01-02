@@ -32,18 +32,16 @@ function normalizeCoverUrl(cover) {
     if (!cover) return "";
     cover = normalizeUrl(cover);
     try {
-        var urlObj = new URL(cover);
-        urlObj.pathname = urlObj.pathname
-            .split("/")
-            .map(function(p) {
-                try {
-                    return encodeURIComponent(decodeURIComponent(p));
-                } catch (err) {
-                    return encodeURIComponent(p);
-                }
-            })
-            .join("/");
-        return urlObj.toString() + "";
+        var m = /^(https?:\/\/[^\/?#]+)(\/[^?#]*)?(.*)$/i.exec(cover);
+        if (!m) return encodeURI(cover) + "";
+        var pathPart = (m[2] || "").split("/").map(function(p) {
+            try {
+                return encodeURIComponent(decodeURIComponent(p));
+            } catch (err) {
+                return encodeURIComponent(p);
+            }
+        }).join("/");
+        return m[1] + pathPart + (m[3] || "");
     } catch (e) {
         return encodeURI(cover) + "";
     }
@@ -101,4 +99,29 @@ function fetchPage(url, options) {
     }
     options.headers = headers;
     return fetch(url, options);
+}
+
+function wtFetchRetry(url, options) {
+    var res = fetchPage(url, options);
+    if (!res || !res.status || res.status === 502 || res.status === 503 || res.status === 504) {
+        var body = "";
+        try { body = res ? (res.text() || "") : ""; } catch (e) {}
+        if (!res || !/cf_chl_|Just a moment|cf-turnstile|Attention Required/i.test(body.slice(0, 15000))) {
+            res = fetchPage(url, options);
+        }
+    }
+    return res;
+}
+
+function wtHttpError(res, url) {
+    var st = res ? (res.status || 0) : 0;
+    if (!st) {
+        return "KẾT NỐI: Không tới được " + BASE_ORIGIN + " (HTTP 0 — kết nối bị reset/hết giờ, có thể do nhà mạng chặn; thử bật VPN hoặc tải lại).";
+    }
+    var body = "";
+    try { body = res.text() || ""; } catch (e) {}
+    if (st === 403 || st === 503 || /cf_chl_|Just a moment|cf-turnstile|Attention Required/i.test(body.slice(0, 15000))) {
+        return "CLOUDFLARE: Trang " + BASE_ORIGIN + " yêu cầu xác minh trình duyệt (HTTP " + st + "). Mở nguồn bằng WebView trong ứng dụng, đợi qua bước kiểm tra rồi tải lại.";
+    }
+    return "HTTP " + st + ": Không tải được " + url;
 }

@@ -13,7 +13,8 @@ function execute(url) {
   if (res && !res.ok && !(res.status >= 400 && res.status < 500)) {
     res = fetch(apiUrl, FETCH_OPTIONS);
   }
-  if (!res || !res.ok) return Response.error("Không thể tải nội dung chương");
+  if (!res || !res.status) return Response.error(WP_CONN_ERR);
+  if (!res.ok) return Response.error("Không thể tải nội dung chương (HTTP " + res.status + ")");
 
   // Parse HTML → xóa noise → lấy body fragment sạch
   var doc = null;
