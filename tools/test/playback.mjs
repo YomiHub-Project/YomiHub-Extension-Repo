@@ -46,7 +46,8 @@ export function partKind(b) {
   if (at(0, '\x1aE\xdf\xa3')) return 'webm';
   if (at(0, '\x89PNG') || (b[0] === 0xff && b[1] === 0xd8) || at(0, 'GIF8')) {
     for (let i = 8; i + 376 < b.length; i++) if (b[i] === 0x47 && b[i + 188] === 0x47 && b[i + 376] === 0x47) return 'hidden';
-    return b.includes('raWa') ? 'hidden' : 'picture';
+    const end = b.indexOf('IEND') + 8; // behind the picture: MP4 (Film4K since 02/01/2027)
+    return b.includes('raWa') || (end > 8 && ['ftyp', 'styp', 'moof', 'sidx'].some(x => at(end + 4, x))) ? 'hidden' : 'picture';
   }
   return 'unknown';
 }
@@ -88,6 +89,7 @@ export async function checkStream(s, get, { app = 'yomi', short = false } = {}) 
       if (p.from && x.status === 200) return bad('máy chủ không nhận BYTERANGE');
       const k = ok ? (encrypted(text) ? 'encrypted' : partKind(x.body)) : 'HTTP ' + x.status; r.seek.push(k);
       if (!ok || k === 'page' || k === 'picture') return bad('đoạn ' + (i + 1) + '/' + l.parts.length + ': ' + k);
+      if (k === 'hidden' && app === 'aniyomi') r.notes.push('APK tự bóc ảnh: nghe và xem trong ứng dụng');
       if (k === 'hidden') { if (app === 'mangayomi' || app === 'yomi') { if (!s.http2) return bad('đoạn phim nấp sau ảnh, trình phát không đọc được'); } r.notes.push('phim nấp sau ảnh'); }
       if (k === 'unknown') r.notes.push('đoạn ' + (i + 1) + ' không nhận ra loại');
     }
@@ -105,7 +107,7 @@ export function checkServers(list, { app = 'yomi', short = false } = {}) {
   if (web.length && list.indexOf(web[0]) < direct.length) why.push('WebView không đứng cuối');
   if (app === 'tv' && direct.length && !direct.some(v => /^https?:/.test(v.url))) why.push('bản TV 0.7.7 bỏ qua địa chỉ data:');
   if (app === 'mangayomi' && direct.some(v => /^data:/.test(v.url))) why.push('Mangayomi cần lavf://data:');
-  if (app === 'aniyomi' && direct.some(v => /^data:/.test(v.url) && !v.original)) why.push('Aniyomi nhận địa chỉ data:');
+  if (app === 'aniyomi' && direct.some(v => /^data:/.test(v.url) && !v.original && !v.http2)) why.push('Aniyomi nhận địa chỉ data:'); // http2 = played through Http2Bridge, which reads data:
   const names = direct.map(v => v.quality); if (new Set(names).size !== names.length) why.push('tên máy chủ trùng nhau');
   return { ok: !why.length, why, direct: direct.length, web: web.length };
 }

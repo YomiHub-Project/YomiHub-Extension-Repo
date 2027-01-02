@@ -19,6 +19,28 @@ export function buildYomihubSources(root, base) {
   const meta = JSON.parse(fs.readFileSync(path.join(SRC, 'meta.json'), 'utf8'));
   const common = fs.readFileSync(path.join(SRC, '_common.js'), 'utf8');
   fs.mkdirSync(OUT, { recursive: true });
+  // 0.1.8: the hand-written film sources cut adverts with the same code as the converted ones
+  const tail = fs.readFileSync(path.join(root, 'hosts', 'mangayomi.tail.js'), 'utf8').replace(/\r\n/g, '\n');
+  const methods = (/ {2}\/\/ <shared>[^\n]*\n([\s\S]*?) {2}\/\/ <\/shared>/.exec(tail) || [])[1], lists = tail.slice(tail.indexOf('// ---- 0.1.8: playlists'));
+  if (!methods || !/^\/\/ ---- 0\.1\.8/.test(lists)) throw new Error('hosts/mangayomi.tail.js: shared playlist code not found');
+  const cutter = `// ---- 0.1.8: adverts are cut out of the playlist here, not by the app
+class YhLists {
+  constructor(client) { this.client = client; }
+${methods}}
+(function () {
+  const plain = DefaultExtension.prototype.getVideoList;
+  DefaultExtension.prototype.getVideoList = async function (url) {
+    const list = await plain.call(this, url);
+    if (typeof importScripts === "function") return list; // Samsung TV: its network bridge cuts them
+    const yomi = typeof createHlsProxyUrl !== "function", cut = new YhLists(this.client);
+    const out = await Promise.all(list.map(async (v) => {
+      try { if (/^https?:[^?#]+\\.m3u8/i.test(v.url)) return await cut.__noAds(v, yomi); } catch (e) { console.log("playlist: " + e.message); }
+      return v;
+    }));
+    return [].concat(...out);
+  };
+})();
+${lists}`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   // 0.0.4: link every YomiHub-format entry to the repo source of the same website: shared logo + dead-source marking
   const status = fs.existsSync(path.join(root, 'data', 'status.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'data', 'status.json'), 'utf8')) : {};
@@ -50,7 +72,7 @@ export function buildYomihubSources(root, base) {
       typeSource: 'single', itemType: s.itemType, isNsfw: !!s.nsfw, version: meta.version,
       dateFormat: '', dateFormatLocale: '', pkgPath: `repo/yomihub/${s.asset}`,
     };
-    const code = repoCode ? `const mangayomiSources = [${JSON.stringify(m)}];\n${repoCode}` : `const mangayomiSources = [${JSON.stringify(m)}];\n${common}\n${body}\n`;
+    const code = repoCode ? `const mangayomiSources = [${JSON.stringify(m)}];\n${repoCode}` : `const mangayomiSources = [${JSON.stringify(m)}];\n${common}\n${body}\n${s.itemType === 1 && !isShort ? cutter : ''}`;
     fs.writeFileSync(path.join(OUT, s.asset), code);
     entries.push({ ...m, hasCloudflare: false, sourceCodeUrl: `${base}/repo/yomihub/${s.asset}`, isManga: s.itemType === 0,
       isFullData: false, appMinVerReq: '0.5.0', additionalParams: isShort ? JSON.stringify({ shorts: true, short_video: true }) : '', sourceCodeLanguage: 1,

@@ -161,6 +161,7 @@ class DefaultExtension extends MProvider {
     const left = [].concat(...out.filter(Boolean));
     return left.length ? left : list;
   }
+  // <shared> also put into the hand-written YomiHub sources, see tools/build/yomihub-sources.mjs
   async __text(url, headers, secs) {
     const c = secs ? (this.__short = this.__short || new Client({ timeout: secs })) : this.client, r = await c.get(url, headers);
     if (r.statusCode !== 200 || !/^\s*#EXTM3U/.test(r.body)) throw new Error('no playlist, HTTP ' + r.statusCode);
@@ -184,19 +185,27 @@ class DefaultExtension extends MProvider {
   async __bare(text, base, headers) {
     const lines = text.split(/\r?\n/).map(l => (l && l[0] !== '#' ? vbJoin(base, l.trim()) : l)), seg = lines.filter(l => l && l[0] !== '#');
     if (!seg.length || !seg.every(u => /^[^?#]+\.png(?:[?#]|$)/i.test(u)) || /#EXT-X-(?:BYTERANGE|MAP)/.test(text)) return '';
-    const read = async (u, from) => {
-      const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + from + '-' + (from + 7) })), b = String(r.body);
-      if (r.statusCode !== 206 || b.length !== 8) throw new Error('picture not as expected, HTTP ' + r.statusCode);
-      return { size: ((b.charCodeAt(0) << 24) | (b.charCodeAt(1) << 16) | (b.charCodeAt(2) << 8) | b.charCodeAt(3)) >>> 0, type: b.slice(4) };
-    };
-    let at = 8, end = 0;
-    for (let n = 0; n < 12 && !end; n++) {
-      const c = await read(seg[0], at);
-      if (c.type === 'IEND') end = at + 12; else if (/^[A-Za-z]{4}$/.test(c.type) && c.size < 65536) at += 12 + c.size; else return '';
-    }
-    if (!end || (await read(seg[seg.length - 1], end - 12)).type !== 'IEND') return '';
+    const end = await this.__pngEnd(seg[0], headers);
+    if (!end || (await this.__chunk(seg[seg.length - 1], end - 12, headers)).type !== 'IEND') return '';
     return lines.map(l => (l && l[0] !== '#' ? '#EXT-X-BYTERANGE:1000000000@' + end + '\n' + l : l)).join('\n');
   }
+  // one chunk header of a picture; asked for alone, because an app may read the bytes as text and shift what follows
+  async __chunk(u, from, headers) {
+    const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + from + '-' + (from + 7) })), b = String(r.body);
+    if (r.statusCode !== 206 || b.length !== 8) throw new Error('picture not as expected, HTTP ' + r.statusCode);
+    return { size: ((b.charCodeAt(0) << 24) | (b.charCodeAt(1) << 16) | (b.charCodeAt(2) << 8) | b.charCodeAt(3)) >>> 0, type: b.slice(4) };
+  }
+  // the first byte behind the picture; 0 = not such a picture
+  async __pngEnd(u, headers) {
+    for (let n = 0, at = 8; n < 12; n++) {
+      const c = await this.__chunk(u, at, headers);
+      if (c.type === 'IEND') return at + 12;
+      if (!/^[A-Za-z]{4}$/.test(c.type) || c.size >= 65536) return 0;
+      at += 12 + c.size;
+    }
+    return 0;
+  }
+  // </shared>
   async __fromPng(v, yomi, tv) {
     const m = /^data:[^,]*;base64,(.*)$/.exec(v.url), p = m ? { text: vbUtf8(m[1]), url: '' } : await this.__text(v.url, v.headers);
     const best = vbBest(p.text, p.url), jobs = [this.__sized(best.url, v.headers)];
@@ -205,25 +214,30 @@ class DefaultExtension extends MProvider {
     const more = t[1] ? [{ file: vbInline(t[1], tv), label: best.audioName || 'Audio' }] : [];
     return Object.assign({}, v, { url: vbInline(t[0], yomi), audios: more.concat(v.audios || []), made: true });
   }
-  // The film is the data of the picture's "raWa" chunk, from byte 197 to 16 bytes before the end (checksum, end of picture).
+  // Two layouts. Since 02/01/2027 the film stands behind a small whole picture, up to the end of the file (a longer range ends there too). Before, it was the data of the
+  // picture's "raWa" chunk, from byte 197 to 16 bytes before the end (checksum, end of picture).
   async __sized(url, headers) {
-    const p = await this.__text(url, headers), at = 197, lines = p.text.split(/\r?\n/), want = [];
+    const p = await this.__text(url, headers), lines = p.text.split(/\r?\n/), want = [];
     lines.forEach((l, i) => {
       const map = /^#EXT-X-MAP:.*URI="([^"]+)"/.exec(l);
       if (map || (l && l[0] !== '#')) want.push({ i, map: !!map, url: vbJoin(p.url, map ? map[1] : l.trim()) });
     });
+    if (!want.length) throw new Error('empty playlist');
+    const old = await this.client.get(want[want.length - 1].url, Object.assign({}, headers, { Range: 'bytes=193-196' }));
+    const inside = old.statusCode === 206 && old.body === 'raWa', at = inside ? 197 : await this.__pngEnd(want[want.length - 1].url, headers);
+    if (!at) throw new Error('segment not as expected');
     let next = 0;
     const size = async u => {
       for (let n = 0; ; n++) {
         try {
-          const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + (at - 4) + '-' + (at - 1) })), h = r.headers || {};
+          const r = await this.client.get(u, Object.assign({}, headers, { Range: 'bytes=' + (inside ? '193-196' : (at - 8) + '-' + (at - 5)) })), h = r.headers || {};
           const k = Object.keys(h).find(x => x.toLowerCase() === 'content-range'), all = k ? +String(h[k]).split('/')[1] : 0;
-          if (r.statusCode === 206 && r.body === 'raWa' && all > at + 16) return all - at - 16;
+          if (r.statusCode === 206 && r.body === (inside ? 'raWa' : 'IEND') && all > at + 16) return all - at - (inside ? 16 : 0);
           throw new Error('segment not as expected, HTTP ' + r.statusCode);
         } catch (e) { if (n) throw e; }
       }
     };
-    const work = async () => { while (next < want.length) { const w = want[next++]; w.size = await size(w.url); } };
+    const work = async () => { while (next < want.length) { const w = want[next++]; w.size = inside || w.map ? await size(w.url) : 1000000000; } };
     await Promise.all(Array.from({ length: 10 }, work));
     want.forEach(w => {
       lines[w.i] = w.map ? '#EXT-X-MAP:URI="' + w.url + '",BYTERANGE="' + w.size + '@' + at + '"' : '#EXT-X-BYTERANGE:' + w.size + '@' + at + '\n' + w.url;

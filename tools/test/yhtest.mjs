@@ -1,18 +1,8 @@
 // 0.1.1: smoke test for the hand-written YomiHub sources (repo/yomihub/*.js) - not covered by run-tests.
 // node --import ./tools/test/dnspre.mjs tools/test/yhtest.mjs [asset...]   (0.1.1: moved from _work/v011, called by build_all.ps1)
 import fs from 'node:fs'; import vm from 'node:vm';
-import { parseDocument } from 'htmlparser2'; import { selectAll, selectOne } from 'css-select';
-import * as DU from 'domutils'; import render from 'dom-serializer';
+import { Document } from './dart-dom.mjs';
 const UA = 'Mozilla/5.0 (Linux; Android 10; SM-N960N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36';
-class El { constructor(n, base) { this.n = n; this.base = base; }
-  select(c) { try { return selectAll(c, this.n).map(x => new El(x, this.base)); } catch (e) { return []; } }
-  selectFirst(c) { try { const x = selectOne(c, this.n); return x ? new El(x, this.base) : null; } catch (e) { return null; } }
-  get text() { return DU.textContent(this.n).replace(/\s+/g, ' ').trim(); }
-  attr(k) { return (this.n.attribs || {})[k] || ''; }
-  get getHref() { const h = this.attr('href'); try { return h ? new URL(h, this.base).href : ''; } catch (e) { return h; } }
-  get outerHtml() { return render(this.n); } get innerHtml() { return render(this.n.children || []); }
-  get children() { return (this.n.children || []).filter(x => x.type === 'tag').map(x => new El(x, this.base)); } }
-class Document extends El { constructor(html, base) { super(parseDocument(html || ''), base || globalThis.__lastUrl || ''); } }
 function clean(h) { const o = {}; for (const [k, v] of Object.entries(h || {})) { if (v == null || /^(host|connection|content-length|accept-encoding)$/i.test(k)) continue; o[k] = String(v); } return o; }
 async function hf(url, init) { globalThis.__lastUrl = url; init = { ...init, headers: clean(init.headers) }; const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000);
   try { const r = await fetch(url, { ...init, redirect: 'follow', signal: c.signal }); const body = await r.text(); return { statusCode: r.status, body, headers: Object.fromEntries(r.headers), request: { url: r.url } }; } catch (e) { if (process.env.YHDBG) console.error('FETCH', url, e.message, e.cause && (e.cause.code || e.cause.message)); throw e; } finally { clearTimeout(t); } }

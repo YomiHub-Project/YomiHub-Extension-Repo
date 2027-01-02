@@ -64,6 +64,19 @@ test('Film4K: byte ranges of the film inside the pictures, sound as its own trac
     assert.equal(r.length, yomi ? 2 : 1);
   }
 });
+test('Film4K since 02/01/2027: the film stands behind a whole picture, only the heads are measured', async () => {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'), list = pics();
+  const file = (u, h) => {
+    const m = /^bytes=(\d+)-(\d+)$/.exec(h.Range || ''); if (!m) return list(u, h);
+    return { statusCode: 206, body: Buffer.concat([png, Buffer.alloc(300)]).subarray(+m[1], +m[2] + 1).toString('latin1'), headers: { 'content-range': `bytes ${m[1]}-${m[2]}/1070` } };
+  };
+  for (const yomi of [true, false]) {
+    const a = app(yomi, file, [own]), t = plainOf((await a.get())[0].url);
+    assert.match(t, /#EXT-X-MAP:URI="https:\/\/f\.example\/p\/v-i",BYTERANGE="1000@70"/);
+    assert.match(t, /#EXTINF:20,\n#EXT-X-BYTERANGE:1000000000@70\nhttps:\/\/f\.example\/p\/v-1\n/);
+    assert.ok(a.asked.length < 20);
+  }
+});
 test('Film4K: another direct stream makes measuring needless; an unknown picture drops the server', async () => {
   const a = app(true, pics(), [v, own, web]);
   assert.deepEqual((await a.get()).map(x => x.quality), [v.quality, 'web']);

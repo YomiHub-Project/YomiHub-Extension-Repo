@@ -29,6 +29,10 @@ test('each app gets the servers it can open', () => {
   const a = { url: U, quality: 'A' }, d = { url: 'data:application/vnd.apple.mpegurl;base64,AA==', quality: 'B' }, w = { url: 'yhweb:https://a.b/1', quality: 'W' }, why = (l, app) => checkServers(l, { app }).why.length;
   assert.equal(why([a, w], 'yomi'), 0); assert.equal(why([a], 'yomi'), 1); assert.equal(why([w], 'yomi'), 1); assert.equal(why([w, a], 'yomi'), 1); assert.equal(why([a], 'mangayomi'), 0); assert.equal(why([a, w], 'mangayomi'), 1); assert.equal(why([d, w], 'tv'), 1); assert.equal(why([d], 'mangayomi'), 1);
 });
+test('a film behind a picture is no picture', () => {
+  const end = Buffer.concat([png.subarray(0, 8), Buffer.from('0000000049454e44ae426082', 'hex'), Buffer.from([0, 0, 0, 24]), Buffer.from('stypmsdh'), Buffer.alloc(16)]);
+  assert.equal(partKind(end), 'hidden'); assert.equal(partKind(png), 'picture');
+});
 test('names and addresses', () => { assert.equal(voiceOf('KKPhim Lồng Tiếng #1'), 'Lồng tiếng'); assert.equal(voiceOf('VSMOV Vietsub'), 'Vietsub'); assert.equal(mask('https://a.b/c?ip=1.2.3.4&t=9'), 'https://a.b/c?ip=…&t=…'); assert.equal(partKind(ts), 'ts'); });
 test('Aniyomi and Nekoyomi', async () => {
   assert.equal(checkServers([{ url: U, quality: 'A' }], { app: 'aniyomi' }).ok, true); assert.equal((await go(list(40, 10, AD), ts, 206, {}, { app: 'aniyomi' })).ok, true, 'Http2Bridge cuts it');
