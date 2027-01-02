@@ -57,3 +57,10 @@ Bổ sung cho `AGENTS.md`; khi hai nơi khác nhau thì làm theo quy tắc ch�
 
 ## WebView của tập phim (chủ dự án đặt 01/01/2027)
 32. **(Chủ dự án, 01/01/2027) Khi thử xem các tập phim, phải mở cả WebView của từng tập được thử và xem có đúng trang không:** đúng phim, đúng phần, đúng tập, không ra 404, trang chủ hay phim khác. Sai thì sửa nguồn rồi thử lại.
+
+## Âm thanh khi thử (chủ dự án đặt 02/01/2027)
+33. **(Chủ dự án, 02/01/2027) Khi thử trên Note 9 hoặc máy tính: chỉ thử khi đã tắt âm thanh, hoặc đặt âm lượng ở mức thấp nhất.** Áp dụng cho mọi tác nhân (Claude, Antigravity, Copilot).
+    - Trước khi mở ứng dụng: điện thoại và máy ảo `adb shell media volume --stream 3 --set 0`, đọc lại bằng `--get` để chắc là 0; máy tính tắt tiếng Windows, `ffplay`/`mpv` thêm `-an` hoặc `--mute=yes`.
+    - Kiểm lại âm lượng sau khi khởi động lại máy hoặc đổi thiết bị phát.
+    - Cần biết phim có tiếng hay không: xem rãnh âm thanh trong nhật ký trình phát hoặc `ffprobe`, không nghe bằng loa.
+    - Ghi lại mức âm lượng ban đầu, thử xong thì trả về như cũ.

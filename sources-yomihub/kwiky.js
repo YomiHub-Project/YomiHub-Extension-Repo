@@ -89,7 +89,8 @@ class DefaultExtension extends MProvider {
       episodes: [{ name: "Xem clip", url: it.link }],
     };
   }
-  async getVideoList(url) {
+  async getVideoList(url) { return yhWithWeb(() => this.streams(url), yhAbs(this.base(), yhOwn(url)), "Kwiky", true); }
+  async streams(url) {
     const q = (await this.meta([this.idOf(url)]))[0];
     if (!q) return [];
     const headers = { "User-Agent": YH_UA, "Referer": this.base() + "/" };

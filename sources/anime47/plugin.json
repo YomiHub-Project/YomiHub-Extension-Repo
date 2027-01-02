@@ -2,12 +2,14 @@
   "metadata": {
     "name": "Anime47",
     "author": "Kiritokmn",
-    "version": 18,
+    "version": 19,
     "source": "https://anime47.best",
     "description": "Anime47 — YomiHub Extension Repo",
     "locale": "vi",
     "regexp": "anime47\\.best",
     "type": "video",
+    "webPlayer": "chap",
+    "webPage": false,
     "nsfw": false
   },
   "script": {

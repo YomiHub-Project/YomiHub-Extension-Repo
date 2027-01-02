@@ -252,7 +252,8 @@ class DefaultExtension extends MProvider {
     if (kind === "p" && !id.startsWith("RD")) episodes.reverse();
     return { name, imageUrl: img, description: desc, author: kind === "c" ? name : "", status: 0, link, episodes };
   }
-  async getVideoList(url) {
+  async getVideoList(url) { return yhWithWeb(() => this.streams(url), "https://www.youtube.com/watch?v=" + yhOwn(url).replace(/^v:/, ""), "YouTube", true); }
+  async streams(url) {
     url = yhOwn(url);
     const id = url.replace(/^v:/, "");
     const p = await this.player(id);

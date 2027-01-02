@@ -162,7 +162,8 @@ class DefaultExtension extends MProvider {
       episodes: [{ name: "Xem video", url: full }],
     };
   }
-  async getVideoList(url) {
+  async getVideoList(url) { return yhWithWeb(() => this.streams(url), yhAbs(this.base(), yhOwn(url)), "Pornhub", true); }
+  async streams(url) {
     const full = yhAbs(this.base(), url);
     const res = await this.client.get(full, this.getHeaders(full));
     const html = res.body;

@@ -2,7 +2,7 @@
   "metadata": {
     "name": "NguonC",
     "author": "hieu05 (Kiritokmn repack)",
-    "version": 21,
+    "version": 22,
     "source": "https://phim.nguonc.com",
     "regexp": "(www\\.)?phim\\.nguonc\\.com/phim/.*",
     "description": "Xem phim từ NguonC — gốc: hieu05 (yae-miko-313/ext-vbook)",
@@ -10,7 +10,8 @@
     "type": "video",
     "language": "javascript",
     "nsfw": false,
-    "webPlayer": true
+    "webPlayer": true,
+    "webPage": false
   },
   "script": {
     "home": "home.js",

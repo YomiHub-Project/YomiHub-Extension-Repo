@@ -203,4 +203,16 @@ function yhOwn(url) {
   if (!m) return url;
   try { return decodeURIComponent(m[1]); } catch (e) { return url; }
 }
+// 0.1.8: every film source offers the web player after its streams (same rule as webPage() in runtime/engine.js). clips = a Shorts feed,
+// which opens the first server by itself, so a page alone is not offered there.
+async function yhWithWeb(get, page, name, clips) {
+  let list = [], why = null;
+  try { list = (await get()) || []; } catch (e) { why = e; }
+  const kk = list.find((v) => /^https:\/\/[^/]*(?:kkphimplayer\d*\.com|phim1280\.tv)\/[^?#]+\.m3u8/i.test(v.url));
+  const mp4 = list.find((v) => /^https:\/\/[^?#]+\.mp4(?:[?#]|$)/i.test(v.url) && !(v.audios || []).length);
+  const site = page || (kk ? "https://player.phimapi.com/player/?url=" + kk.url : mp4 ? mp4.url : "");
+  if (site && (list.length || !clips)) list = list.concat({ url: "yhweb:" + site, originalUrl: site, quality: name + " (web)", headers: { "User-Agent": YH_UA } });
+  if (!list.length && why) throw why;
+  return list;
+}
 // ---- end helpers ----

@@ -17,6 +17,7 @@ import eu.kanade.tachiyomi.animesource.model.Track
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import kiritokmn.vbook.Http2Bridge
+import kiritokmn.vbook.PageStream
 import kiritokmn.vbook.SourceDef
 import kiritokmn.vbook.VBookRuntime
 import kiritokmn.vbook.loadSourceDefs
@@ -178,7 +179,11 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
     }
 
     override fun fetchVideoList(episode: SEpisode): Observable<List<Video>> = Observable.fromCallable {
-        val arr = rt.callObject("videos", episode.url).getJSONArray("result")
+        // 0.1.8: the site's web player is the last server (PageStream), also where the scripts found nothing; it can be downloaded like the others.
+        var why: Exception? = null
+        val arr = try { rt.callObject("videos", episode.url).getJSONArray("result") } catch (e: Exception) { why = e; JSONArray() }
+        val web = if (arr.length() == 0 || preferences.getBoolean("WEB_SERVER", false)) fromPage(episode) else null
+        why?.let { if (web == null) throw it }
         (0 until arr.length()).map { i ->
             val v = arr.getJSONObject(i)
             val hj = v.optJSONObject("headers")
@@ -195,7 +200,18 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
             val auds = v.optJSONArray("audios")
             val audioTracks = if (auds == null) emptyList() else (0 until auds.length()).map { a -> auds.getJSONObject(a).let { Track(it.getString("file"), it.optString("label", "Audio")) } }
             Video(url, v.optString("quality", "Default"), url, headers, tracks, audioTracks)
-        }
+        } + listOfNotNull(web)
+    }
+
+    private fun fromPage(episode: SEpisode): Video? {
+        if (def.webless) return null
+        val page = getEpisodeUrl(episode).let { if (it.startsWith("/")) baseUrl + it else it }
+        if (Regex("\\.(?:m3u8|mp4)(?:[?#]|$)").containsMatchIn(page)) return null
+        val f = try { PageStream.find(page, "$baseUrl/", client) } catch (e: Exception) { null } ?: return null
+        val cut = preferences.getBoolean("CUT_ADS", true)
+        val h = f.headers.toHeaders()
+        val url = if (cut && PLAYLIST.containsMatchIn(f.url)) bridged(f.url, h, true, true) else f.url
+        return Video(url, "$name (web)", url, h)
     }
 
     private val PLAYLIST = Regex("^https?://[^?#]+\\.m3u8", RegexOption.IGNORE_CASE)
@@ -253,6 +269,12 @@ class VBookAnimeSource(private val def: SourceDef) : AnimeHttpSource(), Configur
             title = "Cắt quảng cáo chèn trong phim / Cut in-stream ads"
             summary = "Tắt nếu phim lỗi, hoặc khi phát sang TV qua Chromecast"
             setDefaultValue(true)
+        }.also(screen::addPreference)
+        SwitchPreferenceCompat(screen.context).apply {
+            key = "WEB_SERVER"
+            title = "Luôn thêm máy chủ WebView / Always add the web player"
+            summary = "Mở ngầm trang phim để lấy luồng, mỗi tập chờ thêm tối đa 25 giây. Khi tắt, chỉ dùng lúc không có máy chủ nào khác."
+            setDefaultValue(false)
         }.also(screen::addPreference)
         def.prefs.forEach { p ->
             EditTextPreference(screen.context).apply {

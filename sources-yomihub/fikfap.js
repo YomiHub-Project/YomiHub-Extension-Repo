@@ -151,7 +151,8 @@ class DefaultExtension extends MProvider {
       episodes: [{ name: "Xem video", url: yhPage(`${yhBase(this)}/post/${o.id}`, "" + o.id) }],
     };
   }
-  async getVideoList(url) {
+  async getVideoList(url) { return yhWithWeb(() => this.streams(url), yhBase(this) + "/post/" + this.postId(yhOwn(url)), "FikFap", true); }
+  async streams(url) {
     url = yhOwn(url);
     // 0.1.8: a list item link ({"id":…}) works too (Short Video feed)
     url = this.postId(url);

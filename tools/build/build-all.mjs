@@ -218,7 +218,7 @@ function generateScriptsModule(id, pj, dir, reg = {}) {
   const META = {
     id, name: md.name, source: md.source, type: md.type, locale: md.locale, nsfw: !!md.nsfw, version: md.version,
     config: pj.config || {}, configDefaults: cfgDefaults, itemType: ITEM_TYPE[md.type],
-    short: !!reg.short, shorts: !!reg.short, webPlayer: md.webPlayer || undefined,
+    short: !!reg.short, shorts: !!reg.short, webPlayer: md.webPlayer || (md.type === 'video' ? 'page' : undefined),
     lnId: 'kiritokmn.' + id, lnIcon: '', lnVersion: '1.4.' + md.version, ...catalogOf(id),
   };
   return `${needCrypto ? "import CryptoJS from 'crypto-js';\nglobalThis.CryptoJS = CryptoJS;\n" : ''}${ASYNC_HELPERS}\nexport const META = ${JSON.stringify(META)};\n${sharedDecl}export const SCRIPTS = {\n${entries.join(',\n')}\n};\n`;
@@ -377,7 +377,7 @@ for (const id of ids) {
       fs.mkdirSync(path.join(gdir, 'assets', 'vb', 'src'), { recursive: true });
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'src', id + '.js'), rhinoSourceFile(id, pj, dir));
       const doms = ((pj.config || {}).DOMAIN || {}).values || [md.source];
-      const def = { id, name: md.name, lang, baseUrl: md.source, type: md.type, nsfw: !!md.nsfw, sourceId, domains: doms, short: !!reg.short, webSearch: md.webSearch, prefs: Object.entries(pj.config || {}).filter(([k]) => k !== 'DOMAIN').map(([k, o]) => ({ key: k, title: o.title || k, summary: o.subtitle || '', default: String(o.default ?? '') })) };
+      const def = { id, name: md.name, lang, baseUrl: md.source, type: md.type, nsfw: !!md.nsfw, sourceId, domains: doms, short: !!reg.short, webSearch: md.webSearch, webless: md.webPlayer === 'stream' || md.webPage === false || undefined, prefs: Object.entries(pj.config || {}).filter(([k]) => k !== 'DOMAIN').map(([k, o]) => ({ key: k, title: o.title || k, summary: o.subtitle || '', default: String(o.default ?? '') })) };
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'sources.json'), JSON.stringify([def]));
       const cat = catalogOf(id);
       fs.writeFileSync(path.join(gdir, 'assets', 'vb', 'filters.json'), JSON.stringify(buildFilterSchema({ type: md.type }, cat.tabs, cat.genres)));

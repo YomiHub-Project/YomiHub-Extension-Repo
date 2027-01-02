@@ -202,3 +202,9 @@
 - **Thử tiện ích chưa phát hành trong YomiHub:** kho chính và kho thử có cùng mã nguồn thì ứng dụng cài bản của kho chính, kể cả khi danh sách ghi bản thử. Phải đặt `id` và tên riêng cho bản thử, rồi xem số phiên bản ở dòng "Đã cài đặt" trước khi kết luận.
 - `android/build_apks.ps1` tự tạo khoá ký mới khi thư mục `android/` không có khoá (worktree mới luôn thiếu). Chép khoá sẵn có vào trước, dựng xong so `fingerprint.txt` với bản trong kho.
 - `data/test-results.json` không nằm trong git: worktree mới phải có tệp này rồi mới chạy `gen-readme.mjs`, không thì README mất bảng trạng thái.
+
+## Luồng phát và WebView cho mọi tập Phim (0.1.8, 02/01/2027, chủ dự án bắt buộc)
+- Mọi nguồn Phim, mọi tập phải có cả luồng phát lẫn máy chủ "(web)", và cả hai đều tải xuống được. Nguồn mới không cần khai báo gì nếu địa chỉ tập là trang xem. Trang không có địa chỉ riêng cho tập thì ghi `webPlayer: "stream"`; không được đưa trang mở nhầm tập.
+- Mọi thay đổi ở `hosts/`, `runtime/` phải chạy được trên **Samsung TV (Tizen)**. TV trông giống YomiHub (không có `createHlsProxyUrl`), chỉ khác ở chỗ chạy trong Worker. TV 0.7.7 chỉ nhận máy chủ `http(s)` và `yhweb:`, bỏ `data:`.
+- Quảng cáo: thư mục con nằm trong thư mục của phim (`convertvN/`) là phim, không được cắt.
+- `embed*.streamc.xyz` (NguonC) từ chối khi mở thẳng; không giả Referer để vượt.
